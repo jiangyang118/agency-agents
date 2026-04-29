@@ -1,0 +1,38 @@
+[
+  {
+    "id": "fs-people-morning-check",
+    "dimension": "people",
+    "riskPoint": "人员健康、工装和违规行为不可追溯",
+    "digitalControlMethod": "晨检、健康证、门禁、考勤和 AI 行为识别联动",
+    "dataEvidence": "晨检记录、健康证有效期、违规抓拍、整改记录",
+    "relatedDevice": "人员晨检机、AI 摄像头、人脸闸机",
+    "relatedReport": "人员合规日报",
+    "regulatoryValue": "支撑人员健康和操作规范检查",
+    "customerValue": "降低食安事件风险，减少人工巡检",
+    "implementationComplexity": "medium"
+  },
+  {
+    "id": "fs-goods-traceability",
+    "dimension": "goods",
+    "riskPoint": "供应商资质、采购验收、入库出库和留样断点",
+    "digitalControlMethod": "供应商资质、采购、验收、农残检测、库存、留样和溯源台账",
+    "dataEvidence": "验收单、检测单、留样记录、库存流水、供应商证照",
+    "relatedDevice": "智能验收秤、农残检测仪、食品留样柜",
+    "relatedReport": "货品追溯报表",
+    "regulatoryValue": "形成食材从采购到出餐的证据链",
+    "customerValue": "减少错漏和库存损耗，提升供应商管理",
+    "implementationComplexity": "medium"
+  },
+  {
+    "id": "fs-place-ai-inspection",
+    "dimension": "place",
+    "riskPoint": "后厨环境、温湿度、消毒和明厨亮灶巡检不连续",
+    "digitalControlMethod": "AI 视频巡检、温湿度/烟雾/有害气体监控、消毒记录、整改闭环",
+    "dataEvidence": "传感器记录、视频巡检记录、消毒台账、整改闭环",
+    "relatedDevice": "AI 摄像头、温湿度传感器、有害气体检测仪、餐具消毒柜",
+    "relatedReport": "场所风险看板",
+    "regulatoryValue": "支撑明厨亮灶和环境风险监管",
+    "customerValue": "提升现场管理透明度和领导展示能力",
+    "implementationComplexity": "high"
+  }
+]

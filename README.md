@@ -2,6 +2,38 @@
 
 > **A complete AI agency at your fingertips** - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.
 
+## Canteen Growth Agency
+
+This fork adds a vertical B2B SaaS growth operating system for 食堂信息化 / 智慧食堂 / 团餐数字化 scenarios.
+
+What is included:
+
+- System design: [docs/canteen-growth-agency.md](docs/canteen-growth-agency.md)
+- 12 industry agent definitions: [agents/canteen-growth/](agents/canteen-growth/)
+- Six demo customer scenarios: [data/canteen-growth-scenarios.json](data/canteen-growth-scenarios.json)
+- Zero-dependency Node CLI: [bin/canteen-growth.js](bin/canteen-growth.js)
+- TypeScript data model and recommendation engine: [src/canteen-growth/](src/canteen-growth/)
+
+Run it:
+
+```bash
+npm test
+node ./bin/canteen-growth.js ingest-deals
+node ./bin/canteen-growth.js ingest-research-pack
+node ./bin/canteen-growth.js market
+node ./bin/canteen-growth.js playbook --example government
+node ./bin/canteen-growth.js proposal --example countySchools --external
+node ./bin/canteen-growth.js roi --baselineQueueMinutes 18 --resultQueueMinutes 12
+node ./bin/canteen-growth.js success --usageRate 0.62 --openIssues 5
+node ./bin/canteen-growth.js brief --example stateOwnedGroup
+node ./bin/canteen-growth.js --list-scenarios
+node ./bin/canteen-growth.js --scenario county-schools
+node ./bin/canteen-growth.js --scenario manufacturing-park --json
+node ./bin/canteen-growth.js --interactive
+```
+
+The v0.4 CLI supports deal evidence ingestion, research-pack indexing, market analysis, playbook generation, proposal generation, ROI assumptions, customer success QBR, and visit briefs. ROI output is intentionally assumption-based and marks missing customer evidence rather than inventing margin or savings.
+
 [![GitHub stars](https://img.shields.io/github/stars/msitarzewski/agency-agents?style=social)](https://github.com/msitarzewski/agency-agents)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://makeapullrequest.com)

@@ -1,0 +1,17 @@
+{
+  "name": "agency-agents-canteen-growth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Canteen Growth Agency CLI and agent definitions for canteen informatization growth workflows.",
+  "bin": {
+    "canteen-growth": "./bin/canteen-growth.js"
+  },
+  "scripts": {
+    "canteen:growth": "node ./bin/canteen-growth.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

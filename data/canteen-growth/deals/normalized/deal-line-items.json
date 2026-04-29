@@ -1,0 +1,471 @@
+[
+  {
+    "dealId": "deal-2025-cac-service-center",
+    "itemName": "AI 摄像头",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 1:hardware:1"
+  },
+  {
+    "dealId": "deal-2025-cac-service-center",
+    "itemName": "展示大屏",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 1:hardware:2"
+  },
+  {
+    "dealId": "deal-2025-cac-service-center",
+    "itemName": "服务器",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 1:hardware:3"
+  },
+  {
+    "dealId": "deal-2025-cac-service-center",
+    "itemName": "网络设备",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 1:hardware:4"
+  },
+  {
+    "dealId": "deal-2025-cac-service-center",
+    "itemName": "食安监管系统",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 1:software:1"
+  },
+  {
+    "dealId": "deal-2025-cac-service-center",
+    "itemName": "数字可视化大屏",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 1:software:2"
+  },
+  {
+    "dealId": "deal-2025-cac-service-center",
+    "itemName": "整改闭环",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 1:software:3"
+  },
+  {
+    "dealId": "deal-2025-cac-service-center",
+    "itemName": "安装实施",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 1:service:1"
+  },
+  {
+    "dealId": "deal-2025-cac-service-center",
+    "itemName": "系统集成",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 1:service:2"
+  },
+  {
+    "dealId": "deal-2026-jiangsu-guoxin",
+    "itemName": "人脸消费设备",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 2:hardware:1"
+  },
+  {
+    "dealId": "deal-2026-jiangsu-guoxin",
+    "itemName": "信息发布屏",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 2:hardware:2"
+  },
+  {
+    "dealId": "deal-2026-jiangsu-guoxin",
+    "itemName": "AI 摄像头",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 2:hardware:3"
+  },
+  {
+    "dealId": "deal-2026-jiangsu-guoxin",
+    "itemName": "智慧餐饮管理",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 2:software:1"
+  },
+  {
+    "dealId": "deal-2026-jiangsu-guoxin",
+    "itemName": "移动端",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 2:software:2"
+  },
+  {
+    "dealId": "deal-2026-jiangsu-guoxin",
+    "itemName": "消费结算",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 2:software:3"
+  },
+  {
+    "dealId": "deal-2026-jiangsu-guoxin",
+    "itemName": "库存",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 2:software:4"
+  },
+  {
+    "dealId": "deal-2026-jiangsu-guoxin",
+    "itemName": "第三方对接",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 2:service:1"
+  },
+  {
+    "dealId": "deal-2026-jiangsu-guoxin",
+    "itemName": "安装实施",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 2:service:2"
+  },
+  {
+    "dealId": "deal-2025-jiangxi-gov",
+    "itemName": "AI 行为分析设备",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 3:hardware:1"
+  },
+  {
+    "dealId": "deal-2025-jiangxi-gov",
+    "itemName": "展示大屏",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 3:hardware:2"
+  },
+  {
+    "dealId": "deal-2025-jiangxi-gov",
+    "itemName": "结算设备",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 3:hardware:3"
+  },
+  {
+    "dealId": "deal-2025-jiangxi-gov",
+    "itemName": "食安监管系统",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 3:software:1"
+  },
+  {
+    "dealId": "deal-2025-jiangxi-gov",
+    "itemName": "智慧餐饮管理",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 3:software:2"
+  },
+  {
+    "dealId": "deal-2025-jiangxi-gov",
+    "itemName": "安装实施",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 3:service:1"
+  },
+  {
+    "dealId": "deal-2025-jiangxi-gov",
+    "itemName": "系统集成",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 3:service:2"
+  },
+  {
+    "dealId": "deal-2025-haikai-park",
+    "itemName": "智能扫码秤",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 4:hardware:1"
+  },
+  {
+    "dealId": "deal-2025-haikai-park",
+    "itemName": "收款机",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 4:hardware:2"
+  },
+  {
+    "dealId": "deal-2025-haikai-park",
+    "itemName": "菜品余量看板",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 4:hardware:3"
+  },
+  {
+    "dealId": "deal-2025-haikai-park",
+    "itemName": "AI 摄像头",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 4:hardware:4"
+  },
+  {
+    "dealId": "deal-2025-haikai-park",
+    "itemName": "H5 定制",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 4:software:1"
+  },
+  {
+    "dealId": "deal-2025-haikai-park",
+    "itemName": "人员同步",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 4:software:2"
+  },
+  {
+    "dealId": "deal-2025-haikai-park",
+    "itemName": "经营报表",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 4:software:3"
+  },
+  {
+    "dealId": "deal-2025-haikai-park",
+    "itemName": "平台对接",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 4:service:1"
+  },
+  {
+    "dealId": "deal-2025-haikai-park",
+    "itemName": "调试服务",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 4:service:2"
+  },
+  {
+    "dealId": "deal-2025-daxing-schools",
+    "itemName": "智能验货",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 rows 5-6:hardware:1"
+  },
+  {
+    "dealId": "deal-2025-daxing-schools",
+    "itemName": "晨检设备",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 rows 5-6:hardware:2"
+  },
+  {
+    "dealId": "deal-2025-daxing-schools",
+    "itemName": "留样设备",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 rows 5-6:hardware:3"
+  },
+  {
+    "dealId": "deal-2025-daxing-schools",
+    "itemName": "温湿度设备",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 rows 5-6:hardware:4"
+  },
+  {
+    "dealId": "deal-2025-daxing-schools",
+    "itemName": "摄像头/NVR",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 rows 5-6:hardware:5"
+  },
+  {
+    "dealId": "deal-2025-daxing-schools",
+    "itemName": "进销存",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 rows 5-6:software:1"
+  },
+  {
+    "dealId": "deal-2025-daxing-schools",
+    "itemName": "安全监管平台",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 rows 5-6:software:2"
+  },
+  {
+    "dealId": "deal-2025-daxing-schools",
+    "itemName": "食安台账",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 rows 5-6:software:3"
+  },
+  {
+    "dealId": "deal-2025-daxing-schools",
+    "itemName": "安装实施",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 rows 5-6:service:1"
+  },
+  {
+    "dealId": "deal-2025-ccb-asset",
+    "itemName": "消费机",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 7:hardware:1"
+  },
+  {
+    "dealId": "deal-2025-ccb-asset",
+    "itemName": "读卡器",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 7:hardware:2"
+  },
+  {
+    "dealId": "deal-2025-ccb-asset",
+    "itemName": "消费结算软件",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 7:software:1"
+  },
+  {
+    "dealId": "deal-2025-ccb-asset",
+    "itemName": "对账报表",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 7:software:2"
+  },
+  {
+    "dealId": "deal-2025-ccb-asset",
+    "itemName": "升级优化",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 7:service:1"
+  },
+  {
+    "dealId": "deal-2025-ccb-asset",
+    "itemName": "维保",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 7:service:2"
+  },
+  {
+    "dealId": "deal-2025-wuxi-gov",
+    "itemName": "智能结算设备",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 8:hardware:1"
+  },
+  {
+    "dealId": "deal-2025-wuxi-gov",
+    "itemName": "展示系统",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 8:hardware:2"
+  },
+  {
+    "dealId": "deal-2025-wuxi-gov",
+    "itemName": "合理膳食管理系统",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 8:software:1"
+  },
+  {
+    "dealId": "deal-2025-wuxi-gov",
+    "itemName": "智慧餐饮管理",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 8:software:2"
+  },
+  {
+    "dealId": "deal-2025-wuxi-gov",
+    "itemName": "安装实施",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 8:service:1"
+  },
+  {
+    "dealId": "deal-2025-capital-airport",
+    "itemName": "智能收银称",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 9:hardware:1"
+  },
+  {
+    "dealId": "deal-2025-capital-airport",
+    "itemName": "挂式收银机",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 9:hardware:2"
+  },
+  {
+    "dealId": "deal-2025-capital-airport",
+    "itemName": "SaaS 管理平台",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 9:software:1"
+  },
+  {
+    "dealId": "deal-2025-capital-airport",
+    "itemName": "超市进销存",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 9:software:2"
+  },
+  {
+    "dealId": "deal-2025-capital-airport",
+    "itemName": "商城对接",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 9:software:3"
+  },
+  {
+    "dealId": "deal-2025-capital-airport",
+    "itemName": "调试服务",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 9:service:1"
+  },
+  {
+    "dealId": "deal-2025-jiangsu-provincial-office",
+    "itemName": "称重结算",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 10:hardware:1"
+  },
+  {
+    "dealId": "deal-2025-jiangsu-provincial-office",
+    "itemName": "营养价签屏",
+    "moduleTag": "hardware",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 10:hardware:2"
+  },
+  {
+    "dealId": "deal-2025-jiangsu-provincial-office",
+    "itemName": "合理膳食管理系统 PC/手机端",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 10:software:1"
+  },
+  {
+    "dealId": "deal-2025-jiangsu-provincial-office",
+    "itemName": "安装实施",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 10:service:1"
+  },
+  {
+    "dealId": "deal-2025-cloud-service",
+    "itemName": "云服务器服务",
+    "moduleTag": "software",
+    "maturityStatus": "proven_by_real_deal",
+    "sourceRow": "v0.3 row 11:software:1"
+  },
+  {
+    "dealId": "deal-2025-cloud-service",
+    "itemName": "云服务",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 11:service:1"
+  },
+  {
+    "dealId": "deal-2025-cloud-service",
+    "itemName": "运维服务",
+    "moduleTag": "service",
+    "maturityStatus": "project_service",
+    "sourceRow": "v0.3 row 11:service:2"
+  }
+]

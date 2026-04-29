@@ -1,0 +1,136 @@
+[
+  {
+    "id": "cap-data-platform",
+    "capabilityName": "统一数据中心 / 数据中台",
+    "capabilityCategory": "系统集成",
+    "description": "汇聚结算、营养、食安、进销存、经营和设备数据，支撑驾驶舱与后续数据闭环。",
+    "supportedScenarios": [
+      "政务后勤",
+      "国企集团",
+      "高校后勤",
+      "团餐公司"
+    ],
+    "relatedHardware": [
+      "前厅展示大屏",
+      "后厨余量看板"
+    ],
+    "relatedSoftware": [
+      "数据驾驶舱",
+      "经营报表"
+    ],
+    "maturityLevel": "deliverable_need_presales_confirm"
+  },
+  {
+    "id": "cap-nutrition-settlement",
+    "capabilityName": "营养结算系统",
+    "capabilityCategory": "智能结算",
+    "description": "刷脸、刷卡、称重、AI 识别、RFID 等结算能力与营养标签、单餐分析融合。",
+    "supportedScenarios": [
+      "机关食堂",
+      "企业园区",
+      "医院",
+      "已有结算系统客户"
+    ],
+    "relatedHardware": [
+      "智能称重台",
+      "AI 识别结算台",
+      "RFID 结算台",
+      "智能 POS"
+    ],
+    "relatedSoftware": [
+      "消费结算",
+      "营养分析",
+      "多账户支付"
+    ],
+    "maturityLevel": "proven_by_real_deal"
+  },
+  {
+    "id": "cap-inventory",
+    "capabilityName": "智能进销存系统",
+    "capabilityCategory": "后厨进销存",
+    "description": "覆盖采购、验收、库存、出入库、成本和供应商协同。",
+    "supportedScenarios": [
+      "校园食安",
+      "团餐公司",
+      "中央厨房",
+      "机关食堂"
+    ],
+    "relatedHardware": [
+      "智能验收秤",
+      "农残检测仪"
+    ],
+    "relatedSoftware": [
+      "采购验收",
+      "库存管理",
+      "成本核算"
+    ],
+    "maturityLevel": "proven_by_real_deal"
+  },
+  {
+    "id": "cap-food-safety",
+    "capabilityName": "食安监管系统",
+    "capabilityCategory": "食安监管",
+    "description": "按人、货、场三维管理晨检、留样、索证索票、明厨亮灶、AI 巡检和整改闭环。",
+    "supportedScenarios": [
+      "学校",
+      "政务后勤",
+      "医院",
+      "监管单位"
+    ],
+    "relatedHardware": [
+      "人员晨检机",
+      "食品留样柜",
+      "AI 摄像头",
+      "温湿度传感器"
+    ],
+    "relatedSoftware": [
+      "食安台账",
+      "风险预警",
+      "整改闭环"
+    ],
+    "maturityLevel": "proven_by_real_deal"
+  },
+  {
+    "id": "cap-ai-nutritionist",
+    "capabilityName": "AI 运动营养师",
+    "capabilityCategory": "精准营养管理",
+    "description": "基于健康目标、就餐记录和运动数据输出营养建议、日报、周报和阶段报告。",
+    "supportedScenarios": [
+      "国企员工健康福利",
+      "医院营养餐",
+      "已有结算系统客户"
+    ],
+    "relatedHardware": [
+      "体脂秤",
+      "手环",
+      "体成分仪"
+    ],
+    "relatedSoftware": [
+      "健康档案",
+      "吃动平衡模型",
+      "阶段报告"
+    ],
+    "maturityLevel": "supported_by_product_material"
+  },
+  {
+    "id": "cap-ai-video",
+    "capabilityName": "AI 视频巡检",
+    "capabilityCategory": "AI 视频巡检",
+    "description": "识别未戴帽、未戴口罩、吸烟、玩手机、鼠患等风险并形成整改闭环。",
+    "supportedScenarios": [
+      "学校",
+      "机关食堂",
+      "已有明厨亮灶客户"
+    ],
+    "relatedHardware": [
+      "AI 摄像头",
+      "边缘计算主机",
+      "抓拍盒子"
+    ],
+    "relatedSoftware": [
+      "视频管理平台",
+      "风险预警"
+    ],
+    "maturityLevel": "deliverable_need_presales_confirm"
+  }
+]

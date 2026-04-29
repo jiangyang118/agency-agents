@@ -1,0 +1,223 @@
+{
+  "records": [
+    {
+      "id": "tender-sample-school-foodsafe",
+      "keyword": "智慧食堂 食品安全",
+      "projectName": "某地中小学智慧食堂食安监管平台建设项目",
+      "publishDate": "2025-06-18",
+      "province": "浙江",
+      "city": "杭州",
+      "stage": "中标",
+      "amount": 680000,
+      "buyerName": "某区教育局",
+      "winnerName": "浙江校联",
+      "url": "sample://tender/school-foodsafe",
+      "summary": "覆盖食材采购验收、留样、明厨亮灶和监管看板。",
+      "customerSegment": "校园食安/学校食堂",
+      "opportunityType": "medium_project",
+      "relevanceScore": 92,
+      "noiseFlags": [],
+      "competitorFlags": [
+        "浙江校联"
+      ]
+    },
+    {
+      "id": "tender-sample-smart-campus-noise",
+      "keyword": "智慧校园",
+      "projectName": "某智慧校园综合弱电工程",
+      "publishDate": "2025-08-09",
+      "province": "江苏",
+      "city": "南京",
+      "stage": "招标",
+      "amount": 18500000,
+      "buyerName": "某学校",
+      "winnerName": "",
+      "url": "sample://tender/smart-campus-noise",
+      "summary": "标题含智慧校园，但正文未包含食堂、团餐、餐饮、食安相关内容。",
+      "customerSegment": "低相关",
+      "opportunityType": "large_project",
+      "relevanceScore": 20,
+      "noiseFlags": [
+        "low_relevance",
+        "large_project_needs_manual_review"
+      ],
+      "competitorFlags": []
+    },
+    {
+      "id": "tender-sample-ai-canteen",
+      "keyword": "智慧食堂 结算",
+      "projectName": "某集团员工餐厅智慧结算系统采购",
+      "publishDate": "2025-10-11",
+      "province": "广东",
+      "city": "深圳",
+      "stage": "中标",
+      "amount": 420000,
+      "buyerName": "某国企集团",
+      "winnerName": "浩顺",
+      "url": "sample://tender/group-canteen",
+      "summary": "采购刷脸结算、消费补贴、对账报表和展示屏。",
+      "customerSegment": "国企/集团员工餐",
+      "opportunityType": "standard_project",
+      "relevanceScore": 88,
+      "noiseFlags": [],
+      "competitorFlags": [
+        "浩顺"
+      ]
+    },
+    {
+      "id": "tender-sample-cloud-small",
+      "keyword": "云服务",
+      "projectName": "智慧食堂云服务器续费",
+      "publishDate": "2025-12-01",
+      "province": "北京",
+      "city": "北京",
+      "stage": "中标",
+      "amount": 8000,
+      "buyerName": "某已上线客户",
+      "winnerName": "区域硬件集成商",
+      "url": "sample://tender/cloud-small",
+      "summary": "云服务器服务费。",
+      "customerSegment": "云服务/运维",
+      "opportunityType": "light_service_or_accessory",
+      "relevanceScore": 55,
+      "noiseFlags": [
+        "light_service_or_accessory"
+      ],
+      "competitorFlags": [
+        "区域硬件集成商"
+      ]
+    }
+  ],
+  "analysis": {
+    "totalRecords": 4,
+    "highRelevanceRecords": 2,
+    "lowRelevanceRecords": 2,
+    "byProvince": {
+      "浙江": 1,
+      "江苏": 1,
+      "广东": 1,
+      "北京": 1
+    },
+    "byStage": {
+      "中标": 3,
+      "招标": 1
+    },
+    "byOpportunityType": {
+      "medium_project": 1,
+      "large_project": 1,
+      "standard_project": 1,
+      "light_service_or_accessory": 1
+    },
+    "topBuyers": [
+      {
+        "value": "某区教育局",
+        "count": 1
+      },
+      {
+        "value": "某学校",
+        "count": 1
+      },
+      {
+        "value": "某国企集团",
+        "count": 1
+      },
+      {
+        "value": "某已上线客户",
+        "count": 1
+      }
+    ],
+    "topWinners": [
+      {
+        "value": "浙江校联",
+        "count": 1
+      },
+      {
+        "value": "浩顺",
+        "count": 1
+      },
+      {
+        "value": "区域硬件集成商",
+        "count": 1
+      }
+    ],
+    "topKeywords": [
+      {
+        "value": "智慧食堂 食品安全",
+        "count": 1
+      },
+      {
+        "value": "智慧校园",
+        "count": 1
+      },
+      {
+        "value": "智慧食堂 结算",
+        "count": 1
+      },
+      {
+        "value": "云服务",
+        "count": 1
+      }
+    ],
+    "competitorFrequency": [
+      {
+        "name": "浙江校联",
+        "frequency": 1,
+        "source": "tender_market_signal",
+        "note": "来自招投标样例/市场库，仅代表市场线索，不代表我方成交或输赢。"
+      },
+      {
+        "name": "浩顺",
+        "frequency": 1,
+        "source": "tender_market_signal",
+        "note": "来自招投标样例/市场库，仅代表市场线索，不代表我方成交或输赢。"
+      },
+      {
+        "name": "区域硬件集成商",
+        "frequency": 1,
+        "source": "tender_market_signal",
+        "note": "来自招投标样例/市场库，仅代表市场线索，不代表我方成交或输赢。"
+      }
+    ],
+    "noiseSummary": {
+      "low_relevance": 1,
+      "large_project_needs_manual_review": 1,
+      "light_service_or_accessory": 1
+    },
+    "warning": "招投标数据只能作为市场线索和竞品分析依据，不等同于我方真实成交。"
+  },
+  "processingRules": {
+    "highRelevanceKeywords": [
+      "智慧食堂",
+      "食堂",
+      "团餐",
+      "餐饮",
+      "营养",
+      "食安",
+      "食品安全",
+      "后厨",
+      "明厨亮灶",
+      "结算",
+      "称重",
+      "订餐",
+      "进销存",
+      "留样",
+      "采购验收",
+      "食材配送"
+    ],
+    "lowRelevanceKeywords": [
+      "智慧校园",
+      "智慧园区",
+      "智慧公安",
+      "轨道交通",
+      "大型土建",
+      "单纯打印机耗材"
+    ],
+    "amountBands": [
+      "light_service_or_accessory",
+      "small_service",
+      "standard_project",
+      "medium_project",
+      "large_project"
+    ]
+  }
+}

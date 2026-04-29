@@ -1,0 +1,394 @@
+[
+  {
+    "id": "deal-2025-cac-service-center",
+    "projectName": "中央网信办机关服务中心车公庄阜成路办公区食堂信息化项目",
+    "customerName": "中央网信办机关服务中心",
+    "customerSegment": "政务/机关后勤",
+    "region": "北京",
+    "dealDate": "2025",
+    "amount": 663200,
+    "amountSource": "v0.3 confirmed total table amount",
+    "amountConfidence": "high",
+    "productModules": [
+      "政务机关食安监管包",
+      "食安 AI 巡检与明厨亮灶升级包"
+    ],
+    "hardwareModules": [
+      "AI 摄像头",
+      "展示大屏",
+      "服务器",
+      "网络设备"
+    ],
+    "softwareModules": [
+      "食安监管系统",
+      "数字可视化大屏",
+      "整改闭环"
+    ],
+    "serviceModules": [
+      "安装实施",
+      "系统集成"
+    ],
+    "deliveryStatus": "signed_or_delivered",
+    "logisticsStatus": "已签收",
+    "deliveryCycleDays": 25,
+    "salesOwner": "待业务补录",
+    "implementationOwner": "待业务补录",
+    "sourceFile": "2025-2026年项目收入与支出情况汇总表-团餐（无成本）",
+    "sourceRow": "v0.3 row 1",
+    "evidenceLevel": "uploaded_real_deal",
+    "notes": "无成本口径，不能用于毛利判断。",
+    "dataQualityFlags": [
+      "no_cost_data"
+    ]
+  },
+  {
+    "id": "deal-2026-jiangsu-guoxin",
+    "projectName": "国信大厦员工餐厅数字化系统采购项目",
+    "customerName": "江苏省国信集团有限公司",
+    "customerSegment": "国企/集团员工餐",
+    "region": "江苏",
+    "dealDate": "2026",
+    "amount": 561380,
+    "amountSource": "v0.3 confirmed total table amount",
+    "amountConfidence": "high",
+    "productModules": [
+      "国企集团员工餐数字化升级包"
+    ],
+    "hardwareModules": [
+      "人脸消费设备",
+      "信息发布屏",
+      "AI 摄像头"
+    ],
+    "softwareModules": [
+      "智慧餐饮管理",
+      "移动端",
+      "消费结算",
+      "库存"
+    ],
+    "serviceModules": [
+      "第三方对接",
+      "安装实施"
+    ],
+    "deliveryStatus": "signed",
+    "logisticsStatus": "待确认",
+    "deliveryCycleDays": null,
+    "salesOwner": "待业务补录",
+    "implementationOwner": "待业务补录",
+    "sourceFile": "2025-2026年项目收入与支出情况汇总表-团餐（无成本）",
+    "sourceRow": "v0.3 row 2",
+    "evidenceLevel": "uploaded_real_deal",
+    "notes": "2026 已签约金额，签收时间待确认。",
+    "dataQualityFlags": [
+      "no_cost_data",
+      "delivery_date_missing"
+    ]
+  },
+  {
+    "id": "deal-2025-jiangxi-gov",
+    "projectName": "江西省人民政府对外联络办公室206工程食堂智慧食堂采购项目",
+    "customerName": "江西省人民政府对外联络办公室后勤服务中心",
+    "customerSegment": "政务/机关后勤",
+    "region": "江西",
+    "dealDate": "2025",
+    "amount": 399800,
+    "amountSource": "v0.3 confirmed total table amount",
+    "amountConfidence": "high",
+    "productModules": [
+      "政务机关食安监管包"
+    ],
+    "hardwareModules": [
+      "AI 行为分析设备",
+      "展示大屏",
+      "结算设备"
+    ],
+    "softwareModules": [
+      "食安监管系统",
+      "智慧餐饮管理"
+    ],
+    "serviceModules": [
+      "安装实施",
+      "系统集成"
+    ],
+    "deliveryStatus": "delivered",
+    "logisticsStatus": "已签收",
+    "deliveryCycleDays": 23,
+    "salesOwner": "待业务补录",
+    "implementationOwner": "待业务补录",
+    "sourceFile": "2025-2026年项目收入与支出情况汇总表-团餐（无成本）",
+    "sourceRow": "v0.3 row 3",
+    "evidenceLevel": "uploaded_real_deal",
+    "notes": "政务后勤合规食安/监管展示成交证据。",
+    "dataQualityFlags": [
+      "no_cost_data"
+    ]
+  },
+  {
+    "id": "deal-2025-haikai-park",
+    "projectName": "东升科技园海开园&智慧园区智慧餐厅项目",
+    "customerName": "海开智慧（北京）科技服务有限公司",
+    "customerSegment": "企业园区/智慧园区",
+    "region": "北京",
+    "dealDate": "2025",
+    "amount": 398500,
+    "amountSource": "v0.3 confirmed total table amount",
+    "amountConfidence": "high",
+    "productModules": [
+      "企业园区智慧餐厅效率提升包"
+    ],
+    "hardwareModules": [
+      "智能扫码秤",
+      "收款机",
+      "菜品余量看板",
+      "AI 摄像头"
+    ],
+    "softwareModules": [
+      "H5 定制",
+      "人员同步",
+      "经营报表"
+    ],
+    "serviceModules": [
+      "平台对接",
+      "调试服务"
+    ],
+    "deliveryStatus": "delivered",
+    "logisticsStatus": "已签收",
+    "deliveryCycleDays": 12,
+    "salesOwner": "待业务补录",
+    "implementationOwner": "待业务补录",
+    "sourceFile": "2025-2026年项目收入与支出情况汇总表-团餐（无成本）",
+    "sourceRow": "v0.3 row 4",
+    "evidenceLevel": "uploaded_real_deal",
+    "notes": "园区效率提升和结算体验成交证据。",
+    "dataQualityFlags": [
+      "no_cost_data"
+    ]
+  },
+  {
+    "id": "deal-2025-daxing-schools",
+    "projectName": "北京市大兴旧宫中学采育中学兴海中学项目（含安装实施）",
+    "customerName": "北京华谊汇加科技发展有限公司",
+    "customerSegment": "校园食安/学校食堂",
+    "region": "北京",
+    "dealDate": "2025",
+    "amount": 318000,
+    "amountSource": "v0.3 merged total table amount",
+    "amountConfidence": "medium",
+    "productModules": [
+      "校园食安监管与营养成长包"
+    ],
+    "hardwareModules": [
+      "智能验货",
+      "晨检设备",
+      "留样设备",
+      "温湿度设备",
+      "摄像头/NVR"
+    ],
+    "softwareModules": [
+      "进销存",
+      "安全监管平台",
+      "食安台账"
+    ],
+    "serviceModules": [
+      "安装实施"
+    ],
+    "deliveryStatus": "delivered",
+    "logisticsStatus": "已签收",
+    "deliveryCycleDays": 5,
+    "salesOwner": "待业务补录",
+    "implementationOwner": "待业务补录",
+    "sourceFile": "2025-2026年项目收入与支出情况汇总表-团餐（无成本）",
+    "sourceRow": "v0.3 rows 5-6",
+    "evidenceLevel": "uploaded_real_deal",
+    "notes": "总表拆分为学校项目 285000 + 安装实施费 33000，系统按项目合并口径处理。",
+    "dataQualityFlags": [
+      "no_cost_data",
+      "merged_from_two_income_rows"
+    ]
+  },
+  {
+    "id": "deal-2025-ccb-asset",
+    "projectName": "食堂收费系统升级优化项目",
+    "customerName": "中债金石资产管理有限公司",
+    "customerSegment": "金融/企业员工餐",
+    "region": "北京",
+    "dealDate": "2025",
+    "amount": 202500,
+    "amountSource": "v0.3 confirmed total table amount",
+    "amountConfidence": "high",
+    "productModules": [
+      "国企集团员工餐数字化升级包"
+    ],
+    "hardwareModules": [
+      "消费机",
+      "读卡器"
+    ],
+    "softwareModules": [
+      "消费结算软件",
+      "对账报表"
+    ],
+    "serviceModules": [
+      "升级优化",
+      "维保"
+    ],
+    "deliveryStatus": "delivered",
+    "logisticsStatus": "已签收",
+    "deliveryCycleDays": 31,
+    "salesOwner": "待业务补录",
+    "implementationOwner": "待业务补录",
+    "sourceFile": "2025-2026年项目收入与支出情况汇总表-团餐（无成本）",
+    "sourceRow": "v0.3 row 7",
+    "evidenceLevel": "uploaded_real_deal",
+    "notes": "金融/企业员工餐数字化升级证据。",
+    "dataQualityFlags": [
+      "no_cost_data"
+    ]
+  },
+  {
+    "id": "deal-2025-wuxi-gov",
+    "projectName": "江苏无锡新吴区政府智慧餐厅项目",
+    "customerName": "无锡市金城环保炊具设备有限公司",
+    "customerSegment": "政务/机关后勤",
+    "region": "江苏",
+    "dealDate": "2025",
+    "amount": 146000,
+    "amountSource": "v0.3 confirmed total table amount",
+    "amountConfidence": "high",
+    "productModules": [
+      "政务机关智慧营养餐厅基础包"
+    ],
+    "hardwareModules": [
+      "智能结算设备",
+      "展示系统"
+    ],
+    "softwareModules": [
+      "合理膳食管理系统",
+      "智慧餐饮管理"
+    ],
+    "serviceModules": [
+      "安装实施"
+    ],
+    "deliveryStatus": "delivered",
+    "logisticsStatus": "已签收",
+    "deliveryCycleDays": 32,
+    "salesOwner": "待业务补录",
+    "implementationOwner": "待业务补录",
+    "sourceFile": "2025-2026年项目收入与支出情况汇总表-团餐（无成本）",
+    "sourceRow": "v0.3 row 8",
+    "evidenceLevel": "uploaded_real_deal",
+    "notes": "政务智慧营养餐厅基础能力证据。",
+    "dataQualityFlags": [
+      "no_cost_data"
+    ]
+  },
+  {
+    "id": "deal-2025-capital-airport",
+    "projectName": "首都机场智慧餐厅搭建项目",
+    "customerName": "北京九韶信科科技有限公司",
+    "customerSegment": "机场/商业智慧餐厅",
+    "region": "北京",
+    "dealDate": "2025",
+    "amount": 127000,
+    "amountSource": "v0.3 total table amount",
+    "amountConfidence": "medium",
+    "productModules": [
+      "机场/商业智慧餐厅轻量包"
+    ],
+    "hardwareModules": [
+      "智能收银称",
+      "挂式收银机"
+    ],
+    "softwareModules": [
+      "SaaS 管理平台",
+      "超市进销存",
+      "商城对接"
+    ],
+    "serviceModules": [
+      "调试服务"
+    ],
+    "deliveryStatus": "delivered",
+    "logisticsStatus": "已签收",
+    "deliveryCycleDays": 32,
+    "salesOwner": "待业务补录",
+    "implementationOwner": "待业务补录",
+    "sourceFile": "2025-2026年项目收入与支出情况汇总表-团餐（无成本）",
+    "sourceRow": "v0.3 row 9",
+    "evidenceLevel": "uploaded_real_deal",
+    "notes": "v0.3 提醒明细合计 112750 与总表 127000 存在差异。",
+    "dataQualityFlags": [
+      "no_cost_data",
+      "line_item_total_mismatch"
+    ]
+  },
+  {
+    "id": "deal-2025-jiangsu-provincial-office",
+    "projectName": "江苏省委办公厅西康路招待所职工智慧营养健康食堂项目",
+    "customerName": "江苏省委办公厅",
+    "customerSegment": "政务/机关后勤",
+    "region": "江苏",
+    "dealDate": "2025",
+    "amount": 120000,
+    "amountSource": "v0.3 confirmed total table amount",
+    "amountConfidence": "high",
+    "productModules": [
+      "政务机关智慧营养餐厅基础包"
+    ],
+    "hardwareModules": [
+      "称重结算",
+      "营养价签屏"
+    ],
+    "softwareModules": [
+      "合理膳食管理系统 PC/手机端"
+    ],
+    "serviceModules": [
+      "安装实施"
+    ],
+    "deliveryStatus": "delivered",
+    "logisticsStatus": "已签收",
+    "deliveryCycleDays": 65,
+    "salesOwner": "待业务补录",
+    "implementationOwner": "待业务补录",
+    "sourceFile": "2025-2026年项目收入与支出情况汇总表-团餐（无成本）",
+    "sourceRow": "v0.3 row 10",
+    "evidenceLevel": "uploaded_real_deal",
+    "notes": "长周期项目，复杂政务项目交付计划需按 6-8 周管理风险。",
+    "dataQualityFlags": [
+      "no_cost_data",
+      "long_delivery_cycle"
+    ]
+  },
+  {
+    "id": "deal-2025-cloud-service",
+    "projectName": "云服务器服务",
+    "customerName": "北京新合宜商用设备有限公司",
+    "customerSegment": "云服务/运维",
+    "region": "北京",
+    "dealDate": "2025",
+    "amount": 15070,
+    "amountSource": "v0.3 total control amount adjustment",
+    "amountConfidence": "medium",
+    "productModules": [
+      "运维/云服务续费包"
+    ],
+    "hardwareModules": [],
+    "softwareModules": [
+      "云服务器服务"
+    ],
+    "serviceModules": [
+      "云服务",
+      "运维服务"
+    ],
+    "deliveryStatus": "delivered",
+    "logisticsStatus": "已签收",
+    "deliveryCycleDays": 2,
+    "salesOwner": "待业务补录",
+    "implementationOwner": "待业务补录",
+    "sourceFile": "2025-2026年项目收入与支出情况汇总表-团餐（无成本）",
+    "sourceRow": "v0.3 row 11",
+    "evidenceLevel": "uploaded_real_deal",
+    "notes": "服务化收入样本。金额按 v0.3 校验总额 2951450 与 2025 年 2390070 控制。",
+    "dataQualityFlags": [
+      "no_cost_data",
+      "amount_needs_contract_confirmation"
+    ]
+  }
+]

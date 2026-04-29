@@ -1,0 +1,46 @@
+{
+  "sourceStatus": "source_file_missing_using_v03_verified_sample",
+  "sourceFile": "not_provided",
+  "sourceNote": "当前成交表为无成本口径，不能用于毛利判断。",
+  "incomeRecordCount": 11,
+  "mergedProjectCount": 10,
+  "totalAmount": 2951450,
+  "expectedControlTotal": 2951450,
+  "amountMatchesControlTotal": true,
+  "byYear": {
+    "2025": 2390070,
+    "2026": 561380
+  },
+  "expected2025Amount": 2390070,
+  "expected2026Amount": 561380,
+  "bySegment": {
+    "政务/机关后勤": 1329000,
+    "国企/集团员工餐": 561380,
+    "企业园区/智慧园区": 398500,
+    "校园食安/学校食堂": 318000,
+    "金融/企业员工餐": 202500,
+    "机场/商业智慧餐厅": 127000,
+    "云服务/运维": 15070
+  },
+  "amountBands": {
+    "under_100k": 1,
+    "100k_300k": 4,
+    "300k_700k": 5,
+    "over_700k": 0
+  },
+  "averageDeliveryCycleDays": 25.2,
+  "medianDeliveryCycleDays": 25,
+  "dataQualityFlags": [
+    "no_cost_data",
+    "delivery_date_missing",
+    "merged_from_two_income_rows",
+    "line_item_total_mismatch",
+    "long_delivery_cycle",
+    "amount_needs_contract_confirmation"
+  ],
+  "warnings": [
+    "no_cost_data: 文件名标注无成本，不能输出毛利。",
+    "line_item_total_mismatch: 个别项目明细与总表金额存在差异，需合同复核。",
+    "external_version_must_desensitize: 对外版不得暴露真实客户名称和金额。"
+  ]
+}

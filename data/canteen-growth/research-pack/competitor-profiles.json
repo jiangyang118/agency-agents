@@ -1,0 +1,20 @@
+[
+  {
+    "name": "浙江校联",
+    "frequency": 1,
+    "source": "tender_market_signal",
+    "note": "来自招投标样例/市场库，仅代表市场线索，不代表我方成交或输赢。"
+  },
+  {
+    "name": "浩顺",
+    "frequency": 1,
+    "source": "tender_market_signal",
+    "note": "来自招投标样例/市场库，仅代表市场线索，不代表我方成交或输赢。"
+  },
+  {
+    "name": "区域硬件集成商",
+    "frequency": 1,
+    "source": "tender_market_signal",
+    "note": "来自招投标样例/市场库，仅代表市场线索，不代表我方成交或输赢。"
+  }
+]

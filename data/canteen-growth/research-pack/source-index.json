@@ -1,0 +1,65 @@
+[
+  {
+    "sourceId": "research-source-1",
+    "path": "smart_nutrition_restaurant_chatgpt_research_pack_20260427/00_README.md",
+    "sourceType": "md",
+    "source_status": "indexed",
+    "extractionNotes": "v0.4 MVP 先建立 source index 和结构化样例库。"
+  },
+  {
+    "sourceId": "research-source-2",
+    "path": "smart_nutrition_restaurant_chatgpt_research_pack_20260427/00_manifest.tsv",
+    "sourceType": "tsv",
+    "source_status": "indexed",
+    "extractionNotes": "v0.4 MVP 先建立 source index 和结构化样例库。"
+  },
+  {
+    "sourceId": "research-source-3",
+    "path": "smart_nutrition_restaurant_chatgpt_research_pack_20260427/01_product_overview/01_product_manual_20260125.pptx",
+    "sourceType": "pptx",
+    "source_status": "indexed",
+    "extractionNotes": "v0.4 MVP 先建立 source index 和结构化样例库。"
+  },
+  {
+    "sourceId": "research-source-4",
+    "path": "smart_nutrition_restaurant_chatgpt_research_pack_20260427/02_product_planning/02_product_plan_202507.pptx",
+    "sourceType": "pptx",
+    "source_status": "indexed",
+    "extractionNotes": "v0.4 MVP 先建立 source index 和结构化样例库。"
+  },
+  {
+    "sourceId": "research-source-5",
+    "path": "smart_nutrition_restaurant_chatgpt_research_pack_20260427/03_food_safety/03_food_safety_system_intro_20250808.pptx",
+    "sourceType": "pptx",
+    "source_status": "indexed",
+    "extractionNotes": "v0.4 MVP 先建立 source index 和结构化样例库。"
+  },
+  {
+    "sourceId": "research-source-6",
+    "path": "smart_nutrition_restaurant_chatgpt_research_pack_20260427/04_industry_report/04_china_catering_industry_report_2025.pdf",
+    "sourceType": "pdf",
+    "source_status": "indexed_low_text_extract_pending",
+    "extractionNotes": "v0.4 MVP 先建立 source index 和结构化样例库。"
+  },
+  {
+    "sourceId": "research-source-7",
+    "path": "smart_nutrition_restaurant_chatgpt_research_pack_20260427/05_prepared_foods/05_prepared_food_industry_top100_2024.pdf",
+    "sourceType": "pdf",
+    "source_status": "indexed_low_text_extract_pending",
+    "extractionNotes": "v0.4 MVP 先建立 source index 和结构化样例库。"
+  },
+  {
+    "sourceId": "research-source-8",
+    "path": "smart_nutrition_restaurant_chatgpt_research_pack_20260427/06_nutrition_basis/06_chinese_dietary_guidelines_2022_pages_1_94.pdf",
+    "sourceType": "pdf",
+    "source_status": "indexed_low_text_extract_pending",
+    "extractionNotes": "v0.4 MVP 先建立 source index 和结构化样例库。"
+  },
+  {
+    "sourceId": "research-source-9",
+    "path": "smart_nutrition_restaurant_chatgpt_research_pack_20260427/07_tender_data/07_smart_canteen_tender_data_2023_2025.xls",
+    "sourceType": "xls",
+    "source_status": "indexed",
+    "extractionNotes": "扩展名为 xls，后续导入需按真实文件格式探测。"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "nutrition-health-profile",
+    "capabilityName": "个人健康档案",
+    "nutritionLogic": "汇总身高、体重、目标、过敏/禁忌、运动数据和就餐记录。",
+    "dataRequired": [
+      "用户授权信息",
+      "就餐流水",
+      "菜品营养数据"
+    ],
+    "userScenario": "员工健康福利、学生成长、患者营养管理",
+    "businessScenario": "年度健康服务、营养看板、个性化推荐",
+    "outputReport": "个人健康档案与阶段报告",
+    "sourceBasis": "product_material_evidence",
+    "confidenceLevel": "medium"
+  },
+  {
+    "id": "nutrition-meal-analysis",
+    "capabilityName": "单餐营养分析",
+    "nutritionLogic": "根据菜品重量、营养标签和个人目标评估能量、蛋白、脂肪、碳水、油盐糖。",
+    "dataRequired": [
+      "菜品营养标签",
+      "称重/结算明细",
+      "用户目标"
+    ],
+    "userScenario": "选餐后即时反馈",
+    "businessScenario": "营养结算差异化、健康餐推荐",
+    "outputReport": "单餐营养分析、日报、周报",
+    "sourceBasis": "product_material_evidence",
+    "confidenceLevel": "medium"
+  },
+  {
+    "id": "nutrition-balance-model",
+    "capabilityName": "吃动平衡模型",
+    "nutritionLogic": "结合饮食摄入、运动消耗和阶段目标生成营养建议。",
+    "dataRequired": [
+      "就餐数据",
+      "体脂秤/手环/体成分仪数据",
+      "运动数据"
+    ],
+    "userScenario": "减脂、增肌、控糖、控油盐",
+    "businessScenario": "AI 运动营养师年度软件服务",
+    "outputReport": "AI 营养建议、周报、阶段报告",
+    "sourceBasis": "product_material_evidence",
+    "confidenceLevel": "medium"
+  }
+]
