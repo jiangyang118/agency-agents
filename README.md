@@ -26,13 +26,15 @@ node ./bin/canteen-growth.js proposal --example countySchools --external
 node ./bin/canteen-growth.js roi --baselineQueueMinutes 18 --resultQueueMinutes 12
 node ./bin/canteen-growth.js success --usageRate 0.62 --openIssues 5
 node ./bin/canteen-growth.js brief --example stateOwnedGroup
+node ./bin/canteen-growth.js deal --example countySchools --text
+node ./bin/canteen-growth.js deal --example manufacturingPark --text
 node ./bin/canteen-growth.js --list-scenarios
 node ./bin/canteen-growth.js --scenario county-schools
 node ./bin/canteen-growth.js --scenario manufacturing-park --json
 node ./bin/canteen-growth.js --interactive
 ```
 
-The v0.4 CLI supports deal evidence ingestion, research-pack indexing, market analysis, playbook generation, proposal generation, ROI assumptions, customer success QBR, and visit briefs. ROI output is intentionally assumption-based and marks missing customer evidence rather than inventing margin or savings.
+The v0.4 CLI supports deal evidence ingestion, research-pack indexing, market analysis, playbook generation, proposal generation, ROI assumptions, customer success QBR, visit briefs, and deal battlecards. ROI output is intentionally assumption-based and marks missing customer evidence rather than inventing margin or savings. Deal battlecards focus on close-oriented triggers, entry points, pricing tiers, POC-to-contract paths, and objection advancement.
 
 [![GitHub stars](https://img.shields.io/github/stars/msitarzewski/agency-agents?style=social)](https://github.com/msitarzewski/agency-agents)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)

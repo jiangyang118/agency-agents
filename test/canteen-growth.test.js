@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { scenarioProfiles } from "../src/canteen-growth/data.ts";
+import { buildDealBattlecard } from "../src/canteen-growth/deal-agents.ts";
 import { buildRecommendation } from "../src/canteen-growth/engine.ts";
 import { analyzeMarket, analyzeRoi, analyzeSuccess, generateProposal, ingestDeals, ingestResearchPack, recommendPlaybook } from "../src/canteen-growth/v04-engine.ts";
 import { v04ExampleCustomers } from "../src/canteen-growth/v04-data.ts";
@@ -84,4 +85,25 @@ test("v0.4 roi, success, and market flows run without forbidden claims", () => {
   const market = analyzeMarket();
   assert.ok(market.totalRecords >= 4);
   assert.ok(market.warning.includes("不等同于我方真实成交"));
+});
+
+test("deal agents generate a direct battlecard for county schools", () => {
+  const card = buildDealBattlecard(v04ExampleCustomers.countySchools);
+  assert.equal(card.title, "学校成交作战卡");
+  assert.ok(card.dealPriorityScore >= 1);
+  assert.ok(card.onePageSummary.primaryPackage.includes("万"));
+  assert.ok(card.onePageSummary.entryPoint.includes("监管闭环"));
+  assert.ok(card.agents.opportunityDetection.output.triggerEvents.length >= 1);
+  assert.ok(card.agents.pocConversion.output.conversionPath.includes("进入招采/合同/二期复制路径"));
+  assert.ok(card.agents.objectionAdvance.output.redLines.includes("不编造 ROI"));
+});
+
+test("deal CLI emits markdown battlecard", async () => {
+  const { stdout } = await execFileAsync(process.execPath, ["./bin/canteen-growth.js", "deal", "--example", "manufacturingPark", "--text"], {
+    cwd: new URL("..", import.meta.url)
+  });
+  assert.ok(stdout.includes("# 企业园区成交作战卡"));
+  assert.ok(stdout.includes("## 3. 报价包 Agent 输出"));
+  assert.ok(stdout.includes("效率试点包"));
+  assert.ok(stdout.includes("POC 转合同 Agent 输出"));
 });

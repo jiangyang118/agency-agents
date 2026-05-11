@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>市场资讯周报_康比特咨询信息图版</title>
+<style>
+@page { size: 1600px 900px; margin: 0; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #F3F4F6;
+  color: #111827;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif;
+}
+.slide {
+  width: 1600px;
+  height: 900px;
+  padding: 54px 72px 42px;
+  position: relative;
+  page-break-after: always;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.slide::before {
+  content: "";
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 118px;
+  height: 1px;
+  background: #E5E7EB;
+}
+header, .title-row, .content-grid, .judgement, footer, .cover-layout, .toc-layout, .divider-layout, .thanks-layout {
+  position: relative;
+  z-index: 2;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  color: #6B7280;
+  font-size: 18px;
+}
+.page {
+  font-weight: 700;
+  color: #FF5011;
+  letter-spacing: 0;
+}
+.section {
+  padding: 8px 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  color: #111827;
+  background: #FFFFFF;
+}
+.title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.title-row::after {
+  content: "";
+  align-self: end;
+  height: 6px;
+  border-radius: 999px;
+  background: #FF5011;
+}
+h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.16;
+  font-weight: 780;
+  letter-spacing: 0;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 24px;
+  height: 560px;
+}
+.key-card, .card, .toc-card, .mini-card, .cover-panel, .divider-layout, .thanks-layout {
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.06);
+}
+.key-card {
+  background: #F3F4F6;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.eyebrow {
+  font-size: 15px;
+  font-weight: 800;
+  color: #6B7280;
+  letter-spacing: 0;
+  margin-bottom: 18px;
+}
+.orange { color: #FF5011; }
+.metric {
+  font-size: 62px;
+  line-height: 1;
+  font-weight: 820;
+  color: #FF5011;
+  margin-bottom: 22px;
+  word-break: break-all;
+}
+.caption {
+  color: #6B7280;
+  font-size: 22px;
+  line-height: 1.38;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: #FFFFFF;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.card-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #FF5011;
+  margin-bottom: 22px;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 15px;
+}
+li {
+  font-size: 25px;
+  line-height: 1.32;
+  color: #111827;
+  padding-left: 22px;
+  position: relative;
+}
+li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF5011;
+}
+.judgement {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 84px;
+  min-height: 58px;
+  padding: 16px 22px;
+  border-left: 6px solid #FF5011;
+  background: #F3F4F6;
+  border-radius: 0 16px 16px 0;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 760;
+}
+footer {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 36px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: #6B7280;
+  font-size: 15px;
+}
+footer span:first-child {
+  max-width: 1120px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cover-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 32px;
+  height: 548px;
+  align-items: center;
+}
+.cover-layout h1 {
+  font-size: 76px;
+  max-width: 860px;
+  margin-bottom: 24px;
+}
+.cover-layout p {
+  max-width: 760px;
+  color: #6B7280;
+  font-size: 28px;
+  line-height: 1.42;
+  margin: 0;
+}
+.cover-panel {
+  background: #F3F4F6;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+.mini-card {
+  background: #FFFFFF;
+  padding: 24px;
+}
+.mini-card strong {
+  display: block;
+  font-size: 28px;
+  color: #111827;
+  margin-bottom: 8px;
+}
+.mini-card span {
+  font-size: 21px;
+  color: #6B7280;
+}
+.toc-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  height: 548px;
+}
+.toc-card {
+  padding: 34px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.toc-card span {
+  font-size: 76px;
+  font-weight: 840;
+  color: #FF5011;
+}
+.toc-card strong {
+  font-size: 40px;
+}
+.toc-card p {
+  margin: 0;
+  font-size: 24px;
+  color: #6B7280;
+}
+.divider-layout {
+  height: 548px;
+  background: #F3F4F6;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.divider-number {
+  font-size: 118px;
+  line-height: 1;
+  font-weight: 860;
+  color: #FF5011;
+}
+.divider-layout h2 {
+  font-size: 58px;
+  margin: 0 0 28px;
+}
+.thanks-layout {
+  height: 548px;
+  background: #F3F4F6;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.thanks-layout h1 {
+  font-size: 112px;
+  color: #111827;
+}
+.thanks-layout p {
+  color: #6B7280;
+  font-size: 26px;
+}
+</style>
+</head>
+<body>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 01</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>2026年5月第2周市场资讯简报</h1>
+      </div>
+      
+    <div class="cover-layout">
+      <div>
+        <div class="eyebrow orange">CPT MARKET INTELLIGENCE</div>
+        <h1>2026年5月第2周市场资讯简报</h1>
+        <p>汇报部门：市场中心覆盖周期：2026-05-05至2026-05-11说明：本测试版以7天内信息为主；…</p>
+      </div>
+      <div class="cover-panel">
+        
+          <div class="mini-card">
+            <strong>运动营养</strong>
+            <span>蛋白 / 电解质</span>
+          </div>
+          <div class="mini-card">
+            <strong>功能食品</strong>
+            <span>合规 / 功效</span>
+          </div>
+          <div class="mini-card">
+            <strong>消费洞察</strong>
+            <span>人群 / 复购</span>
+          </div>
+      </div>
+    </div>
+    <div class="judgement">这不是素材汇总，而是每周市场判断的输入面板。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 02</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>目录</h1>
+      </div>
+      
+    <div class="toc-layout">
+      
+        <div class="toc-card">
+          <span>01</span>
+          <strong>宏观要闻</strong>
+          <p>政策与监管信号</p>
+        </div>
+        <div class="toc-card">
+          <span>02</span>
+          <strong>行业趋势</strong>
+          <p>新品与竞品动作</p>
+        </div>
+        <div class="toc-card">
+          <span>03</span>
+          <strong>消费洞察</strong>
+          <p>数据与人群变化</p>
+        </div>
+    </div>
+    <div class="judgement">目录服务于管理层快速定位，而不是展示信息量。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 03</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 01 宏观要闻</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">03</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>宏观要闻</h2>
+        <ul><li>国家宏观政策本周政策信号主要集中在体育…</li><li>对运动营养与大健康食品企业而言</li><li>政策侧的核心变化不是单一审批事件</li><li>而是运动场景、健康消费与合规原料供给共…</li></ul>
+      </div>
+    </div>
+    <div class="judgement">政策信号决定赛道边界。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 04</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>上海体育消费季启动，体育消费从赛事延伸到健康餐饮</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">1093亿元</div>
+        <div class="caption">上海体育消费季活动现场</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>5月6日</li><li>国家体育总局转载消息</li><li>2026上海体育消费季首发式举行</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>值得关注的是</li><li>上海体育消费结构中服务型消费占比首次突…</li><li>达到57%</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>该政策释放出体育消费从“参与运动”向“…</li><li>运动营养、蛋白饮料、电解质水和低负担食…</li><li>信息需持续跟踪</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>国家体育总局，2026-05-06，https://www.sport.gov.cn/n20001280/n20001265/n20067706/c29599648/content.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 05</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>公共体育场馆开放监管强化，全民健身入口继续扩容</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P05</div>
+        <div class="caption">公共体育馆开放场景</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>国家体育总局办公厅此前印发</li><li>明确2026年中央补助资金提前下达</li><li>并曝光4个未按规定开放的场馆</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>通知强调</li><li>各级体育行政部门要将公共体育场馆开放作…</li><li>并对补助资金分配使用、场馆开放情况开展…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>这体现了国家对全民健身基础设施普惠化和…</li><li>对健康食品企业而言</li><li>公共运动入口扩容意味着低门槛运动人群规…</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>国家体育总局，2025-12-12，https://www.sport.gov.cn/n315/n20067006/c29287907/content.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 06</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>福建公示3款蛋白粉备案，保健食品蛋白赛道继续规范化</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P06</div>
+        <div class="caption">蛋白粉产品备案信息截图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>4月30日</li><li>福建省市场监督管理局发布国产保健食品产…</li><li>公告显示</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>从备案品类看</li><li>蛋白粉仍是保健食品与运动营养之间连接度…</li><li>乳清蛋白、复合蛋白和植物蛋白同时出现</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>该备案释放出蛋白营养从普通食品创新向保…</li><li>品牌后续竞争不只在口味和剂型</li><li>也在备案资质、功效表达边界和渠道信任上…</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>福建省市场监督管理局，2026-04-30，https://scjgj.fujian.gov.cn/zw/tzgg/202604/t20260430_7142567.htm</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 07</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>辅酶Q10与褪黑素备案剂型扩展，功能原料进入细分应用期</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P07</div>
+        <div class="caption">保健食品原料备案文件截图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>市场监管总局此前发布</li><li>并自2026年3月1日起实施</li><li>该文件围绕已纳入备案管理的功能原料</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>辅酶Q10与褪黑素分别对应心血管能量代…</li><li>剂型和辅料范围扩展后</li><li>产品创新可以从传统片剂、胶囊向软糖、口…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>该政策释放出功能食品从“成分故事”走向…</li><li>对运动营养和健康食品企业而言</li><li>睡眠恢复、抗疲劳、运动后修复等需求可以…</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>市场监管总局公告转载信息，2026-01-04，https://www.chinafooddb.com/lawinfo/news/detail/f94tcxpl3wg0</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 08</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 02 行业趋势</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">08</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>行业趋势</h2>
+        <ul><li>行业动态与竞品信息本周行业趋势的主线非…</li><li>乳企加速进入蛋白水</li><li>功能饮料继续围绕电解质、能量和轻负担场…</li><li>头部饮料公司通过财报、工厂和渠道动作强…</li></ul>
+      </div>
+    </div>
+    <div class="judgement">新品密度正在抬高货架竞争门槛。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 09</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>蒙牛推出分离乳清蛋白水</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">10g</div>
+        <div class="caption">蒙牛分离乳清蛋白水产品图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>Foodaily5月6日报道</li><li>蒙牛在大连马拉松赛事上发布运动补给新品…</li><li>该产品每瓶含10g蛋白质</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>产品核心不是普通乳饮料</li><li>而是将分离乳清蛋白做成透明、清爽、接近…</li><li>对运动人群而言</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这件事值得关注</li><li>是因为乳企正在把蛋白营养从“奶制品货架…</li><li>当马拉松、骑行、健身和城市户外成为高频…</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>Foodaily每日食品，2026-05-06，https://www.foodaily.com/index.php/articles/41663</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 10</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>伊利量产Puritime透明蛋白水</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">9g</div>
+        <div class="caption">伊利Puritime产品图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>壹览商业5月7日消息</li><li>伊利于5月2日正式量产Puritime…</li><li>官方信息显示</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>Puritime的配方组合体现了当前蛋…</li><li>一是用透明水感降低蛋白饮料的厚重感</li><li>二是将蛋白、电解质、果汁和低脂标签组合…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>伊利与蒙牛在同一时期进入透明蛋白水</li><li>说明乳企对“液体蛋白+运动补给”的判断…</li><li>后续竞争重点会落在口味清爽度、蛋白稳定…</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>壹览商业，2026-05-07，https://www.yilantop.com/news/89494</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 11</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>均瑶味动力上新电解质气泡水</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">500mg</div>
+        <div class="caption">均瑶味动力电解质气泡水产品图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>新营养4月27日报道</li><li>均瑶味动力上新“海盐荔枝味电解质气泡水”</li><li>新品含有镁、钙、氯、钾、钠五种接近人体…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>该产品把电解质、益生菌、气泡和果味组合…</li><li>说明电解质饮料正在从专业运动补水向风味…</li><li>海盐与荔枝的搭配降低了功能饮料的药感</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>行业意义在于</li><li>电解质水赛道已不再只看电解质含量</li><li>而是进入“功能叠加+口感体验”的阶段</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>新营养，2026-04-27，https://www.xinyingyang.com/content-11-29688-1.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 12</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>红牛夏季限定风味多国上新</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P12</div>
+        <div class="caption">红牛夏季限定产品图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>新营养5月4日报道</li><li>红牛2026年度夏季版“柑橘清新味”回归</li><li>以苏达奇青柠风味为核心</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>红牛的动作说明能量饮料仍在用季节限定维…</li><li>与传统功能沟通相比</li><li>夏季限定更强调清爽、冰镇、风味和社交传播</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>对国内功能饮料竞争的启示是</li><li>成熟品牌不会只靠“提神”维持增长</li><li>而是用口味季节化、无糖化和场景化提升复购</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>新营养，2026-05-04，https://www.xinyingyang.com/content-11-29711-1.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 13</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>瑞幸推出三款瓶装即饮咖啡</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P13</div>
+        <div class="caption">瑞幸瓶装即饮咖啡产品图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>新营养5月4日报道</li><li>瑞幸即享咖啡推出三款瓶装即饮咖啡</li><li>包括生椰拿铁、经典美式和柚C美式</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>虽然即饮咖啡不属于运动营养核心品类</li><li>但它对功能饮料有直接参考价值</li><li>瑞幸把现制咖啡中的高认知口味迁移到预包…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这背后反映出消费者对“熟悉品牌+便捷购…</li><li>运动营养品牌如果只停留在线上粉剂和专业…</li><li>可能错过便利店、办公室和通勤场景中的即…</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>新营养，2026-05-04，https://www.xinyingyang.com/content-11-29710-1.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 14</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>白象上新元气果蔬瓶</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P14</div>
+        <div class="caption">白象元气果蔬瓶产品图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>新营养5月4日周报显示</li><li>白象食品上新“元气果蔬瓶”系列</li><li>该动作来自主食和方便食品品牌向饮品及健…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>白象的品牌基础在大众食品和高频渠道</li><li>进入果蔬饮品后</li><li>可以借助原有终端覆盖触达家庭、学生和办…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这类产品值得关注</li><li>是因为健康消费的竞争不只发生在专业功能…</li><li>大众食品品牌通过低理解成本品类进入健康…</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>新营养，2026-05-04，https://www.xinyingyang.com/content-11-29710-1.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 15</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>三得利针叶樱桃味维C饮上市</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P15</div>
+        <div class="caption">针叶樱桃与维C饮品图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>新营养5月4日周报显示</li><li>三得利针叶樱桃味维C饮上市</li><li>针叶樱桃在食品饮料中常被用于维生素C沟通</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>从产品逻辑看</li><li>维C饮料的竞争关键不是单一维生素添加</li><li>而是能否把成分认知转化成可持续饮用理由</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这反映出功能饮料正在从强刺激、强功效表达</li><li>转向更温和的“日常营养补充”</li><li>对于运动营养品类</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>新营养，2026-05-04，https://www.xinyingyang.com/content-11-29710-1.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 16</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>可口可乐一季度净利润增长19%</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">19%</div>
+        <div class="caption">可口可乐产品组合图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>新营养5月4日周报显示</li><li>可口可乐公司发布2026年一季度财报</li><li>净利润同比增长19%</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>对运动营养行业而言</li><li>可口可乐不只是碳酸饮料公司</li><li>其旗下运动饮料、能量饮料、瓶装水和功能…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这意味着本土功能饮料与蛋白饮料品牌面对…</li><li>而是供应链效率和渠道执行力</li><li>新品如果缺少持续动销和复购</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>新营养，2026-05-04，https://www.xinyingyang.com/content-11-29710-1.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 17</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>珠海可口可乐金湾新厂启用</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">8.35亿元</div>
+        <div class="caption">饮料工厂生产线</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>新营养4月27日周报显示</li><li>珠海可口可乐金湾新厂启用</li><li>投资约8.35亿元</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>当电解质水、无糖饮料、即饮咖啡和功能化…</li><li>饮料企业需要更灵活的产线与区域供应能力</li><li>工厂投资能够缩短区域补货链路</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>行业意义在于</li><li>功能饮料进入高竞争阶段后</li><li>产品概念只是第一步</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>新营养，2026-04-27，https://www.xinyingyang.com/content-11-29688-1.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 18</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>王老吉拓展海外经销合作</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P18</div>
+        <div class="caption">王老吉海外渠道陈列图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>新营养4月27日周报显示</li><li>王老吉与葡萄牙王氏食品国际进出口公司签约</li><li>该动作体现出中国饮料品牌继续通过经销合…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>王老吉的优势不是运动营养</li><li>而是草本饮品心智</li><li>它的海外合作对药食同源和中式健康饮料有…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>对功能食品企业而言</li><li>海外市场机会不只在蛋白粉和补剂</li><li>也在中式健康饮品、草本配方和低负担即饮…</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>新营养，2026-04-27，https://www.xinyingyang.com/content-11-29688-1.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 19</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 03 消费洞察</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">19</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>消费洞察</h2>
+        <ul><li>消费者调研报告近期研究与行业数据共同指…</li><li>营养及健康食品市场继续扩容</li><li>消费者对功能食品的判断更重视真实功效和…</li><li>蛋白、电解质、睡眠、肠道、情绪和体重管…</li></ul>
+      </div>
+    </div>
+    <div class="judgement">消费洞察要转化为可执行产品判断。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 20</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>营养及健康食品零售额预计达4947亿元</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">3249亿元</div>
+        <div class="caption">中国营养及健康食品市场规模柱状图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">结论</div>
+        <ul><li>中商情报网5月5日消息</li><li>营养及健康食品主要包括运动营养食品与功…</li><li>中商产业研究院数据显示</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">数据</div>
+        <ul><li>这一数据说明</li><li>运动营养和功能食品已经从小众补剂市场进…</li><li>增长不只来自专业健身人群</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">启示</div>
+        <ul><li>行业启示是</li><li>市场扩容会吸引乳企、饮料企业、药企、电…</li><li>对品牌而言</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">增长机会取决于人群、场景与成分的精确匹配。</div>
+      <footer>
+        <span>中商情报网转载，2026-05-05，https://k.sina.com.cn/article_7857201856_1d45362c0019053nas.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 21</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>功能食品购买进入功效与安全双门槛</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">50%</div>
+        <div class="caption">功能食品消费者决策路径图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">结论</div>
+        <ul><li>发现报告收录的显示</li><li>健康焦虑常态化</li><li>功能食品需求从“治已病”转向“治未病”</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">数据</div>
+        <ul><li>报告还指出</li><li>睡眠健康、美容抗衰、肠道健康是三大热点…</li><li>消费者决策核心集中在实质功效与安全背书</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">启示</div>
+        <ul><li>行业启示是</li><li>功能食品不能只做成分堆叠</li><li>品牌需要用检测、备案、临床或用户可感知…</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">增长机会取决于人群、场景与成分的精确匹配。</div>
+      <footer>
+        <span>发现报告 / 库润数据摘要，2026-04-29，https://www.fxbaogao.com/detail/5390771</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 22</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>功能食品报告强调AI与精准化实践</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P22</div>
+        <div class="caption">功能食品高质量发展报告发布现场</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">结论</div>
+        <ul><li>中国网食品4月27日报道</li><li>报道摘要显示</li><li>报告系统梳理了情绪睡眠、肠道健康、体重…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">数据</div>
+        <ul><li>报告指出</li><li>我国功能性食品市场规模稳步扩张</li><li>政策端已完成从规范监管到创新激励的范式…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">启示</div>
+        <ul><li>行业启示是</li><li>功能食品竞争会从“找热门成分”进入“理…</li><li>对运动营养企业而言</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">增长机会取决于人群、场景与成分的精确匹配。</div>
+      <footer>
+        <span>中国网食品，2026-04-27，https://food.china.com.cn/2026-04/27/content_118465254.shtml</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 23</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>英敏特提示蛋白与纤维仍是2026主流营养语言</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P23</div>
+        <div class="caption">蛋白质与膳食纤维成分图</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">结论</div>
+        <ul><li>Foodaily此前转载英敏特称</li><li>2026年食品饮料市场存在三大关键转变</li><li>多元食刻、古法新绎和感官入微</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">数据</div>
+        <ul><li>这一判断与本周蛋白水新品密集出现相互印证</li><li>蛋白是消费者能够直接理解的基础营养素</li><li>比复杂功能成分更容易进入日常饮用和轻食…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">启示</div>
+        <ul><li>行业启示是</li><li>蛋白和纤维的价值不在概念新</li><li>而在表达简单、需求广、复购可能性强</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">增长机会取决于人群、场景与成分的精确匹配。</div>
+      <footer>
+        <span>Foodaily / 英敏特趋势转载，2025-10-17，https://www.foodaily.com/articles/40555</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 24</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>电解质水从小众补给走向日常饮品</h1>
+      </div>
+      
+    <div class="content-grid">
+      <aside class="key-card">
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">1.1%</div>
+        <div class="caption">电解质水便利店货架</div>
+      </aside>
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">结论</div>
+        <ul><li>华盛通转载商业评论零售现场文章指出</li><li>近两年电解质水从小众功能饮品走向现象级…</li><li>文章援引数据称</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">数据</div>
+        <ul><li>文章同时提醒</li><li>电解质水竞争已经从蓝海进入巨头博弈阶段</li><li>外星人、东鹏补水啦、农夫山泉、蒙牛等品…</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">启示</div>
+        <ul><li>行业启示是</li><li>电解质水确有需求基础</li><li>但不能只靠概念扩张</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">增长机会取决于人群、场景与成分的精确匹配。</div>
+      <footer>
+        <span>华盛通转载商业评论零售现场，2026-04-03，https://www.hstong.com/news/detail/26040311044819753</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 25</div>
+        <div class="section">结束页</div>
+      </header>
+      <div class="title-row">
+        <h1>THANKS</h1>
+      </div>
+      
+    <div class="thanks-layout">
+      <div class="eyebrow orange">CPT MARKET INTELLIGENCE</div>
+      <h1>THANKS</h1>
+      <p>市场中心 · 周度信息图版</p>
+    </div>
+    <div class="judgement">下一步不是增加页数，而是把信号转成产品与渠道动作。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+</body>
+</html>

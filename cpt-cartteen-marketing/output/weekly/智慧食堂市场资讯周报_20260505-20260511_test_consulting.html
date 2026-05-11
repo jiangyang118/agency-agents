@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>智慧食堂市场资讯周报_咨询信息图版</title>
+<style>
+@page { size: 1600px 900px; margin: 0; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #F3F4F6;
+  color: #111827;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif;
+}
+.slide {
+  width: 1600px;
+  height: 900px;
+  padding: 54px 72px 42px;
+  position: relative;
+  page-break-after: always;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.slide::before {
+  content: "";
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 118px;
+  height: 1px;
+  background: #E5E7EB;
+}
+header, .title-row, .content-grid, .judgement, footer, .cover-layout, .toc-layout, .divider-layout, .thanks-layout {
+  position: relative;
+  z-index: 2;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  color: #6B7280;
+  font-size: 18px;
+}
+.page {
+  font-weight: 700;
+  color: #FF5011;
+  letter-spacing: 0;
+}
+.section {
+  padding: 8px 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  color: #111827;
+  background: #FFFFFF;
+}
+.title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.title-row::after {
+  content: "";
+  align-self: end;
+  height: 6px;
+  border-radius: 999px;
+  background: #FF5011;
+}
+h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.16;
+  font-weight: 780;
+  letter-spacing: 0;
+}
+.key-strip {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 22px;
+  align-items: center;
+  min-height: 88px;
+  padding: 14px 24px;
+  margin-bottom: 14px;
+  background: #F3F4F6;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.05);
+}
+.content-grid {
+  height: 390px;
+}
+.key-strip, .card, .toc-card, .mini-card, .cover-panel, .divider-layout, .thanks-layout {
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.06);
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  color: #6B7280;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+.orange { color: #FF5011; }
+.metric {
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 820;
+  color: #FF5011;
+  margin-bottom: 0;
+  word-break: break-all;
+}
+.caption {
+  color: #6B7280;
+  font-size: 20px;
+  line-height: 1.38;
+}
+.cards-grid {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+  height: 100%;
+}
+.card {
+  background: #FFFFFF;
+  padding: 16px 24px;
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+.card-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: #FF5011;
+  margin-bottom: 0;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+li {
+  font-size: 17px;
+  line-height: 1.24;
+  color: #111827;
+  padding-left: 22px;
+  position: relative;
+}
+li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF5011;
+}
+.judgement {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 84px;
+  min-height: 58px;
+  padding: 16px 22px;
+  border-left: 6px solid #FF5011;
+  background: #F3F4F6;
+  border-radius: 0 16px 16px 0;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 760;
+}
+footer {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 36px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: #6B7280;
+  font-size: 15px;
+}
+footer span:first-child {
+  max-width: 1120px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cover-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 32px;
+  height: 548px;
+  align-items: center;
+}
+.cover-layout h1 {
+  font-size: 76px;
+  max-width: 860px;
+  margin-bottom: 24px;
+}
+.cover-layout p {
+  max-width: 760px;
+  color: #6B7280;
+  font-size: 28px;
+  line-height: 1.42;
+  margin: 0;
+}
+.cover-panel {
+  background: #F3F4F6;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+.mini-card {
+  background: #FFFFFF;
+  padding: 24px;
+}
+.mini-card strong {
+  display: block;
+  font-size: 28px;
+  color: #111827;
+  margin-bottom: 8px;
+}
+.mini-card span {
+  font-size: 21px;
+  color: #6B7280;
+}
+.toc-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  height: 548px;
+}
+.toc-card {
+  padding: 34px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.toc-card span {
+  font-size: 76px;
+  font-weight: 840;
+  color: #FF5011;
+}
+.toc-card strong {
+  font-size: 40px;
+}
+.toc-card p {
+  margin: 0;
+  font-size: 24px;
+  color: #6B7280;
+}
+.divider-layout {
+  height: 548px;
+  background: #F3F4F6;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.divider-number {
+  font-size: 118px;
+  line-height: 1;
+  font-weight: 860;
+  color: #FF5011;
+}
+.divider-layout h2 {
+  font-size: 58px;
+  margin: 0 0 28px;
+}
+.thanks-layout {
+  height: 548px;
+  background: #F3F4F6;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.thanks-layout h1 {
+  font-size: 112px;
+  color: #111827;
+}
+.thanks-layout p {
+  color: #6B7280;
+  font-size: 26px;
+}
+</style>
+</head>
+<body>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 01</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>2026年5月第2周智慧食堂市场资讯简报</h1>
+      </div>
+      
+    <div class="cover-layout">
+      <div>
+        <div class="eyebrow orange">SMART CANTEEN INTELLIGENCE</div>
+        <h1>2026年5月第2周智慧食堂市场资讯简报</h1>
+        <p>汇报部门：市场中心覆盖周期：2026-05-05至2026-05-11事实补足窗口：2026-04-13至2026-05-11本期说明：本周公开可核验的智慧食堂新增信息偏少，测试版按自动化规则向前补足近期政策、项目、企业</p>
+      </div>
+      <div class="cover-panel">
+        
+          <div class="mini-card">
+            <strong>食安监管</strong>
+            <span>明厨亮灶 / 溯源</span>
+          </div>
+          <div class="mini-card">
+            <strong>智慧运营</strong>
+            <span>结算 / 订餐</span>
+          </div>
+          <div class="mini-card">
+            <strong>用户体验</strong>
+            <span>效率 / 营养</span>
+          </div>
+      </div>
+    </div>
+    <div class="judgement">这不是素材汇总，而是智慧食堂销售与产品判断的输入面板。</div>
+      <footer>
+        <span>智慧食堂市场资讯周报 · 咨询信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 02</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>目录</h1>
+      </div>
+      
+    <div class="toc-layout">
+      
+        <div class="toc-card">
+          <span>01</span>
+          <strong>宏观要闻</strong>
+          <p>政策与监管信号</p>
+        </div>
+        <div class="toc-card">
+          <span>02</span>
+          <strong>行业趋势</strong>
+          <p>项目与竞品动作</p>
+        </div>
+        <div class="toc-card">
+          <span>03</span>
+          <strong>消费洞察</strong>
+          <p>用户与运营变化</p>
+        </div>
+    </div>
+    <div class="judgement">目录服务于管理层快速定位，而不是展示信息量。</div>
+      <footer>
+        <span>智慧食堂市场资讯周报 · 咨询信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 03</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 01 宏观要闻：政策监管与行业标准</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">03</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>宏观要闻</h2>
+        <ul><li>本部分聚焦校园食品安全、团餐标准、明厨亮灶、食材溯源和区域监管平台建设</li><li>近期信号显示，智慧食堂建设的第一驱动力仍然不是单点硬件替换，而是监管责任、食品安全过程留痕、营养管理和反浪费要求共同推动下的系统化改造</li><li>对智慧食堂服务商而言，销售切入点需要从“结算效率提升”扩展到“监管可视、责任可查、食材可溯、营养可评、风险可预警”</li><li>这决定了方案能力不能只停留在前厅设备，而要覆盖后厨、供应链、监管报表和运营数据</li></ul>
+      </div>
+    </div>
+    <div class="judgement">政策信号决定客户采购优先级。</div>
+      <footer>
+        <span>智慧食堂市场资讯周报 · 咨询信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 04</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>校园团餐质量安全评价规范进入实施阶段</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P04</div>
+      </div>
+      <div class="caption">校园团餐质量评价指标图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>2026年4月13日，全国首个校园团餐服务企业质量安全评价标准正式实施</li><li>中国食品安全网报道称，该规范围绕通用要求、管理机构与人员制度、餐饮产品服务质量、检验、设施设备、营养管理、反餐饮浪费、绿色环保等模块建立评价框架，并引入1至5星动态评级机制</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>从政策重点看，该标准把校园团餐从经验式管理推向可量化、可复审、可降级的评价体系</li><li>报道中提到的中心温度、成品留样、高危食品存放等要求，指向的是食堂全流程记录、温控、留样、检验和复核能力，而不是单一餐线设备</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>这对智慧食堂行业的直接影响，是学校、团餐企业和运营服务商会更重视系统是否能支撑标准化证据留存</li><li>食材验收、后厨加工、留样管理、营养管理、反浪费统计、绿色运营报表都可能成为采购评分点</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">监管要求正在转化为智慧食堂建设入口。</div>
+      <footer>
+        <span>中国食品安全网，发布时间：2026年04月18日，URL：https://www.cfsn.cn/news/detail/2137/345038.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 05</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>教育部“十必须”“十不准”强化校园食堂一线约束</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P05</div>
+      </div>
+      <div class="caption">校园食品安全制度公示栏</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>2026年3月底，多地教育系统转发教育部办公厅印发的</li><li>公开报道显示，“十必须”强调食品经营许可、公益性原则、食品安全责任制、从业人员健康管理和培训考核、食品原料采购、进货查验记录、禁售高风险食品、餐饮具清洗消毒、陪餐制度和事故处置等要求</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>政策重点并不只在制度宣贯，而在把学校食堂责任拆到具体动作</li><li>对管理方而言，采购票据、健康证明、加工行为、餐具消毒、陪餐记录和事故处置都需要形成可查证材料</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>这体现出校园食堂监管正在从“结果抽查”转向“过程合规”</li><li>智慧食堂系统如果能把人员资质、进货查验、消毒记录、留样记录、陪餐反馈和风险预警沉淀为结构化数据，就更容易进入学校、教育局和市场监管局共同关注的采购清单</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">监管要求正在转化为智慧食堂建设入口。</div>
+      <footer>
+        <span>蓬江区教育局，发布时间：2026年03月27日，URL：https://www.pjq.gov.cn/gzjg/zcbm/pjqjyj/content/post_3463940.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 06</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>“互联网+明厨亮灶”从视频可视走向AI预警</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">98.5%</div>
+      </div>
+      <div class="caption">AI摄像头监控后厨画面</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>教育部官网2025年披露，全国中小学食堂“互联网+明厨亮灶”覆盖率达到98.5%，全国各地投入103亿元改善学校食堂</li><li>进入2026年后，广西钟山县等地继续把“AI+明厨亮灶”作为校园食品安全治理抓手，人民网广西频道报道，钟山县183所校园食堂实现AI摄像头全天候监管，系统可对未戴厨师帽、生熟砧板混用等行为进行抓拍并向管理员和市场监管部门推送预警</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>政策与项目重点显示，明厨亮灶已经不再只是“看得见后厨”</li><li>新一轮建设更强调异常识别、实时预警、问题闭环和多方共治</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>对智慧食堂服务商而言，AI识别能力、摄像头接入能力、告警准确率、整改闭环和监管端报表将成为更核心的竞争点</li><li>这体现出明厨亮灶正在成为智慧食堂后厨治理的基础设施</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">监管要求正在转化为智慧食堂建设入口。</div>
+      <footer>
+        <span>教育部官网，发布时间：2025年02月26日，URL：https://www.moe.gov.cn/jyb_xwfb/s5147/202502/t20250226_1180456.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 07</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>校园食堂食材溯源成为监管检查重点</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P07</div>
+      </div>
+      <div class="caption">食材验收扫码与索证索票台账</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>2026年4月，智慧食堂网报道市场监管部门与教育部门围绕中小学、幼儿园食堂食材溯源开展专项检查，重点核查米面肉油等民生刚需食材的进货溯源、索证索票台账、采购来源和食材质量</li><li>重庆黔江区政府4月27日发布的信息也显示，当地市场监管局对辖区156家学校及幼儿园食堂开展春季校园食品安全专项检查，强调全覆盖、无死角和闭环管理</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>监管重点从后厨卫生延伸到供应链入口</li><li>学校食堂的食材来源、配送凭证、验收记录、库存状态、加工流转和问题整改，都需要在同一条证据链上被追踪</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>这对智慧食堂建设提出了供应链侧要求</li><li>只做前厅收银和结算的系统，很难覆盖食材准入、供应商评价、批次追踪、库存预警和异常整改</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">监管要求正在转化为智慧食堂建设入口。</div>
+      <footer>
+        <span>智慧食堂网，发布时间：2026年04月21日，URL：https://www.zhihuishitang.org.cn/news/shownews.php?id=12537</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 08</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 02 行业趋势：项目动态与竞品信息</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">08</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>行业趋势</h2>
+        <ul><li>本部分聚焦近期智慧食堂企业动作、区域项目、产品方案和场景能力</li><li>近期项目与企业信息呈现三个共同方向：第一，校园场景以食安监管和AI明厨亮灶为主线</li><li>第二，企业、园区、医院和机关单位更关注结算效率、支付体验和运营数据</li><li>第三，服务商正在把智能硬件、SaaS平台、食材供应链、营养分析和监管报表打包为全场景方案</li></ul>
+      </div>
+    </div>
+    <div class="judgement">项目动态正在抬高方案完整度要求。</div>
+      <footer>
+        <span>智慧食堂市场资讯周报 · 咨询信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 09</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>重庆两江新区“AI+校园餐智管”覆盖350余所学校</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">23万</div>
+      </div>
+      <div class="caption">区域校园餐监管大屏</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>智慧食堂网4月23日报道，重庆两江新区推进“AI+校园餐智管”系统，实现校园餐全链路数字化监管，报道称系统覆盖辖区350余所中小学与幼儿园，惠及超23万名学生</li><li>该项目以AI视觉技术识别食材安全与操作违规风险，将学校食堂监管从人工巡查扩展到在线化、流程化和数据化</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>从产品模式看，两江新区案例不是单一学校采购，而是区域级平台建设</li><li>它需要对多所学校、多家食堂、多类岗位和多种风险点进行统一接入、统一预警、统一处置</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这个项目解决的核心痛点是监管对象分散、食堂数量多、人工巡查覆盖不足</li><li>背后反映出教育主管部门和市场监管部门正在寻找区域化治理工具</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单点设备转向全场景方案。</div>
+      <footer>
+        <span>智慧食堂网，发布时间：2026年04月23日，URL：https://www.zhihuishitang.org.cn/news/shownews.php?id=12614</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 10</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>众信智能发布团餐智慧食堂全场景方案</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P10</div>
+      </div>
+      <div class="caption">AI视觉结算台与刷脸支付终端</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>众信智能官网5月7日更新的公司新闻显示，其团餐智慧食堂方案覆盖教育、企业、医疗、政务四类核心场景，技术支撑包括AI视觉、RFID射频、智能称重和大数据管理</li><li>同日其还发布多场景支付系统内容，强调刷卡、扫码、人脸识别、银联闪付等多支付方式接入</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>从产品信息看，众信智能将前厅结算作为用户感知入口，把自选餐AI视觉结算、无感称重、RFID结算、人脸消费、线上订餐等能力组合为团餐场景方案</li><li>这说明行业服务商正在将原本分散的设备能力整理成“按场景采购”的产品包</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>该动作解决的是单位食堂在支付效率、排队体验、结算准确性和消费数据沉淀上的痛点</li><li>背后反映出客户不再满足于替换收银设备，而希望在同一个系统里完成身份识别、支付、餐补管理、消费记录和后台统计</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单点设备转向全场景方案。</div>
+      <footer>
+        <span>众信智能官网，抓取时间：2026年05月，URL：https://www.szzxai.com/</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 11</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>满客宝强化集团型企事业食堂协同管理定位</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P11</div>
+      </div>
+      <div class="caption">集团食堂多园区管理后台</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>满客宝官网近期信息显示，其智慧食堂管理系统面向集团型企事业食堂，强调全流程管理、全场景服务、国产化部署、高可用架构和多类结算模式</li><li>官网列出自助餐、自选餐芯片结算、自选餐AI结算、自选称重、智能档口、预订取餐、进销存管理和食安管理等场景</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>从竞品定位看，满客宝把“大规模实践验证”和“集团协同管理”作为差异化表达</li><li>这类能力更贴合多园区、多食堂、多档口、多账户和多补贴规则的组织客户</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>该动态说明智慧食堂市场正在形成分层竞争</li><li>中小食堂可能优先关注设备成本和上线速度，大型企事业单位则更关注平台架构、审计、权限、报表和集成能力</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单点设备转向全场景方案。</div>
+      <footer>
+        <span>满客宝官网，抓取时间：2026年05月，URL：https://www.mankebao.com/</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 12</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>优信无限披露智慧食堂规模化落地数据</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">600万</div>
+      </div>
+      <div class="caption">服务城市与客户类型地图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>优信无限官网显示，公司智慧食堂方案覆盖政企、学校、医院、园区、社区等场景，并披露已进驻全国33个省级行政区、覆盖超400座城市、落地超4000个项目、累计注册超600万用户等信息</li><li>官网同时展示称重计量、绑卡、菜品识别、收银、外卖柜和自助售卖机等产品线</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>从行业趋势看，服务商开始用覆盖城市、项目数量、用户规模、客户类型等指标证明交付能力</li><li>智慧食堂项目通常涉及现场硬件安装、系统对接、账户体系、结算规则、售后运维和长期升级，客户会天然关注服务商是否有大规模交付经验</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这类信息对销售启示明确：智慧食堂不是只卖软件，也不是只卖硬件，而是重交付、重运维、重场景适配的系统工程</li><li>对采购方而言，选择服务商时会同时看产品功能、成功案例、售后网络和行业客户背书</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单点设备转向全场景方案。</div>
+      <footer>
+        <span>优信无限官网，抓取时间：2026年05月，URL：https://www.iyouxin.com/</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 13</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>南京小牛在中国团餐博览会展示全链路数智化方案</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P13</div>
+      </div>
+      <div class="caption">团餐博览会展台现场图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>智慧食堂网4月28日报道，第六届中国团餐博览会在南京国际展览中心落幕，南京小牛智能科技有限公司携“乐牛”品牌亮相，展示团餐全链路数智化解决方案，并同期主办行业主题论坛</li><li>报道强调其围绕运营效率提升、食品安全管控、成本精细化管理和服务体验升级打造软硬件一体化方案</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>展会动态说明，团餐行业的智慧化议题正在从单个项目采购扩展到产业链交流</li><li>服务商不只是展示结算设备，而是在行业会议中争夺标准解释权、场景话语权和解决方案认知</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对智慧食堂竞争意味着内容能力同样重要</li><li>企业需要持续输出案例、白皮书、行业论坛观点和场景化解决方案，才能在招投标前进入客户认知</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单点设备转向全场景方案。</div>
+      <footer>
+        <span>智慧食堂网，发布时间：2026年04月28日，URL：https://www.zhihuishitang.org.cn/news/shownews.php?id=12797</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 14</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>包头九原区智慧食堂设备采购项目释放校园餐饮设备需求</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">71.3万</div>
+      </div>
+      <div class="caption">学校智慧食堂设备采购清单示意图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>教育装备采购网4月2日发布“2026年智慧食堂设备采购项目中标（成交）结果公告”，公告信息显示项目位于内蒙古包头九原区，所属领域为基教，品目涉及校园餐饮设备、信息化校园、人工智能AI、门禁管理系统等，总中标金额为71.3万元</li><li>信息需持续跟踪</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>从采购结构看，智慧食堂项目正在进入教育装备和信息化校园采购体系</li><li>项目品目并不只出现“餐饮设备”，还与人工智能、校园安全、终端设备、平台系统等并列，说明学校后勤改造正在与校园数字化基础设施合流</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>该项目对销售有两点启示</li><li>第一，中小规模项目仍有明确市场空间，未必都以区域平台大单出现</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单点设备转向全场景方案。</div>
+      <footer>
+        <span>教育装备采购网，发布时间：2026年04月02日，URL：https://www.caigou.com.cn/zfcg/2026040219.shtml</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 15</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 03 消费洞察：用户需求与运营趋势</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">15</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>行业趋势</h2>
+        <ul><li>本部分从监管方、学校管理方、运营服务商和就餐用户四类需求观察智慧食堂升级方向</li><li>近期资料共同显示，用户体验和监管合规正在同时推动建设：前厅需要减少排队、支持多支付和提升透明消费</li><li>后厨需要降低违规风险、支持留样溯源和形成整改闭环</li><li>管理方需要跨食堂、跨供应商、跨角色的数据报表</li></ul>
+      </div>
+    </div>
+    <div class="judgement">用户洞察要转化为产品与销售动作。</div>
+      <footer>
+        <span>智慧食堂市场资讯周报 · 咨询信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 16</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>结算体验从单一刷卡转向多支付与无感化</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P16</div>
+      </div>
+      <div class="caption">刷脸、扫码、刷卡、银联支付组合图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>众信智能5月7日发布的多场景支付系统内容显示，智慧食堂支付正在整合刷卡、扫码、人脸识别、银联闪付等多种方式，满足不同年龄和不同习惯用户</li><li>此前搜狐转载的众信智能文章也强调，无感支付可与智能结算设备和后台管理系统对接，支付数据、消费记录实时上传后台，支持餐补钱包与现金钱包分离管理</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>这反映出就餐体验的核心矛盾仍然是高峰期排队与支付不便</li><li>对学生、员工和医院用户而言，支付方式越接近日常消费习惯，食堂使用阻力越低</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>行业启示是，智慧食堂前厅改造不能只讲识别速度，还要讲账户体系、支付渠道、餐补规则、退款流程、对账报表和异常处理</li><li>能够把支付体验与运营数据打通的方案，更容易从“设备采购”升级为“食堂经营管理系统”采购</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单点设备转向全场景方案。</div>
+      <footer>
+        <span>众信智能官网，抓取时间：2026年05月，URL：https://www.szzxai.com/</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 17</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>AI明厨亮灶回应家长与监管方的可见安全需求</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P17</div>
+      </div>
+      <div class="caption">后厨AI识别摄像头预警画面</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>钟山县183所校园食堂实现“AI+明厨亮灶”的案例显示，校园食品安全治理正在把后厨行为识别、异常抓拍和监管推送结合起来</li><li>报道中的场景包括未戴厨师帽、生熟砧板混用等行为预警，这些问题过去依赖现场检查和事后追责，现在可以被系统化发现</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>从用户需求看，校园食堂的“消费者”并不只有学生，还包括家长、学校管理层、教育主管部门和市场监管部门</li><li>学生关注吃得快、吃得好</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>行业启示是，智慧食堂销售材料应把“安全信任”作为独立价值，而不是把后厨监控当成附属功能</li><li>未来项目竞争中，AI识别的准确率、误报处理、整改证据、权限开放和数据合规，都将影响客户对方案成熟度的判断</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单点设备转向全场景方案。</div>
+      <footer>
+        <span>人民网广西频道，发布时间：2026年04月16日，URL：https://gx.people.com.cn/n2/2026/0416/c179409-41554568.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 18</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>营养管理与反浪费正在进入智慧食堂核心叙事</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P18</div>
+      </div>
+      <div class="caption">食堂营养分析报表</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>校园团餐质量安全评价规范把营养管理、反餐饮浪费和绿色环保纳入评价模块</li><li>康比特AI智慧营养超级食堂报道则围绕“安全+营养+智慧”展开，说明校园团餐数字化不再只服务于收款和监管，也开始承担膳食营养、健康管理和浪费控制的职能</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>这一变化背后，是学校、医院、机关和园区食堂的运营目标正在升级</li><li>过去客户更关注结算效率和食安底线，现在越来越需要回答菜品结构是否健康、学生和员工是否吃得均衡、剩餐浪费是否可监测、营养数据是否能用于运营优化</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>行业启示是，智慧食堂产品应强化菜品营养标签、消费营养分析、健康菜谱推荐、剩餐称重、反浪费报表和绿色运营指标</li><li>对销售而言，营养与反浪费可以帮助方案从后勤信息化延伸到健康校园、健康园区和ESG管理场景</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单点设备转向全场景方案。</div>
+      <footer>
+        <span>中国食品安全网，发布时间：2026年04月18日，URL：https://www.cfsn.cn/news/detail/2137/345038.html</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 19</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>本期销售机会信号</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P19</div>
+      </div>
+      <div class="caption">销售机会优先级矩阵</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">主线</div>
+        <ul><li>第一，校园食品安全合规仍是最强入口</li><li>教育部“十必须”“十不准”、团餐质量安全评价规范、明厨亮灶与食材溯源检查共同说明，校园场景采购会继续围绕合规证据链展开</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">证据</div>
+        <ul><li>第二，区域级平台项目值得持续跟踪</li><li>重庆两江新区和钟山县案例都体现出“一个区域、多所学校、统一监管”的方向</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>第三，企业与园区客户更适合从效率和经营数据切入</li><li>众信智能、满客宝、优信无限等官网信息显示，支付、餐补、称重、预订、档口、进销存和报表是政企园区客户的主要语言</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">第一，校园食品安全合规仍是最强入口。教育部“十必须”“十不准”、团餐质量安全评价规范、明厨亮灶与食材溯源检查共同说明，校园场景采购会继续围绕合规证据链展开。建议优先准备“校园食安合规包”，包括人员管理、采购验收、留样、消毒、AI后厨、整改闭环和监管报表。第二，区域级平台项目值得持续跟踪。重庆两江新区和钟山县案例都体现出“一个区域、多所学校、统一监管”的方向。建议把教育局、市场监管局、机关事务管理局作为信息源重点，建立区域项目线索表。第三，企业与园区客户更适合从效率和经营数据切入。众信智能、满客宝、优信无限等官网信息显示，支付、餐补、称重、预订、档口、进销存和报表是政企园区客户的主要语言。建议销售材料区分“校园监管版”和“企事业运营版”，避免一个方案讲所有客户。</div>
+      <footer>
+        <span>智慧食堂市场资讯周报 · 咨询信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 20</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>THANKS</h1>
+      </div>
+      
+    <div class="thanks-layout">
+      <div class="eyebrow orange">SMART CANTEEN INTELLIGENCE</div>
+      <h1>THANKS</h1>
+      <p>市场中心 · 智慧食堂周度信息图版</p>
+    </div>
+    <div class="judgement">下一步不是增加页数，而是把信号转成商机、产品与渠道动作。</div>
+      <footer>
+        <span>智慧食堂市场资讯周报 · 咨询信息图版</span>
+        <span>2026.05.05-2026.05.11</span>
+      </footer>
+    </section>
+</body>
+</html>

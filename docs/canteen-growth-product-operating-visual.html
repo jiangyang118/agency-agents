@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>产品端经营可视化：从做项目到做产品</title>
+  <style>
+    :root {
+      --ink: #152026;
+      --muted: #5c6870;
+      --paper: #f7f4ee;
+      --panel: #fffdfa;
+      --line: #d9d2c6;
+      --teal: #0f766e;
+      --blue: #285a8e;
+      --amber: #b56b16;
+      --red: #b64034;
+      --green: #577f2a;
+      --charcoal: #25313a;
+      --shadow: 0 18px 42px rgba(21, 32, 38, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, rgba(21,32,38,0.04) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(21,32,38,0.035) 1px, transparent 1px),
+        var(--paper);
+      background-size: 36px 36px;
+      color: var(--ink);
+      font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+
+    .page {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      min-height: 360px;
+      align-items: stretch;
+    }
+
+    .hero {
+      background: var(--ink);
+      color: #fff;
+      padding: 34px;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 320px;
+      height: 320px;
+      border: 34px solid rgba(255,255,255,0.08);
+      transform: rotate(18deg);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d6e6e3;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(38px, 5vw, 72px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      max-width: 820px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      color: #dce4e2;
+      font-size: 18px;
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-metric {
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 14px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hero-metric strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    .hero-metric span {
+      display: block;
+      color: #c4cec9;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .formula {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .formula h2 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    .equation {
+      display: grid;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .equation-row {
+      display: grid;
+      grid-template-columns: 86px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fbfaf6;
+    }
+
+    .equation-row b {
+      font-size: 21px;
+      color: var(--teal);
+    }
+
+    .equation-row span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 74px;
+      height: 34px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--charcoal);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .section {
+      margin-top: 24px;
+      padding: 26px;
+      background: rgba(255,253,250,0.78);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(21, 32, 38, 0.06);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 15px;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 90px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .compare-panel {
+      padding: 22px;
+      border-radius: 8px;
+      border: 2px solid;
+      background: #fffdfa;
+    }
+
+    .compare-panel h3 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .project {
+      border-color: rgba(182,64,52,0.45);
+    }
+
+    .product {
+      border-color: rgba(15,118,110,0.45);
+    }
+
+    .arrow-block {
+      display: grid;
+      place-items: center;
+      color: var(--teal);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li + li {
+      margin-top: 7px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .icon-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 174px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .icon-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: var(--card-color, var(--teal));
+    }
+
+    .icon-card h3 {
+      margin: 12px 0 8px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .icon-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .icon {
+      width: 34px;
+      height: 34px;
+      color: var(--card-color, var(--teal));
+      stroke-width: 2.2;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .scene-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .scene-table th,
+    .scene-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    .scene-table th {
+      background: var(--charcoal);
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .scene-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .roadmap-stage {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+
+    .stage-title {
+      padding: 14px 16px;
+      color: #fff;
+      background: var(--stage-color);
+      font-weight: 800;
+    }
+
+    .roadmap-stage ul {
+      padding: 16px 18px 18px 34px;
+    }
+
+    .product-lens {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .lens-board {
+      background: var(--charcoal);
+      color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 420px;
+    }
+
+    .lens-board h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .lens-board p {
+      margin: 0;
+      color: #dce4e2;
+      font-size: 15px;
+    }
+
+    .lens-chain {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lens-chain div {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 11px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      font-weight: 700;
+    }
+
+    .lens-chain span {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .product-matrix {
+      display: grid;
+      gap: 12px;
+    }
+
+    .matrix-row {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1.25fr 1.2fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .matrix-row > div {
+      background: var(--panel);
+      padding: 13px;
+      min-height: 116px;
+    }
+
+    .matrix-row.header > div {
+      background: var(--ink);
+      color: #fff;
+      min-height: auto;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .matrix-row b {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .matrix-row small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #edf4f2;
+      color: #0d5d56;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .translation-rule {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border: 1px solid #c6d8d4;
+      border-left: 5px solid var(--teal);
+      border-radius: 8px;
+      background: #f1f8f6;
+      color: #174a46;
+      font-size: 14px;
+    }
+
+    .translation-rule b {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .translation-map {
+      display: grid;
+      gap: 12px;
+    }
+
+    .translation-head,
+    .translation-row {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr 1.05fr 1.25fr 1.1fr 1.18fr;
+      gap: 1px;
+    }
+
+    .translation-head {
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .translation-head span {
+      padding: 10px 12px;
+      background: var(--ink);
+    }
+
+    .translation-row {
+      --scene-color: var(--teal);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--scene-color);
+      border-radius: 8px;
+      background: var(--line);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .translation-row:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(21, 32, 38, 0.1);
+    }
+
+    .scene-school { --scene-color: var(--blue); }
+    .scene-enterprise { --scene-color: var(--teal); }
+    .scene-hospital { --scene-color: var(--red); }
+    .scene-gov { --scene-color: var(--amber); }
+    .scene-group { --scene-color: var(--charcoal); }
+    .scene-sport { --scene-color: var(--green); }
+    .scene-dashboard { --scene-color: #6b5b95; }
+
+    .step-cell {
+      position: relative;
+      min-height: 176px;
+      padding: 13px;
+      background: var(--panel);
+    }
+
+    .step-cell:not(:last-child)::after {
+      content: ">";
+      position: absolute;
+      top: 16px;
+      right: -8px;
+      z-index: 2;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--scene-color);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 16px;
+      text-align: center;
+    }
+
+    .step-action {
+      background: #f8f5ed;
+      border-left: 3px solid var(--scene-color);
+    }
+
+    .step-kicker {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      margin-bottom: 8px;
+      padding: 2px 7px;
+      border: 1px solid var(--scene-color);
+      border-radius: 999px;
+      color: var(--scene-color);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .step-title {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .step-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .step-tags,
+    .actor-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .step-tag,
+    .actor-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 23px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      background: #edf4f2;
+      color: #174a46;
+    }
+
+    .actor-chip {
+      background: #f5efe5;
+      color: #6a4514;
+    }
+
+    .evidence-list,
+    .action-list,
+    .decision-list {
+      margin: 8px 0 0;
+      padding-left: 17px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .action-list {
+      color: #473522;
+      font-weight: 700;
+    }
+
+    .product-decision-board {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .decision-panel,
+    .maturity-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .decision-panel h3,
+    .maturity-panel h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .decision-list {
+      display: grid;
+      gap: 7px;
+      padding-left: 20px;
+      font-size: 13px;
+    }
+
+    .product-views {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .quadrant {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .quadrant h3,
+    .stack-map h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .quad-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--line);
+      gap: 1px;
+    }
+
+    .quad {
+      background: #fffdfa;
+      min-height: 138px;
+      padding: 12px;
+    }
+
+    .quad b {
+      color: var(--teal);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .quad ul {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stack-map {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .stack-layers {
+      display: grid;
+      gap: 10px;
+    }
+
+    .stack-layer {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px;
+      background: #fbfaf6;
+    }
+
+    .stack-layer strong {
+      color: #fff;
+      background: var(--layer-color);
+      border-radius: 5px;
+      padding: 8px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .stack-layer span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 120px;
+      position: relative;
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: ">";
+      position: absolute;
+      right: -10px;
+      top: 45%;
+      color: var(--teal);
+      font-weight: 900;
+      z-index: 1;
+    }
+
+    .flow-step b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .flow-step span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .action-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .week {
+      background: var(--charcoal);
+      color: #fff;
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 190px;
+    }
+
+    .week h3 {
+      margin: 0 0 12px;
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .week ul {
+      color: #e9efed;
+      font-size: 14px;
+    }
+
+    .warning-band {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      background: #fff6ef;
+      border: 1px solid #edc09d;
+      border-left: 8px solid var(--amber);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .warning-band h2 {
+      margin: 0;
+      color: #7c3f06;
+    }
+
+    .warning-band ul {
+      columns: 2;
+      color: #5f4730;
+      font-size: 14px;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 1100px) {
+      header,
+      .compare,
+      .grid-5,
+      .grid-3,
+      .roadmap,
+      .product-lens,
+      .product-views,
+      .product-decision-board,
+      .action-board,
+      .warning-band {
+        grid-template-columns: 1fr;
+      }
+
+      .matrix-row {
+        grid-template-columns: 1fr;
+      }
+
+      .flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .flow-step::after {
+        display: none;
+      }
+
+      .translation-head {
+        display: none;
+      }
+
+      .translation-row {
+        grid-template-columns: 1fr;
+      }
+
+      .step-cell {
+        display: grid;
+        grid-template-columns: 76px 1fr;
+        gap: 8px 12px;
+        min-height: auto;
+      }
+
+      .step-cell:not(:last-child)::after {
+        display: none;
+      }
+
+      .step-kicker {
+        grid-column: 1;
+        grid-row: 1 / span 4;
+        justify-content: center;
+        width: 64px;
+        min-height: 28px;
+        margin-bottom: 0;
+      }
+
+      .step-title,
+      .step-desc,
+      .step-tags,
+      .actor-list,
+      .evidence-list,
+      .action-list {
+        grid-column: 2;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        padding: 14px;
+      }
+
+      .hero,
+      .section,
+      .formula {
+        padding: 20px;
+      }
+
+      .hero-bottom,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .equation-row {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .scene-table {
+        display: block;
+        overflow-x: auto;
+      }
+
+      .warning-band ul {
+        columns: 1;
+      }
+
+      .translation-rule {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .page {
+        padding: 0;
+      }
+      .section,
+      .formula,
+      .hero {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-9"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/><path d="M12 11v10"/></symbol>
+    <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v5l-4 2v-7L4 5z"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 10c0-1.2 1.2-2 3-2s3 .8 3 2-1.2 2-3 2-3 .8-3 2 1.2 2 3 2 3-.8 3-2"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M7 12l3-3 3 3 4-4"/><path d="M3 12l4-4 4 4"/><path d="M21 12l-4 4-4-4"/><path d="M8 17l2 2 2-2 2 2 2-2"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M6 12v5c2 2 10 2 12 0v-5"/><path d="M20 11v6"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M5 21V5h14v16"/><path d="M9 21v-5h6v5"/><path d="M12 8v5"/><path d="M9.5 10.5h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  </svg>
+
+  <main class="page">
+    <header>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">
+            <svg class="icon" style="width:20px;height:20px"><use href="#i-target"/></svg>
+            Product Operating System
+          </div>
+          <h1>从“做项目”切换到“做产品经营”</h1>
+          <p>产研不是少做事，而是要把项目需求沉淀成可销售、可交付、可复制、可赚钱的标准产品包。</p>
+        </div>
+        <div class="hero-bottom">
+          <div class="hero-metric"><strong>300 万/月</strong><span>目标不是销售独扛，是标准成交单元复制</span></div>
+          <div class="hero-metric"><strong>5 条主线</strong><span>经营结果、产品能力、渠道效率、利润模型、组织协同</span></div>
+          <div class="hero-metric"><strong>6 个交付</strong><span>成熟度、方案包、演示、路线图、样板、经营评审</span></div>
+        </div>
+      </section>
+
+      <aside class="formula">
+        <div>
+          <h2>300 万/月怎么被产品支撑</h2>
+          <p style="color:var(--muted);margin:10px 0 0">产品端要提供可复制的成交单元，而不是让销售每次重新拼项目。</p>
+        </div>
+        <div class="equation">
+          <div class="equation-row"><b>5 x 60</b><span>5 个 50-60 万标准项目</span><em class="badge">≈300万</em></div>
+          <div class="equation-row"><b>8 x 40</b><span>8 个 30-40 万标准项目</span><em class="badge">≈320万</em></div>
+          <div class="equation-row"><b>3+4</b><span>3 个大项目 + 4 个中小项目</span><em class="badge">≈300万</em></div>
+          <div class="equation-row"><b>项目+ARR</b><span>项目收入叠加云服务、维保、营养运营</span><em class="badge">更稳定</em></div>
+        </div>
+      </aside>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>先让产研看懂：项目不等于产品</h2>
+        <p>项目是验证场，产品是复用结果。做完一个项目但没有沉淀标准能力，本质上只是完成交付，没有产生经营资产。</p>
+      </div>
+      <div class="compare">
+        <div class="compare-panel project">
+          <h3><svg class="icon" style="color:var(--red)"><use href="#i-alert"/></svg>项目思维</h3>
+          <ul>
+            <li>客户这次要什么，就临时拼什么。</li>
+            <li>研发被个性化需求打散。</li>
+            <li>售前每次重新写方案和报价。</li>
+            <li>交付完成就结束，样板资产不足。</li>
+            <li>收入靠机会，不靠可复制能力。</li>
+          </ul>
+        </div>
+        <div class="arrow-block">
+          <svg class="icon" style="width:54px;height:54px"><use href="#i-check"/></svg>
+        </div>
+        <div class="compare-panel product">
+          <h3><svg class="icon" style="color:var(--teal)"><use href="#i-package"/></svg>产品思维</h3>
+          <ul>
+            <li>先判断哪类客户长期反复需要。</li>
+            <li>按场景形成标准产品包。</li>
+            <li>有统一演示、报价、验收和交付边界。</li>
+            <li>每个项目都沉淀案例、参数、材料。</li>
+            <li>营收靠复制，利润靠边际成本下降。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>五条经营主线</h2>
+        <p>周会不要先报项目流水账，先看经营结果和组织卡点。项目细节服务于经营判断。</p>
+      </div>
+      <div class="grid-5">
+        <article class="icon-card" style="--card-color:var(--blue)">
+          <svg class="icon"><use href="#i-chart"/></svg>
+          <h3>经营结果</h3>
+          <p>销售目标、签约、确收、验收、回款、缺口项目。</p>
+        </article>
+        <article class="icon-card" style="--card-color:var(--teal)">
+          <svg class="icon"><use href="#i-package"/></svg>
+          <h3>产品能力</h3>
+          <p>场景化产品包、能力成熟度、路线图、样板资产。</p>
+        </article>
+        <article class="icon-card" style="--card-color:var(--amber)">
+          <svg class="icon"><use href="#i-funnel"/></svg>
+          <h3>渠道效率</h3>
+          <p>渠道新增、直营/渠道占比、线索到签约转化率。</p>
+        </article>
+        <article class="icon-card" style="--card-color:var(--green)">
+          <svg class="icon"><use href="#i-coin"/></svg>
+          <h3>利润模型</h3>
+          <p>销售额、确收额、毛利/净利、盈亏平衡点。</p>
+        </article>
+        <article class="icon-card" style="--card-color:var(--red)">
+          <svg class="icon"><use href="#i-handshake"/></svg>
+          <h3>组织协同</h3>
+          <p>一项目一经营单元，贯穿合同、采购、交付、验收、回款。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>产品端必须交付的 6 件事</h2>
+        <p>产研要从“接需求”升级为“提供标准成交单元”。这 6 件事是支撑 300 万/月的产品底盘。</p>
+      </div>
+      <div class="grid-3">
+        <article class="icon-card" style="--card-color:var(--teal)">
+          <svg class="icon"><use href="#i-check"/></svg>
+          <h3>1. 能力成熟度表</h3>
+          <p>已成交验证、资料支持、需售前确认、规划中。销售方案必须标注边界。</p>
+        </article>
+        <article class="icon-card" style="--card-color:var(--blue)">
+          <svg class="icon"><use href="#i-package"/></svg>
+          <h3>2. 场景化产品包</h3>
+          <p>政企、学校、医院、养老、运动人群分别有标配、选配和不含项。</p>
+        </article>
+        <article class="icon-card" style="--card-color:var(--amber)">
+          <svg class="icon"><use href="#i-map"/></svg>
+          <h3>3. 标准演示路径</h3>
+          <p>客户痛点 -> 结算 -> 后厨 -> 食安 -> 营养 -> 驾驶舱 -> POC。</p>
+        </article>
+        <article class="icon-card" style="--card-color:var(--green)">
+          <svg class="icon"><use href="#i-school"/></svg>
+          <h3>4. 学校/教委路线图</h3>
+          <p>一个平台 + 食安监管中心、经费监管中心、营养健康中心、数据接入中心。</p>
+        </article>
+        <article class="icon-card" style="--card-color:var(--red)">
+          <svg class="icon"><use href="#i-chart"/></svg>
+          <h3>5. 样板资产包</h3>
+          <p>案例 PPT、照片视频、投标参数、验收材料、客户价值总结、ROI 口径。</p>
+        </article>
+        <article class="icon-card" style="--card-color:var(--charcoal)">
+          <svg class="icon"><use href="#i-target"/></svg>
+          <h3>6. 路线图经营评审</h3>
+          <p>每个能力都问：能成交吗、能交付吗、能复制吗、能提升利润质量吗。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>场景化产品分类</h2>
+        <p>不要用一套“智慧食堂”打所有客户。不同场景的购买理由不同，产品包也必须不同。</p>
+      </div>
+      <table class="scene-table">
+        <thead>
+          <tr>
+            <th>场景</th>
+            <th>核心诉求</th>
+            <th>产品打法</th>
+            <th>成交理由</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>政府 / 企事业单位</b></td>
+            <td>运营效率、结算便利、管理透明、数据安全</td>
+            <td>智慧结算、运营管理、数据看板、本地化部署</td>
+            <td>让食堂变成透明、高效、可管理的健康服务场景</td>
+          </tr>
+          <tr>
+            <td><b>学校 / 教委</b></td>
+            <td>食安监管、经费监管、营养健康、政策合规</td>
+            <td>一个平台 + 食安 / 经费 / 营养 / 数据中心</td>
+            <td>从单校台账升级到多校监管和管理闭环</td>
+          </tr>
+          <tr>
+            <td><b>医院 / 康复机构</b></td>
+            <td>营养干预、特殊人群膳食、康复管理、对账</td>
+            <td>营养评估 + 膳食管理 + 健康干预</td>
+            <td>从供餐升级为患者、职工、康复人群膳食管理</td>
+          </tr>
+          <tr>
+            <td><b>养老机构</b></td>
+            <td>慢病、吞咽、营养风险、照护协同</td>
+            <td>老年营养档案 + 适老化食谱 + 风险提醒</td>
+            <td>把吃饭变成照护协同和营养风险管理</td>
+          </tr>
+          <tr>
+            <td><b>运动 / 训练人群</b></td>
+            <td>增肌、减脂、恢复、专项营养</td>
+            <td>运动营养方案 + 个体化推荐 + 阶段报告</td>
+            <td>按运动目标做精准营养，不用通用健康餐话术</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>产品视角：场景到产品动作的转译链</h2>
+        <p>这部分建议作为产研、售前、销售共同使用的“产品翻译器”：把客户场景翻译成人群任务、真实需求、标准产品包、可信证据和产研下一步动作。</p>
+      </div>
+
+      <div class="product-lens">
+        <aside class="lens-board">
+          <div>
+            <h3>不要从功能出发，要从人群任务出发</h3>
+            <p>客户买的不是“模块”，而是自己场景下的确定性结果。产品端要把功能翻译成客户能理解的任务。</p>
+          </div>
+          <div class="lens-chain">
+            <div><span>1</span>场景：谁在采购，为什么现在要做</div>
+            <div><span>2</span>人群：谁使用，谁管理，谁拍板</div>
+            <div><span>3</span>需求：效率、监管、健康、成本、口碑</div>
+            <div><span>4</span>产品：标准包、选配项、交付边界</div>
+            <div><span>5</span>证据：样板、参数、验收、ROI 口径</div>
+            <div><span>6</span>动作：产品包、演示、投标参数、不可承诺边界</div>
+          </div>
+        </aside>
+
+        <div class="translation-map">
+          <div class="translation-rule">
+            <b>阅读方式</b>
+            <span>先判断客户属于哪类场景，再识别人群任务，最后反推产品包、证据材料和产品端动作。没有证据的能力，只能进入假设池，不能直接进入路线图。</span>
+          </div>
+
+          <div class="translation-head">
+            <span>01 场景</span>
+            <span>02 人群</span>
+            <span>03 需求</span>
+            <span>04 产品</span>
+            <span>05 证据</span>
+            <span>06 产品动作</span>
+          </div>
+
+          <article class="translation-row scene-school">
+            <div class="step-cell step-scene">
+              <span class="step-kicker">01 场景</span>
+              <b class="step-title">学校 / 园区日常供餐</b>
+              <p class="step-desc">供餐频次高、人员稳定、投诉与营养管理诉求明确，适合沉淀为标准基础版。</p>
+            </div>
+            <div class="step-cell step-users">
+              <span class="step-kicker">02 人群</span>
+              <b class="step-title">学生、教职工、校方后勤</b>
+              <div class="actor-list">
+                <span class="actor-chip">拍板：校长 / 教委</span><span class="actor-chip">管理：后勤 / 食堂</span><span class="actor-chip">使用：学生 / 教师</span>
+              </div>
+            </div>
+            <div class="step-cell step-needs">
+              <span class="step-kicker">03 需求</span>
+              <b class="step-title">吃得安全、营养均衡、减少投诉</b>
+              <div class="step-tags"><span class="step-tag">食安台账</span><span class="step-tag">营养菜谱</span><span class="step-tag">满意度</span><span class="step-tag">就餐效率</span></div>
+            </div>
+            <div class="step-cell step-product">
+              <span class="step-kicker">04 产品</span>
+              <b class="step-title">学校智慧营养餐厅基础包</b>
+              <p class="step-desc">智慧订餐 + 营养菜谱 + 食安留样 + 满意度反馈 + 就餐数据看板。</p>
+            </div>
+            <div class="step-cell step-evidence">
+              <span class="step-kicker">05 证据</span>
+              <b class="step-title">用真实材料证明可复制</b>
+              <ul class="evidence-list"><li>多校样板</li><li>投标参数</li><li>验收材料</li><li>投诉下降口径待确认</li></ul>
+            </div>
+            <div class="step-cell step-action">
+              <span class="step-kicker">06 动作</span>
+              <b class="step-title">做成可演示的基础版本</b>
+              <ul class="action-list"><li>统一多校监管演示脚本</li><li>沉淀四中心投标参数</li><li>定义食安 / 营养指标口径</li></ul>
+            </div>
+          </article>
+
+          <article class="translation-row scene-enterprise">
+            <div class="step-cell step-scene">
+              <span class="step-kicker">01 场景</span>
+              <b class="step-title">企业员工餐厅</b>
+              <p class="step-desc">福利体验、餐补成本和运营效率同时存在，适合用“满意度 + 成本管控”切入。</p>
+            </div>
+            <div class="step-cell step-users">
+              <span class="step-kicker">02 人群</span>
+              <b class="step-title">员工、行政后勤、工会 / HR</b>
+              <div class="actor-list"><span class="actor-chip">拍板：行政 / HR</span><span class="actor-chip">管理：餐厅运营</span><span class="actor-chip">使用：员工</span></div>
+            </div>
+            <div class="step-cell step-needs">
+              <span class="step-kicker">03 需求</span>
+              <b class="step-title">提升满意度，控制餐补与浪费</b>
+              <div class="step-tags"><span class="step-tag">补贴账户</span><span class="step-tag">排队效率</span><span class="step-tag">消费分析</span><span class="step-tag">浪费预警</span></div>
+            </div>
+            <div class="step-cell step-product">
+              <span class="step-kicker">04 产品</span>
+              <b class="step-title">企业员工餐厅运营包</b>
+              <p class="step-desc">智慧结算 + 餐补账户 + 员工偏好分析 + 菜品评价 + 运营看板。</p>
+            </div>
+            <div class="step-cell step-evidence">
+              <span class="step-kicker">05 证据</span>
+              <b class="step-title">证明能改善体验和管理</b>
+              <ul class="evidence-list"><li>员工访谈</li><li>排队时长基线</li><li>餐补对账样表</li><li>菜品评价报表</li></ul>
+            </div>
+            <div class="step-cell step-action">
+              <span class="step-kicker">06 动作</span>
+              <b class="step-title">固化报价与 ROI 模板</b>
+              <ul class="action-list"><li>补贴账户报价结构</li><li>满意度提升案例模板</li><li>排队 / 浪费 ROI 假设表</li></ul>
+            </div>
+          </article>
+
+          <article class="translation-row scene-hospital">
+            <div class="step-cell step-scene">
+              <span class="step-kicker">01 场景</span>
+              <b class="step-title">医院 / 康养营养餐</b>
+              <p class="step-desc">专业营养、分区供餐和院内对账要求更高，必须通过规则和模板产品化。</p>
+            </div>
+            <div class="step-cell step-users">
+              <span class="step-kicker">02 人群</span>
+              <b class="step-title">患者、医护、营养师、陪护</b>
+              <div class="actor-list"><span class="actor-chip">拍板：院办 / 总务</span><span class="actor-chip">管理：营养科 / 信息科</span><span class="actor-chip">使用：患者 / 职工</span></div>
+            </div>
+            <div class="step-cell step-needs">
+              <span class="step-kicker">03 需求</span>
+              <b class="step-title">按人群和病种精准配餐</b>
+              <div class="step-tags"><span class="step-tag">特殊膳食</span><span class="step-tag">营养评估</span><span class="step-tag">分区对账</span><span class="step-tag">食安合规</span></div>
+            </div>
+            <div class="step-cell step-product">
+              <span class="step-kicker">04 产品</span>
+              <b class="step-title">医院康养营养增强包</b>
+              <p class="step-desc">营养标签 + 特殊膳食模板 + 个体化餐单 + 食安台账 + 院内接口待确认。</p>
+            </div>
+            <div class="step-cell step-evidence">
+              <span class="step-kicker">05 证据</span>
+              <b class="step-title">证明专业边界清楚</b>
+              <ul class="evidence-list"><li>特殊膳食方案</li><li>数据授权说明</li><li>接口边界</li><li>不可医疗承诺声明</li></ul>
+            </div>
+            <div class="step-cell step-action">
+              <span class="step-kicker">06 动作</span>
+              <b class="step-title">做规则引擎，不做散点定制</b>
+              <ul class="action-list"><li>定义院内接口边界</li><li>沉淀特殊膳食模板</li><li>补齐医学边界说明</li></ul>
+            </div>
+          </article>
+
+          <article class="translation-row scene-gov">
+            <div class="step-cell step-scene">
+              <span class="step-kicker">01 场景</span>
+              <b class="step-title">政企 / 机关食堂</b>
+              <p class="step-desc">流程合规、采购透明和领导看板诉求强，适合从合规经营和供应链透明切入。</p>
+            </div>
+            <div class="step-cell step-users">
+              <span class="step-kicker">02 人群</span>
+              <b class="step-title">干部职工、机关后勤、监管方</b>
+              <div class="actor-list"><span class="actor-chip">拍板：领导层</span><span class="actor-chip">管理：后勤 / 财务</span><span class="actor-chip">使用：职工</span></div>
+            </div>
+            <div class="step-cell step-needs">
+              <span class="step-kicker">03 需求</span>
+              <b class="step-title">规范采购、透明运营、可审计</b>
+              <div class="step-tags"><span class="step-tag">采购合规</span><span class="step-tag">成本核算</span><span class="step-tag">供应商管理</span><span class="step-tag">审计报表</span></div>
+            </div>
+            <div class="step-cell step-product">
+              <span class="step-kicker">04 产品</span>
+              <b class="step-title">合规运营看板 + 供应链管控包</b>
+              <p class="step-desc">采购管理 + 库存管理 + 成本核算 + 供应商管理 + 报表审计。</p>
+            </div>
+            <div class="step-cell step-evidence">
+              <span class="step-kicker">05 证据</span>
+              <b class="step-title">证明合规和可控</b>
+              <ul class="evidence-list"><li>采购流程样表</li><li>审计报表</li><li>数据安全说明</li><li>验收清单</li></ul>
+            </div>
+            <div class="step-cell step-action">
+              <span class="step-kicker">06 动作</span>
+              <b class="step-title">补齐合规成交材料</b>
+              <ul class="action-list"><li>固化采购验收流程</li><li>补数据安全说明</li><li>定义领导看板指标</li></ul>
+            </div>
+          </article>
+
+          <article class="translation-row scene-group">
+            <div class="step-cell step-scene">
+              <span class="step-kicker">01 场景</span>
+              <b class="step-title">连锁团餐 / 中央厨房</b>
+              <p class="step-desc">多项目、多门店、多食堂运营，真正价值在总部、门店、供应链三级协同。</p>
+            </div>
+            <div class="step-cell step-users">
+              <span class="step-kicker">02 人群</span>
+              <b class="step-title">运营负责人、门店经理、厨务团队</b>
+              <div class="actor-list"><span class="actor-chip">拍板：集团 / 团餐老板</span><span class="actor-chip">管理：运营 / 供应链</span><span class="actor-chip">使用：门店 / 厨务</span></div>
+            </div>
+            <div class="step-cell step-needs">
+              <span class="step-kicker">03 需求</span>
+              <b class="step-title">多点复制、统一标准、稳定品质</b>
+              <div class="step-tags"><span class="step-tag">中央菜单</span><span class="step-tag">统一采购</span><span class="step-tag">生产计划</span><span class="step-tag">品控追踪</span></div>
+            </div>
+            <div class="step-cell step-product">
+              <span class="step-kicker">04 产品</span>
+              <b class="step-title">多组织 SaaS 管控包</b>
+              <p class="step-desc">总部-门店-供应链三级架构 + 门店经营数据 + 中央厨房生产计划。</p>
+            </div>
+            <div class="step-cell step-evidence">
+              <span class="step-kicker">05 证据</span>
+              <b class="step-title">证明能规模化复制</b>
+              <ul class="evidence-list"><li>多门店项目表</li><li>总部报表</li><li>标准作业流程</li><li>复制成本口径</li></ul>
+            </div>
+            <div class="step-cell step-action">
+              <span class="step-kicker">06 动作</span>
+              <b class="step-title">建立集团版产品边界</b>
+              <ul class="action-list"><li>统一组织权限模型</li><li>沉淀总部驾驶舱</li><li>拆清门店交付模板</li></ul>
+            </div>
+          </article>
+
+          <article class="translation-row scene-sport">
+            <div class="step-cell step-scene">
+              <span class="step-kicker">01 场景</span>
+              <b class="step-title">运动 / 体重管理 / 健康餐</b>
+              <p class="step-desc">更接近 C 端增长和会员运营，成交理由来自目标人群的营养结果感知。</p>
+            </div>
+            <div class="step-cell step-users">
+              <span class="step-kicker">02 人群</span>
+              <b class="step-title">健身人群、健康管理师、运营方</b>
+              <div class="actor-list"><span class="actor-chip">拍板：运营方</span><span class="actor-chip">管理：健康顾问 / 教练</span><span class="actor-chip">使用：增肌 / 减脂用户</span></div>
+            </div>
+            <div class="step-cell step-needs">
+              <span class="step-kicker">03 需求</span>
+              <b class="step-title">控卡、控糖、控脂、增肌减脂</b>
+              <div class="step-tags"><span class="step-tag">目标档案</span><span class="step-tag">营养计算</span><span class="step-tag">AI 推荐</span><span class="step-tag">阶段报告</span></div>
+            </div>
+            <div class="step-cell step-product">
+              <span class="step-kicker">04 产品</span>
+              <b class="step-title">运动营养精准干预包</b>
+              <p class="step-desc">个性化推荐 + 营养成分计算 + 目标餐单 + 健康档案 + 复购运营。</p>
+            </div>
+            <div class="step-cell step-evidence">
+              <span class="step-kicker">05 证据</span>
+              <b class="step-title">证明不是泛泛健康餐</b>
+              <ul class="evidence-list"><li>目标人群话术</li><li>阶段报告样例</li><li>营养方案模板</li><li>数据授权说明</li></ul>
+            </div>
+            <div class="step-cell step-action">
+              <span class="step-kicker">06 动作</span>
+              <b class="step-title">建立增长型产品样例</b>
+              <ul class="action-list"><li>定义训练数据授权口径</li><li>补阶段报告样例</li><li>拆分增肌 / 减脂 / 跑步餐包</li></ul>
+            </div>
+          </article>
+
+          <article class="translation-row scene-dashboard">
+            <div class="step-cell step-scene">
+              <span class="step-kicker">01 场景</span>
+              <b class="step-title">监管 / 集团经营驾驶舱</b>
+              <p class="step-desc">管理层不关心单点功能，关心全局风险、经营结果、履约质量和资源投入。</p>
+            </div>
+            <div class="step-cell step-users">
+              <span class="step-kicker">02 人群</span>
+              <b class="step-title">集团领导、监管部门、项目负责人</b>
+              <div class="actor-list"><span class="actor-chip">拍板：领导层</span><span class="actor-chip">管理：项目 / 财务</span><span class="actor-chip">使用：监管 / 运营</span></div>
+            </div>
+            <div class="step-cell step-needs">
+              <span class="step-kicker">03 需求</span>
+              <b class="step-title">看全局、看风险、看收益</b>
+              <div class="step-tags"><span class="step-tag">食安预警</span><span class="step-tag">收入成本</span><span class="step-tag">满意度</span><span class="step-tag">区域对比</span></div>
+            </div>
+            <div class="step-cell step-product">
+              <span class="step-kicker">04 产品</span>
+              <b class="step-title">经营 / 食安 / 满意度 / 成本驾驶舱</b>
+              <p class="step-desc">数据中心 + 经营看板 + 食安预警 + 项目收入成本分析 + 区域对比。</p>
+            </div>
+            <div class="step-cell step-evidence">
+              <span class="step-kicker">05 证据</span>
+              <b class="step-title">证明能辅助决策</b>
+              <ul class="evidence-list"><li>一项目一表</li><li>验收回款状态</li><li>风险分级</li><li>经营指标口径</li></ul>
+            </div>
+            <div class="step-cell step-action">
+              <span class="step-kicker">06 动作</span>
+              <b class="step-title">从展示屏变成经营入口</b>
+              <ul class="action-list"><li>统一指标字典</li><li>打通项目经营状态</li><li>输出周会看板模板</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="product-views">
+        <div class="quadrant">
+          <h3>产品化成熟度象限</h3>
+          <div class="quad-grid">
+            <div class="quad">
+              <b>高普遍 / 高标准</b>
+              <ul><li>标准产品能力</li><li>优先进入基础版本</li><li>结算、食安、反馈、看板</li></ul>
+            </div>
+            <div class="quad">
+              <b>高普遍 / 低标准</b>
+              <ul><li>行业配置能力</li><li>做模板、参数、规则引擎</li><li>教委四中心、医院营养规则</li></ul>
+            </div>
+            <div class="quad">
+              <b>低普遍 / 高标准</b>
+              <ul><li>可选插件能力</li><li>作为增购模块或行业包</li><li>运动营养、家属报告</li></ul>
+            </div>
+            <div class="quad">
+              <b>低普遍 / 低标准</b>
+              <ul><li>项目定制能力</li><li>暂不进入主产品</li><li>只沉淀案例和边界</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-map">
+          <h3>产品包分层表达</h3>
+          <div class="stack-layers">
+            <div class="stack-layer" style="--layer-color:var(--charcoal)"><strong>基础包</strong><span>结算、账户、补贴、点餐、报表，解决“能上线、能对账”。</span></div>
+            <div class="stack-layer" style="--layer-color:var(--blue)"><strong>管理包</strong><span>进销存、食安、经费、驾驶舱，解决“管得住、看得清”。</span></div>
+            <div class="stack-layer" style="--layer-color:var(--teal)"><strong>差异包</strong><span>营养健康、体质健康、运动营养，解决“为什么选我们”。</span></div>
+            <div class="stack-layer" style="--layer-color:var(--amber)"><strong>服务包</strong><span>云服务、维保、QBR、营养运营，解决“怎么持续续费”。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-decision-board">
+        <div class="decision-panel">
+          <h3>产品端关键决策句</h3>
+          <ol class="decision-list">
+            <li>智慧营养健康餐厅不是“食堂功能合集”，而是把营养、食安、运营、供应链和数据决策组合成可复用产品包。</li>
+            <li>产品优先级按“场景高频程度 + 需求普遍性 + 标准化交付可能性”排序，不按客户临时提的功能多少排序。</li>
+            <li>学校 / 园区、企业食堂、政企机关是标准化基础盘，应优先沉淀为基础版本能力。</li>
+            <li>医院 / 康养、运动健康餐是专业增强盘，应通过规则引擎、营养模板和特殊膳食模型产品化。</li>
+            <li>连锁团餐和中央厨房是规模复制盘，重点不是单点订餐，而是总部-门店-供应链的数据协同。</li>
+            <li>所有场景都必须绑定真实项目、客户访谈、报价单、运营数据、交付问题或招投标要求，否则只能算产品假设。</li>
+          </ol>
+        </div>
+        <div class="maturity-panel">
+          <h3>产研要立刻拆的 4 类资产</h3>
+          <div class="stack-layers">
+            <div class="stack-layer" style="--layer-color:var(--teal)"><strong>产品包</strong><span>每个场景至少有一个可报价、可演示、可交付的标准包。</span></div>
+            <div class="stack-layer" style="--layer-color:var(--blue)"><strong>证据包</strong><span>案例、参数、验收、ROI 假设、投标响应和边界声明。</span></div>
+            <div class="stack-layer" style="--layer-color:var(--amber)"><strong>配置包</strong><span>把差异需求做成规则、模板、开关、字段和流程配置。</span></div>
+            <div class="stack-layer" style="--layer-color:var(--red)"><strong>边界包</strong><span>列明不承诺医疗诊断、不承诺未验证接口、不接受无限硬件利旧。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>产品路线图三层</h2>
+        <p>路线图不能只是功能列表，要能解释哪些能力是市场基本盘，哪些能力支撑大项目，哪些能力形成差异化护城河。</p>
+      </div>
+      <div class="roadmap">
+        <div class="roadmap-stage">
+          <div class="stage-title" style="--stage-color:var(--charcoal)">第一层：基础能力</div>
+          <ul>
+            <li>结算</li>
+            <li>点餐 / 订餐</li>
+            <li>进销存</li>
+            <li>食安监管</li>
+            <li>设备接入</li>
+            <li>数据看板</li>
+          </ul>
+        </div>
+        <div class="roadmap-stage">
+          <div class="stage-title" style="--stage-color:var(--blue)">第二层：管理能力</div>
+          <ul>
+            <li>食安监管中心</li>
+            <li>经费监管中心</li>
+            <li>营养健康中心</li>
+            <li>设备与数据接入中心</li>
+            <li>多点位汇总和异常排名</li>
+          </ul>
+        </div>
+        <div class="roadmap-stage">
+          <div class="stage-title" style="--stage-color:var(--teal)">第三层：差异化能力</div>
+          <ul>
+            <li>学生体质健康</li>
+            <li>带量食谱</li>
+            <li>营养结构分析</li>
+            <li>个体 / 群体营养评估</li>
+            <li>运动营养与健康干预</li>
+            <li>AI 营养推荐</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>样板项目资产化流程</h2>
+        <p>每个项目都要从“交付完成”升级为“可复用销售资产”。没有资产沉淀，项目不算真正结束。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><b>项目交付</b><span>真实客户场景和问题</span></div>
+        <div class="flow-step"><b>验收材料</b><span>标准清单和验收证据</span></div>
+        <div class="flow-step"><b>案例 PPT</b><span>销售拜访和高层汇报</span></div>
+        <div class="flow-step"><b>照片 / 视频</b><span>品牌宣传和渠道信任</span></div>
+        <div class="flow-step"><b>投标参数</b><span>渠道复用和招投标响应</span></div>
+        <div class="flow-step"><b>价值总结</b><span>ROI、管理成效、复制打法</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>30 天产品端行动</h2>
+        <p>先跑通一轮产品经营节奏，不追求一次性完美。目标是让销售和交付马上能复用。</p>
+      </div>
+      <div class="action-board">
+        <div class="week">
+          <h3>第 1 周：盘点</h3>
+          <ul>
+            <li>拉出现有功能</li>
+            <li>标记成熟度</li>
+            <li>列不可承诺事项</li>
+          </ul>
+        </div>
+        <div class="week">
+          <h3>第 2 周：分包</h3>
+          <ul>
+            <li>做 5 类场景包</li>
+            <li>标配/选配/不含项</li>
+            <li>统一演示路径</li>
+          </ul>
+        </div>
+        <div class="week">
+          <h3>第 3 周：样板</h3>
+          <ul>
+            <li>选 2-3 个项目</li>
+            <li>补案例和参数</li>
+            <li>沉淀验收材料</li>
+          </ul>
+        </div>
+        <div class="week">
+          <h3>第 4 周：评审</h3>
+          <ul>
+            <li>反推 300 万/月</li>
+            <li>确定标准项目包</li>
+            <li>输出季度路线图</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section warning-band">
+      <h2>不可承诺</h2>
+      <ul>
+        <li>不承诺营养建议替代医疗诊断。</li>
+        <li>不承诺没有客户数据也能准确营养评估。</li>
+        <li>不承诺旧设备、旧摄像头、旧一卡通都能无缝利旧。</li>
+        <li>不承诺未确认接口的第三方系统对接。</li>
+        <li>不承诺没有 POC 基线数据的确定 ROI。</li>
+        <li>不把政策合规写成“必须采购本系统”。</li>
+      </ul>
+    </section>
+
+    <p class="footer-note">产品端目标：做更容易成交、更容易交付、更容易复制、更能赚钱的产品，而不是接下更多无法复用的项目需求。</p>
+  </main>
+</body>
+</html>

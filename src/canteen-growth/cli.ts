@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { createInterface } from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { scenarioProfiles } from "./data.ts";
+import { buildDealBattlecard, renderDealBattlecardMarkdown } from "./deal-agents.ts";
 import { buildRecommendation } from "./engine.ts";
 import type { BudgetStage, CompliancePressure, CustomerProfile, Timeline } from "./types.ts";
 import { analyzeMarket, analyzeRoi, analyzeSuccess, defaultResearchPackPath, generateBrief, generateProposal, ingestDeals, ingestResearchPack, recommendPlaybook } from "./v04-engine.ts";
@@ -62,6 +63,8 @@ async function runV04Command(args: string[]): Promise<void> {
     payload = analyzeSuccess(options);
   } else if (command === "brief") {
     payload = generateBrief(resolveV04Profile(options));
+  } else if (command === "deal") {
+    payload = buildDealBattlecard(resolveV04Profile(options));
   } else {
     throw new Error(`未知 v0.4 命令：${command}`);
   }
@@ -74,7 +77,7 @@ async function runV04Command(args: string[]): Promise<void> {
 }
 
 function isV04Command(command?: string): boolean {
-  return Boolean(command && ["ingest-deals", "ingest-research-pack", "market", "playbook", "proposal", "roi", "success", "brief"].includes(command));
+  return Boolean(command && ["ingest-deals", "ingest-research-pack", "market", "playbook", "proposal", "roi", "success", "brief", "deal"].includes(command));
 }
 
 function parseKeyValueArgs(args: string[]): Record<string, string | number | boolean | string[]> {
@@ -134,6 +137,9 @@ function resolveV04Profile(options: Record<string, unknown>) {
 }
 
 function renderV04Markdown(command: string, payload: unknown): string {
+  if (command === "deal") {
+    return renderDealBattlecardMarkdown(payload as ReturnType<typeof buildDealBattlecard>);
+  }
   return [`# Canteen Growth Agency v0.4`, "", `命令：${command}`, "", "```json", JSON.stringify(payload, null, 2), "```"].join("\n");
 }
 
@@ -296,6 +302,7 @@ function printHelp(): void {
   node ./bin/canteen-growth.js roi --baselineQueueMinutes 18 --resultQueueMinutes 11
   node ./bin/canteen-growth.js success --usageRate 0.62 --openIssues 5
   node ./bin/canteen-growth.js brief --example stateOwnedGroup
+  node ./bin/canteen-growth.js deal --example countySchools --text
 
 旧版用法：
   node ./bin/canteen-growth.js --scenario county-schools

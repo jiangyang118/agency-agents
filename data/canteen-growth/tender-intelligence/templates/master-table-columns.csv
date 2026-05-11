@@ -1,0 +1,36 @@
+field,description,required
+project_id,项目唯一编号,yes
+week,统计周 YYYY-WW,yes
+stage,招标/投标/候选/中标/废标/采购意向,yes
+project_name,项目名称,yes
+project_no,项目编号,no
+buyer_name,招标公司或采购单位,yes
+buyer_type,教育局/学校/医院/机关/国企/园区/团餐集团等,no
+buyer_region,省市区,yes
+agency_name,代理机构,no
+winner_name,中标公司或第一候选人,no
+candidate_names,候选公司列表,no
+publish_date,公告发布时间,yes
+bid_deadline,报名或获取文件截止时间,no
+open_date,开标时间,no
+award_date,中标公告时间,no
+budget_amount,预算金额,no
+award_amount,中标金额,no
+funding_source,资金来源,no
+product_scope_summary,产品清单摘要,yes
+software_scope_summary,软件端需求摘要,yes
+customer_need_summary,客户需求清单摘要,yes
+scoring_summary,评分标准摘要,no
+key_parameters,核心技术参数关键词,no
+our_gap_summary,我方产品差异性判断,no
+competitor_flags,竞品或生态伙伴标签,no
+company_enrichment_status,企业画像状态,no
+relevance_score,0-100 相关性评分,yes
+opportunity_type,large_project/medium_project/standard_project/light_service_or_accessory/noise,yes
+next_sales_action,下一步销售动作,no
+source_platform,乙方宝/政府采购网/公共资源交易平台/天眼查/其他,yes
+source_url,原始来源 URL,yes
+evidence_path,截图/PDF/HTML/导出表路径,no
+collected_at,采集时间,yes
+review_status,unreviewed/reviewed/needs_manual_check,yes
+notes,备注,no

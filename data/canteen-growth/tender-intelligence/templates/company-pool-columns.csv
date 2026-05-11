@@ -1,0 +1,22 @@
+field,description,required
+company_id,企业唯一编号,yes
+company_name,公司名称,yes
+source,乙方宝/天眼查/企查查/爱企查/国家企业信用信息公示系统/公告来源,yes
+role,招标公司/中标公司/候选公司/设备厂商/软件厂商/代理机构/生态伙伴,yes
+region,所在地,no
+credit_code,统一社会信用代码,no
+legal_person,法定代表人,no
+registered_capital,注册资本,no
+establish_date,成立日期,no
+status,经营状态,no
+company_size,企业规模,no
+qualification_tags,高新技术/专精特新/软件著作权/ISO/涉密/安防等,no
+ip_assets,专利/软著/商标摘要,no
+tender_frequency,本期出现次数,yes
+project_refs,关联项目编号列表,yes
+risk_flags,司法/经营/资质/舆情风险,no
+competitor_profile,竞品画像摘要,no
+partner_potential,生态合作可能性,no
+source_url,来源 URL,yes
+collected_at,采集时间,yes
+review_status,unreviewed/reviewed/needs_manual_check,yes
