@@ -222,6 +222,39 @@ def same_domain_or_subdomain(url: str, domain: str) -> bool:
     return host == domain or host.endswith("." + domain) or domain in host
 
 
+def find_source_for_url(url: str, sources: list[dict[str, Any]]) -> dict[str, Any]:
+    for source in sources:
+        if same_domain_or_subdomain(url, source.get("domain", "")):
+            return source
+    host = urllib.parse.urlparse(url).netloc.lower().split(":")[0]
+    return {
+        "id": f"discovered_{safe_filename(host)}",
+        "name": host,
+        "category": "discovered_web_search",
+        "province": "待判定",
+        "domain": host,
+        "home_url": f"https://{host}/",
+        "access_level": "public_web",
+        "notes": "Discovered by broad web search; add to config/sources.json after manual verification if useful.",
+    }
+
+
+def is_noise_hit(hit: SearchHit) -> bool:
+    parsed = urllib.parse.urlparse(hit.url)
+    host = parsed.netloc.lower()
+    path = parsed.path.strip("/").lower()
+    title = normalize_space(hit.title)
+    tender_terms = ["招标", "采购", "中标", "成交", "磋商", "谈判", "询价", "采购意向", "公告", "公示"]
+    if any(noise in host for noise in ["baike.baidu.com", "zhihuishu.com", "smartedu.cn", "icve.com.cn"]):
+        return True
+    if path in {"", "index.php", "index.html", "index.htm"} and not any(term in title for term in tender_terms):
+        return True
+    listing_patterns = ["/gjxx/", "/zbzt/", "shebeizb-shitang", "hangyezb-shitang", "index_0_0.html"]
+    if any(pattern in "/" + path for pattern in listing_patterns):
+        return True
+    return False
+
+
 def http_get(url: str, timeout: int = 12) -> tuple[str, str]:
     req = urllib.request.Request(
         url,
@@ -282,6 +315,13 @@ def build_range_search_query(
     zh_month_padded = f"{window_start.year}年{window_start.month:02d}月"
     iso_month = f"{window_start.year}-{window_start.month:02d}"
     return f"site:{domain} ({keyword_clause}) ({stage_clause}) ({iso_month} OR {zh_month} OR {zh_month_padded})"
+
+
+def build_broad_range_search_query(group: dict[str, Any], window_start: dt.date, stage_term: str) -> str:
+    keywords = group.get("keywords", [])
+    keyword = keywords[0] if keywords else "智慧食堂"
+    zh_month = f"{window_start.year}年{window_start.month}月"
+    return f"{keyword} {stage_term} {zh_month}"
 
 
 def search_bing(query: str, timeout: int) -> tuple[list[SearchHit], str]:
@@ -876,6 +916,8 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
                 )
                 continue
             for hit in hits:
+                if is_noise_hit(hit):
+                    continue
                 canonical = canonical_url(hit.url)
                 if canonical in records_by_url:
                     continue
@@ -1155,6 +1197,8 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
                     warnings.append(warning)
                     continue
                 for hit in hits:
+                    if is_noise_hit(hit):
+                        continue
                     canonical = canonical_url(hit.url)
                     if canonical in records_by_url:
                         continue
