@@ -1232,6 +1232,94 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
                 if not args.dry_run:
                     time.sleep(args.request_delay)
 
+    if args.include_broad_search:
+        for group in groups:
+            for window_start, window_end in windows:
+                for stage_term in ["招标", "中标"]:
+                    query = build_broad_range_search_query(group, window_start, stage_term)
+                    try:
+                        if args.dry_run:
+                            hits = []
+                            search_url = "dry-run"
+                        else:
+                            hits, search_url = search_web(query, args.timeout)
+                        hits = [h for h in hits if not is_noise_hit(h)]
+                        hits = hits[: args.max_results_per_query]
+                        run_log.append(
+                            {
+                                "level": "info",
+                                "source_id": "broad_web_search",
+                                "query_group": group["id"],
+                                "window_start": window_start.isoformat(),
+                                "window_end": window_end.isoformat(),
+                                "message": f"{len(hits)} broad search hits",
+                                "search_url": search_url,
+                            }
+                        )
+                    except Exception as exc:
+                        warning = {
+                            "level": "warning",
+                            "source_id": "broad_web_search",
+                            "query_group": group["id"],
+                            "window_start": window_start.isoformat(),
+                            "window_end": window_end.isoformat(),
+                            "message": f"broad_search_failed: {type(exc).__name__}: {exc}",
+                            "search_url": "",
+                        }
+                        run_log.append(warning)
+                        warnings.append(warning)
+                        continue
+                    for hit in hits:
+                        canonical = canonical_url(hit.url)
+                        if canonical in records_by_url:
+                            continue
+                        hit_source = find_source_for_url(hit.url, sources)
+                        source_id = hit_source["id"]
+                        if source_id not in source_summary:
+                            source_summary[source_id] = {
+                                "source_id": source_id,
+                                "source_name": hit_source.get("name", ""),
+                                "category": hit_source.get("category", ""),
+                                "province": hit_source.get("province", ""),
+                                "domain": hit_source.get("domain", ""),
+                                "queries": 0,
+                                "search_hits": 0,
+                                "records": 0,
+                                "failed_queries": 0,
+                                "latest_status": "searched",
+                                "notes": hit_source.get("notes", ""),
+                            }
+                        source_summary[source_id]["search_hits"] += 1
+                        detail_text = ""
+                        evidence_path: Path | None = None
+                        detail_status = "not_fetched"
+                        try:
+                            detail_html, content_type = http_get(hit.url, timeout=args.timeout)
+                            evidence_path = save_raw_html(raw_root, window_start, source_id, hit.url, detail_html)
+                            detail_text = html_to_text(detail_html)
+                            detail_status = f"ok:{content_type[:60]}"
+                            time.sleep(args.request_delay)
+                        except Exception as exc:
+                            detail_status = f"fetch_failed:{type(exc).__name__}"
+                        record = build_record(
+                            source=hit_source,
+                            group=group,
+                            hit=hit,
+                            detail_text=detail_text,
+                            evidence_path=evidence_path,
+                            detail_status=detail_status,
+                            keywords=keyword_cfg,
+                            competitors=competitor_cfg,
+                            target_date=None,
+                            range_start=start_date,
+                            range_end=end_date,
+                        )
+                        if record:
+                            records_by_url[canonical] = record
+                            source_summary[source_id]["records"] += 1
+                    if not args.dry_run:
+                        time.sleep(args.request_delay)
+
     records = list(records_by_url.values())
     write_csv(range_csv_path, records, MASTER_COLUMNS)
     date_counts = {day.isoformat(): 0 for day in days}
@@ -1358,6 +1446,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-results-per-query", type=int, default=5)
     parser.add_argument("--timeout", type=int, default=12)
     parser.add_argument("--request-delay", type=float, default=0.8)
+    parser.add_argument("--include-broad-search", action="store_true", help="Range mode only: add non-site web search and map discovered domains back to sources.")
     parser.add_argument("--dry-run", action="store_true", help="Validate config and write empty workbook without network calls.")
     args = parser.parse_args(argv)
     if args.start_date or args.end_date:
