@@ -1,22 +1,103 @@
-# 智慧食堂增长操作系统汇报包
+# 智慧食堂增长分析系统汇报包
 
 生成日期：2026-05-13
 
-## 为什么之前不在一个文件夹
+## 新版定位
 
-之前按系统归属存放：
+本汇报包已从旧版“两个系统功能阶段汇报”重构为：
 
-- HTML 汇报：`data/canteen-growth/reports/`
-- 招投标情报 Excel 模板与日跑结果：`data/canteen-growth/tender-intelligence/`
-- 客户需求挖掘 Excel/CSV 输出：`customer-demand-mining/outputs/`
-- 收入与项目源表：`data/canteen-growth/source-files/`
+```text
+智慧食堂增长分析系统：招投标看市场，建联文件看转化
+```
 
-这种结构适合自动化长期运行，但不适合你直接打开汇报材料。因此现在整理成一个统一交付文件夹，本目录就是汇报包入口。
+核心不是说明做了多少功能，而是用公式化方法推导增长结果：
+
+```text
+经营结果 = 市场机会 × 覆盖率 × 转化率 × 客单价 × 收入质量
+```
+
+月度有效收入口径：
+
+```text
+月度有效收入
+= 目标账户数
+× 建联覆盖率
+× 有效对话率
+× 需求确认率
+× 方案/投标转化率
+× 成交率
+× 平均客单价
+× 验收确认率
+```
 
 ## 打开入口
 
-- `index.html`：主 HTML 汇报。
-- `index/weekly_product_report.md`：客户需求挖掘周报。
+- `index.html`：新版主 HTML 汇报。
+- `index/weekly_product_report.md`：客户需求挖掘周报样例。
+
+旧版入口 `../two-systems-growth-operating-report-20260512.html` 已改为跳转页，自动打开本目录的 `index.html`。
+
+## 旧体系归档
+
+旧版材料已归档到：
+
+```text
+/Users/jack/code/099-github/agency-agents/data/canteen-growth/reports/archive/20260513-legacy-two-systems-stage-report/
+```
+
+归档内容：
+
+- `legacy-standalone-report.html`
+- `legacy-package-index.html`
+- `legacy-README.md`
+- `ARCHIVE_NOTE.md`
+
+## 新版逻辑
+
+### 1. 总
+
+回答一个问题：
+
+```text
+300 万月销目标下，市场机会够不够、账户覆盖够不够、转化率够不够、客单价够不够、收入质量够不够。
+```
+
+### 2. 分
+
+外部数据线：
+
+```text
+招投标数据
+→ 市场规模
+→ 区域热度
+→ 客户类型
+→ 产品需求
+→ 竞品格局
+→ 目标账户池
+```
+
+内部数据线：
+
+```text
+建联/项目/会议/交付/回款文件
+→ 触达
+→ 有效建联
+→ 需求确认
+→ 方案/投标
+→ 成交
+→ 验收
+→ 回款
+```
+
+### 3. 合
+
+把两条线合成经营闭环：
+
+```text
+增长缺口 = 目标收入 - 当前可预测收入
+当前可预测收入 = 当前有效商机金额 × 预计成交率 × 验收确认率
+目标商机金额 = 月度销售目标 / 预计成交率
+```
 
 ## Excel 文件
 
@@ -32,7 +113,7 @@
 - `05_company_competition.xlsx`：中标/投标公司与竞争生态。
 - `06_our_strategy.xlsx`：我方差异性与应标策略。
 - `07_evidence_governance.xlsx`：来源证据与人工复核。
-- `smart-canteen-tender-analysis-template.xlsx`：旧版合并预览模板。
+- `smart-canteen-tender-analysis-template.xlsx`：旧版合并预览模板，仅作历史参考。
 - `2025-haidian-campus-food-safety-reference.xlsx`：海淀区校园食安参考样表。
 
 ### `excel/tender-runs/`

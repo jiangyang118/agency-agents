@@ -1,0 +1,2101 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" /><link rel="stylesheet" href="/layui/css/layui.css" /><link rel="stylesheet" href="/css/MasterPage.css" />
+<script src="/js/jquery-2.1.1.js"></script>
+<script src="/layui/layui.js"></script>
+<script src="/js/function.js"></script>
+<script src="/js/store.min.js"></script>
+
+<title>河南省招标投标协会</title>
+<meta name="description" content="河南省招标投标协会" />
+<meta  name="keywords" content="河南省招标投标协会" />
+<link rel="stylesheet" href="/css/default.css"/>
+
+
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?60defbec838e4f009c24c100b6796c0b";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+</head>
+<body>
+<div class="layui-fluid header0">
+    <div class="layui-container">
+        <iframe width="300" height="30" src="https://i.tianqi.com/?c=code&a=getcode&id=34&icon=1" frameborder="0"></iframe>
+        <span id="spanId"></span>
+    </div>
+</div>
+<div class="layui-fluid header1">
+    <div class="layui-container">
+        <a href="/" class="logo"><img src="/image/logo.png"></a>
+        <div class="rightSearch">
+            <span class="input-group-btn"><button class="btn" onclick="search()" type="button"><span class="imgSrc searchIcon"></span></button></span>
+            <input type="text" class="form-control" placeholder="请输入搜索内容" value="" id="search"/>
+            <select name="" id="selector">
+                <option value="affiches">招采信息</option>
+                <option value="news">新闻资讯</option>
+            </select>
+        </div>
+    </div>       
+</div>
+
+<div class="layui-fluid navBox">
+    <div class="layui-container">
+        <div class="homepage">
+            <a href="">网站首页</a>
+        </div>
+        <i class="layui-icon layui-icon-app mobile-icon"></i>
+        <i class="layui-icon layui-icon-search header_search"></i>
+        <ul class="navBox1">
+            <li>
+                <a href="/"><span class="imgSrc nav01"></span>首页</a>
+            </li>
+            <li>
+                <a href="/zhaobiao/"><span class="imgSrc nav02"></span>招标信息</a>
+            </li>
+            <li>
+                <a href="/shenqing.aspx"><span class="imgSrc nav02"></span>申请入会</a>
+            </li>
+            <li>
+                <a href="/news/list16.html"><span class="imgSrc nav03"></span>行业论坛</a>
+            </li>
+            <li>
+                <a href="/news/list3.html"><span class="imgSrc nav04"></span>政策法规</a>
+            </li>
+            <li>
+                <a href="/news/menber0.html"><span class="imgSrc nav06"></span>会员动态</a>
+                <div class="nav-child nav-childleft4">
+                    <a href="/news/menber18.html">会员风采</a>
+                    <a href="/news/menber17.html">招聘信息</a>
+                </div>
+            </li>
+            <li>
+                <a href="/news/list22.html"><span class="imgSrc nav03"></span>行业信用</a>
+            </li>
+            <li>
+                <a href="/news/special.aspx"><span class="imgSrc nav08"></span>关于协会</a>
+                <div class="nav-child nav-childleft6">
+                    <a href="/news/1933.html">协会简介</a>
+                    <a href="/news/1934.html">协会章程</a>
+                    <a href="/news/1935.html">行业自律</a>
+                    <a href="/news/1937.html">秘书处</a>
+		    <a href="/news/2174.html">会费收取与管理办法</a>
+                    <a href="/message.aspx">意见建议</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    $(".navBox1 li").hover(function () {//鼠标进入和离开事件
+        $(this).find(".nav-child").addClass("nav-childleft1").show();
+        //alert($(this).offset().left);
+    }, function () {//离开就恢复初始样式
+        $(this).find(".nav-child").hide();
+    })
+
+    $(".mobile-icon").click(function () {
+        $(".navBox1").toggleClass('layui-show');
+    });
+</script>
+
+<script>
+    $(function() {
+        var days = getNowFormatDate();
+        $("#spanId").text(days);
+
+        var strPath = window.document.location.pathname;
+        var postPath = strPath.substring(1, 8);
+        if (postPath == "zhaobiao") {
+            $("#selector").val("affiches");
+        }
+        else $("#selector").val("news");
+
+        $("#search").keydown(function(event) {
+            if (event.keyCode == "13") {//keyCode=13是回车键；数字不同代表监听的按键不同
+                search();
+            }
+        });
+    })
+			//搜索
+    function search() {
+        var search = document.getElementById("search").value;
+        if (isblank(search)) {
+            layer.msg("搜索关键字不能为空！");
+            return false;
+        }
+        var checkValue = $("#selector").val();
+        if (checkValue == "news") window.location.href = "/news/search.aspx?search=" + search;
+        else window.location.href = "/zhaobiao/search.aspx?search=" + search;
+    }
+</script>
+
+
+<div class="layui-container toutiao" style="display:none">
+    <h1></h1>
+    <h2></h2>
+</div>
+
+<div class="layui-container part2">
+    <div class="layui-row layui-col-space20">
+        <div class="layui-col-xs12 layui-col-md6">
+            <div class="layui-carousel" id="test1">
+                <ul carousel-item>
+                
+                    <li><a href="https://www.hnzbcg.cn/news/4744.html" target="_blank"><img src="/uploadfiles/2026/05/2026051110153598.jpg"></a><span>河南省招标投标协会召开招标投标领域人工智能推广应用专题交流座谈会</span></li>
+                
+                    <li><a href="https://www.hnzbcg.cn/news/4745.html" target="_blank"><img src="/uploadfiles/2026/05/2026051110274664.jpg"></a><span>河南省招标投标协会与河南省勘察设计协会会员交流研讨会成功举办</span></li>
+                
+                    <li><a href="https://www.hnzbcg.cn/news/4743.html" target="_blank"><img src="/uploadfiles/2026/04/2026042216357419.jpg"></a><span>河南省招标投标协会召开三届理事会第十三次会长办公会</span></li>
+                
+                    <li><a href="https://www.hnzbcg.cn/news/4739.html" target="_blank"><img src="/uploadfiles/2026/03/2026033110344420.jpg"></a><span>河南省招标投标协会召开学习中招协任树本会长工作报告专题会议</span></li>
+                
+                    <li><a href="https://www.hnzbcg.cn/news/4737.html" target="_blank"><img src="/uploadfiles/2026/03/2026032310456871.jpg"></a><span>河南省招标投标协会成功举办招标投标领域人工智能推广应用专题培训</span></li>
+                
+                    <li><a href="https://www.hnzbcg.cn/news/4736.html" target="_blank"><img src="/uploadfiles/2026/03/2026032016279738.jpg"></a><span>河南省招标投标协会三届八次理事会在郑成功召开</span></li>
+                
+                </ul>
+            </div>
+        </div>
+        <div class="layui-col-xs12 layui-col-md6">
+            <div class="layuitabtitle">
+                <a href="/news/list11.html" target="_blank" class="liAction">通知公告</a><span>/</span>
+                <a href="/news/list6.html" target="_blank">协会动态</a><span>/</span>
+                <a href="/news/list4.html" target="_blank">党建工作</a>
+                <i class="part12">更多...</i>
+            </div>
+            <div class="layuitabcontent">
+                <div class="layuitabitem layui-show">
+                    
+                    <ul class="newsUlBox">
+                    
+                        <li>
+                            <a href="/news/4735.html" class="fontover" target="_blank">河南省招标投标协会关于举办招标投标领域人工智能推广应用专题培训的通知</a><span>03-18</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4730.html" class="fontover" target="_blank">第十八期招标采购考试合格人员领证通知附考试合格人员名单</a><span>02-04</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4727.html" class="fontover" target="_blank">欢迎订阅中国招标投标协会主办的《招标采购管理》杂志</a><span>01-29</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4716.html" class="fontover" target="_blank">省招协关于召开三届七次理事会扩大会议暨全国招标采购专业技能大赛表彰活动的通知</a><span>12-25</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4702.html" class="fontover" target="_blank">第十七期招标采购从业考试合格人员名单</a><span>11-03</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4695.html" class="fontover" target="_blank">关于河南省电子招标投标公共服务平台进行系统维护的通知</a><span>10-11</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4674.html" class="fontover" target="_blank">关于举办招标采购人员专业能力评价培训班的补充通知</a><span>08-25</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4670.html" class="fontover" target="_blank">中原招标采购交易平台评标专家征集公告</a><span>08-18</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4669.html" class="fontover" target="_blank">关于全国招标采购专业技能大赛河南地区选拔赛决赛的公告</a><span>08-11</span>
+                        </li>
+                    
+                    </ul>
+                </div>
+                
+                <div class="layuitabitem">
+                    
+                    <ul class="newsUlBox">
+                    
+                        <li>
+                            <a href="/news/4745.html" class="fontover" target="_blank">河南省招标投标协会与河南省勘察设计协会  会员交流研讨会成功举办</a><span>05-11</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4744.html" class="fontover" target="_blank">河南省招标投标协会召开招标投标领域人工智能推广应用专题交流座谈会</a><span>05-11</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4743.html" class="fontover" target="_blank">河南省招标投标协会召开三届理事会第十三次会长办公会</a><span>04-22</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4739.html" class="fontover" target="_blank">河南省招标投标协会召开学习中招协任树本会长工作报告专题会议</a><span>03-31</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4737.html" class="fontover" target="_blank">河南省招标投标协会 成功举办招标投标领域人工智能推广应用专题培训</a><span>03-23</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4736.html" class="fontover" target="_blank">河南省招标投标协会三届八次理事会在郑成功召开</a><span>03-20</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4734.html" class="fontover" target="_blank">河南省招标投标协会组织召开《加快招标投标领域人工智能推广应用的实施意见》座谈会</a><span>03-11</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4726.html" class="fontover" target="_blank">河南省招标投标协会 召开第17期、18期系列座谈会</a><span>01-29</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/4721.html" class="fontover" target="_blank">省招协关于表彰在全国招标采购专业技能大赛中获奖团队的决定</a><span>01-04</span>
+                        </li>
+                    
+                    </ul>
+                </div>
+
+                <div class="layuitabitem">
+                    
+                    <ul class="newsUlBox">
+                    
+                        <li>
+                            <a href="/news/4722.html" class="fontover" target="_blank">河南省招标投标协会党支部公益慰问活动</a><span>01-05</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/3485.html" class="fontover" target="_blank">2023年度党建工作总结</a><span>04-08</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/3484.html" class="fontover" target="_blank">协会党支部圆满完成换届选举工作</a><span>04-08</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/2356.html" class="fontover" target="_blank">河南省招标投标协会党支部与会员单位河南中意招标有限公司郑州中心支部开展党建共建活动</a><span>06-30</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/2328.html" class="fontover" target="_blank">省招标投标协会党支部召开2022年度 组织生活会和开展民主评议党员</a><span>04-19</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/2296.html" class="fontover" target="_blank">河南省招标投标协会党支部开展“习近平总书记视察陕西延安和河南安阳重要讲话精神”专题组织生活会   </a><span>11-30</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/2276.html" class="fontover" target="_blank">省招标投标协会召开第二期党建座谈会</a><span>08-25</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/2264.html" class="fontover" target="_blank">加强党员建设养廉清廉</a><span>07-22</span>
+                        </li>
+                    
+                        <li>
+                            <a href="/news/2257.html" class="fontover" target="_blank">“愚公移山精神”激励着我们奋勇前进</a><span>07-06</span>
+                        </li>
+                    
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var layuiiconmore_link = "/news/list11.html";
+    $(".part12").click(function () {
+        window.open(layuiiconmore_link);
+    });
+
+    $(".layuitabtitle a").hover(function () {
+        var index = $(".layuitabtitle a").index(this);
+        layuiiconmore_link = $(this).attr("href");
+        $(".layuitabcontent .layuitabitem").removeClass("layui-show").eq(index).addClass("layui-show");
+        $(".layuitabtitle a").removeClass("liAction");
+        $(this).addClass("liAction");
+    })
+</script>
+
+<div class="layui-container part3"><a href="/shenqing.aspx" target='_blank'><img src="/uploadfiles/2021/04/2021041119571630.jpg" alt='申请入会'></a></div>
+
+<div class="layui-container part4">
+  <div class="layui-row layui-anim layui-col-space20">
+    <div class="layui-col-md9">
+    <div class="card">
+        <div class="card-header"><span style="color:#9E0001">非依法必须招标项目公告公示</span><a href="/zhaobiao/" target="_blank" class="more">更多...</a></div>
+        <div class="card-body">
+            
+            <div class="itemUl">
+                <ul>
+                    <li href="/zhaobiao/list1.html" class="itemAction">
+                        <div class="arrowImg"><img src="/image/arrowRight.png"></div>
+                        <div class="icon"><img src="/image/zhaobiao.png"></div>
+                        <div class="icon1" style="display:none"><img src="/image/zhaobiaoHL.png"></div>
+                        <p>招标公告</p>
+                    </li>
+                    <li href="/zhaobiao/list7.html">
+                        <div class="arrowImg" style="display:none"><img src="/image/arrowRight.png"></div>
+                        <div class="icon" style="display:none"><img src="/image/zhongbiao.png"></div>
+                        <div class="icon1"><img src="/image/zhongbiaoHL.png"></div>
+                        <p>中标候选人公示</p>
+                    </li>
+                    <li href="/zhaobiao/list6.html">
+                        <div class="arrowImg" style="display:none"><img src="/image/arrowRight.png"></div>
+                        <div class="icon" style="display:none"><img src="/image/biangeng.png"></div>
+                        <div class="icon1"><img src="/image/biangengHL.png"></div>
+                        <p>中标结果公示</p>
+                    </li>
+                    <li href="/zhaobiao/list8.html">
+                        <div class="arrowImg" style="display:none"><img src="/image/arrowRight.png"></div>
+                        <div class="icon" style="display:none"><img src="/image/xiangmu.png"></div>
+                        <div class="icon1"><img src="/image/xiangmuHL.png"></div>
+                        <p>变更公告</p>
+                    </li>
+                </ul>
+            </div>
+            <ul class="itemUl1">
+            
+                <li>
+                    <a href="/zhaobiao/172144.html" class="fontover" target="_blank">卫辉市2025年高标准农田建设项目二标段机械租赁招标公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172140.html" class="fontover" target="_blank">周口商水港光储充电站项目（EPC)总承包招标公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172139.html" class="fontover" target="_blank">郑州人民医院肝移植手术器械采购项目招标公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172135.html" class="fontover" target="_blank">中原银行濮阳分行2026年职工体检服务机构入围项目竞争性磋商公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172134.html" class="fontover" target="_blank">河南应用技术职业学院 郑州校区和开封校区（南院、北院）垃圾清运服务项目竞争性谈判公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172133.html" class="fontover" target="_blank">河南应用技术职业学院校园文化载体创作与推广项目竞争性谈判公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172125.html" class="fontover" target="_blank">特种设备生产许可证（电梯）咨询服务询比采购公告   </a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172124.html" class="fontover" target="_blank">三门峡市中心医院康养中心介护师服务项目竞争性磋商公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172123.html" class="fontover" target="_blank">夏邑县城市管理局夏邑县县域公共卫生间配套设施维修维护服务项目 竞争性磋商公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172120.html" class="fontover" target="_blank">河南省信阳监狱3#、4#习艺楼电梯井改造工程-竞争性磋商公告</a><span>2026-05-13</span>
+                </li>
+            
+            </ul>
+            <ul class="itemUl1" style="display:none">
+            
+                <li>
+                    <a href="/zhaobiao/172142.html" class="fontover" target="_blank">河南中烟工业有限责任公司销售分公司2025年市场营销中心企业微信（公有版）社群服务项目（二次）中标候选人公示</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172137.html" class="fontover" target="_blank">2026年全省卷烟物流配送中心热收缩膜采购项目中标候选人公示</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172111.html" class="fontover" target="_blank">信阳农润生猪全产业链一体化建设项目第一标段中标候选人公示</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172106.html" class="fontover" target="_blank">河南东象工程有限公司施工劳务单位入围入围候选人公示</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172098.html" class="fontover" target="_blank">河南中烟工业有限责任公司2026年河南中烟综合管理体系优化提升项目中标候选人公示</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172066.html" class="fontover" target="_blank">中国工商银行河南开封分行房屋零星维修集中采购项目中标候选人公示</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172049.html" class="fontover" target="_blank">渠南路快速通道与洛郑驻成品油管道、汤—郑成品油管道交叉改线工程输油管道探测项目评审成交候选人公示</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172040.html" class="fontover" target="_blank">郑州市惠济区长兴路街道社区卫生服务中心消防改造项目中标候选人公示</a><span>2026-05-12</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172034.html" class="fontover" target="_blank">中国工商银行河南许昌分行襄城支行营业室营业用房装修项目中标候选人公示</a><span>2026-05-12</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172027.html" class="fontover" target="_blank">河南共城产业投资有限公司市场化转型咨询服务项目中标候选人公示</a><span>2026-05-12</span>
+                </li>
+            
+            </ul>
+            <ul class="itemUl1" style="display:none">
+            
+                <li>
+                    <a href="/zhaobiao/172143.html" class="fontover" target="_blank">河南大学第一附属医院全院医用气体供应服务采购项目中标公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172138.html" class="fontover" target="_blank">郑州航空工业管理学院校工会2026年端午节福利采购项目-成交公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172132.html" class="fontover" target="_blank">信阳市公共交通有限责任公司公交车轮胎采购项目成交公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172131.html" class="fontover" target="_blank">河南应用技术职业学院2026年双高任务三-双专业-高质量发展项目成交公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172130.html" class="fontover" target="_blank">中国银行河南省分行本部大楼更换部分楼层消防应急电源改造项目中标结果公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172129.html" class="fontover" target="_blank">禁毒支队购买无人机监测服务项目竞争性谈判成交公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172128.html" class="fontover" target="_blank">周口市公安局特警采购练兵比武竞赛物资项目询价成交公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172127.html" class="fontover" target="_blank">周口市公安局印制法制工作手册项目询价成交公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172126.html" class="fontover" target="_blank">恒丰银行洛阳分行2026-2028年员工食堂服务团队采购项目结果公示</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172122.html" class="fontover" target="_blank">郑州三强市政工程有限公司2026-2028年度管道不锈钢钢板材料采购入围项目废标公告</a><span>2026-05-13</span>
+                </li>
+            
+            </ul>
+            <ul class="itemUl1" style="display:none">
+            
+                <li>
+                    <a href="/zhaobiao/172141.html" class="fontover" target="_blank">洛阳市中心医院（伊滨院区）电梯维修保养项目 变更公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172121.html" class="fontover" target="_blank">杨岗村改造安置房项目A地块项目、杨岗村改造安置房B区项目第三方检测服务项目变更公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172117.html" class="fontover" target="_blank">郑州卷烟厂康复医院2025年郑州卷烟厂康复医院口腔耗材采购项目（四次）流标公示</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172094.html" class="fontover" target="_blank">洛阳农村商业银行股份有限公司业务宣传品供应商框架协议采购项目终止公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172062.html" class="fontover" target="_blank">中国银行股份有限公司洛阳分行安防监控中心值机服务项目流标公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172059.html" class="fontover" target="_blank">中原新区北部片区改造项目丁庄安置区01地块（14-294-K01-01）有线电视网络及宽带网络覆盖工程二次变更公告</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172047.html" class="fontover" target="_blank">河南省疾病预防控制中心聘用第三方审核（工程竣工结算、新冠疫苗发票核查、 往来清理及所得税汇算）项目-变更公告（二次）</a><span>2026-05-13</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/172017.html" class="fontover" target="_blank">国资·金顶项目设计、采购、施工总承包（EPC）项目小区地库地坪采购项目-废标公告</a><span>2026-05-12</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/171995.html" class="fontover" target="_blank">河南富隆织造有限公司生产车间货物采购项目B包-废标公告</a><span>2026-05-12</span>
+                </li>
+            
+                <li>
+                    <a href="/zhaobiao/171991.html" class="fontover" target="_blank">河南省疾病预防控制中心聘用第三方审核（工程竣工结算、新冠疫苗发票核查、 往来清理及所得税汇算）项目-变更公告</a><span>2026-05-12</span>
+                </li>
+            
+            </ul>
+        </div>
+    </div>
+    </div>
+    <div class="layui-col-md3 part41">
+        <div class="zb_r zb_r6"><a href="/center_sub/login.html">“非依法必须招标项目”<br>&nbsp;&nbsp;公告公示发布入口</a></div>
+        <div class="zb_r zb_r1"><a href="#">“非依法必须招标项目”<br>&nbsp;&nbsp;专家抽取入口</a></div>
+            <div class="layui-form login-form">
+                <form class="layui-form" action="">
+                    <div class="layui-form-item logo-title">
+                        <h1>会员登录</h1>
+                    </div>
+                    <div class="layui-form-item">
+                        <label class="layui-icon layui-icon-username" for="username"></label>
+                        <input type="text" name="username" lay-verify="required" placeholder="用户名" autocomplete="off" class="layui-input" value="">
+                    </div>
+                    <div class="layui-form-item">
+                        <label class="layui-icon layui-icon-password" for="password"></label>
+                        <input type="password" name="password" lay-verify="required" placeholder="密码" autocomplete="off" class="layui-input" value="">
+                    </div>
+                    <div class="layui-form-item">
+                        <label class="layui-icon layui-icon-vercode" for="captcha"></label>
+                        <input type="text" name="captcha" lay-verify="required" placeholder="图形验证码" autocomplete="off" class="layui-input verification captcha" value="">
+                        <div class="captcha-img">
+                            <img id="imgcode" src="../Handler/CheckCodeHandler.ashx?type=login&stamp=1" onclick="imgchange();" style="width:100%; height:36px" />
+                        </div>
+                    </div>
+                    <div class="layui-form-item" style="text-align:center; margin-top:15px;">
+                        <button class="layui-btn layui-btn layui-btn-normal" lay-submit="" lay-filter="login"> 登 录 </button>
+                        <a href="/shenqing.aspx" target="_blank" class="layui-btn layui-btn layui-btn-danger"> 注 册 </a>
+                    </div>
+                </form>
+            </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="layui-container part31"><a href="https://jxjy.cdeledu.com/cdel_jxjy/hnzbcg.shtml" target='_blank'><img src="/uploadfiles/2021/04/2021040821068290.jpg" alt='培训平台' class="part311"></a><a href="/news/list20.html" target='_blank'><img src="/uploadfiles/2021/04/2021040821565883.jpg" alt='培训平台合格人员名单' class="part312"></a></div>
+<div class="layui-container part6">
+    <div class="layui-row layui-col-space20">
+        <div class="layui-col-md9">
+
+            <div class="layui-row layui-col-space20">
+
+                <div class="layui-col-md6">
+                    <div class="card">
+                        <div class="card-header"><img src="/image/tit02.png">政策法规<a href="/news/list3.html" target="_blank" class="more">更多...</a></div>
+                        <div class="card-body">
+                            
+                                <li>
+                                    <a href="/news/4742.html" class="fontover" target="_blank">国务院办公厅关于深化投资审批制度改革的意见</a><span>04-16</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4740.html" class="fontover" target="_blank">国务院办公厅印发《关于建立企业信用状况  综合评价体系的实施方案》的通知</a><span>04-08</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4733.html" class="fontover" target="_blank">国家发展改革委等部门关于加快招标投标领域人工智能推广应用的实施意见</a><span>02-27</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4728.html" class="fontover" target="_blank">关于推动解决政府采购异常低价问题的通知</a><span>01-30</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4724.html" class="fontover" target="_blank">《信用修复管理办法》 2025年第36号令</a><span>01-16</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4719.html" class="fontover" target="_blank">河南省发展和改革委员会关于印发《全省招标投标领域突出问题深化整治标准工作指引》的通知</a><span>12-26</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4718.html" class="fontover" target="_blank">河南省领导干部违规插手干预工程建设项目招标投标活动登记报告规定</a><span>12-26</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4715.html" class="fontover" target="_blank">关于贯彻落实《国务院办公厅关于在政府采购中实施本国产品标准及相关政策的通知》的意见</a><span>12-22</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4712.html" class="fontover" target="_blank">河南省发展和改革委员会关于印发《全省招标投标领域突出问题 深化整治标准工作指引》的通知</a><span>12-17</span>
+                                </li>
+                            
+
+                        </div>
+                    </div>
+                </div>
+                <div class="layui-col-md6">
+                    <div class="card">
+                        <div class="card-header"><img src="/image/guanyu.png">会员风采<a href="/news/list18.html" target="_blank" class="more">更多...</a></div>
+                        <ul class="card-body">
+                            
+                                <li>
+                                    <a href="/news/4723.html" class="fontover" target="_blank">全省首家！中原招采平台“招标人履职系统”全面上线</a><span>01-14</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4714.html" class="fontover" target="_blank">关于中原招标采购交易平台评审专家库正式启用的公告</a><span>12-18</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4711.html" class="fontover" target="_blank">河南天瑞源项目管理公司招标代理专题宣贯培训圆满落幕</a><span>12-17</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4705.html" class="fontover" target="_blank">法正集团召开招投标领域专项整治迎检工作专项部署会 丨 筑牢合规根基 护航高质发展</a><span>11-06</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4701.html" class="fontover" target="_blank">恒信二十载 合规伴成长——新形势下招标采购合规与风险管理实践论坛圆满落幕</a><span>10-28</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4699.html" class="fontover" target="_blank">中原招采评审专家库通过验收</a><span>10-27</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4694.html" class="fontover" target="_blank">中原招采平台实现全国CA互认 助力企业“一证通全国”</a><span>09-25</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4677.html" class="fontover" target="_blank">卓信集团举办2025年度廉政文化教育活动</a><span>09-15</span>
+                                </li>
+                            
+                                <li>
+                                    <a href="/news/4676.html" class="fontover" target="_blank">铭记抗战历史，凝聚奋进力量  ——恒信咨询党支部组织观看九三阅兵式</a><span>09-12</span>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md3">
+            <div class="zb_r zb_r2"><a href="/news/list19.html">《河南招标投标》电子会刊</a></div>
+            <div class="zb_rr1">
+                
+                <a href="/news/4741.html" class="zb_rr11">
+                    <img src="/uploadfiles/2026/04/1617763267849229002.jpg">
+                    <p>2026年第一期</p>
+                </a>
+                
+                <a href="/news/4725.html" class="zb_rr11">
+                    <img src="/uploadfiles/2026/01/2717695013694122694.jpg">
+                    <p>2025年第4期</p>
+                </a>
+                
+            </div>
+            
+        </div>
+    </div>
+</div>
+<div class="layui-container part3"><a href="http://hndzzbtb.fgw.henan.gov.cn/#/" target='_blank'><img src="/uploadfiles/2021/03/2021032422351655.jpg" alt='公共服务平台'></a></div>
+<div class="layui-container part6">
+    <div class="layui-row layui-col-space20">
+        <div class="layui-col-md4">
+            <div class="card">
+                <div class="card-header"><img src="/image/tit02.png">行业资讯<a href="/news/list21.html" target="_blank" class="more">更多...</a></div>
+                <div class="card-body">
+                    
+                    <li>
+                        <a href="/news/4732.html" class="fontover" target="_blank"> 国务院常务会议讨论并原则通过《招标投标法（修订草案）》</a><span>02-10</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/4680.html" class="fontover" target="_blank">2024年全国建设工程监理统计公报</a><span>09-15</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/4679.html" class="fontover" target="_blank">2024年全国工程勘察设计统计公报</a><span>09-15</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/4678.html" class="fontover" target="_blank">2024年工程造价咨询统计公报</a><span>09-15</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/3611.html" class="fontover" target="_blank">关于公开征求《河南省政府投资工程建设项目招标投标“评定分离”管理办法（试行）》（征求意见稿）意见的公告</a><span>03-13</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/3608.html" class="fontover" target="_blank">河南开展招投标领域突出问题专项整治 多部门联动 查改治协同</a><span>03-11</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/3555.html" class="fontover" target="_blank">河南首个公共资源交易领域省级地方标准发布</a><span>09-03</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/3552.html" class="fontover" target="_blank">2023年工程造价咨询统计公报</a><span>08-23</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/3551.html" class="fontover" target="_blank">水利部：不得以信用评价等方式设立招投标交易壁垒</a><span>08-23</span>
+                    </li>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md4">
+            <div class="card">
+                <div class="card-header"><img src="/image/tit02.png">信息资讯<a href="/news/list13.html" target="_blank" class="more">更多...</a></div>
+                <div class="card-body">
+                    
+                    <li>
+                        <a href="/news/4690.html" class="fontover" target="_blank">招采行业一周要闻（9月1日-9月7日）</a><span>09-15</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/4689.html" class="fontover" target="_blank">招采行业一周要闻（9月1日-9月7日）</a><span>09-15</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/4688.html" class="fontover" target="_blank">招采行业一周要闻（8月18日-8月24日）</a><span>08-26</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/4685.html" class="fontover" target="_blank">招采行业一周要闻（8月11日-8月17日）</a><span>08-18</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/4684.html" class="fontover" target="_blank">招采行业一周要闻（8月4日-8月10日）</a><span>08-11</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/4683.html" class="fontover" target="_blank">招采行业一周要闻（7月28日-8月3日）</a><span>08-04</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/4682.html" class="fontover" target="_blank">招采行业一周要闻（7月21日-7月27日）</a><span>07-28</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/4665.html" class="fontover" target="_blank">招采行业一周要闻（7月14日-7月20日）</a><span>07-30</span>
+                    </li>
+                    
+                    <li>
+                        <a href="/news/4654.html" class="fontover" target="_blank">招采行业一周要闻（7月7日-7月13日）</a><span>07-21</span>
+                    </li>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md4">
+            <div class="card">
+                <div class="card-header"><img src="/image/tit02.png">诚信建设<a href="/news/list12.html" target="_blank" class="more">更多...</a></div>
+                <div class="card-body">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="layui-container part3"><a href="http://ggzy.fgw.henan.gov.cn/bideva" target='_blank'><img src="/uploadfiles/2021/03/2021032422243768.jpg" alt='评标专家抽取终端'></a></div>
+
+<script src="js/jquery.SuperSlide.2.1.3.js"></script>
+<div class="layui-container part5">
+    <div class="part50"><span style="color:#9E0001">会员</span>名录</div>
+    <div class="part51">
+        <a href="/menber/list3.html" target="_blank" class="ahover">副会长单位</a>
+        <a href="/menber/list2.html" target="_blank">常务理事</a>
+        <a href="/menber/list1.html" target="_blank">理事</a>
+        <a href="/menber/list4.html" target="_blank">会员</a>
+    </div>
+    <div class="part52">
+        <div class="str_wrap">
+            <div class="friendLink">			
+                <ul>	
+                    
+                    <li><a href="/menber/4218.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span> 河南省机电设备招标股份有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/1948.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>青矩工程顾问有限公司河南分公司</span></a></li>				
+                    
+                    <li><a href="/menber/1848.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南招标采购服务有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/1844.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>大成工程咨询有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/1835.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南宏业建设管理股份有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/1820.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南省机电设备国际招标有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/1816.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南联创工程造价管理有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/453.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南大河招标有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/349.html" target="_blank"><img src="/uploadfiles/2024/10/2024102116232194.jpg" /><span>中原招采信息科技（河南）有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/282.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>智远工程管理有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/171.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>卓越新域建设管理有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/162.html" target="_blank"><img src="/uploadfiles/2022/01/2022010515172902.jpg" /><span>河南省河川工程监理有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/121.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南省机电设备招标股份有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/108.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南豫信招标有限责任公司</span></a></li>				
+                    
+                    <li><a href="/menber/59.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南省国贸招标有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/53.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>中兴豫建设管理有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/35.html" target="_blank"><img src="/uploadfiles/2024/11/2024111114383502.jpg" /><span>鑫诚国际工程咨询有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/4249.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南投资集团工程管理中心有限公司</span></a></li>				
+                    
+                </ul>		
+            </div>	
+        </div>
+	
+        <div class="str_wrap">
+            <div class="friendLink1">			
+                <ul>	
+                    
+                    <li><a href="/menber/2001.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南安钢招标代理有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/1910.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>许昌建设工程项目管理有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/1863.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南尚正管理咨询有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/1831.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南省光大建设管理有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/343.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南飞洋建设工程咨询有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/296.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>郑州高新城市建设有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/185.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南省教育招标服务有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/158.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>中招国诚项目管理有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/85.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>中新创达咨询有限公司</span></a></li>				
+                    
+                    <li><a href="/menber/60.html" target="_blank"><img src="img/1c0ae2205709722b62e843abc0471a55_S.jpg" /><span>河南海纳建设管理有限公司</span></a></li>				
+                    
+                </ul>		
+            </div>	
+        </div>
+<script type="text/javascript">
+    jQuery(".friendLink").slide({ mainCell: "ul", autoPlay: true, effect: "leftMarquee", interTime: 50, vis: 6 });
+    jQuery(".friendLink1").slide({ mainCell: "ul", autoPlay: true, effect: "leftMarquee", interTime: 50, vis: 6 });
+</script>
+        <div class="str_wrap str_wrap2">
+            
+            <a href="/menber/4227.html" target="_blank">河南中健韬工程项目管理咨询有限公司</a>
+            
+            <a href="/menber/1962.html" target="_blank">河南省天平招标代理有限公司</a>
+            
+            <a href="/menber/1898.html" target="_blank">国信招标集团股份有限公司</a>
+            
+            <a href="/menber/1809.html" target="_blank">郑州市交通规划勘察设计研究院有限公司</a>
+            
+            <a href="/menber/1791.html" target="_blank">河南中平招标有限公司</a>
+            
+            <a href="/menber/1781.html" target="_blank">广联达科技股份有限公司河南分公司</a>
+            
+            <a href="/menber/1766.html" target="_blank">郑州铁路物资有限公司</a>
+            
+            <a href="/menber/1763.html" target="_blank">焦作淳臻工程管理有限公司</a>
+            
+            <a href="/menber/756.html" target="_blank">河南惠德工程咨询有限公司</a>
+            
+            <a href="/menber/725.html" target="_blank">河南安豪门业有限公司</a>
+            
+            <a href="/menber/720.html" target="_blank">中乐信国际工程管理有限公司</a>
+            
+            <a href="/menber/683.html" target="_blank">隆远国际工程咨询有限公司</a>
+            
+            <a href="/menber/678.html" target="_blank">建银工程咨询有限责任公司河南分公司</a>
+            
+            <a href="/menber/663.html" target="_blank">河南国采招标咨询有限公司</a>
+            
+            <a href="/menber/492.html" target="_blank">河南科维达工程管理有限责任公司</a>
+            
+            <a href="/menber/460.html" target="_blank">河南中怡建设工程管理有限公司</a>
+            
+            <a href="/menber/330.html" target="_blank">青矩工程顾问有限公司</a>
+            
+            <a href="/menber/240.html" target="_blank">河南省新源建设工程管理有限公司</a>
+            
+            <a href="/menber/222.html" target="_blank">河南英华咨询有限公司</a>
+            
+            <a href="/menber/203.html" target="_blank">公诚管理咨询有限公司</a>
+            
+            <a href="/menber/194.html" target="_blank">河南鼎瑞和水利工程有限公司</a>
+            
+            <a href="/menber/190.html" target="_blank">河南中光电子招标代理有限公司</a>
+            
+            <a href="/menber/147.html" target="_blank">中科华水工程管理有限公司</a>
+            
+            <a href="/menber/111.html" target="_blank">恒信咨询管理有限公司</a>
+            
+            <a href="/menber/73.html" target="_blank">开信项目管理集团有限公司</a>
+            
+            <a href="/menber/68.html" target="_blank">中鼎誉润工程咨询有限公司</a>
+            
+            <a href="/menber/63.html" target="_blank">河南科光工程建设监理有限公司</a>
+            
+            <a href="/menber/52.html" target="_blank">河南省至诚招标采购服务有限公司</a>
+            
+            <a href="/menber/39.html" target="_blank">河南启鹏工程管理有限公司</a>
+            
+            <a href="/menber/28.html" target="_blank">中韵天隆工程集团有限公司</a>
+            
+            <a href="/menber/4247.html" target="_blank">中基建安工程管理有限公司</a>
+            
+        </div>
+        <div class="str_wrap str_wrap2">
+            
+            <a href="/menber/4233.html" target="_blank">河南中原公路勘察设计有限公司</a>
+            
+            <a href="/menber/4215.html" target="_blank">河南万为项目咨询管理有限公司</a>
+            
+            <a href="/menber/4208.html" target="_blank">河南中恒工程管理有限公司</a>
+            
+            <a href="/menber/4203.html" target="_blank">郑州城市项目建设管理有限公司</a>
+            
+            <a href="/menber/4202.html" target="_blank">河南嘉航工程管理有限公司</a>
+            
+            <a href="/menber/4201.html" target="_blank">河南恒铭工程管理有限公司</a>
+            
+            <a href="/menber/4199.html" target="_blank">新恒丰咨询集团有限公司</a>
+            
+            <a href="/menber/4198.html" target="_blank">河南誉鸿工程管理咨询有限公司</a>
+            
+            <a href="/menber/4196.html" target="_blank">楷睿国际工程咨询有限公司</a>
+            
+            <a href="/menber/4191.html" target="_blank">中元方工程咨询有限公司</a>
+            
+            <a href="/menber/4190.html" target="_blank">华夏邮电咨询监理有限公司</a>
+            
+            <a href="/menber/4184.html" target="_blank">河南公正招标有限公司</a>
+            
+            <a href="/menber/4180.html" target="_blank">河南天正建设有限公司</a>
+            
+            <a href="/menber/4175.html" target="_blank">河南建院工程管理有限公司</a>
+            
+            <a href="/menber/4161.html" target="_blank">河南正信工程咨询有限公司</a>
+            
+            <a href="/menber/4157.html" target="_blank">河南拓朴工程咨询有限公司</a>
+            
+            <a href="/menber/4143.html" target="_blank">正为技术有限公司</a>
+            
+            <a href="/menber/4139.html" target="_blank">中和中基工程管理有限公司</a>
+            
+            <a href="/menber/4138.html" target="_blank">中和中基工程管理有限公司</a>
+            
+            <a href="/menber/4136.html" target="_blank">新华招标有限公司</a>
+            
+            <a href="/menber/4135.html" target="_blank">仁信工程咨询有限公司</a>
+            
+            <a href="/menber/4115.html" target="_blank">河南金科瑞茂工程造价咨询有限公司</a>
+            
+            <a href="/menber/4107.html" target="_blank">河南融丰工程咨询有限公司</a>
+            
+            <a href="/menber/4094.html" target="_blank">正智国际工程管理有限公司</a>
+            
+            <a href="/menber/3084.html" target="_blank">河南方正水利工程咨询有限公司</a>
+            
+            <a href="/menber/3081.html" target="_blank">中远融通工程咨询有限公司</a>
+            
+            <a href="/menber/3079.html" target="_blank">河南省安评工程技术服务有限公司</a>
+            
+            <a href="/menber/3066.html" target="_blank">河南朋成工程管理咨询有限公司</a>
+            
+            <a href="/menber/3064.html" target="_blank">河南省建设工程咨询公司</a>
+            
+            <a href="/menber/3062.html" target="_blank">中国建筑第五工程局有限公司</a>
+            
+            <a href="/menber/3061.html" target="_blank">河南省双行线建筑智能化工程有限公司</a>
+            
+            <a href="/menber/3058.html" target="_blank">中科天一工程管理有限公司</a>
+            
+            <a href="/menber/3054.html" target="_blank">河南鲁锦项目管理有限公司</a>
+            
+            <a href="/menber/3050.html" target="_blank">河南弘德项目全过程咨询服务有限公司</a>
+            
+            <a href="/menber/3048.html" target="_blank">信阳市国资运营研究院有限公司</a>
+            
+            <a href="/menber/3042.html" target="_blank">河南省中安民诚工程咨询有限公司</a>
+            
+            <a href="/menber/3039.html" target="_blank">河南建标工程管理有限公司</a>
+            
+            <a href="/menber/3038.html" target="_blank">河南蓝飞驰工程管理有限公司</a>
+            
+            <a href="/menber/3024.html" target="_blank">河南新润泽工程咨询有限公司</a>
+            
+            <a href="/menber/3021.html" target="_blank">河南政格工程管理咨询有限公司</a>
+            
+            <a href="/menber/3020.html" target="_blank">河南驰鑫工程管理有限公司</a>
+            
+            <a href="/menber/2013.html" target="_blank">河南安汇项目管理咨询有限公司</a>
+            
+            <a href="/menber/2012.html" target="_blank">郑州中原招标股份有限公司</a>
+            
+            <a href="/menber/2011.html" target="_blank">洛阳启涵建设工程咨询有限公司</a>
+            
+            <a href="/menber/2006.html" target="_blank">南阳晟开工程咨询管理有限公司</a>
+            
+            <a href="/menber/2005.html" target="_blank">元硕工程管理有限公司</a>
+            
+            <a href="/menber/2004.html" target="_blank">河南柄贺项目管理有限公司</a>
+            
+            <a href="/menber/2002.html" target="_blank">浩蒲工程项目管理有限公司</a>
+            
+            <a href="/menber/2000.html" target="_blank">河南超询工程咨询有限公司</a>
+            
+            <a href="/menber/1998.html" target="_blank">河南宋都政建工程管理有限公司</a>
+            
+            <a href="/menber/1997.html" target="_blank">河南永合工程咨询有限公司</a>
+            
+            <a href="/menber/1993.html" target="_blank">济源市正鸿工程管理有限公司</a>
+            
+            <a href="/menber/1991.html" target="_blank">河南英华咨询公司</a>
+            
+            <a href="/menber/1987.html" target="_blank">河南智埔工程管理咨询有限公司</a>
+            
+            <a href="/menber/1984.html" target="_blank">中泰工程管理有限公司</a>
+            
+            <a href="/menber/1978.html" target="_blank">河南晨辉工程管理咨询有限公司</a>
+            
+            <a href="/menber/1975.html" target="_blank">河南屹恒工程管理咨询有限公司</a>
+            
+            <a href="/menber/1974.html" target="_blank">河南今鹏工程管理有限公司</a>
+            
+            <a href="/menber/1972.html" target="_blank">银源工程咨询有限公司</a>
+            
+            <a href="/menber/1965.html" target="_blank">驻马店市水利勘测设计研究有限公司</a>
+            
+            <a href="/menber/1964.html" target="_blank">河南德新工程管理咨询有限公司</a>
+            
+            <a href="/menber/1959.html" target="_blank">河南省中咨工程咨询有限公司</a>
+            
+            <a href="/menber/1947.html" target="_blank">河南熙春工程造价咨询有限公司</a>
+            
+            <a href="/menber/1945.html" target="_blank">中国远东国际招标有限公司</a>
+            
+            <a href="/menber/1942.html" target="_blank">河南茂言工程管理咨询有限公司</a>
+            
+            <a href="/menber/1939.html" target="_blank">河南精工工程管理咨询有限公司</a>
+            
+            <a href="/menber/1938.html" target="_blank">洛阳圣泰工程咨询有限公司</a>
+            
+            <a href="/menber/1936.html" target="_blank">南阳信瑞工程管理咨询有限公司</a>
+            
+            <a href="/menber/1935.html" target="_blank">河南开业工程管理有限公司</a>
+            
+            <a href="/menber/1934.html" target="_blank">河南锦和润诚工程管理咨询有限公司</a>
+            
+            <a href="/menber/1930.html" target="_blank">河南融基建设工程咨询有限公司</a>
+            
+            <a href="/menber/1929.html" target="_blank">河南彼弘管理咨询有限公司</a>
+            
+            <a href="/menber/1928.html" target="_blank">河南中惠联拓工程咨询有限公司</a>
+            
+            <a href="/menber/1919.html" target="_blank">河南恒安建设咨询有限公司</a>
+            
+            <a href="/menber/1914.html" target="_blank">河南恒展工程咨询有限公司</a>
+            
+            <a href="/menber/1911.html" target="_blank">河南紫泰工程咨询有限公司</a>
+            
+            <a href="/menber/1909.html" target="_blank">中益工程管理有限公司</a>
+            
+            <a href="/menber/1908.html" target="_blank">河南国优工程咨询有限公司</a>
+            
+            <a href="/menber/1904.html" target="_blank">华采招标集团有限公司</a>
+            
+            <a href="/menber/1902.html" target="_blank">河南盛泰项目管理有限公司</a>
+            
+            <a href="/menber/1901.html" target="_blank">河南海轩项目管理有限公司</a>
+            
+            <a href="/menber/1899.html" target="_blank">北京建智达工程管理股份有限公司</a>
+            
+            <a href="/menber/1895.html" target="_blank">郑州华商招标代理有限公司</a>
+            
+            <a href="/menber/1894.html" target="_blank">中技国际招标有限公司</a>
+            
+            <a href="/menber/1892.html" target="_blank">河南省政采招标有限公司</a>
+            
+            <a href="/menber/1890.html" target="_blank">河南远驰工程咨询有限公司</a>
+            
+            <a href="/menber/1887.html" target="_blank">中和金磊工程咨询集团有限公司</a>
+            
+            <a href="/menber/1886.html" target="_blank">中和德汇工程技术有限公司</a>
+            
+            <a href="/menber/1885.html" target="_blank">安徽润发工程咨询有限公司</a>
+            
+            <a href="/menber/1883.html" target="_blank">中誉恒信工程咨询有限公司</a>
+            
+            <a href="/menber/1882.html" target="_blank">华睿诚项目管理有限公司</a>
+            
+            <a href="/menber/1881.html" target="_blank">中和刚大工程顾问有限公司</a>
+            
+            <a href="/menber/1877.html" target="_blank">郑州创新工程管理有限公司</a>
+            
+            <a href="/menber/1875.html" target="_blank">河南炜烨工程咨询有限公司</a>
+            
+            <a href="/menber/1874.html" target="_blank">河南泽木工程技术咨询有限公司</a>
+            
+            <a href="/menber/1872.html" target="_blank">河南新宋风工程技术咨询有限公司</a>
+            
+            <a href="/menber/1871.html" target="_blank">诚安工程管理有限公司</a>
+            
+            <a href="/menber/1869.html" target="_blank">中审润奥项目管理有限公司</a>
+            
+            <a href="/menber/1867.html" target="_blank">河南英典工程管理有限公司</a>
+            
+            <a href="/menber/1866.html" target="_blank">河南广弘项目管理有限公司</a>
+            
+            <a href="/menber/1860.html" target="_blank">智晟（河南）工程项目管理有限公司</a>
+            
+            <a href="/menber/1858.html" target="_blank">河南宝资工程项目管理有限公司</a>
+            
+            <a href="/menber/1857.html" target="_blank">河南隆祥建设实业有限公司</a>
+            
+            <a href="/menber/1854.html" target="_blank">河南中策产业规划研究院有限公司</a>
+            
+            <a href="/menber/1841.html" target="_blank">新县宏泰工程服务有限责任公司</a>
+            
+            <a href="/menber/1840.html" target="_blank">河南海马建设工程有限公司</a>
+            
+            <a href="/menber/1838.html" target="_blank">河南平业咨询有限公司</a>
+            
+            <a href="/menber/1834.html" target="_blank">中招国际招标有限公司</a>
+            
+            <a href="/menber/1833.html" target="_blank">北京求实工程管理有限公司</a>
+            
+            <a href="/menber/1832.html" target="_blank">中招联合（河南）信息技术有限公司</a>
+            
+            <a href="/menber/1830.html" target="_blank">河南丹惠工程管理有限公司</a>
+            
+            <a href="/menber/1826.html" target="_blank">方大国际工程咨询股份有限公司</a>
+            
+            <a href="/menber/1824.html" target="_blank">国盛工程管理有限公司</a>
+            
+            <a href="/menber/1823.html" target="_blank">河南省方浩成建工有限公司</a>
+            
+            <a href="/menber/1819.html" target="_blank">河南华豫正大工程咨询有限公司</a>
+            
+            <a href="/menber/1818.html" target="_blank">河南信达工程造价咨询有限公司</a>
+            
+            <a href="/menber/1817.html" target="_blank">河南枫桥项目管理咨询有限公司</a>
+            
+            <a href="/menber/1815.html" target="_blank">河南友拓工程管理有限公司</a>
+            
+            <a href="/menber/1814.html" target="_blank">商丘市众睿工程咨询管理有限公司</a>
+            
+            <a href="/menber/1811.html" target="_blank">河南呈祥工程咨询有限公司</a>
+            
+            <a href="/menber/1810.html" target="_blank">南阳东椿工程造价咨询有限公司</a>
+            
+            <a href="/menber/1808.html" target="_blank">河南佰悦工程管理有限公司</a>
+            
+            <a href="/menber/1807.html" target="_blank">河南可为咨询服务有限公司</a>
+            
+            <a href="/menber/1805.html" target="_blank">精源国际工程咨询有限公司</a>
+            
+            <a href="/menber/1804.html" target="_blank">中博振兴建筑有限公司</a>
+            
+            <a href="/menber/1803.html" target="_blank">智博国际工程咨询有限公司</a>
+            
+            <a href="/menber/1802.html" target="_blank">河南超达工程管理咨询有限公司</a>
+            
+            <a href="/menber/1801.html" target="_blank">郑州大学建设科技集团有限公司</a>
+            
+            <a href="/menber/1800.html" target="_blank">南阳潢兴工程技术有限公司</a>
+            
+            <a href="/menber/1799.html" target="_blank">河南润和企业管理有限公司</a>
+            
+            <a href="/menber/1798.html" target="_blank">河南启源招标代理有限公司</a>
+            
+            <a href="/menber/1797.html" target="_blank">华夏经纬工程咨询有限公司</a>
+            
+            <a href="/menber/1795.html" target="_blank">华宝工程咨询有限公司</a>
+            
+            <a href="/menber/1793.html" target="_blank">中国新兴建筑工程有限责任公司中原分公司</a>
+            
+            <a href="/menber/1792.html" target="_blank">河南弘程工程咨询有限公司</a>
+            
+            <a href="/menber/1790.html" target="_blank">河南永乐工程咨询有限公司</a>
+            
+            <a href="/menber/1788.html" target="_blank">师梦勘测设计集团有限公司</a>
+            
+            <a href="/menber/1787.html" target="_blank">河南宏程仪器设备有限公司</a>
+            
+            <a href="/menber/1786.html" target="_blank">河南绿洲工程咨询有限公司</a>
+            
+            <a href="/menber/1784.html" target="_blank">河南腾豫工程管理有限公司</a>
+            
+            <a href="/menber/1783.html" target="_blank">河南庆耀工程管理有限公司</a>
+            
+            <a href="/menber/1782.html" target="_blank">河南省通信工程局有限责任公司</a>
+            
+            <a href="/menber/1777.html" target="_blank">河南省华建咨询管理有限公司</a>
+            
+            <a href="/menber/1775.html" target="_blank">河南镁际工程管理有限公司</a>
+            
+            <a href="/menber/1774.html" target="_blank">玖洋项目管理咨询有限公司</a>
+            
+            <a href="/menber/1772.html" target="_blank">河南润安工程管理服务有限公司</a>
+            
+            <a href="/menber/1771.html" target="_blank">河南中州行工程管理有限公司</a>
+            
+            <a href="/menber/1769.html" target="_blank">河南英格工程管理有限公司</a>
+            
+            <a href="/menber/1768.html" target="_blank">河南英格工程管理有限公司</a>
+            
+            <a href="/menber/1762.html" target="_blank">河南容宽工程管理有限公司</a>
+            
+            <a href="/menber/1761.html" target="_blank">中联永信工程管理（河南）有限公司</a>
+            
+            <a href="/menber/1760.html" target="_blank">法正项目管理集团有限公司</a>
+            
+            <a href="/menber/1759.html" target="_blank">公正工程管理咨询有限公司</a>
+            
+            <a href="/menber/1758.html" target="_blank">河南凡启工程管理有限公司</a>
+            
+            <a href="/menber/755.html" target="_blank">河南程辽工程咨询管理有限公司</a>
+            
+            <a href="/menber/749.html" target="_blank">河南霖磐工程管理咨询有限公司</a>
+            
+            <a href="/menber/747.html" target="_blank">中水建投工程有限公司</a>
+            
+            <a href="/menber/746.html" target="_blank">天逸建设集团有限公司</a>
+            
+            <a href="/menber/745.html" target="_blank">河南天宏建设工程咨询有限公司</a>
+            
+            <a href="/menber/742.html" target="_blank">河南万安工程咨询有限公司</a>
+            
+            <a href="/menber/740.html" target="_blank">河南省水利第一工程局集团有限公司</a>
+            
+            <a href="/menber/738.html" target="_blank">中建深圳装饰有限公司</a>
+            
+            <a href="/menber/737.html" target="_blank">河南保利招标咨询有限公司</a>
+            
+            <a href="/menber/735.html" target="_blank">河南省自然环境开发有限公司</a>
+            
+            <a href="/menber/733.html" target="_blank">中盈永诚咨询集团有限公司郑州分公司</a>
+            
+            <a href="/menber/731.html" target="_blank">河南建达工程咨询有限公司</a>
+            
+            <a href="/menber/730.html" target="_blank">河南中锦企业管理咨询有限公司</a>
+            
+            <a href="/menber/729.html" target="_blank">河南睿宸工程咨询有限公司</a>
+            
+            <a href="/menber/728.html" target="_blank">中晟睿智工程管理有限公司河南分公司</a>
+            
+            <a href="/menber/721.html" target="_blank">开封兴祥企业管理咨询有限公司</a>
+            
+            <a href="/menber/716.html" target="_blank">柏诚工程管理有限公司</a>
+            
+            <a href="/menber/715.html" target="_blank">河南丰豫达工程咨询有限公司</a>
+            
+            <a href="/menber/714.html" target="_blank">中大天富（河南）工程管理咨询有限公司</a>
+            
+            <a href="/menber/713.html" target="_blank">河南国审工程咨询有限公司</a>
+            
+            <a href="/menber/710.html" target="_blank">中海河南工程管理有限公司</a>
+            
+            <a href="/menber/708.html" target="_blank">河南陆鸿工程咨询有限公司</a>
+            
+            <a href="/menber/707.html" target="_blank">河南省五三农场</a>
+            
+            <a href="/menber/706.html" target="_blank">河南佳利工程咨询有限公司</a>
+            
+            <a href="/menber/704.html" target="_blank">河南九华工程管理有限公司</a>
+            
+            <a href="/menber/703.html" target="_blank">驻马店市守信工程管理有限公司</a>
+            
+            <a href="/menber/701.html" target="_blank">河南梓梦工程造价咨询有限公司</a>
+            
+            <a href="/menber/700.html" target="_blank">河南中科国评科技研究院有限公司</a>
+            
+            <a href="/menber/699.html" target="_blank">南阳信瑞工程管理咨询有限公司</a>
+            
+            <a href="/menber/698.html" target="_blank">中睿项目管理有限公司</a>
+            
+            <a href="/menber/694.html" target="_blank">民曜工程咨询有限公司</a>
+            
+            <a href="/menber/692.html" target="_blank">河南采招工程咨询有限公司</a>
+            
+            <a href="/menber/691.html" target="_blank">安徽省招标集团股份有限公司</a>
+            
+            <a href="/menber/687.html" target="_blank">河南电力物资有限公司</a>
+            
+            <a href="/menber/681.html" target="_blank">河南万圆工程管理有限公司</a>
+            
+            <a href="/menber/675.html" target="_blank">神投工程咨询（河南）有限公司</a>
+            
+            <a href="/menber/673.html" target="_blank">中金泰富工程管理有限公司</a>
+            
+            <a href="/menber/670.html" target="_blank">河南豫佳工程管理有限公司</a>
+            
+            <a href="/menber/666.html" target="_blank">河南广教实业有限公司</a>
+            
+            <a href="/menber/664.html" target="_blank">汇衡昊远项目管理咨询有限公司</a>
+            
+            <a href="/menber/662.html" target="_blank">河南育兴建设工程管理（集团）有限公司</a>
+            
+            <a href="/menber/655.html" target="_blank">河南远絮工程管理有限公司</a>
+            
+            <a href="/menber/654.html" target="_blank">中信诚项目管理有限公司</a>
+            
+            <a href="/menber/645.html" target="_blank">河南长盛工程咨询有限公司</a>
+            
+            <a href="/menber/644.html" target="_blank">河南莘业工程管理有限公司</a>
+            
+            <a href="/menber/642.html" target="_blank">河南省腾之宇工程管理有限公司</a>
+            
+            <a href="/menber/638.html" target="_blank">河南鹏驰项目管理有限公司</a>
+            
+            <a href="/menber/637.html" target="_blank">河南中瓴工程管理有限公司</a>
+            
+            <a href="/menber/507.html" target="_blank">河南世慧全过程工程咨询有限公司</a>
+            
+            <a href="/menber/504.html" target="_blank">河南坤诚工程管理有限公司</a>
+            
+            <a href="/menber/503.html" target="_blank">公正工程管理咨询有限公司</a>
+            
+            <a href="/menber/502.html" target="_blank">河南盛博工程管理有限公司</a>
+            
+            <a href="/menber/501.html" target="_blank">金博元工程咨询有限公司</a>
+            
+            <a href="/menber/500.html" target="_blank">河南金耀工程管理有限公司</a>
+            
+            <a href="/menber/499.html" target="_blank">河南中宇城投工程管理有限责任公司</a>
+            
+            <a href="/menber/498.html" target="_blank">河南天舜工程管理有限公司</a>
+            
+            <a href="/menber/488.html" target="_blank">河南国投工程咨询有限公司</a>
+            
+            <a href="/menber/485.html" target="_blank">中盈全过程工程咨询（河南）有限公司</a>
+            
+            <a href="/menber/481.html" target="_blank">河南省伟信招标管理咨询有限公司</a>
+            
+            <a href="/menber/476.html" target="_blank">中教(河南)建设管理有限公司</a>
+            
+            <a href="/menber/475.html" target="_blank">中教(河南)建设管理有限公司</a>
+            
+            <a href="/menber/468.html" target="_blank">河南正大招标服务有限公司</a>
+            
+            <a href="/menber/467.html" target="_blank">中润工程管理有限公司</a>
+            
+            <a href="/menber/466.html" target="_blank">河南省城投项目管理有限公司</a>
+            
+            <a href="/menber/465.html" target="_blank">河南泓浩工程管理有限公司</a>
+            
+            <a href="/menber/463.html" target="_blank">qipeng</a>
+            
+            <a href="/menber/462.html" target="_blank">河南博库工程咨询有限公司</a>
+            
+            <a href="/menber/454.html" target="_blank">河南君豫项目咨询管理有限公司</a>
+            
+            <a href="/menber/452.html" target="_blank">河南光州招标代理有限公司</a>
+            
+            <a href="/menber/451.html" target="_blank">河南光州招标代理有限公司</a>
+            
+            <a href="/menber/450.html" target="_blank">河南诚信工程管理有限公司</a>
+            
+            <a href="/menber/449.html" target="_blank">河南光州招标代理有限公司</a>
+            
+            <a href="/menber/352.html" target="_blank">河南圆方物业管理有限公司</a>
+            
+            <a href="/menber/348.html" target="_blank">中岐能工程项目管理有限公司洛阳分公司</a>
+            
+            <a href="/menber/346.html" target="_blank">邓州市发投招标咨询有限公司</a>
+            
+            <a href="/menber/345.html" target="_blank">中岐能工程项目管理有限公司</a>
+            
+            <a href="/menber/342.html" target="_blank">河南匠之心工程咨询有限公司</a>
+            
+            <a href="/menber/341.html" target="_blank">河南先频工程管理有限公司</a>
+            
+            <a href="/menber/339.html" target="_blank">河南龙华工程咨询有限公司</a>
+            
+            <a href="/menber/338.html" target="_blank">河南永强工程咨询 有限公司</a>
+            
+            <a href="/menber/337.html" target="_blank">河南采招工程咨询有限公司</a>
+            
+            <a href="/menber/335.html" target="_blank">济源水投工程咨询有限公司</a>
+            
+            <a href="/menber/334.html" target="_blank">河南天润工程管理有限公司</a>
+            
+            <a href="/menber/333.html" target="_blank">河南先进建设工程管理有限公司</a>
+            
+            <a href="/menber/332.html" target="_blank">河南凡裕工程管理有限公司</a>
+            
+            <a href="/menber/331.html" target="_blank">河南泽海工程管理服务有限公司</a>
+            
+            <a href="/menber/329.html" target="_blank">河南公信招标代理咨询有限公司</a>
+            
+            <a href="/menber/328.html" target="_blank">河南中恩德信工程信息技术有限公司</a>
+            
+            <a href="/menber/326.html" target="_blank">河南信卓工程管理咨询有限公司</a>
+            
+            <a href="/menber/325.html" target="_blank">河南煜圳项目管理有限公司</a>
+            
+            <a href="/menber/323.html" target="_blank">河南高辉工程管理有限公司</a>
+            
+            <a href="/menber/321.html" target="_blank">河南水陆建设管理有限公司</a>
+            
+            <a href="/menber/318.html" target="_blank">建基工程咨询有限公司</a>
+            
+            <a href="/menber/317.html" target="_blank">河南钧泉和建设管理有限公司</a>
+            
+            <a href="/menber/316.html" target="_blank">新正源项目咨询有限公司</a>
+            
+            <a href="/menber/315.html" target="_blank">濮阳市工程咨询公司</a>
+            
+            <a href="/menber/314.html" target="_blank">河南允子上工程咨询有限公司</a>
+            
+            <a href="/menber/313.html" target="_blank">河南华明工程造价咨询有限公司</a>
+            
+            <a href="/menber/310.html" target="_blank">嘉海工程管理咨询有限公司</a>
+            
+            <a href="/menber/309.html" target="_blank">河南浩锐建设项目管理有限公司</a>
+            
+            <a href="/menber/306.html" target="_blank">河南中原鼎盛工程技术有限公司</a>
+            
+            <a href="/menber/305.html" target="_blank">天勤工程咨询有限公司</a>
+            
+            <a href="/menber/304.html" target="_blank">河南赤橙工程管理有限公司</a>
+            
+            <a href="/menber/302.html" target="_blank">河南皓泰工程管理有限公司</a>
+            
+            <a href="/menber/300.html" target="_blank">潢川县胜达招投标代理有限公司</a>
+            
+            <a href="/menber/299.html" target="_blank">河南天衡工程管理有限公司</a>
+            
+            <a href="/menber/298.html" target="_blank">河南荣熙工程咨询有限公司</a>
+            
+            <a href="/menber/297.html" target="_blank">河南佳辰工程管理有限公司</a>
+            
+            <a href="/menber/294.html" target="_blank">河南省世邦项目管理有限公司</a>
+            
+            <a href="/menber/289.html" target="_blank">汇龙工程咨询有限公司</a>
+            
+            <a href="/menber/286.html" target="_blank">河南省锐达创建设工程咨询有限公司</a>
+            
+            <a href="/menber/285.html" target="_blank">中拓建设有限公司</a>
+            
+            <a href="/menber/283.html" target="_blank">河南省正济工程咨询有限公司</a>
+            
+            <a href="/menber/280.html" target="_blank">上海建科工程咨询有限公司郑州分公司</a>
+            
+            <a href="/menber/279.html" target="_blank">河南众达工程管理服务有限公司</a>
+            
+            <a href="/menber/278.html" target="_blank">河南省经控工程管理有限公司</a>
+            
+            <a href="/menber/277.html" target="_blank">河南省经控工程管理有限公司</a>
+            
+            <a href="/menber/275.html" target="_blank">河南中宝工程管理服务有限公司</a>
+            
+            <a href="/menber/274.html" target="_blank">意成工程咨询有限公司</a>
+            
+            <a href="/menber/273.html" target="_blank">中鼎景宏工程管理有限公司</a>
+            
+            <a href="/menber/272.html" target="_blank">河南铭鸿工程管理咨询有限公司</a>
+            
+            <a href="/menber/271.html" target="_blank">中金招标有限责任公司河南分公司</a>
+            
+            <a href="/menber/270.html" target="_blank">河南天演工程造价咨询有限公司</a>
+            
+            <a href="/menber/267.html" target="_blank">河南云天生态科技有限公司</a>
+            
+            <a href="/menber/266.html" target="_blank">潢川县胜达招投标代理有限公司</a>
+            
+            <a href="/menber/265.html" target="_blank">河南首招建设管理有限公司</a>
+            
+            <a href="/menber/261.html" target="_blank">林州太行招标服务有限公司</a>
+            
+            <a href="/menber/254.html" target="_blank">河南洛诚项目管理有限公司</a>
+            
+            <a href="/menber/252.html" target="_blank">河南省霆英工程管理有限公司</a>
+            
+            <a href="/menber/251.html" target="_blank">河南展杰工程管理有限公司</a>
+            
+            <a href="/menber/250.html" target="_blank">河南展杰工程管理有限公司</a>
+            
+            <a href="/menber/249.html" target="_blank">北京北方亚事工程咨询有限公司河南分公司</a>
+            
+            <a href="/menber/248.html" target="_blank">秉实（河南）工程管理有限公司</a>
+            
+            <a href="/menber/244.html" target="_blank">信阳硕华工程项目管理有限公司</a>
+            
+            <a href="/menber/235.html" target="_blank">河南中诚智慧工程项目管理有限公司</a>
+            
+            <a href="/menber/224.html" target="_blank">河南江梦建设工程有限公司</a>
+            
+            <a href="/menber/221.html" target="_blank">河南瑞昇工程管理有限公司</a>
+            
+            <a href="/menber/220.html" target="_blank">河南昊之伟建设工程管理有限公司</a>
+            
+            <a href="/menber/218.html" target="_blank">河南省冠南工程管理有限公司</a>
+            
+            <a href="/menber/217.html" target="_blank">河南省冠南工程管理有限公司</a>
+            
+            <a href="/menber/216.html" target="_blank">河南国控管理咨询有限公司</a>
+            
+            <a href="/menber/215.html" target="_blank">河南顺成建设工程管理有限公司</a>
+            
+            <a href="/menber/214.html" target="_blank">中煜工程项目管理有限公司</a>
+            
+            <a href="/menber/213.html" target="_blank">河南联佰辰工程管理有限公司</a>
+            
+            <a href="/menber/212.html" target="_blank">智博国际工程咨询有限公司</a>
+            
+            <a href="/menber/210.html" target="_blank">中大天富（河南）工程管理咨询有限公司</a>
+            
+            <a href="/menber/209.html" target="_blank">瑞和安惠项目管理集团有限公司</a>
+            
+            <a href="/menber/208.html" target="_blank">国隆项目咨询有限公司</a>
+            
+            <a href="/menber/206.html" target="_blank">河南信德鑫工程管理有限公司</a>
+            
+            <a href="/menber/205.html" target="_blank">中海华祥建设发展有限公司</a>
+            
+            <a href="/menber/202.html" target="_blank">河南恒益建设工程咨询有限公司</a>
+            
+            <a href="/menber/201.html" target="_blank">河南省天问工程技术咨询有限公司</a>
+            
+            <a href="/menber/200.html" target="_blank">河南泉境工程管理咨询有限公司</a>
+            
+            <a href="/menber/199.html" target="_blank">洛阳市东虹建设工程招标代理有限公司</a>
+            
+            <a href="/menber/197.html" target="_blank">河南洛航工程管理有限公司</a>
+            
+            <a href="/menber/196.html" target="_blank">河南陆润工程咨询有限公司</a>
+            
+            <a href="/menber/195.html" target="_blank">河南凡达路桥工程有限公司</a>
+            
+            <a href="/menber/193.html" target="_blank">河南三赢建设工程有限公司</a>
+            
+            <a href="/menber/192.html" target="_blank">河南九域博慧方舟咨询发展有限公司</a>
+            
+            <a href="/menber/191.html" target="_blank">瑾信项目管理有限公司</a>
+            
+            <a href="/menber/189.html" target="_blank">全咨国际咨询有限公司</a>
+            
+            <a href="/menber/187.html" target="_blank">河南鹏宇工程管理有限公司</a>
+            
+            <a href="/menber/186.html" target="_blank">华昌汇工程咨询有限公司</a>
+            
+            <a href="/menber/182.html" target="_blank">河南光州建投项目管理有限公司</a>
+            
+            <a href="/menber/181.html" target="_blank">河南众鑫项目管理有限公司</a>
+            
+            <a href="/menber/179.html" target="_blank">吉鼎工程咨询有限公司郑州</a>
+            
+            <a href="/menber/178.html" target="_blank">中招联合（河南）信息技术有限公司</a>
+            
+            <a href="/menber/177.html" target="_blank">河南元丰建设工程有限公司</a>
+            
+            <a href="/menber/176.html" target="_blank">诚辉工程管理有限公司</a>
+            
+            <a href="/menber/175.html" target="_blank">元武建设集团有限公司</a>
+            
+            <a href="/menber/174.html" target="_blank">中建鼎正项目管理有限公司河南分公司</a>
+            
+            <a href="/menber/173.html" target="_blank">河南盛典工程咨询有限公司</a>
+            
+            <a href="/menber/172.html" target="_blank">方宇工程咨询有限公司河南分公司</a>
+            
+            <a href="/menber/170.html" target="_blank">兴建建设管理有限公司</a>
+            
+            <a href="/menber/169.html" target="_blank">信人建设管理有限公司</a>
+            
+            <a href="/menber/168.html" target="_blank">河南联达工程管理有限公司</a>
+            
+            <a href="/menber/167.html" target="_blank">河南晨浩园林有限公司</a>
+            
+            <a href="/menber/166.html" target="_blank">豫通工程管理有限公司</a>
+            
+            <a href="/menber/164.html" target="_blank">中亿丰建设集团股份有限公司</a>
+            
+            <a href="/menber/161.html" target="_blank">河南志峰招标代理有限公司</a>
+            
+            <a href="/menber/157.html" target="_blank">河南欧瑞工程咨询有限公司</a>
+            
+            <a href="/menber/156.html" target="_blank">河南正夏工程管理有限公司</a>
+            
+            <a href="/menber/154.html" target="_blank">河南中博项目管理有限公司</a>
+            
+            <a href="/menber/153.html" target="_blank">河南中联智建工程管理咨询有限公司</a>
+            
+            <a href="/menber/152.html" target="_blank">吉鼎工程咨询有限公司</a>
+            
+            <a href="/menber/151.html" target="_blank">大硕国际工程咨询有限公司</a>
+            
+            <a href="/menber/150.html" target="_blank">河南星际项目管理有限公司</a>
+            
+            <a href="/menber/149.html" target="_blank">中弘天合工程咨询有限公司</a>
+            
+            <a href="/menber/148.html" target="_blank">河南东来工程管理有限公司</a>
+            
+            <a href="/menber/146.html" target="_blank">中建山河建设管理集团有限公司</a>
+            
+            <a href="/menber/145.html" target="_blank">河南华美工程咨询有限公司</a>
+            
+            <a href="/menber/144.html" target="_blank">河南鑫政德园林建筑工程有限公司</a>
+            
+            <a href="/menber/141.html" target="_blank">河南立晨工程管理有限公司</a>
+            
+            <a href="/menber/138.html" target="_blank">河南祺智工程项目管理有限公司</a>
+            
+            <a href="/menber/137.html" target="_blank">河南省华兴建设监理有限公司</a>
+            
+            <a href="/menber/136.html" target="_blank">河南中凯工程管理有限公司</a>
+            
+            <a href="/menber/135.html" target="_blank">河南国韵招标代理有限公司</a>
+            
+            <a href="/menber/133.html" target="_blank">河南永硕工程管理有限公司</a>
+            
+            <a href="/menber/130.html" target="_blank">协作（河南工程管理有限公司）</a>
+            
+            <a href="/menber/129.html" target="_blank">河南中泰工程咨询监理有限公司</a>
+            
+            <a href="/menber/128.html" target="_blank">洛阳鑫盛工程管理服务有限公司</a>
+            
+            <a href="/menber/127.html" target="_blank">河南光州建投项目管理有限公司</a>
+            
+            <a href="/menber/126.html" target="_blank">中哲国际工程咨询有限公司</a>
+            
+            <a href="/menber/125.html" target="_blank">河南德泓工程管理咨询有限公司</a>
+            
+            <a href="/menber/123.html" target="_blank">河南海华工程建设管理有限公司</a>
+            
+            <a href="/menber/120.html" target="_blank">北京恒乐工程管理有限公司</a>
+            
+            <a href="/menber/119.html" target="_blank">河南龙祥园林发展有限公司</a>
+            
+            <a href="/menber/118.html" target="_blank">河南山江工程管理有限公司</a>
+            
+            <a href="/menber/117.html" target="_blank">河南豫洛工程管理服务有限责任公司</a>
+            
+            <a href="/menber/116.html" target="_blank">中咨智达工程咨询有限公司</a>
+            
+            <a href="/menber/115.html" target="_blank">河南啸卓工程管理咨询有限公司</a>
+            
+            <a href="/menber/114.html" target="_blank">河南新理念工程管理服务有限公司</a>
+            
+            <a href="/menber/112.html" target="_blank">河南省齐建工程项目管理有限公司</a>
+            
+            <a href="/menber/110.html" target="_blank">北京中昌工程咨询有限公司洛阳分公司</a>
+            
+            <a href="/menber/109.html" target="_blank">西峡县兴达工程建设监理有限公司</a>
+            
+            <a href="/menber/105.html" target="_blank">河南鼎大招标代理有限公司</a>
+            
+            <a href="/menber/104.html" target="_blank">河南德计建设咨询有限公司</a>
+            
+            <a href="/menber/101.html" target="_blank">河南中正昊豫项目管理有限公司</a>
+            
+            <a href="/menber/99.html" target="_blank">河南登展工程管理服务有限公司</a>
+            
+            <a href="/menber/97.html" target="_blank">中鸿晟元（河南）工程管理有限公司</a>
+            
+            <a href="/menber/96.html" target="_blank">河南恒宇工程管理有限公司</a>
+            
+            <a href="/menber/95.html" target="_blank">河南高瑞工程管理服务有限公司</a>
+            
+            <a href="/menber/94.html" target="_blank">河南高瑞工程管理服务有限公司</a>
+            
+            <a href="/menber/92.html" target="_blank">中文达建设发展股份有限公司</a>
+            
+            <a href="/menber/91.html" target="_blank">漯河城投工程咨询有限公司</a>
+            
+            <a href="/menber/88.html" target="_blank">河南省士勋建筑工程有限公司</a>
+            
+            <a href="/menber/87.html" target="_blank">河南兴咨工程管理有限公司</a>
+            
+            <a href="/menber/86.html" target="_blank">河南海纳百川工程管理有限公司</a>
+            
+            <a href="/menber/84.html" target="_blank">河南智鸿工程管理服务有限公司</a>
+            
+            <a href="/menber/83.html" target="_blank">河南辰启工程咨询有限公司</a>
+            
+            <a href="/menber/82.html" target="_blank">河南以牧全过程工程咨询有限公司</a>
+            
+            <a href="/menber/81.html" target="_blank">河南君鑫工程咨询管理有限公司</a>
+            
+            <a href="/menber/78.html" target="_blank">世纪工程项目管理有限公司</a>
+            
+            <a href="/menber/77.html" target="_blank">河南中正昊豫项目管理有限公司</a>
+            
+            <a href="/menber/76.html" target="_blank">高达建设管理发展有限责任公司</a>
+            
+            <a href="/menber/74.html" target="_blank">河南求实工程造价咨询有限公司</a>
+            
+            <a href="/menber/72.html" target="_blank">河南兴洛工程咨询有限公司</a>
+            
+            <a href="/menber/71.html" target="_blank">中建联勘测规划设计有限公司</a>
+            
+            <a href="/menber/70.html" target="_blank">河南畅晟工程管理有限公司</a>
+            
+            <a href="/menber/67.html" target="_blank">河南省壹方城建设工程有限公司</a>
+            
+            <a href="/menber/66.html" target="_blank">河南正源建设工程监理有限公司</a>
+            
+            <a href="/menber/65.html" target="_blank">河南众鼎招标代理有限公司</a>
+            
+            <a href="/menber/64.html" target="_blank">林州市汇鑫安装工程有限公司</a>
+            
+            <a href="/menber/62.html" target="_blank">河南荣耀工程监理有限公司</a>
+            
+            <a href="/menber/57.html" target="_blank">河南晟罡工程咨询有限公司</a>
+            
+            <a href="/menber/55.html" target="_blank">中晟育兴咨询管理有限公司</a>
+            
+            <a href="/menber/54.html" target="_blank">河南中诺工程管理有限公司</a>
+            
+            <a href="/menber/51.html" target="_blank">中鹏工程咨询有限公司</a>
+            
+            <a href="/menber/50.html" target="_blank">中乾立源工程咨询有限公司河南分公司</a>
+            
+            <a href="/menber/49.html" target="_blank">河南盛美工程管理服务有限公司</a>
+            
+            <a href="/menber/48.html" target="_blank">天煜荣泽工程咨询有限公司河南分公司</a>
+            
+            <a href="/menber/47.html" target="_blank">河南大曾勘察规划设计有限公司</a>
+            
+            <a href="/menber/45.html" target="_blank">中润昌弘建工集团有限公司</a>
+            
+            <a href="/menber/44.html" target="_blank">荣达工程咨询有限公司</a>
+            
+            <a href="/menber/43.html" target="_blank">河南晨禄工程招标代理有限公司</a>
+            
+            <a href="/menber/42.html" target="_blank">河南省诚挚招标管理有限公司</a>
+            
+            <a href="/menber/41.html" target="_blank">河南中诚汇通工程咨询有限公司</a>
+            
+            <a href="/menber/40.html" target="_blank">河南嘉铭建设工程咨询有限公司</a>
+            
+            <a href="/menber/38.html" target="_blank">河南盛典工程咨询有限公司</a>
+            
+            <a href="/menber/37.html" target="_blank">中咨宏祥工程管理有限公司</a>
+            
+            <a href="/menber/34.html" target="_blank">河南鑫利恒工程有限公司</a>
+            
+            <a href="/menber/32.html" target="_blank">中发祥和工程管理有限公司</a>
+            
+            <a href="/menber/30.html" target="_blank">河南敬之臻工程管理有限公司</a>
+            
+            <a href="/menber/27.html" target="_blank">国泰信华工程咨询有限公司</a>
+            
+            <a href="/menber/26.html" target="_blank">河南鼎信工程管理有限公司</a>
+            
+            <a href="/menber/25.html" target="_blank">北京北方亚事工程咨询有限公司河南分公司</a>
+            
+            <a href="/menber/24.html" target="_blank">华必信工程管理有限公司</a>
+            
+            <a href="/menber/23.html" target="_blank">河南捷纳建筑工程有限公司</a>
+            
+            <a href="/menber/22.html" target="_blank">河南脉峰工程管理咨询有限公司</a>
+            
+            <a href="/menber/20.html" target="_blank">河南中伟工程咨询有限公司</a>
+            
+            <a href="/menber/4344.html" target="_blank">周口市城乡建设工程管理有限公司</a>
+            
+            <a href="/menber/4289.html" target="_blank">河南尤其多工程咨询有限公司</a>
+            
+            <a href="/menber/4281.html" target="_blank">泊乐(南阳)置业管理有限公司</a>
+            
+            <a href="/menber/4277.html" target="_blank">河南晟豫工程管理有限公司</a>
+            
+            <a href="/menber/4275.html" target="_blank">河南致为工程管理有限公司</a>
+            
+            <a href="/menber/4272.html" target="_blank">河南省科健工程造价咨询有限公司</a>
+            
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $(".part52").find(".str_wrap").eq(0).show();
+
+        $(".part51 a").hover(function () {
+            $(".part51 a").removeClass("ahover");
+            $(this).addClass("ahover");
+
+            $(".part52 .str_wrap").hide();
+            $(".part52 .str_wrap").eq($(this).index()).show();
+
+        });
+
+    });
+</script>
+<div class="erweima"><img src="/image/erweima.jpg" />河南省招标投标<br/>协会微信公众号</div>
+
+<div class="layui-container part7">
+    <div class="youL">友情链接</div>
+    <div style="width: 90%;float:left">
+        <table style="width:100%">
+            <tr>
+                <td>
+                  <select class="form-control" onchange="if(this.options[this.selectedIndex].value!=0){window.open(this.options[this.selectedIndex].value)}">
+                      <option value="0">国家部委网站</option>
+                      
+                      <option value="https://www.ndrc.gov.cn/">国家发展和改革委员会</option>
+                      
+                      <option value="http://www.mohurd.gov.cn">住房城乡建设部</option>
+                      
+                      <option value="http://www.mohrss.gov.cn/">人力资源和社会保障部</option>
+                      
+                      <option value="http://www.miit.gov.cn/">工业和信息化部</option>
+                      
+                      <option value="http://www.mof.gov.cn/index.htm">财政部</option>
+                      
+                      <option value="http://www.nea.gov.cn/">国家能源局</option>
+                      
+                      <option value="http://www.mot.gov.cn">交通运输部</option>
+                      
+                      <option value="http://www.mwr.gov.cn">水利部</option>
+                      
+                      <option value="http://www.mofcom.gov.cn">商务部</option>
+                      
+                      <option value="http://www.moa.gov.cn/">农业农村部</option>
+                      
+                  </select>
+                </td>
+                <td>
+                  <select class="form-control" onchange="if(this.options[this.selectedIndex].value!=0){window.open(this.options[this.selectedIndex].value)}">
+                      <option value="0">省直部门网站</option>
+                      
+                      <option value="http://czt.henan.gov.cn/">省财政厅</option>
+                      
+                      <option value="http://hnjs.henan.gov.cn/">省住建厅</option>
+                      
+                      <option value="http://fgw.henan.gov.cn/">河南省发展和改革委员会</option>
+                      
+                      <option value="http://www.hnggzy.com/hnsggzy">河南省公共资源交易管理委员会办公室</option>
+                      
+                      <option value="http://www.hnzhpbzjk.gov.cn/">河南省综合评标专家库</option>
+                      
+                  </select>
+                </td>
+                <td>
+                  <div class="layui-col-md3">
+                      <select class="form-control" onchange="if(this.options[this.selectedIndex].value!=0){window.open(this.options[this.selectedIndex].value)}">
+                          <option value="0">全国招投标行业网站</option>
+                          
+                          <option value="http://www.ggzy.gov.cn/">全国公共资源交易平台</option>
+                          
+                          <option value="http://www.cebpubservice.com/">中国招标投标公共服务平台</option>
+                          
+                          <option value="http://ggzy.fgw.henan.gov.cn/">河南省公共资源交易在线监管服务平台</option>
+                          
+                          <option value="http://hndzzbtb.fgw.henan.gov.cn/#/">河南省电子招标投标公共服务平台</option>
+                          
+                          <option value="http://www.hngp.gov.cn/">河南省政府采购网</option>
+                          
+                          <option value="http://www.ctba.org.cn/">中国招标投标协会</option>
+                          
+                          <option value="http://www.zjtba.org.cn/">浙江省招标投标协会</option>
+                          
+                          <option value="http://www.hntba.com/">海南省招标投标协会</option>
+                          
+                          <option value="https://sdtba.org.cn/home">山东省招标投标协会</option>
+                          
+                          <option value="http://www.fjtba.com/">福建省招标投标协会</option>
+                          
+                          <option value="http://www.gzbpa.org.cn/">贵州省招标采购协会</option>
+                          
+                          <option value="https://www.sxtba.com/home">山西省招标投标协会</option>
+                          
+                          <option value="https://flk.npc.gov.cn/">国家法律法规数据库</option>
+                          
+                          <option value="http://125.72.14.34/">青海省招标投标协会</option>
+                          
+                          <option value="http://www.hbtba.com/">湖北省招标投标协会</option>
+                          
+                          <option value="http://www.cqzbtb.cn/">重庆市招标投标协会</option>
+                          
+                          <option value="http://www.nxbidservice.com/">宁夏招招投标协会</option>
+                          
+                          <option value="http://www.njzbtb.com/">南京招标投标协会</option>
+                          
+                          <option value="http://www.hbzhaobiao.com/">河北省招标投标协会</option>
+                          
+                          <option value="http://www.nmgztb.com.cn/">内蒙古招标投标协会</option>
+                          
+                          <option value="http://www.jstba.org.cn/">江苏省招标投标协会</option>
+                          
+                          <option value="http://www.sntba.com">陕西省招标投标协会</option>
+                          
+                          <option value="http://www.gtba.org.cn/">广东省招标投标协会</option>
+                          
+                          <option value="http://www.jxtb.org.cn/">江西省招标投标协会</option>
+                          
+                          <option value="http://www.hntba.net.cn/">湖南省招标投标协会</option>
+                          
+                          <option value="http://www.ahtba.org.cn/">安徽省招标投标协会</option>
+                          
+                      </select>
+                  </div>
+                </td>
+
+            </tr>
+        </table>
+    </div>
+</div>
+
+<script>
+    function imgchange() {
+        var radom = "../Handler/CheckCodeHandler.ashx?" + Math.random();
+        $("#imgcode").attr("src", radom);
+    }
+
+    var zhaobiao_morelink = $(".itemUl ul li").eq(0).attr("href");
+    $(".part4_more").click(function () {
+        window.open(zhaobiao_morelink);
+    });
+
+    $(".itemUl ul li").hover(function () {
+        $(".itemUl ul li").removeClass("itemAction");
+        $(".itemUl ul li").find(".arrowImg").hide();
+        $(".itemUl ul li").find(".icon").hide();
+        $(".itemUl ul li").find(".icon1").show();
+        $(".itemUl1").hide();
+
+        $(this).addClass("itemAction");
+        $(this).find(".arrowImg").show();
+        $(this).find(".icon").show();
+        $(this).find(".icon1").hide();
+        zhaobiao_morelink = $(this).attr("href");
+        $(".itemUl1").eq($(this).index()).show();
+    })
+
+    layui.use(['form'], function () {
+        var form = layui.form,
+            layer = layui.layer;
+
+        // 进行登录操作
+        form.on('submit(login)', function (data) {
+            data = data.field;
+            if (data.username == '') {
+                layer.msg('用户名不能为空');
+                return false;
+            }
+            if (data.password == '') {
+                layer.msg('密码不能为空');
+                return false;
+            }
+            if (data.captcha == '') {
+                layer.msg('验证码不能为空');
+                return false;
+            }
+
+            var str = JSON.stringify(data);
+            $.ajax({
+                url: "center/login.ashx?lx=login&str=" + str,
+                beforeSend: function () {
+                    tip = layer.load(1, { shade: [0.6, '#fff'] });
+                },
+                data: {
+                    username: 'example',
+                    password: 'password123'
+                },
+                success: function (result) {
+                    layer.close(tip);
+                    if (result == "ok") window.location.href = "center/";
+                    else layer.msg("密码错误");
+                }
+            });
+            return false;
+        });
+    });
+    function imgchange() {
+        var radom = "../Handler/CheckCodeHandler.ashx?" + Math.random();
+        $("#imgcode").attr("src", radom);
+    }
+</script>
+
+<div class="modal-body1">
+    <div id="schform">
+        <i class="layui-icon layui-icon-search" id="search_btn"></i>
+        <div class="search_tx">
+            <input name="keyword" type="text" id="keyboard" placeholder="输入关键字进行全文搜索">
+        </div>
+    </div>
+    <div class="hotsearch" id="hotsearch">热门搜索：</div>
+</div>
+<div class="layui-fluid footer">
+    <div class="layui-container">
+        <p>业务指导单位：河南省发展和改革委员会&nbsp;&nbsp;&nbsp;&nbsp;主办单位：河南省招标投标协会</p>
+        <p>邮箱：hnszbtb@163.com&nbsp;&nbsp;&nbsp;&nbsp;地址：河南省郑州市花园路85号新闻大厦16楼D座</p>
+        <p>未经许可,任何单位和个人不得在任何媒体上转载和引用本网站标讯内容</p>
+
+    </div>
+    <div class="foot">Copyright 2018-2022 河南省招标投标协会 版权所有  <a href="http://beian.miit.gov.cn/" target="_blank">豫ICP备14029668号</a></div>
+</div>
+
+<script>
+    var bodywidth = $(window).width();
+    var width = "500px";
+    var height = "380px";
+    var carouselH = '360px';
+    if (bodywidth < 760) {
+        width = "90%";
+        height = "60%";
+        carouselH = '240px';
+    }
+
+    //JavaScript代码区域
+    layui.use(['element', 'layer', 'carousel'], function () {
+        var element = layui.element;
+        var layer = layui.layer;
+
+        var carousel = layui.carousel;
+        //建造实例
+        carousel.render({
+            elem: '#test1'
+          , width: '100%' //设置容器宽度
+          , height: carouselH
+          , arrow: '' //始终显示箭头
+            //,anim: 'updown' //切换动画方式
+        });
+    });
+
+    $(window).scroll(function () {
+        if ($(this).scrollTop() > $('.header').height()) $(".header").addClass("sticky");
+        else $(".header").removeClass("sticky");
+
+    });
+    var searchId;
+    $(".header_search").click(function () {
+        var mysearch = store.get("mysearch");
+        if (isblank(mysearch)) $("#mysearch").hide();
+        else $("#mysearch").html("我的搜索：" + mysearch);
+
+        searchId = layer.open({
+            type: 1,
+            title: "搜索",
+            area: [width, height],
+            content: $('.modal-body1') //这里content是一个DOM，注意：最好该元素要存放在body最外层，否则可能被其它的相对元素所影响
+        });
+    });
+
+    var searchid = 1;//设置搜索默认项
+    if (isblank(searchid) == false) $("#SearchType").children("option").eq(searchid).prop('selected', true);
+    $("#search_btn").on('click', function () {
+        var searchtitle = $("#keyboard").val();
+        if (isblank(searchtitle)) {
+            layer.msg("关键字不能为空");
+            return false;
+        }
+        layer.close(searchId);
+        var url = "/news/search.aspx?kwords=" + searchtitle;
+        var mysearch = store.get("mysearch");
+        if (isblank(mysearch)) {
+            store.set("mysearch", "<a href='" + url + "' target='_blank'>" + searchtitle + "</a>");  //存储 key 的值为 val；
+        }
+        else {
+            if (mysearch.indexOf("<a href='" + url + "' target='_blank'>" + searchtitle + "</a>") < 0) {
+                mysearch+="<a href='" + url + "' target='_blank'>" + searchtitle + "</a>";
+                store.set("mysearch", mysearch);
+            }
+        }
+        $("#mysearch").html(mysearch);
+        $(location).prop('href',url)
+    });
+
+
+</script>
+
+</body>
+</html>

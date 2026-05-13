@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" /><link rel="stylesheet" href="/layui/css/layui.css" /><link rel="stylesheet" href="/css/MasterPage.css" />
+<script src="/js/jquery-2.1.1.js"></script>
+<script src="/layui/layui.js"></script>
+<script src="/js/function.js"></script>
+<script src="/js/store.min.js"></script>
+
+<title>公诚管理咨询有限公司——河南省招标投标协会</title>
+<meta name="description" content="037155036603" />
+<meta  name="keywords" content="任清良" />
+
+
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?60defbec838e4f009c24c100b6796c0b";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+</head>
+<body>
+<div class="layui-fluid header0">
+    <div class="layui-container">
+        <iframe width="300" height="30" src="https://i.tianqi.com/?c=code&a=getcode&id=34&icon=1" frameborder="0"></iframe>
+        <span id="spanId"></span>
+    </div>
+</div>
+<div class="layui-fluid header1">
+    <div class="layui-container">
+        <a href="/" class="logo"><img src="/image/logo.png"></a>
+        <div class="rightSearch">
+            <span class="input-group-btn"><button class="btn" onclick="search()" type="button"><span class="imgSrc searchIcon"></span></button></span>
+            <input type="text" class="form-control" placeholder="请输入搜索内容" value="" id="search"/>
+            <select name="" id="selector">
+                <option value="affiches">招采信息</option>
+                <option value="news">新闻资讯</option>
+            </select>
+        </div>
+    </div>       
+</div>
+
+<div class="layui-fluid navBox">
+    <div class="layui-container">
+        <div class="homepage">
+            <a href="">网站首页</a>
+        </div>
+        <i class="layui-icon layui-icon-app mobile-icon"></i>
+        <i class="layui-icon layui-icon-search header_search"></i>
+        <ul class="navBox1">
+            <li>
+                <a href="/"><span class="imgSrc nav01"></span>首页</a>
+            </li>
+            <li>
+                <a href="/zhaobiao/"><span class="imgSrc nav02"></span>招标信息</a>
+            </li>
+            <li>
+                <a href="/shenqing.aspx"><span class="imgSrc nav02"></span>申请入会</a>
+            </li>
+            <li>
+                <a href="/news/list16.html"><span class="imgSrc nav03"></span>行业论坛</a>
+            </li>
+            <li>
+                <a href="/news/list3.html"><span class="imgSrc nav04"></span>政策法规</a>
+            </li>
+            <li>
+                <a href="/news/menber0.html"><span class="imgSrc nav06"></span>会员动态</a>
+                <div class="nav-child nav-childleft4">
+                    <a href="/news/menber18.html">会员风采</a>
+                    <a href="/news/menber17.html">招聘信息</a>
+                </div>
+            </li>
+            <li>
+                <a href="/news/list22.html"><span class="imgSrc nav03"></span>行业信用</a>
+            </li>
+            <li>
+                <a href="/news/special.aspx"><span class="imgSrc nav08"></span>关于协会</a>
+                <div class="nav-child nav-childleft6">
+                    <a href="/news/1933.html">协会简介</a>
+                    <a href="/news/1934.html">协会章程</a>
+                    <a href="/news/1935.html">行业自律</a>
+                    <a href="/news/1937.html">秘书处</a>
+		    <a href="/news/2174.html">会费收取与管理办法</a>
+                    <a href="/message.aspx">意见建议</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    $(".navBox1 li").hover(function () {//鼠标进入和离开事件
+        $(this).find(".nav-child").addClass("nav-childleft1").show();
+        //alert($(this).offset().left);
+    }, function () {//离开就恢复初始样式
+        $(this).find(".nav-child").hide();
+    })
+
+    $(".mobile-icon").click(function () {
+        $(".navBox1").toggleClass('layui-show');
+    });
+</script>
+
+<script>
+    $(function() {
+        var days = getNowFormatDate();
+        $("#spanId").text(days);
+
+        var strPath = window.document.location.pathname;
+        var postPath = strPath.substring(1, 8);
+        if (postPath == "zhaobiao") {
+            $("#selector").val("affiches");
+        }
+        else $("#selector").val("news");
+
+        $("#search").keydown(function(event) {
+            if (event.keyCode == "13") {//keyCode=13是回车键；数字不同代表监听的按键不同
+                search();
+            }
+        });
+    })
+			//搜索
+    function search() {
+        var search = document.getElementById("search").value;
+        if (isblank(search)) {
+            layer.msg("搜索关键字不能为空！");
+            return false;
+        }
+        var checkValue = $("#selector").val();
+        if (checkValue == "news") window.location.href = "/news/search.aspx?search=" + search;
+        else window.location.href = "/zhaobiao/search.aspx?search=" + search;
+    }
+</script>
+
+
+<style>
+.daohang{height:60px;line-height:60px;}
+
+.content{border:1px solid #ccc; padding:40px 60px;}
+.listTitle1{margin-bottom:20px;border-bottom:2px solid #e5e5e5;padding-bottom:20px; text-align:center}
+.listTitle1 h1{font-weight:bold;color:#2b50a7;margin-bottom:10px;}
+.listTitle1 .views{text-align:center; color:#999}
+
+.fenxiang{width:100%;font-size:16px;}
+.fenxiang .left{text-align:right; background-color:#f0f0f0;width:160px;}
+.fenxiang .right{}
+
+.fenxiang td{border: 1px solid #ddd; padding:0 5px;line-height:40px;}
+
+.detail{box-sizing:border-box;width:100%;line-height:32px;font-size:16px;}
+.detail table{border-collapse: collapse;width:100%;word-break:break-all;}
+.detail table td,.detail table th{border: 1px solid #999; padding:0 5px}
+.detail p{text-indent:25px; margin:20px 0 0 0;}
+.detail img{max-width:100%; margin-bottom:5px; border:0; display:block; margin:0 auto; height:auto}
+
+@media screen and (max-width:1024px){
+    .content{padding:10px;}
+    .fenxiang .left{width:100px;}
+    .fenxiang td{line-height:30px;}
+}
+
+</style>
+<div class="layui-container daohang">
+    当前位置：<a href="/">首页</a> > <a href="/menber/">会员单位</a> > 正文
+</div>
+<div class="layui-container content">
+    <div class="listTitle1">
+        <h1>公诚管理咨询有限公司</h1>
+        <div class="views">理事单位 浏览量： 10016 次 </div>
+    </div>
+    <table class="fenxiang">
+        <tr>
+            <td class="left">单位名称：</td>
+            <td>公诚管理咨询有限公司</td>
+        </tr>
+        <tr>
+            <td class="left">单位地址：</td>
+            <td>河南省郑州市金水区鑫苑路26号阳光大厦9楼</td>
+        </tr>
+        <tr>
+            <td class="left">联系电话：</td>
+            <td>037155036603</td>
+        </tr>
+        <tr>
+            <td class="left">入会时间：</td>
+            <td></td>
+        </tr>
+    </table>
+    <div class="detail"><p>公诚管理咨询有限公司，成立于二○○○年三月，注册资金15000万元人民币，是中国通信服务股份有限公司旗下广东省通信产业服务有限公司的专业子公司，现拥有各类专业技术人员9000余名，业务范围涵盖了招标代理、工程监理、工程咨询、造价咨询、项目管理、采购培训、采购质量评估、电子采购交易平台、软件开发等领域，公司业务分支机构153个，覆盖全国31个省份,是国内最大的招标采购管理咨询综合性服务企业。</p><p>目前，公司的招标业务覆盖国内30个省、自治区、直辖市，拥有省内办事处56个，省外事业部及办事处97个，能及时、快速响应客户需求，并赢得广大客户认可和信赖！同时，公司积极参与通信行业招标行业规范标准制定和评标专家培训等工作，曾参与《通信建设项目施工\货物招标文件范本》、《通信建设项目招标投标管理办法》、《通信建设项目评标专家和评标专家库管理办法》、《通信招标采购员》、《通信工程招投标百问百答》等法规、规范文件、条文解释、培训教材的起草工作，对推动通信行业招标投标事业发展发挥着积极作用。</p><p>“立业于人，尊客于心”是公司一贯坚持的核心理念，公司拥有招标从业人员超过1000人，招标师近200人，及一批经国家认证的高级培训师与高级采购师。公司人才队伍在全国招标代理机构中排名第一，每年为招标人、评标专家、投标人提供一系列专题培训，一直为推动招标采购流程标准化做着积极贡献。</p><p>秉承着“诚信铸品牌，服务赢未来”的经营理念，我们期待能与更多的客户合作，共创并共享价值，为您提供专家级的服务，成为您可信赖的伙伴！</p></div>
+</div>
+
+<div class="modal-body1">
+    <div id="schform">
+        <i class="layui-icon layui-icon-search" id="search_btn"></i>
+        <div class="search_tx">
+            <input name="keyword" type="text" id="keyboard" placeholder="输入关键字进行全文搜索">
+        </div>
+    </div>
+    <div class="hotsearch" id="hotsearch">热门搜索：</div>
+</div>
+<div class="layui-fluid footer">
+    <div class="layui-container">
+        <p>业务指导单位：河南省发展和改革委员会&nbsp;&nbsp;&nbsp;&nbsp;主办单位：河南省招标投标协会</p>
+        <p>邮箱：hnszbtb@163.com&nbsp;&nbsp;&nbsp;&nbsp;地址：河南省郑州市花园路85号新闻大厦16楼D座</p>
+        <p>未经许可,任何单位和个人不得在任何媒体上转载和引用本网站标讯内容</p>
+
+    </div>
+    <div class="foot">Copyright 2018-2022 河南省招标投标协会 版权所有  <a href="http://beian.miit.gov.cn/" target="_blank">豫ICP备14029668号</a></div>
+</div>
+
+<script>
+    var bodywidth = $(window).width();
+    var width = "500px";
+    var height = "380px";
+    var carouselH = '360px';
+    if (bodywidth < 760) {
+        width = "90%";
+        height = "60%";
+        carouselH = '240px';
+    }
+
+    //JavaScript代码区域
+    layui.use(['element', 'layer', 'carousel'], function () {
+        var element = layui.element;
+        var layer = layui.layer;
+
+        var carousel = layui.carousel;
+        //建造实例
+        carousel.render({
+            elem: '#test1'
+          , width: '100%' //设置容器宽度
+          , height: carouselH
+          , arrow: '' //始终显示箭头
+            //,anim: 'updown' //切换动画方式
+        });
+    });
+
+    $(window).scroll(function () {
+        if ($(this).scrollTop() > $('.header').height()) $(".header").addClass("sticky");
+        else $(".header").removeClass("sticky");
+
+    });
+    var searchId;
+    $(".header_search").click(function () {
+        var mysearch = store.get("mysearch");
+        if (isblank(mysearch)) $("#mysearch").hide();
+        else $("#mysearch").html("我的搜索：" + mysearch);
+
+        searchId = layer.open({
+            type: 1,
+            title: "搜索",
+            area: [width, height],
+            content: $('.modal-body1') //这里content是一个DOM，注意：最好该元素要存放在body最外层，否则可能被其它的相对元素所影响
+        });
+    });
+
+    var searchid = 1;//设置搜索默认项
+    if (isblank(searchid) == false) $("#SearchType").children("option").eq(searchid).prop('selected', true);
+    $("#search_btn").on('click', function () {
+        var searchtitle = $("#keyboard").val();
+        if (isblank(searchtitle)) {
+            layer.msg("关键字不能为空");
+            return false;
+        }
+        layer.close(searchId);
+        var url = "/news/search.aspx?kwords=" + searchtitle;
+        var mysearch = store.get("mysearch");
+        if (isblank(mysearch)) {
+            store.set("mysearch", "<a href='" + url + "' target='_blank'>" + searchtitle + "</a>");  //存储 key 的值为 val；
+        }
+        else {
+            if (mysearch.indexOf("<a href='" + url + "' target='_blank'>" + searchtitle + "</a>") < 0) {
+                mysearch+="<a href='" + url + "' target='_blank'>" + searchtitle + "</a>";
+                store.set("mysearch", mysearch);
+            }
+        }
+        $("#mysearch").html(mysearch);
+        $(location).prop('href',url)
+    });
+
+
+</script>
+
+</body>
+</html>

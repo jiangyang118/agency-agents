@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" /><link rel="stylesheet" href="/layui/css/layui.css" /><link rel="stylesheet" href="/css/MasterPage.css" />
+<script src="/js/jquery-2.1.1.js"></script>
+<script src="/layui/layui.js"></script>
+<script src="/js/function.js"></script>
+<script src="/js/store.min.js"></script>
+
+<title>招标采购行业一周要闻（4月1日-4月7日）——河南省招标投标协会</title>
+<meta name="description" content="" />
+<meta  name="keywords" content="" />
+
+
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?60defbec838e4f009c24c100b6796c0b";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+</head>
+<body>
+<div class="layui-fluid header0">
+    <div class="layui-container">
+        <iframe width="300" height="30" src="https://i.tianqi.com/?c=code&a=getcode&id=34&icon=1" frameborder="0"></iframe>
+        <span id="spanId"></span>
+    </div>
+</div>
+<div class="layui-fluid header1">
+    <div class="layui-container">
+        <a href="/" class="logo"><img src="/image/logo.png"></a>
+        <div class="rightSearch">
+            <span class="input-group-btn"><button class="btn" onclick="search()" type="button"><span class="imgSrc searchIcon"></span></button></span>
+            <input type="text" class="form-control" placeholder="请输入搜索内容" value="" id="search"/>
+            <select name="" id="selector">
+                <option value="affiches">招采信息</option>
+                <option value="news">新闻资讯</option>
+            </select>
+        </div>
+    </div>       
+</div>
+
+<div class="layui-fluid navBox">
+    <div class="layui-container">
+        <div class="homepage">
+            <a href="">网站首页</a>
+        </div>
+        <i class="layui-icon layui-icon-app mobile-icon"></i>
+        <i class="layui-icon layui-icon-search header_search"></i>
+        <ul class="navBox1">
+            <li>
+                <a href="/"><span class="imgSrc nav01"></span>首页</a>
+            </li>
+            <li>
+                <a href="/zhaobiao/"><span class="imgSrc nav02"></span>招标信息</a>
+            </li>
+            <li>
+                <a href="/shenqing.aspx"><span class="imgSrc nav02"></span>申请入会</a>
+            </li>
+            <li>
+                <a href="/news/list16.html"><span class="imgSrc nav03"></span>行业论坛</a>
+            </li>
+            <li>
+                <a href="/news/list3.html"><span class="imgSrc nav04"></span>政策法规</a>
+            </li>
+            <li>
+                <a href="/news/menber0.html"><span class="imgSrc nav06"></span>会员动态</a>
+                <div class="nav-child nav-childleft4">
+                    <a href="/news/menber18.html">会员风采</a>
+                    <a href="/news/menber17.html">招聘信息</a>
+                </div>
+            </li>
+            <li>
+                <a href="/news/list22.html"><span class="imgSrc nav03"></span>行业信用</a>
+            </li>
+            <li>
+                <a href="/news/special.aspx"><span class="imgSrc nav08"></span>关于协会</a>
+                <div class="nav-child nav-childleft6">
+                    <a href="/news/1933.html">协会简介</a>
+                    <a href="/news/1934.html">协会章程</a>
+                    <a href="/news/1935.html">行业自律</a>
+                    <a href="/news/1937.html">秘书处</a>
+		    <a href="/news/2174.html">会费收取与管理办法</a>
+                    <a href="/message.aspx">意见建议</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    $(".navBox1 li").hover(function () {//鼠标进入和离开事件
+        $(this).find(".nav-child").addClass("nav-childleft1").show();
+        //alert($(this).offset().left);
+    }, function () {//离开就恢复初始样式
+        $(this).find(".nav-child").hide();
+    })
+
+    $(".mobile-icon").click(function () {
+        $(".navBox1").toggleClass('layui-show');
+    });
+</script>
+
+<script>
+    $(function() {
+        var days = getNowFormatDate();
+        $("#spanId").text(days);
+
+        var strPath = window.document.location.pathname;
+        var postPath = strPath.substring(1, 8);
+        if (postPath == "zhaobiao") {
+            $("#selector").val("affiches");
+        }
+        else $("#selector").val("news");
+
+        $("#search").keydown(function(event) {
+            if (event.keyCode == "13") {//keyCode=13是回车键；数字不同代表监听的按键不同
+                search();
+            }
+        });
+    })
+			//搜索
+    function search() {
+        var search = document.getElementById("search").value;
+        if (isblank(search)) {
+            layer.msg("搜索关键字不能为空！");
+            return false;
+        }
+        var checkValue = $("#selector").val();
+        if (checkValue == "news") window.location.href = "/news/search.aspx?search=" + search;
+        else window.location.href = "/zhaobiao/search.aspx?search=" + search;
+    }
+</script>
+
+
+<style>
+.daohang{height:60px;line-height:60px;}
+
+.content{border:1px solid #ccc; padding:40px;}
+.listTitle1{margin-bottom:20px;border-bottom:2px solid #e5e5e5;padding-bottom:20px; text-align:center}
+.listTitle1 h1{font-weight:bold;color:#2b50a7;margin-bottom:10px;}
+.listTitle1 .views{text-align:center; color:#999}
+
+.detail{box-sizing:border-box;width:100%;line-height:32px;font-size:16px;}
+.detail table{border-collapse: collapse;width:100%;word-break:break-all;}
+.detail table td,.detail table th{border: 1px solid #999; padding:0 5px}
+.detail p{text-indent:25px; margin:20px 0 0 0;}
+.detail img{max-width:100%; margin-bottom:5px; border:0; display:block; margin:0 auto; height:auto}
+
+@media screen and (max-width:1024px){
+    .listTitle1 h1{font-weight:bold;font-size:20px}
+    .content{padding:10px;}
+}
+
+</style>
+<div class="layui-container daohang">
+    当前位置：<a href="/">首页</a> > <a href="/news/">新闻资讯</a> > <a href='/news/list13.html'>信息资讯</a>> 正文
+</div>
+<div class="layui-container content">
+    <div class="listTitle1">
+        <h1>招标采购行业一周要闻（4月1日-4月7日）</h1>
+        <div class="views">浏览量：3901&nbsp;&nbsp;发布时间：2024/4/30 10:42:00</div>
+
+    </div>
+    <div class="detail"><p>　NO.1</p><p>　　国家发展改革委等8部门联合印发《招标投标领域公平竞争审查规则》2024年第16号令</p><p>　　4月2日，国家发展改革委等8部门联合印发了《招标投标领域公平竞争审查规则》（以下简称《规则》），5月1日起实施。《规则》旨在破除地方保护和行政性垄断、构建全国统一大市场，优化招标投标领域营商环境。解决企业“投标难、中标难”的问题。作为具体领域和行业性公平竞争审查的首部部门规章，《规则》紧密结合招标投标市场特点和关切，细化实化招标投标领域公平竞争审查的审查标准、审查机制和监督管理等内容。</p><p>　　NO.2</p><p>　　国家发展改革委办公厅印发《政府和社会资本合作项目特许经营方案编写大纲（2024年试行版）》</p><p>　　3月29日，国家发展改革委办公厅印发《政府和社会资本合作项目特许经营方案编写大纲（2024年试行版）》（以下简称《方案大纲》）。《方案大纲》系统地构建了“三位一体”的特许经营方案总体框架，从项目可行性、特许经营模式可行性、特许经营主要内容等维度对特许经营方案的内容和深度提出了明确要求，标志着我国PPP新机制开始进入规范操作实施阶段，作为PPP新机制落地实施的第一步，对特许经营项目全周期具有重大影响。</p><p><br/>　　NO.3</p><p>　　中国民用航空局印发《民航专业工程建设项目招标投标管理办法》</p><p>　　近日，中国民用航空局对《民航专业工程建设项目招标投标管理办法》（以下简称《管理办法》）进行了修订，自2024年5月1日实施。《管理办法》共6章78条，对民航专业工程建设项目招标投标工作的规范流程以及监督管理等内容进行了明确规定。《管理办法》适用于依法必须招标民航专业工程建设项目（以下简称必须招标项目）的招标投标管理，机电产品的国际招标投标除外。必须招标项目的招标投标活动，应当通过“民航专业工程建设项目招标投标管理系统”和交易中心实施。具备电子化交易条件的，可通过民航专业工程建设项目招投标电子交易平台在线上开展资格审查、开标、评标等交易活动，并接受监管部门的在线监管。数据电文形式与纸质形式的招标投标活动具有同等法律效力。</p><p>　　NO.4</p><p>　　福建省住房和城乡建设厅办公室《福建省房屋建筑和市政基础设施项目工程建设全过程咨询管理规定（试行）》（征求意见稿）</p><p>　　3月27日，福建省住房和城乡建设厅办公室为推进福建省房屋建筑和市政基础设施项目工程建设全过程咨询发展，推动工程咨询服务行业高质量发展，提高工程投资效益、建设质量和运营效率，组织起草了《福建省房屋建筑和市政基础设施项目工程建设全过程咨询管理规定（试行）》（征求意见稿），公开征求意见，征求意见截止至2024年4月19日。在福建省行政区域内的房屋建筑和市政基础设施项目实施工程建设全过程咨询服务的，适用此规定。</p><p>　　NO.5</p><p>　　新疆维吾尔自治区住房和城乡建设厅征求《新疆维吾尔自治区房屋建筑和市政基础设施项目施工招标文件(示范文本)》</p><p>　　新疆维吾尔自治区住房和城乡建设厅起草了《新疆维吾尔自治区房屋建筑和市政基础设施工程施工评标办法（试行）》（以下简称《施工评标办法》）。《施工评标办法》共三十一条，以优化企业营商环境为契机、解决企业合理竞争问题为导向，进一步优化招投标政策，激发建筑市场竞争活力。以解决当前招投标活动中普遍存在的问题为切入点，调整经济标评审标准，防堵低于成本报价、干扰评标基准价等违规行为。以落实招标人首要责任为目的，多种评标办法并行，进一步体现招标人自主权。以加强与厅相关处室沟通协作为出发点，评审因素中融入业务处室相关工作，和招投标有效关联，在招投标监管联动工作中进一步得到贯彻落实。以提高评标效率规范专家评标行为为目标，技术标设置不同评审方式、量化评审因素，为标后监管奠定扎实基础。</p><p><br/></p></div>
+</div>
+
+<div class="modal-body1">
+    <div id="schform">
+        <i class="layui-icon layui-icon-search" id="search_btn"></i>
+        <div class="search_tx">
+            <input name="keyword" type="text" id="keyboard" placeholder="输入关键字进行全文搜索">
+        </div>
+    </div>
+    <div class="hotsearch" id="hotsearch">热门搜索：</div>
+</div>
+<div class="layui-fluid footer">
+    <div class="layui-container">
+        <p>业务指导单位：河南省发展和改革委员会&nbsp;&nbsp;&nbsp;&nbsp;主办单位：河南省招标投标协会</p>
+        <p>邮箱：hnszbtb@163.com&nbsp;&nbsp;&nbsp;&nbsp;地址：河南省郑州市花园路85号新闻大厦16楼D座</p>
+        <p>未经许可,任何单位和个人不得在任何媒体上转载和引用本网站标讯内容</p>
+
+    </div>
+    <div class="foot">Copyright 2018-2022 河南省招标投标协会 版权所有  <a href="http://beian.miit.gov.cn/" target="_blank">豫ICP备14029668号</a></div>
+</div>
+
+<script>
+    var bodywidth = $(window).width();
+    var width = "500px";
+    var height = "380px";
+    var carouselH = '360px';
+    if (bodywidth < 760) {
+        width = "90%";
+        height = "60%";
+        carouselH = '240px';
+    }
+
+    //JavaScript代码区域
+    layui.use(['element', 'layer', 'carousel'], function () {
+        var element = layui.element;
+        var layer = layui.layer;
+
+        var carousel = layui.carousel;
+        //建造实例
+        carousel.render({
+            elem: '#test1'
+          , width: '100%' //设置容器宽度
+          , height: carouselH
+          , arrow: '' //始终显示箭头
+            //,anim: 'updown' //切换动画方式
+        });
+    });
+
+    $(window).scroll(function () {
+        if ($(this).scrollTop() > $('.header').height()) $(".header").addClass("sticky");
+        else $(".header").removeClass("sticky");
+
+    });
+    var searchId;
+    $(".header_search").click(function () {
+        var mysearch = store.get("mysearch");
+        if (isblank(mysearch)) $("#mysearch").hide();
+        else $("#mysearch").html("我的搜索：" + mysearch);
+
+        searchId = layer.open({
+            type: 1,
+            title: "搜索",
+            area: [width, height],
+            content: $('.modal-body1') //这里content是一个DOM，注意：最好该元素要存放在body最外层，否则可能被其它的相对元素所影响
+        });
+    });
+
+    var searchid = 1;//设置搜索默认项
+    if (isblank(searchid) == false) $("#SearchType").children("option").eq(searchid).prop('selected', true);
+    $("#search_btn").on('click', function () {
+        var searchtitle = $("#keyboard").val();
+        if (isblank(searchtitle)) {
+            layer.msg("关键字不能为空");
+            return false;
+        }
+        layer.close(searchId);
+        var url = "/news/search.aspx?kwords=" + searchtitle;
+        var mysearch = store.get("mysearch");
+        if (isblank(mysearch)) {
+            store.set("mysearch", "<a href='" + url + "' target='_blank'>" + searchtitle + "</a>");  //存储 key 的值为 val；
+        }
+        else {
+            if (mysearch.indexOf("<a href='" + url + "' target='_blank'>" + searchtitle + "</a>") < 0) {
+                mysearch+="<a href='" + url + "' target='_blank'>" + searchtitle + "</a>";
+                store.set("mysearch", mysearch);
+            }
+        }
+        $("#mysearch").html(mysearch);
+        $(location).prop('href',url)
+    });
+
+
+</script>
+
+</body>
+</html>

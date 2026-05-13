@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" /><link rel="stylesheet" href="/layui/css/layui.css" /><link rel="stylesheet" href="/css/MasterPage.css" />
+<script src="/js/jquery-2.1.1.js"></script>
+<script src="/layui/layui.js"></script>
+<script src="/js/function.js"></script>
+<script src="/js/store.min.js"></script>
+
+<title>虞城县稍岗镇三庄初级中学食堂食材及副食采购项目竞争性磋商公告——河南省招标投标协会</title>
+<meta name="description" content="" />
+<meta  name="keywords" content="" />
+
+
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?60defbec838e4f009c24c100b6796c0b";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+</head>
+<body>
+<div class="layui-fluid header0">
+    <div class="layui-container">
+        <iframe width="300" height="30" src="https://i.tianqi.com/?c=code&a=getcode&id=34&icon=1" frameborder="0"></iframe>
+        <span id="spanId"></span>
+    </div>
+</div>
+<div class="layui-fluid header1">
+    <div class="layui-container">
+        <a href="/" class="logo"><img src="/image/logo.png"></a>
+        <div class="rightSearch">
+            <span class="input-group-btn"><button class="btn" onclick="search()" type="button"><span class="imgSrc searchIcon"></span></button></span>
+            <input type="text" class="form-control" placeholder="请输入搜索内容" value="" id="search"/>
+            <select name="" id="selector">
+                <option value="affiches">招采信息</option>
+                <option value="news">新闻资讯</option>
+            </select>
+        </div>
+    </div>       
+</div>
+
+<div class="layui-fluid navBox">
+    <div class="layui-container">
+        <div class="homepage">
+            <a href="">网站首页</a>
+        </div>
+        <i class="layui-icon layui-icon-app mobile-icon"></i>
+        <i class="layui-icon layui-icon-search header_search"></i>
+        <ul class="navBox1">
+            <li>
+                <a href="/"><span class="imgSrc nav01"></span>首页</a>
+            </li>
+            <li>
+                <a href="/zhaobiao/"><span class="imgSrc nav02"></span>招标信息</a>
+            </li>
+            <li>
+                <a href="/shenqing.aspx"><span class="imgSrc nav02"></span>申请入会</a>
+            </li>
+            <li>
+                <a href="/news/list16.html"><span class="imgSrc nav03"></span>行业论坛</a>
+            </li>
+            <li>
+                <a href="/news/list3.html"><span class="imgSrc nav04"></span>政策法规</a>
+            </li>
+            <li>
+                <a href="/news/menber0.html"><span class="imgSrc nav06"></span>会员动态</a>
+                <div class="nav-child nav-childleft4">
+                    <a href="/news/menber18.html">会员风采</a>
+                    <a href="/news/menber17.html">招聘信息</a>
+                </div>
+            </li>
+            <li>
+                <a href="/news/list22.html"><span class="imgSrc nav03"></span>行业信用</a>
+            </li>
+            <li>
+                <a href="/news/special.aspx"><span class="imgSrc nav08"></span>关于协会</a>
+                <div class="nav-child nav-childleft6">
+                    <a href="/news/1933.html">协会简介</a>
+                    <a href="/news/1934.html">协会章程</a>
+                    <a href="/news/1935.html">行业自律</a>
+                    <a href="/news/1937.html">秘书处</a>
+		    <a href="/news/2174.html">会费收取与管理办法</a>
+                    <a href="/message.aspx">意见建议</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    $(".navBox1 li").hover(function () {//鼠标进入和离开事件
+        $(this).find(".nav-child").addClass("nav-childleft1").show();
+        //alert($(this).offset().left);
+    }, function () {//离开就恢复初始样式
+        $(this).find(".nav-child").hide();
+    })
+
+    $(".mobile-icon").click(function () {
+        $(".navBox1").toggleClass('layui-show');
+    });
+</script>
+
+<script>
+    $(function() {
+        var days = getNowFormatDate();
+        $("#spanId").text(days);
+
+        var strPath = window.document.location.pathname;
+        var postPath = strPath.substring(1, 8);
+        if (postPath == "zhaobiao") {
+            $("#selector").val("affiches");
+        }
+        else $("#selector").val("news");
+
+        $("#search").keydown(function(event) {
+            if (event.keyCode == "13") {//keyCode=13是回车键；数字不同代表监听的按键不同
+                search();
+            }
+        });
+    })
+			//搜索
+    function search() {
+        var search = document.getElementById("search").value;
+        if (isblank(search)) {
+            layer.msg("搜索关键字不能为空！");
+            return false;
+        }
+        var checkValue = $("#selector").val();
+        if (checkValue == "news") window.location.href = "/news/search.aspx?search=" + search;
+        else window.location.href = "/zhaobiao/search.aspx?search=" + search;
+    }
+</script>
+
+
+<style>
+.daohang{height:60px;line-height:60px;}
+
+.content{border:1px solid #ccc; padding:40px;}
+.listTitle1{margin-bottom:20px;border-bottom:2px solid #e5e5e5;padding-bottom:20px; text-align:center}
+.listTitle1 h1{font-weight:bold;color:#2b50a7;margin-bottom:10px;}
+.listTitle1 .views{text-align:center; color:#999}
+
+.detail{box-sizing:border-box;width:100%;line-height:32px;font-size:16px;}
+.detail table{border-collapse: collapse;width:100%;word-break:break-all;}
+.detail table td,.detail table th{border: 1px solid #999; padding:0 5px}
+.detail p{text-indent:25px; margin:20px 0 0 0;}
+.detail img{max-width:100%; margin-bottom:5px; border:0; display:block; margin:0 auto; height:auto}
+
+@media screen and (max-width:1024px){
+    .listTitle1 h1{font-weight:bold;font-size:20px}
+    .content{padding:10px;border:0}
+}
+
+</style>
+<div class="layui-container daohang">
+    当前位置：<a href="/">首页</a> > <a href="/zhaobiao/">招标信息</a> > <a href='/zhaobiao/list1.html'>招标公告</a>> 正文
+</div>
+<div class="layui-container content">
+    <div class="listTitle1">
+        <h1>虞城县稍岗镇三庄初级中学食堂食材及副食采购项目竞争性磋商公告</h1>
+        <div class="views">浏览量：989&nbsp;&nbsp;发布时间：2024/11/14 14:36:00</div>
+
+    </div>
+    <div class="detail"><p><strong>虞城县稍岗镇三庄初级中学食堂食材及副食采购项目</strong></p><p><strong>竞争性磋商公告</strong></p><p>&nbsp;&nbsp;&nbsp;河南省方鸿项目管理有限公司受虞城县稍岗镇三庄初级中学委托，就虞城县稍岗镇三庄初级中学食堂食材及副食采购项目进行竞争性磋商，现欢迎符合相关条件的供应商参加。</p><p>一、采购项目简要说明</p><p>1.1项目名称：虞城县稍岗镇三庄初级中学食堂食材及副食采购项目；</p><p>项目编号：HNFH-2024-1114</p><p>1.2磋商内容：米、面、粮油、肉类、禽类、水产品、蛋类、豆制品、蔬菜、水果类、调味品等，具体食材类别以学校食堂最终采购食谱为准。</p><p>为学校食堂供餐食材采购配送、包括供货。参考：1、新鲜肉类(冷鲜肉) ( 10 种 ) 2、蔬菜类(56种) 3、豆制品类(5种) 4、禽蛋(1 种) 5、调味品(33种) 6、粮油类(18种)共六类123 种等食材，包括但不限于。具体内容及要求详见第三章采购需求。</p><p>1.3招标控制价：本项目采用固定费率:招标控制价为基准价的95%（以虞城县（发改）物价、教育和市场监管部门发布（咨询）的前一个月最后一周价格或者商丘市人民政府发布的居民生活物资前一个月最后一周价格为食材采购基价）；</p><p>1.4服务质量：符合《食品安全法》等相关法律、法规的规定，符合国家和行业标准要求；</p><p>1.5供货周期：自签订合同之日起一学年度止；</p><p>1.6标段划分：1个标段</p><p>1.7资金来源：自筹资金（师生伙食费）。</p><p>1.8服务地点：采购人指定地点</p><p>二、供应商资格要求：</p><p>2.1符合《中华人民共和国政府采购法》第二十二条规定的条件；</p><p>（一）具有独立承担民事责任能力；</p><p>（二）具有良好的商业信誉和健全的财务会计制度；</p><p>（三）具有履行合同所必需的设备和专业技术能力证明材料；</p><p>（四）有依法缴纳税收和社会保障资金的良好记录；</p><p>（五）参加政府采购活动前三年内，在经营活动中没有重大违法记录；</p><p>（六）法律、行政法规规定的其他条件。</p><p>2.2落实政府采购政策需满足的资格要求：扶持不发达地区和少数民族地区，促进中小企业和监狱企业发展扶持政策；</p><p>2.3本项目的特定资格要求：</p><p>（1）供应商具有有效的营业执照；</p><p>（2）供应商若为生产商的需提供：《生产食品经营许可证》或《全国工业产品生产许可证》；</p><p>（3）供应商若为经销商的需提供：须提供有效的《食品流通许可证》或《食品经营许可证》，还须提供加盖该生产厂家公章的《食品生产许可证》或《全国工业产品生产许可证》复印件；</p><p>（4）近期批次产品检测报告；</p><p>（5）企业简介；</p><p>（6）法人代表身份证明；</p><p>（8）供应商具有至少一名营养师，持有营养师证；</p><p>（9）参加政府采购活动前三年内，在经营活动中没有重大违法记录（提供书面声明）；</p><p>（10）近年内无违法经营记录、拟投标产品检测合格且没发生过食品安全事故（提供书面声明）；</p><p>（11）未被列入“信用中国”网站（www.creditchina.gov.cn）、中国政府采购网（www.ccgp.gov.cn）的失信被执行人、重大税收违法失信主体以及政府采购严重违法失信行为记录名单。对列入市场监管部门“黑名单”的企业实行“一票否决”。供应商应在公告发布后对本单位信用信息进行查询。</p><p>2.4其他要求：单位负责人为同一人或者存在控股、管理关系的不同单位，不得参加同一采购项目投标&nbsp;(以国家企业信用信息公示系统的公司信息、股东信息为准，响应时应在响应文件中附此网站截图及承诺函)。</p><p>提供承诺：承诺1：供应商在成交后，需使用采购人指定的“虞食安”中小学食堂智慧监管服务平台进行食采购活动，并接受监管平台监管和使用协议；承诺2：承诺在分拣场地接入明厨亮灶和舌尖安全网；此项由供应商综合考虑作出承诺并加盖公章及法定代表人签字。</p><p>本项目不接受联合体投标；本项目采用资格后审。</p><p>资格不符合要求的或未提供以上证明材料原件（另需提供法人证书或法人委托书、被委托人身份证，证件原件及加盖公章的复印件一套）的响应企业不接受报名。</p><p>注： 中标企业不得转让给第三方，否则，采购方有权立即解除合同。</p><p>三、供应商报名要求及竞争性磋商文件获取</p><p>本项目采用现场报名，领取磋商文件时间：凡符合要求的响应人，请于2024年11 月15日至2024年11月21日（法定公休日、法定节假日除外)，每日上午9:00时至12:00时，下午15:00时至17：00分（北京时间，下同），在商丘市示范区南京路与学院路交叉口中盛瑞府河南省方鸿项目管理有限公司会议室报名。</p><p>请在规定时间内报名，超过时间将停止报名。</p><p>获取磋商文件时的资料查验不代表资格审查的最终通过或合格，供应商最终资格的确认以评标委员会组织的资格后审为准。</p><p><strong>注：报名资料除按资格要求提供原件，还需准备一套加盖供应商公章的复印件。经采购代理机构现场确认并缴纳相关的文件费用后确认报名成功。供应商提供的资料必须真实有效、并提供有效承诺书。在磋商阶段及磋商有效期内，采购人有查询资料及对供应商进行考察的权利，一旦发现弄虚作假行为，取消其投标或</strong><strong>成交</strong><strong>资格，同时上报行政监督部门予以处罚。</strong></p><p>四、响应性文件接收信息及磋商会有关信息：</p><p>4.1响应性文件接收截止时间及磋商会时间：2024年&nbsp;11月26&nbsp;日上午09:00；</p><p>4.2响应性文件接收地点及磋商会地点：商丘市示范区南京路与学院路交叉口中盛瑞府河南省方鸿项目管理有限公司会议室。</p><p>五、公告发布的媒介：</p><p>&nbsp;&nbsp;&nbsp;&nbsp;本公告在《中国采购与招标网》、《中国招标投标公共服务平台》、《河南招标采购综合网》上发布。</p><p>六、本次采购项目联系事项：</p><p>采购人：虞城县稍岗镇三庄初级中学</p><p>联系人：武先生</p><p>电&nbsp;话： 13849699169 &nbsp;&nbsp;</p><p>地 &nbsp;址：河南省虞城县稍岗镇三庄集村</p><p>招标代理机构：河南省方鸿项目管理有限公司</p><p>地 &nbsp;址：河南省商丘市示范区南京路与学院路交叉口中盛瑞府</p><p>联系人：张女士</p><p>电 &nbsp;话：0370-3793176</p><p>2024年&nbsp;11月&nbsp;14日</p><p><br/></p></div>
+</div>
+<script>
+    $(".navBox1 li").eq(4).addClass("navBox2");
+$(document).bind("contextmenu",function(){return false;});
+$(document).bind("selectstart",function(){return false;});
+$(document).keydown(function(){return key(arguments[0])});
+</script>
+
+<div class="modal-body1">
+    <div id="schform">
+        <i class="layui-icon layui-icon-search" id="search_btn"></i>
+        <div class="search_tx">
+            <input name="keyword" type="text" id="keyboard" placeholder="输入关键字进行全文搜索">
+        </div>
+    </div>
+    <div class="hotsearch" id="hotsearch">热门搜索：</div>
+</div>
+<div class="layui-fluid footer">
+    <div class="layui-container">
+        <p>业务指导单位：河南省发展和改革委员会&nbsp;&nbsp;&nbsp;&nbsp;主办单位：河南省招标投标协会</p>
+        <p>邮箱：hnszbtb@163.com&nbsp;&nbsp;&nbsp;&nbsp;地址：河南省郑州市花园路85号新闻大厦16楼D座</p>
+        <p>未经许可,任何单位和个人不得在任何媒体上转载和引用本网站标讯内容</p>
+
+    </div>
+    <div class="foot">Copyright 2018-2022 河南省招标投标协会 版权所有  <a href="http://beian.miit.gov.cn/" target="_blank">豫ICP备14029668号</a></div>
+</div>
+
+<script>
+    var bodywidth = $(window).width();
+    var width = "500px";
+    var height = "380px";
+    var carouselH = '360px';
+    if (bodywidth < 760) {
+        width = "90%";
+        height = "60%";
+        carouselH = '240px';
+    }
+
+    //JavaScript代码区域
+    layui.use(['element', 'layer', 'carousel'], function () {
+        var element = layui.element;
+        var layer = layui.layer;
+
+        var carousel = layui.carousel;
+        //建造实例
+        carousel.render({
+            elem: '#test1'
+          , width: '100%' //设置容器宽度
+          , height: carouselH
+          , arrow: '' //始终显示箭头
+            //,anim: 'updown' //切换动画方式
+        });
+    });
+
+    $(window).scroll(function () {
+        if ($(this).scrollTop() > $('.header').height()) $(".header").addClass("sticky");
+        else $(".header").removeClass("sticky");
+
+    });
+    var searchId;
+    $(".header_search").click(function () {
+        var mysearch = store.get("mysearch");
+        if (isblank(mysearch)) $("#mysearch").hide();
+        else $("#mysearch").html("我的搜索：" + mysearch);
+
+        searchId = layer.open({
+            type: 1,
+            title: "搜索",
+            area: [width, height],
+            content: $('.modal-body1') //这里content是一个DOM，注意：最好该元素要存放在body最外层，否则可能被其它的相对元素所影响
+        });
+    });
+
+    var searchid = 1;//设置搜索默认项
+    if (isblank(searchid) == false) $("#SearchType").children("option").eq(searchid).prop('selected', true);
+    $("#search_btn").on('click', function () {
+        var searchtitle = $("#keyboard").val();
+        if (isblank(searchtitle)) {
+            layer.msg("关键字不能为空");
+            return false;
+        }
+        layer.close(searchId);
+        var url = "/news/search.aspx?kwords=" + searchtitle;
+        var mysearch = store.get("mysearch");
+        if (isblank(mysearch)) {
+            store.set("mysearch", "<a href='" + url + "' target='_blank'>" + searchtitle + "</a>");  //存储 key 的值为 val；
+        }
+        else {
+            if (mysearch.indexOf("<a href='" + url + "' target='_blank'>" + searchtitle + "</a>") < 0) {
+                mysearch+="<a href='" + url + "' target='_blank'>" + searchtitle + "</a>";
+                store.set("mysearch", mysearch);
+            }
+        }
+        $("#mysearch").html(mysearch);
+        $(location).prop('href',url)
+    });
+
+
+</script>
+
+</body>
+</html>

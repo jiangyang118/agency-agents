@@ -791,6 +791,20 @@ def read_csv_rows(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
+def filter_sources(sources: list[dict[str, Any]], source_ids: str, max_sources: int) -> list[dict[str, Any]]:
+    selected = [s for s in sources if s.get("enabled", True)]
+    ids = [item.strip() for item in (source_ids or "").split(",") if item.strip()]
+    if ids:
+        allowed = set(ids)
+        selected = [s for s in selected if s.get("id") in allowed]
+        missing = [source_id for source_id in ids if source_id not in {s.get("id") for s in selected}]
+        if missing:
+            raise ValueError(f"Unknown source id(s): {', '.join(missing)}")
+    if max_sources:
+        selected = selected[:max_sources]
+    return selected
+
+
 def collect(args: argparse.Namespace) -> dict[str, Any]:
     source_cfg = load_json(Path(args.sources))
     keyword_cfg = load_json(Path(args.keywords))
@@ -798,10 +812,8 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
     target_date = parse_date(args.target_date)
     output_root = Path(args.output_root)
     raw_root = Path(args.raw_root)
-    sources = [s for s in source_cfg.get("sources", []) if s.get("enabled", True)]
+    sources = filter_sources(source_cfg.get("sources", []), args.source_ids, args.max_sources)
     groups = [g for g in keyword_cfg.get("query_groups", []) if g.get("enabled", True)]
-    if args.max_sources:
-        sources = sources[: args.max_sources]
     if args.max_query_groups:
         groups = groups[: args.max_query_groups]
 
@@ -1069,10 +1081,8 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
     keyword_cfg = load_json(Path(args.keywords))
     competitor_cfg = load_json_if_exists(Path(args.competitors))
     raw_root = Path(args.raw_root)
-    sources = [s for s in source_cfg.get("sources", []) if s.get("enabled", True)]
+    sources = filter_sources(source_cfg.get("sources", []), args.source_ids, args.max_sources)
     groups = [g for g in keyword_cfg.get("query_groups", []) if g.get("enabled", True)]
-    if args.max_sources:
-        sources = sources[: args.max_sources]
     if args.max_query_groups:
         groups = groups[: args.max_query_groups]
 
@@ -1298,6 +1308,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output-root", default=str(DEFAULT_OUTPUT_ROOT), help="Output root directory.")
     parser.add_argument("--range-output-root", default=str(DEFAULT_RANGE_OUTPUT_ROOT), help="Range output root directory.")
     parser.add_argument("--raw-root", default=str(DEFAULT_RAW_ROOT), help="Raw evidence root directory.")
+    parser.add_argument("--source-ids", default="", help="Comma-separated source ids to include; default includes all enabled sources.")
     parser.add_argument("--max-sources", type=int, default=0, help="Limit sources for validation; 0 means all.")
     parser.add_argument("--max-query-groups", type=int, default=0, help="Limit query groups for validation; 0 means all.")
     parser.add_argument("--max-results-per-query", type=int, default=5)

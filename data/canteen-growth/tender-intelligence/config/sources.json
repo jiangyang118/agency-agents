@@ -431,6 +431,86 @@
       "province": "兵团",
       "home_url": "http://ccgp-bingtuan.gov.cn/",
       "domain": "ccgp-bingtuan.gov.cn"
+    },
+    {
+      "id": "caigou_edu",
+      "name": "教育装备采购网政府采购频道",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.caigou.com.cn/zfcg/",
+      "domain": "caigou.com.cn",
+      "access_level": "public_web",
+      "notes": "补充教育、学校、智慧食堂设备类公告线索；需回溯原始公告来源。"
+    },
+    {
+      "id": "okcis",
+      "name": "招标采购导航网",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.okcis.cn/",
+      "domain": "okcis.cn",
+      "access_level": "public_web",
+      "notes": "补充军事、企事业单位、行业聚合公告线索；需人工核验原始公告来源。"
+    },
+    {
+      "id": "qianlima",
+      "name": "千里马招标网",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.qianlima.com/",
+      "domain": "qianlima.com",
+      "access_level": "public_web_may_require_account",
+      "notes": "补充公开摘要和移动页线索，不采集需登录详情。"
+    },
+    {
+      "id": "qianlima_wap",
+      "name": "千里马招标网移动页",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://wap.qianlima.com/",
+      "domain": "wap.qianlima.com",
+      "access_level": "public_web_may_require_account",
+      "notes": "移动页常可作为公开证据备份，不采集需登录详情。"
+    },
+    {
+      "id": "zhiliaobiaoxun",
+      "name": "知了标讯",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.zhiliaobiaoxun.com/",
+      "domain": "zhiliaobiaoxun.com",
+      "access_level": "public_web",
+      "notes": "补充智慧食堂、设备采购等公开摘要线索；需人工核验原始公告来源。"
+    },
+    {
+      "id": "shitangzhaobiao",
+      "name": "食堂招标网",
+      "category": "industry_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.shitangzhaobiao.com.cn/",
+      "domain": "shitangzhaobiao.com.cn",
+      "access_level": "public_web",
+      "notes": "食堂行业垂直招采聚合站，适合补充行业线索。"
+    },
+    {
+      "id": "zhihuishitang_org",
+      "name": "智慧食堂网招标频道",
+      "category": "industry_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.zhihuishitang.org.cn/zhaobiao/",
+      "domain": "zhihuishitang.org.cn",
+      "access_level": "public_web",
+      "notes": "智慧食堂行业站招标频道，适合补充行业线索。"
+    },
+    {
+      "id": "hnzbcg",
+      "name": "河南省招标投标协会",
+      "category": "local_tender_portal",
+      "province": "河南",
+      "home_url": "https://www.hnzbcg.cn/",
+      "domain": "hnzbcg.cn",
+      "access_level": "public_web",
+      "notes": "补充河南本地招投标结果公告。"
     }
   ]
 }

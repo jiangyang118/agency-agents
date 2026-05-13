@@ -1,44 +1,88 @@
 {
   "start_date": "2026-05-12",
   "end_date": "2026-05-13",
-  "generated_at": "2026-05-13T15:52:13+08:00",
+  "generated_at": "2026-05-13T16:30:23+08:00",
   "date_count": 2,
   "month_window_count": 1,
   "record_count": 0,
-  "source_limit": 1,
+  "source_limit": 0,
   "query_group_limit": 1,
   "max_results_per_query": 1,
   "competitor_count": 29,
   "xlsx_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/range/2026-05-12_to_2026-05-13/smart_canteen_tender_range_2026-05-12_to_2026-05-13.xlsx",
   "csv_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/range/2026-05-12_to_2026-05-13/smart_canteen_tender_range_2026-05-12_to_2026-05-13.csv",
-  "query_count": 1,
+  "query_count": 3,
   "source_summary": [
     {
-      "source_id": "yifangbao_www",
-      "source_name": "乙方宝招标网",
-      "category": "commercial_aggregator",
+      "source_id": "okcis",
+      "source_name": "招标采购导航网",
+      "category": "third_party_tender_aggregator",
       "province": "全国",
-      "domain": "yfbzb.com",
+      "domain": "okcis.cn",
       "queries": 1,
       "search_hits": 0,
       "records": 0,
       "failed_queries": 0,
       "latest_status": "searched",
-      "notes": "First-layer commercial aggregator. Public snippets can discover leads; full contact/detail data may require authorized account."
+      "notes": "补充军事、企事业单位、行业聚合公告线索；需人工核验原始公告来源。"
+    },
+    {
+      "source_id": "qianlima_wap",
+      "source_name": "千里马招标网移动页",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "domain": "wap.qianlima.com",
+      "queries": 1,
+      "search_hits": 0,
+      "records": 0,
+      "failed_queries": 0,
+      "latest_status": "searched",
+      "notes": "移动页常可作为公开证据备份，不采集需登录详情。"
+    },
+    {
+      "source_id": "zhiliaobiaoxun",
+      "source_name": "知了标讯",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "domain": "zhiliaobiaoxun.com",
+      "queries": 1,
+      "search_hits": 0,
+      "records": 0,
+      "failed_queries": 0,
+      "latest_status": "searched",
+      "notes": "补充智慧食堂、设备采购等公开摘要线索；需人工核验原始公告来源。"
     }
   ],
   "keyword_summary": [
     {
       "query_group": "smart_canteen_core",
       "keywords": "智慧食堂；智慧餐厅；食堂信息化；数字食堂",
-      "queries": 1,
+      "queries": 3,
       "hits": 0
     }
   ],
   "run_log": [
     {
       "level": "info",
-      "source_id": "yifangbao_www",
+      "source_id": "okcis",
+      "query_group": "smart_canteen_core",
+      "window_start": "2026-05-12",
+      "window_end": "2026-05-13",
+      "message": "0 search hits",
+      "search_url": "dry-run"
+    },
+    {
+      "level": "info",
+      "source_id": "qianlima_wap",
+      "query_group": "smart_canteen_core",
+      "window_start": "2026-05-12",
+      "window_end": "2026-05-13",
+      "message": "0 search hits",
+      "search_url": "dry-run"
+    },
+    {
+      "level": "info",
+      "source_id": "zhiliaobiaoxun",
       "query_group": "smart_canteen_core",
       "window_start": "2026-05-12",
       "window_end": "2026-05-13",
