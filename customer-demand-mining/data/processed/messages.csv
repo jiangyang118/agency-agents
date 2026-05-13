@@ -1,0 +1,15 @@
+﻿message_id,source_type,source_file,project_id,customer_name,sender_name,sender_role,message_time,message_text,clean_text,is_customer_message
+mock_wecom_chat-1,wecom_chat,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/wecom_chat/mock_wecom_chat.txt,,,客户-后勤主任,客户后勤负责人,2026-05-01 10:23,这个系统能不能自动生成监管报表？,这个系统能不能自动生成监管报表？,1
+mock_wecom_chat-2,wecom_chat,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/wecom_chat/mock_wecom_chat.txt,,,我方-销售,销售,2026-05-01 10:25,可以，目前支持按食堂、日期、供应商导出。,可以，目前支持按食堂、日期、供应商导出。,0
+mock_wecom_chat-3,wecom_chat,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/wecom_chat/mock_wecom_chat.txt,,,客户-后勤主任,客户后勤负责人,2026-05-01 10:30,最好能直接给教育局看，不然每次都要人工整理。,最好能直接给教育局看，不然每次都要人工整理。,1
+mock_wecom_chat-4,wecom_chat,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/wecom_chat/mock_wecom_chat.txt,,,客户-信息化负责人,客户信息化负责人,2026-05-02 09:12,一卡通接口怎么对接？我们中午高峰排队太久，识别错了怎么办？,一卡通接口怎么对接？我们中午高峰排队太久，识别错了怎么办？,1
+mock_wecom_chat-5,wecom_chat,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/wecom_chat/mock_wecom_chat.txt,,,我方-售前,售前,2026-05-02 09:30,需要确认一卡通厂商接口文档。,需要确认一卡通厂商接口文档。,0
+mock_wechat_chat-1,wechat_chat,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/wechat_chat/mock_wechat_chat.txt,,,客户-校长,客户使用人,2026-05-03 20:15,之前供应商可以直接导出验收材料，你们这边也要支持，不然验收会卡。,之前供应商可以直接导出验收材料，你们这边也要支持，不然验收会卡。,1
+mock_wechat_chat-2,wechat_chat,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/wechat_chat/mock_wechat_chat.txt,,,我方-销售,销售,2026-05-03 20:20,收到，我们整理一下验收材料清单。,收到，我们整理一下验收材料清单。,0
+mock_wechat_chat-3,wechat_chat,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/wechat_chat/mock_wechat_chat.txt,,,客户-食堂经理,客户使用人,2026-05-04 08:20,留样记录最好自动提醒，手工登记经常漏。,留样记录最好自动提醒，手工登记经常漏。,1
+mock_meeting-3,meeting_notes,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/meeting_notes/mock_meeting.md,a市教育局智慧食堂监管项目-a市教育局,,会议纪要,交付,,客户反馈：,客户反馈：,0
+mock_meeting-5,meeting_notes,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/meeting_notes/mock_meeting.md,a市教育局智慧食堂监管项目-a市教育局,,会议纪要,交付,,领导要看所有学校的食安风险数据，最好有监管驾驶舱。,领导要看所有学校的食安风险数据，最好有监管驾驶舱。,0
+mock_meeting-6,meeting_notes,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/meeting_notes/mock_meeting.md,a市教育局智慧食堂监管项目-a市教育局,,会议纪要,交付,,每周都要导出监管报表，人工整理成本高。,每周都要导出监管报表，人工整理成本高。,0
+mock_meeting-7,meeting_notes,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/meeting_notes/mock_meeting.md,a市教育局智慧食堂监管项目-a市教育局,,会议纪要,交付,,明厨亮灶视频接入后，希望后厨违规能自动提醒并形成整改闭环。,明厨亮灶视频接入后，希望后厨违规能自动提醒并形成整改闭环。,0
+mock_after_sales-1,after_sales,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/after_sales/mock_after_sales.csv,b县中小学食堂项目-b县实验小学,B县实验小学,陈交付,售后,2026-05-05,供应商资质台账导出字段不符合验收模板，需要手工改,供应商资质台账导出字段不符合验收模板，需要手工改,0
+mock_after_sales-2,after_sales,/Users/jack/code/099-github/agency-agents/customer-demand-mining/data/inbox/after_sales/mock_after_sales.csv,c园区员工餐厅结算项目-c科技园区,C科技园区,孙交付,售后,2026-05-06,高峰期刷脸支付识别慢，客户担心影响上线,高峰期刷脸支付识别慢，客户担心影响上线,0

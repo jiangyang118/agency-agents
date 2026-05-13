@@ -1,0 +1,236 @@
+{
+  "target_date": "2026-05-06",
+  "generated_at": "2026-05-13T15:48:18+08:00",
+  "record_count": 0,
+  "source_count": 8,
+  "query_group_count": 2,
+  "competitor_count": 29,
+  "xlsx_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/daily/2026-05-06/smart_canteen_tender_daily_2026-05-06.xlsx",
+  "csv_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/daily/2026-05-06/smart_canteen_tender_daily_2026-05-06.csv",
+  "run_log": [
+    {
+      "level": "info",
+      "source_id": "yifangbao_www",
+      "query_group": "smart_canteen_core",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Ayfbzb.com+%28%22%E6%99%BA%E6%85%A7%E9%A3%9F%E5%A0%82%22+OR+%22%E6%99%BA%E6%85%A7%E9%A4%90%E5%8E%85%22+OR+%22%E9%A3%9F%E5%A0%82%E4%BF%A1%E6%81%AF%E5%8C%96%22+OR+%22%E6%95%B0%E5%AD%97%E9%A3%9F%E5%A0%82%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "yifangbao_www",
+      "query_group": "school_food_safety",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Ayfbzb.com+%28%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%AE%89%22+OR+%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%93%81%E5%AE%89%E5%85%A8%22+OR+%22%E5%AD%A6%E6%A0%A1%E9%A3%9F%E5%A0%82%E7%9B%91%E7%AE%A1%22+OR+%22%E9%A3%9F%E5%AE%89%E7%9B%91%E7%AE%A1%E5%B9%B3%E5%8F%B0%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "yifangbao_mobile",
+      "query_group": "smart_canteen_core",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Am.yfbzb.com+%28%22%E6%99%BA%E6%85%A7%E9%A3%9F%E5%A0%82%22+OR+%22%E6%99%BA%E6%85%A7%E9%A4%90%E5%8E%85%22+OR+%22%E9%A3%9F%E5%A0%82%E4%BF%A1%E6%81%AF%E5%8C%96%22+OR+%22%E6%95%B0%E5%AD%97%E9%A3%9F%E5%A0%82%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "yifangbao_mobile",
+      "query_group": "school_food_safety",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Am.yfbzb.com+%28%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%AE%89%22+OR+%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%93%81%E5%AE%89%E5%85%A8%22+OR+%22%E5%AD%A6%E6%A0%A1%E9%A3%9F%E5%A0%82%E7%9B%91%E7%AE%A1%22+OR+%22%E9%A3%9F%E5%AE%89%E7%9B%91%E7%AE%A1%E5%B9%B3%E5%8F%B0%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "ccgp_national",
+      "query_group": "smart_canteen_core",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Accgp.gov.cn+%28%22%E6%99%BA%E6%85%A7%E9%A3%9F%E5%A0%82%22+OR+%22%E6%99%BA%E6%85%A7%E9%A4%90%E5%8E%85%22+OR+%22%E9%A3%9F%E5%A0%82%E4%BF%A1%E6%81%AF%E5%8C%96%22+OR+%22%E6%95%B0%E5%AD%97%E9%A3%9F%E5%A0%82%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "ccgp_national",
+      "query_group": "school_food_safety",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Accgp.gov.cn+%28%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%AE%89%22+OR+%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%93%81%E5%AE%89%E5%85%A8%22+OR+%22%E5%AD%A6%E6%A0%A1%E9%A3%9F%E5%A0%82%E7%9B%91%E7%AE%A1%22+OR+%22%E9%A3%9F%E5%AE%89%E7%9B%91%E7%AE%A1%E5%B9%B3%E5%8F%B0%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "ggzy_national",
+      "query_group": "smart_canteen_core",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Aggzy.gov.cn+%28%22%E6%99%BA%E6%85%A7%E9%A3%9F%E5%A0%82%22+OR+%22%E6%99%BA%E6%85%A7%E9%A4%90%E5%8E%85%22+OR+%22%E9%A3%9F%E5%A0%82%E4%BF%A1%E6%81%AF%E5%8C%96%22+OR+%22%E6%95%B0%E5%AD%97%E9%A3%9F%E5%A0%82%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "ggzy_national",
+      "query_group": "school_food_safety",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Aggzy.gov.cn+%28%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%AE%89%22+OR+%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%93%81%E5%AE%89%E5%85%A8%22+OR+%22%E5%AD%A6%E6%A0%A1%E9%A3%9F%E5%A0%82%E7%9B%91%E7%AE%A1%22+OR+%22%E9%A3%9F%E5%AE%89%E7%9B%91%E7%AE%A1%E5%B9%B3%E5%8F%B0%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "cebpubservice",
+      "query_group": "smart_canteen_core",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Acebpubservice.com+%28%22%E6%99%BA%E6%85%A7%E9%A3%9F%E5%A0%82%22+OR+%22%E6%99%BA%E6%85%A7%E9%A4%90%E5%8E%85%22+OR+%22%E9%A3%9F%E5%A0%82%E4%BF%A1%E6%81%AF%E5%8C%96%22+OR+%22%E6%95%B0%E5%AD%97%E9%A3%9F%E5%A0%82%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "cebpubservice",
+      "query_group": "school_food_safety",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Acebpubservice.com+%28%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%AE%89%22+OR+%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%93%81%E5%AE%89%E5%85%A8%22+OR+%22%E5%AD%A6%E6%A0%A1%E9%A3%9F%E5%A0%82%E7%9B%91%E7%AE%A1%22+OR+%22%E9%A3%9F%E5%AE%89%E7%9B%91%E7%AE%A1%E5%B9%B3%E5%8F%B0%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "zycg_national",
+      "query_group": "smart_canteen_core",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Azycg.gov.cn+%28%22%E6%99%BA%E6%85%A7%E9%A3%9F%E5%A0%82%22+OR+%22%E6%99%BA%E6%85%A7%E9%A4%90%E5%8E%85%22+OR+%22%E9%A3%9F%E5%A0%82%E4%BF%A1%E6%81%AF%E5%8C%96%22+OR+%22%E6%95%B0%E5%AD%97%E9%A3%9F%E5%A0%82%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "zycg_national",
+      "query_group": "school_food_safety",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Azycg.gov.cn+%28%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%AE%89%22+OR+%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%93%81%E5%AE%89%E5%85%A8%22+OR+%22%E5%AD%A6%E6%A0%A1%E9%A3%9F%E5%A0%82%E7%9B%91%E7%AE%A1%22+OR+%22%E9%A3%9F%E5%AE%89%E7%9B%91%E7%AE%A1%E5%B9%B3%E5%8F%B0%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "beijing_ccgp",
+      "query_group": "smart_canteen_core",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Accgp-beijing.gov.cn+%28%22%E6%99%BA%E6%85%A7%E9%A3%9F%E5%A0%82%22+OR+%22%E6%99%BA%E6%85%A7%E9%A4%90%E5%8E%85%22+OR+%22%E9%A3%9F%E5%A0%82%E4%BF%A1%E6%81%AF%E5%8C%96%22+OR+%22%E6%95%B0%E5%AD%97%E9%A3%9F%E5%A0%82%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "beijing_ccgp",
+      "query_group": "school_food_safety",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Accgp-beijing.gov.cn+%28%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%AE%89%22+OR+%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%93%81%E5%AE%89%E5%85%A8%22+OR+%22%E5%AD%A6%E6%A0%A1%E9%A3%9F%E5%A0%82%E7%9B%91%E7%AE%A1%22+OR+%22%E9%A3%9F%E5%AE%89%E7%9B%91%E7%AE%A1%E5%B9%B3%E5%8F%B0%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "beijing_ggzy",
+      "query_group": "smart_canteen_core",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Aggzyfw.beijing.gov.cn+%28%22%E6%99%BA%E6%85%A7%E9%A3%9F%E5%A0%82%22+OR+%22%E6%99%BA%E6%85%A7%E9%A4%90%E5%8E%85%22+OR+%22%E9%A3%9F%E5%A0%82%E4%BF%A1%E6%81%AF%E5%8C%96%22+OR+%22%E6%95%B0%E5%AD%97%E9%A3%9F%E5%A0%82%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    },
+    {
+      "level": "info",
+      "source_id": "beijing_ggzy",
+      "query_group": "school_food_safety",
+      "message": "0 search hits",
+      "search_url": "https://www.bing.com/search?q=site%3Aggzyfw.beijing.gov.cn+%28%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%AE%89%22+OR+%22%E6%A0%A1%E5%9B%AD%E9%A3%9F%E5%93%81%E5%AE%89%E5%85%A8%22+OR+%22%E5%AD%A6%E6%A0%A1%E9%A3%9F%E5%A0%82%E7%9B%91%E7%AE%A1%22+OR+%22%E9%A3%9F%E5%AE%89%E7%9B%91%E7%AE%A1%E5%B9%B3%E5%8F%B0%22%29+%28%22%E6%8B%9B%E6%A0%87%22+OR+%22%E9%87%87%E8%B4%AD%22+OR+%22%E9%87%87%E8%B4%AD%E6%84%8F%E5%90%91%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E7%A3%8B%E5%95%86%22+OR+%22%E7%AB%9E%E4%BA%89%E6%80%A7%E8%B0%88%E5%88%A4%22+OR+%22%E8%AF%A2%E4%BB%B7%22+OR+%22%E5%80%99%E9%80%89%22+OR+%22%E4%B8%AD%E6%A0%87%22%29+%282026-05-06+OR+2026%E5%B9%B45%E6%9C%886%E6%97%A5%29&count=10&setlang=zh-CN"
+    }
+  ],
+  "source_coverage": [
+    {
+      "source_id": "yifangbao_www",
+      "source_name": "乙方宝招标网",
+      "category": "commercial_aggregator",
+      "province": "全国",
+      "domain": "yfbzb.com",
+      "queries": 2,
+      "search_hits": 0,
+      "records": 0,
+      "last_status": "searched",
+      "notes": "First-layer commercial aggregator. Public snippets can discover leads; full contact/detail data may require authorized account."
+    },
+    {
+      "source_id": "yifangbao_mobile",
+      "source_name": "乙方宝移动站",
+      "category": "commercial_aggregator",
+      "province": "全国",
+      "domain": "m.yfbzb.com",
+      "queries": 2,
+      "search_hits": 0,
+      "records": 0,
+      "last_status": "searched",
+      "notes": "Mobile pages are often easier to archive as public evidence when accessible."
+    },
+    {
+      "source_id": "ccgp_national",
+      "source_name": "中国政府采购网",
+      "category": "official_national",
+      "province": "全国",
+      "domain": "ccgp.gov.cn",
+      "queries": 2,
+      "search_hits": 0,
+      "records": 0,
+      "last_status": "searched",
+      "notes": "财政部指定政府采购信息发布媒体。"
+    },
+    {
+      "source_id": "ggzy_national",
+      "source_name": "全国公共资源交易平台",
+      "category": "official_national",
+      "province": "全国",
+      "domain": "ggzy.gov.cn",
+      "queries": 2,
+      "search_hits": 0,
+      "records": 0,
+      "last_status": "searched",
+      "notes": "全国公共资源交易聚合入口，覆盖政府采购、工程建设和交易结果。"
+    },
+    {
+      "source_id": "cebpubservice",
+      "source_name": "中国招标投标公共服务平台",
+      "category": "official_national",
+      "province": "全国",
+      "domain": "cebpubservice.com",
+      "queries": 2,
+      "search_hits": 0,
+      "records": 0,
+      "last_status": "searched",
+      "notes": "招标投标公共服务平台，适合补充非政府采购类招投标公告。"
+    },
+    {
+      "source_id": "zycg_national",
+      "source_name": "中央政府采购网",
+      "category": "official_national",
+      "province": "全国",
+      "domain": "zycg.gov.cn",
+      "queries": 2,
+      "search_hits": 0,
+      "records": 0,
+      "last_status": "searched",
+      "notes": "中央国家机关政府采购中心入口，适合采集中央机关、直属单位、集中采购类食堂/后勤/信息化项目。"
+    },
+    {
+      "source_id": "beijing_ccgp",
+      "source_name": "北京市政府采购网",
+      "category": "province_government_procurement",
+      "province": "北京",
+      "domain": "ccgp-beijing.gov.cn",
+      "queries": 2,
+      "search_hits": 0,
+      "records": 0,
+      "last_status": "searched",
+      "notes": ""
+    },
+    {
+      "source_id": "beijing_ggzy",
+      "source_name": "北京市公共资源交易服务平台",
+      "category": "province_public_resource_exchange",
+      "province": "北京",
+      "domain": "ggzyfw.beijing.gov.cn",
+      "queries": 2,
+      "search_hits": 0,
+      "records": 0,
+      "last_status": "searched",
+      "notes": "用于补充北京交易过程、结果公示和非政府采购类后勤/食堂信息化线索。"
+    }
+  ],
+  "keyword_coverage": [
+    {
+      "query_group": "smart_canteen_core",
+      "keywords": "智慧食堂；智慧餐厅；食堂信息化；数字食堂",
+      "queries": 8,
+      "hits": 0
+    },
+    {
+      "query_group": "school_food_safety",
+      "keywords": "校园食安；校园食品安全；学校食堂监管；食安监管平台",
+      "queries": 8,
+      "hits": 0
+    }
+  ]
+}

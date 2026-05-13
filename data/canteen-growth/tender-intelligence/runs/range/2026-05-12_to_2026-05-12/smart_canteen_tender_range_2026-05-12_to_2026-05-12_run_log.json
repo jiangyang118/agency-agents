@@ -1,0 +1,30 @@
+{
+  "start_date": "2026-05-12",
+  "end_date": "2026-05-12",
+  "generated_at": "2026-05-13T15:44:05+08:00",
+  "date_count": 1,
+  "record_count": 0,
+  "source_limit": 1,
+  "query_group_limit": 1,
+  "max_results_per_query": 1,
+  "competitor_count": 29,
+  "xlsx_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/range/2026-05-12_to_2026-05-12/smart_canteen_tender_range_2026-05-12_to_2026-05-12.xlsx",
+  "csv_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/range/2026-05-12_to_2026-05-12/smart_canteen_tender_range_2026-05-12_to_2026-05-12.csv",
+  "daily_results": [
+    {
+      "target_date": "2026-05-12",
+      "records": 0,
+      "xlsx_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/daily/2026-05-12/smart_canteen_tender_daily_2026-05-12.xlsx",
+      "csv_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/daily/2026-05-12/smart_canteen_tender_daily_2026-05-12.csv",
+      "log_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/daily/2026-05-12/smart_canteen_tender_daily_2026-05-12_run_log.json"
+    }
+  ],
+  "source_summary": [],
+  "keyword_summary": [],
+  "warnings": [
+    {
+      "target_date": "2026-05-12",
+      "message": "log_read_failed:JSONDecodeError:Expecting value: line 1 column 1 (char 0)"
+    }
+  ]
+}

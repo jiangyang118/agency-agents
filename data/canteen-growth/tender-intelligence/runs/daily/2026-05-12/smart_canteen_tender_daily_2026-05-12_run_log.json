@@ -1,0 +1,41 @@
+{
+  "target_date": "2026-05-12",
+  "generated_at": "2026-05-13T15:52:13+08:00",
+  "record_count": 0,
+  "source_count": 1,
+  "query_group_count": 1,
+  "competitor_count": 29,
+  "xlsx_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/daily/2026-05-12/smart_canteen_tender_daily_2026-05-12.xlsx",
+  "csv_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/daily/2026-05-12/smart_canteen_tender_daily_2026-05-12.csv",
+  "run_log": [
+    {
+      "level": "info",
+      "source_id": "yifangbao_www",
+      "query_group": "smart_canteen_core",
+      "message": "0 search hits",
+      "search_url": "dry-run"
+    }
+  ],
+  "source_coverage": [
+    {
+      "source_id": "yifangbao_www",
+      "source_name": "乙方宝招标网",
+      "category": "commercial_aggregator",
+      "province": "全国",
+      "domain": "yfbzb.com",
+      "queries": 1,
+      "search_hits": 0,
+      "records": 0,
+      "last_status": "searched",
+      "notes": "First-layer commercial aggregator. Public snippets can discover leads; full contact/detail data may require authorized account."
+    }
+  ],
+  "keyword_coverage": [
+    {
+      "query_group": "smart_canteen_core",
+      "keywords": "智慧食堂；智慧餐厅；食堂信息化；数字食堂",
+      "queries": 1,
+      "hits": 0
+    }
+  ]
+}

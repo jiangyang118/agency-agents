@@ -1,0 +1,39 @@
+# 需求优先级评分规则
+
+weights:
+  customer_count: 0.25
+  deal_amount: 0.20
+  acceptance_or_deal_impact: 0.20
+  reuse_value: 0.15
+  strategic_fit: 0.10
+  competitor_pressure: 0.10
+  development_complexity_penalty: -0.20
+
+priority_thresholds:
+  P0: 85
+  P1: 70
+  P2: 50
+  P3: 30
+  P4: 0
+
+signals:
+  acceptance_keywords:
+    - 验收
+    - 合同
+    - 上线
+    - 交付
+    - 领导要求
+    - 教育局要看
+    - 监管局要查
+  competitor_keywords:
+    - 竞品
+    - 别家
+    - 之前供应商
+    - 某某系统
+    - 可以支持
+  high_cost_delivery_keywords:
+    - 手工
+    - 每次都要
+    - 单独配置
+    - 重新整理
+    - 人工排查

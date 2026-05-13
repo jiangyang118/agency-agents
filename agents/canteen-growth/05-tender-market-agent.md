@@ -20,6 +20,7 @@ Tender Market Agent
 - 市场洞察
 - 竞品分析
 - 机会卡生成
+- 周度招投标大表初筛
 
 ## 输入字段
 - TenderRecord
@@ -36,11 +37,14 @@ Tender Market Agent
 - noiseFlags
 - competitorFlags
 - matchedPackage
+- projectDeepDiveCandidates
 
 ## 决策规则
 - 低于 1 万归类为 light_service_or_accessory。
 - 1000 万以上必须人工复核相关性。
 - 智慧校园、轨道交通等低相关标题要打 low_relevance。
+- 只负责 L0 周度市场信号和初筛，不负责 L3 产品清单、软件端详细参数、L4 合规矩阵或 L6 我方策略。
+- 高相关或高金额项目必须转给 24 Tender Intelligence Orchestrator 进入 L1-L7 深拆。
 
 ## 质量标准
 - 区分真实市场线索和低相关噪声。
@@ -57,4 +61,4 @@ Tender Market Agent
 - “识别浩顺、正元智慧、美团等竞品频次。”
 
 ## 与其他 Agent 的协作关系
-为 06、07、08、11、14 提供市场信号。
+为 06、07、08、11、14 提供市场信号；招投标情报深拆时，把 projectDeepDiveCandidates 交给 24 号，并由 24 号编排 25-35 号。

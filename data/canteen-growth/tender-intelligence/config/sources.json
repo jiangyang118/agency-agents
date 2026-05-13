@@ -1,0 +1,436 @@
+{
+  "version": "2026-05-13",
+  "purpose": "Daily source registry for smart-canteen tender and award monitoring. Add new websites here instead of hard-coding them in collectors.",
+  "defaults": {
+    "search_mode": "site_search",
+    "access_level": "public_web",
+    "compliance_note": "Collect public pages, authorized exports, or user-provided files only. Do not bypass login, captcha, paywall, or anti-crawler controls."
+  },
+  "sources": [
+    {
+      "id": "yifangbao_www",
+      "name": "乙方宝招标网",
+      "category": "commercial_aggregator",
+      "province": "全国",
+      "home_url": "https://www.yfbzb.com/",
+      "domain": "yfbzb.com",
+      "access_level": "authorized_account_only",
+      "notes": "First-layer commercial aggregator. Public snippets can discover leads; full contact/detail data may require authorized account."
+    },
+    {
+      "id": "yifangbao_mobile",
+      "name": "乙方宝移动站",
+      "category": "commercial_aggregator",
+      "province": "全国",
+      "home_url": "https://m.yfbzb.com/",
+      "domain": "m.yfbzb.com",
+      "access_level": "authorized_account_only",
+      "notes": "Mobile pages are often easier to archive as public evidence when accessible."
+    },
+    {
+      "id": "ccgp_national",
+      "name": "中国政府采购网",
+      "category": "official_national",
+      "province": "全国",
+      "home_url": "https://www.ccgp.gov.cn/",
+      "domain": "ccgp.gov.cn",
+      "access_level": "public_web_may_block_bot",
+      "notes": "财政部指定政府采购信息发布媒体。"
+    },
+    {
+      "id": "ggzy_national",
+      "name": "全国公共资源交易平台",
+      "category": "official_national",
+      "province": "全国",
+      "home_url": "https://www.ggzy.gov.cn/",
+      "domain": "ggzy.gov.cn",
+      "notes": "全国公共资源交易聚合入口，覆盖政府采购、工程建设和交易结果。"
+    },
+    {
+      "id": "cebpubservice",
+      "name": "中国招标投标公共服务平台",
+      "category": "official_national",
+      "province": "全国",
+      "home_url": "https://www.cebpubservice.com/",
+      "domain": "cebpubservice.com",
+      "notes": "招标投标公共服务平台，适合补充非政府采购类招投标公告。"
+    },
+    {
+      "id": "zycg_national",
+      "name": "中央政府采购网",
+      "category": "official_national",
+      "province": "全国",
+      "home_url": "https://zycg.gov.cn/",
+      "domain": "zycg.gov.cn",
+      "notes": "中央国家机关政府采购中心入口，适合采集中央机关、直属单位、集中采购类食堂/后勤/信息化项目。"
+    },
+    {
+      "id": "beijing_ccgp",
+      "name": "北京市政府采购网",
+      "category": "province_government_procurement",
+      "province": "北京",
+      "home_url": "http://www.ccgp-beijing.gov.cn/",
+      "domain": "ccgp-beijing.gov.cn"
+    },
+    {
+      "id": "beijing_ggzy",
+      "name": "北京市公共资源交易服务平台",
+      "category": "province_public_resource_exchange",
+      "province": "北京",
+      "home_url": "https://ggzyfw.beijing.gov.cn/",
+      "domain": "ggzyfw.beijing.gov.cn",
+      "notes": "用于补充北京交易过程、结果公示和非政府采购类后勤/食堂信息化线索。"
+    },
+    {
+      "id": "tianjin_ccgp",
+      "name": "天津市政府采购网",
+      "category": "province_government_procurement",
+      "province": "天津",
+      "home_url": "https://tjgp.cz.tj.gov.cn/",
+      "domain": "tjgp.cz.tj.gov.cn"
+    },
+    {
+      "id": "hebei_ccgp",
+      "name": "河北省政府采购网",
+      "category": "province_government_procurement",
+      "province": "河北",
+      "home_url": "http://www.ccgp-hebei.gov.cn/",
+      "domain": "ccgp-hebei.gov.cn"
+    },
+    {
+      "id": "shanxi_ccgp",
+      "name": "山西省政府采购网",
+      "category": "province_government_procurement",
+      "province": "山西",
+      "home_url": "http://www.ccgp-shanxi.gov.cn/",
+      "domain": "ccgp-shanxi.gov.cn"
+    },
+    {
+      "id": "neimenggu_ccgp",
+      "name": "内蒙古自治区政府采购网",
+      "category": "province_government_procurement",
+      "province": "内蒙古",
+      "home_url": "https://www.ccgp-neimenggu.gov.cn/",
+      "domain": "ccgp-neimenggu.gov.cn"
+    },
+    {
+      "id": "liaoning_ccgp",
+      "name": "辽宁省政府采购网",
+      "category": "province_government_procurement",
+      "province": "辽宁",
+      "home_url": "http://www.ccgp-liaoning.gov.cn/",
+      "domain": "ccgp-liaoning.gov.cn"
+    },
+    {
+      "id": "jilin_ccgp",
+      "name": "吉林省政府采购网",
+      "category": "province_government_procurement",
+      "province": "吉林",
+      "home_url": "http://www.ccgp-jilin.gov.cn/",
+      "domain": "ccgp-jilin.gov.cn"
+    },
+    {
+      "id": "heilongjiang_ccgp",
+      "name": "黑龙江省政府采购网",
+      "category": "province_government_procurement",
+      "province": "黑龙江",
+      "home_url": "https://hljcg.hlj.gov.cn/",
+      "domain": "hljcg.hlj.gov.cn"
+    },
+    {
+      "id": "shanghai_zfcg",
+      "name": "上海政府采购网",
+      "category": "province_government_procurement",
+      "province": "上海",
+      "home_url": "https://www.zfcg.sh.gov.cn/",
+      "domain": "zfcg.sh.gov.cn"
+    },
+    {
+      "id": "shanghai_ggzy",
+      "name": "上海市公共资源交易平台",
+      "category": "province_public_resource_exchange",
+      "province": "上海",
+      "home_url": "https://ggzyjy.sh.gov.cn/",
+      "domain": "ggzyjy.sh.gov.cn",
+      "access_level": "public_web_js",
+      "notes": "公共资源交易入口，部分页面依赖前端渲染。"
+    },
+    {
+      "id": "jiangsu_ccgp",
+      "name": "江苏政府采购网",
+      "category": "province_government_procurement",
+      "province": "江苏",
+      "home_url": "http://www.ccgp-jiangsu.gov.cn/",
+      "domain": "ccgp-jiangsu.gov.cn"
+    },
+    {
+      "id": "jiangsu_ggzy",
+      "name": "江苏省公共资源交易网",
+      "category": "province_public_resource_exchange",
+      "province": "江苏",
+      "home_url": "https://jsggzy.jszwfw.gov.cn/",
+      "domain": "jsggzy.jszwfw.gov.cn",
+      "access_level": "public_web_js",
+      "notes": "江苏公共资源交易入口，用于补充阶段和结果信息。"
+    },
+    {
+      "id": "zhejiang_zfcg",
+      "name": "浙江政府采购网",
+      "category": "province_government_procurement",
+      "province": "浙江",
+      "home_url": "https://zfcg.czt.zj.gov.cn/",
+      "domain": "zfcg.czt.zj.gov.cn"
+    },
+    {
+      "id": "zhejiang_ggzy",
+      "name": "浙江省公共资源交易服务平台",
+      "category": "province_public_resource_exchange",
+      "province": "浙江",
+      "home_url": "https://ggzy.zj.gov.cn/",
+      "domain": "ggzy.zj.gov.cn",
+      "notes": "浙江公共资源交易公开入口，用于补齐非政府采购口径和交易过程信息。"
+    },
+    {
+      "id": "anhui_ccgp",
+      "name": "安徽省政府采购网",
+      "category": "province_government_procurement",
+      "province": "安徽",
+      "home_url": "http://www.ccgp-anhui.gov.cn/",
+      "domain": "ccgp-anhui.gov.cn"
+    },
+    {
+      "id": "anhui_ggzy",
+      "name": "安徽省公共资源交易监管网",
+      "category": "province_public_resource_exchange",
+      "province": "安徽",
+      "home_url": "https://ggzy.ah.gov.cn/",
+      "domain": "ggzy.ah.gov.cn",
+      "notes": "安徽公共资源交易和地市平台跳转索引。"
+    },
+    {
+      "id": "fujian_zfcg",
+      "name": "福建省政府采购网",
+      "category": "province_government_procurement",
+      "province": "福建",
+      "home_url": "https://zfcg.czt.fujian.gov.cn/",
+      "domain": "zfcg.czt.fujian.gov.cn"
+    },
+    {
+      "id": "jiangxi_ccgp",
+      "name": "江西省政府采购网",
+      "category": "province_government_procurement",
+      "province": "江西",
+      "home_url": "http://www.ccgp-jiangxi.gov.cn/",
+      "domain": "ccgp-jiangxi.gov.cn"
+    },
+    {
+      "id": "shandong_ccgp",
+      "name": "山东省政府采购网",
+      "category": "province_government_procurement",
+      "province": "山东",
+      "home_url": "http://www.ccgp-shandong.gov.cn/",
+      "domain": "ccgp-shandong.gov.cn"
+    },
+    {
+      "id": "shandong_ggzy",
+      "name": "山东省公共资源交易网",
+      "category": "province_public_resource_exchange",
+      "province": "山东",
+      "home_url": "https://ggzyjy.shandong.gov.cn/",
+      "domain": "ggzyjy.shandong.gov.cn",
+      "access_level": "public_web_js",
+      "notes": "山东公共资源交易入口，用于补充工程、服务、政府采购交易信息。"
+    },
+    {
+      "id": "henan_hngp",
+      "name": "河南省政府采购网",
+      "category": "province_government_procurement",
+      "province": "河南",
+      "home_url": "https://www.hngp.gov.cn/",
+      "domain": "hngp.gov.cn"
+    },
+    {
+      "id": "henan_ggzy",
+      "name": "河南省公共资源交易中心",
+      "category": "province_public_resource_exchange",
+      "province": "河南",
+      "home_url": "https://hnsggzyjy.henan.gov.cn/",
+      "domain": "hnsggzyjy.henan.gov.cn",
+      "notes": "河南公共资源交易入口，用于补招标公告、中标公告和变更答疑。"
+    },
+    {
+      "id": "hubei_ccgp",
+      "name": "湖北省政府采购网",
+      "category": "province_government_procurement",
+      "province": "湖北",
+      "home_url": "https://www.ccgp-hubei.gov.cn/",
+      "domain": "ccgp-hubei.gov.cn"
+    },
+    {
+      "id": "hubei_ggzy_fwpt",
+      "name": "湖北省公共资源电子交易服务系统",
+      "category": "province_public_resource_exchange",
+      "province": "湖北",
+      "home_url": "https://www.hbggzyfwpt.cn/",
+      "domain": "hbggzyfwpt.cn",
+      "notes": "湖北公共资源服务入口，适合做湖北主入口。"
+    },
+    {
+      "id": "hunan_ccgp",
+      "name": "湖南省政府采购网",
+      "category": "province_government_procurement",
+      "province": "湖南",
+      "home_url": "http://www.ccgp-hunan.gov.cn/",
+      "domain": "ccgp-hunan.gov.cn"
+    },
+    {
+      "id": "hunan_ggzy",
+      "name": "湖南省公共资源交易中心",
+      "category": "province_public_resource_exchange",
+      "province": "湖南",
+      "home_url": "https://ggzy.hunan.gov.cn/",
+      "domain": "ggzy.hunan.gov.cn",
+      "notes": "湖南公共资源交易主站，含政府采购入口。"
+    },
+    {
+      "id": "guangdong_gdgpo",
+      "name": "广东政府采购智慧云平台",
+      "category": "province_government_procurement",
+      "province": "广东",
+      "home_url": "https://gdgpo.czt.gd.gov.cn/",
+      "domain": "gdgpo.czt.gd.gov.cn"
+    },
+    {
+      "id": "guangdong_ggzy",
+      "name": "广东省公共资源交易平台",
+      "category": "province_public_resource_exchange",
+      "province": "广东",
+      "home_url": "https://ygp.gdzwfw.gov.cn/",
+      "domain": "ygp.gdzwfw.gov.cn",
+      "access_level": "public_web_js",
+      "notes": "广东公共资源交易公开入口，用于补充交易公告、结果公告和地市项目。"
+    },
+    {
+      "id": "guangxi_zfcg",
+      "name": "广西政府采购网",
+      "category": "province_government_procurement",
+      "province": "广西",
+      "home_url": "http://zfcg.gxzf.gov.cn/",
+      "domain": "zfcg.gxzf.gov.cn"
+    },
+    {
+      "id": "hainan_ccgp",
+      "name": "海南省政府采购网",
+      "category": "province_government_procurement",
+      "province": "海南",
+      "home_url": "https://www.ccgp-hainan.gov.cn/",
+      "domain": "ccgp-hainan.gov.cn"
+    },
+    {
+      "id": "chongqing_ccgp",
+      "name": "重庆市政府采购网",
+      "category": "province_government_procurement",
+      "province": "重庆",
+      "home_url": "https://www.ccgp-chongqing.gov.cn/",
+      "domain": "ccgp-chongqing.gov.cn"
+    },
+    {
+      "id": "chongqing_ggzy",
+      "name": "重庆市公共资源交易网",
+      "category": "province_public_resource_exchange",
+      "province": "重庆",
+      "home_url": "https://www.cqggzy.com/",
+      "domain": "cqggzy.com",
+      "notes": "重庆公共资源交易主站，用于补交易公告、结果、变更、区县交易信息。"
+    },
+    {
+      "id": "sichuan_ccgp",
+      "name": "四川政府采购网",
+      "category": "province_government_procurement",
+      "province": "四川",
+      "home_url": "https://www.ccgp-sichuan.gov.cn/",
+      "domain": "ccgp-sichuan.gov.cn"
+    },
+    {
+      "id": "sichuan_ggzy",
+      "name": "四川省公共资源交易信息网",
+      "category": "province_public_resource_exchange",
+      "province": "四川",
+      "home_url": "https://ggzyjy.sc.gov.cn/",
+      "domain": "ggzyjy.sc.gov.cn",
+      "notes": "四川公共资源交易入口，含政府采购频道。"
+    },
+    {
+      "id": "guizhou_ccgp",
+      "name": "贵州省政府采购网",
+      "category": "province_government_procurement",
+      "province": "贵州",
+      "home_url": "https://www.ccgp-guizhou.gov.cn/",
+      "domain": "ccgp-guizhou.gov.cn"
+    },
+    {
+      "id": "yunnan_yngp",
+      "name": "云南省政府采购网",
+      "category": "province_government_procurement",
+      "province": "云南",
+      "home_url": "https://www.yngp.com/",
+      "domain": "yngp.com"
+    },
+    {
+      "id": "xizang_ccgp",
+      "name": "西藏自治区政府采购网",
+      "category": "province_government_procurement",
+      "province": "西藏",
+      "home_url": "http://www.ccgp-xizang.gov.cn/",
+      "domain": "ccgp-xizang.gov.cn"
+    },
+    {
+      "id": "shaanxi_ccgp",
+      "name": "陕西省政府采购网",
+      "category": "province_government_procurement",
+      "province": "陕西",
+      "home_url": "http://www.ccgp-shaanxi.gov.cn/",
+      "domain": "ccgp-shaanxi.gov.cn"
+    },
+    {
+      "id": "gansu_ccgp",
+      "name": "甘肃政府采购网",
+      "category": "province_government_procurement",
+      "province": "甘肃",
+      "home_url": "http://www.ccgp-gansu.gov.cn/",
+      "domain": "ccgp-gansu.gov.cn"
+    },
+    {
+      "id": "qinghai_ccgp",
+      "name": "青海政府采购网",
+      "category": "province_government_procurement",
+      "province": "青海",
+      "home_url": "http://www.ccgp-qinghai.gov.cn/",
+      "domain": "ccgp-qinghai.gov.cn"
+    },
+    {
+      "id": "ningxia_ccgp",
+      "name": "宁夏政府采购网",
+      "category": "province_government_procurement",
+      "province": "宁夏",
+      "home_url": "http://www.ccgp-ningxia.gov.cn/",
+      "domain": "ccgp-ningxia.gov.cn"
+    },
+    {
+      "id": "xinjiang_ccgp",
+      "name": "新疆政府采购网",
+      "category": "province_government_procurement",
+      "province": "新疆",
+      "home_url": "http://www.ccgp-xinjiang.gov.cn/",
+      "domain": "ccgp-xinjiang.gov.cn"
+    },
+    {
+      "id": "bingtuan_ccgp",
+      "name": "新疆生产建设兵团政府采购网",
+      "category": "province_government_procurement",
+      "province": "兵团",
+      "home_url": "http://ccgp-bingtuan.gov.cn/",
+      "domain": "ccgp-bingtuan.gov.cn"
+    }
+  ]
+}

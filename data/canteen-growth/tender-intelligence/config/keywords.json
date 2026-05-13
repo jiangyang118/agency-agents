@@ -1,0 +1,53 @@
+{
+  "version": "2026-05-13",
+  "purpose": "Daily smart-canteen tender keywords. Add, disable, or regroup keywords here without editing collectors.",
+  "target_domain": "智慧食堂 / 团餐数字化 / 食堂信息化 / 食安监管",
+  "query_groups": [
+    {
+      "id": "smart_canteen_core",
+      "enabled": true,
+      "keywords": ["智慧食堂", "智慧餐厅", "食堂信息化", "数字食堂"]
+    },
+    {
+      "id": "school_food_safety",
+      "enabled": true,
+      "keywords": ["校园食安", "校园食品安全", "学校食堂监管", "食安监管平台"]
+    },
+    {
+      "id": "kitchen_transparency",
+      "enabled": true,
+      "keywords": ["明厨亮灶", "智慧后厨", "阳光厨房", "留样管理"]
+    },
+    {
+      "id": "payment_settlement",
+      "enabled": true,
+      "keywords": ["食堂结算", "刷脸消费", "消费机", "补贴结算"]
+    },
+    {
+      "id": "supply_chain_traceability",
+      "enabled": true,
+      "keywords": ["食材验收", "食材溯源", "食堂进销存", "供应商管理"]
+    },
+    {
+      "id": "nutrition_group_meal",
+      "enabled": true,
+      "keywords": ["营养餐", "智慧营养", "团餐数字化", "团餐管理平台"]
+    }
+  ],
+  "stage_terms": ["招标", "采购", "采购意向", "竞争性磋商", "竞争性谈判", "询价", "候选", "中标", "成交", "合同公告", "更正"],
+  "positive_terms": ["智慧食堂", "食堂信息化", "食安监管", "明厨亮灶", "智慧后厨", "刷脸消费", "食堂结算", "食材溯源", "食材验收", "留样", "营养餐", "团餐数字化", "进销存"],
+  "weak_positive_terms": ["智慧校园", "后勤", "餐饮服务", "食堂承包", "食堂设备", "厨房设备", "食材配送"],
+  "negative_terms": ["纯装修", "保洁", "物业保安", "单一食材配送", "油烟管道清洗", "厨余垃圾清运"],
+  "high_value_terms": ["平台", "系统", "软件", "监管", "结算", "支付", "溯源", "AI", "视觉", "数据", "接口", "集成"],
+  "sales_stage_mapping": {
+    "采购意向": "early_opportunity",
+    "招标": "active_bid",
+    "竞争性磋商": "active_bid",
+    "竞争性谈判": "active_bid",
+    "候选": "competitor_signal",
+    "中标": "award_signal",
+    "成交": "award_signal",
+    "合同公告": "post_award_reference",
+    "更正": "risk_or_requirement_change"
+  }
+}

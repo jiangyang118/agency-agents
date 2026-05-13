@@ -1,0 +1,27 @@
+# 数据来源规则
+
+allowed_sources:
+  project_table:
+    path: data/inbox/project_table
+    formats: [xlsx, csv, json]
+  wecom_chat:
+    path: data/inbox/wecom_chat
+    formats: [txt, md, json]
+  wechat_chat:
+    path: data/inbox/wechat_chat
+    formats: [txt, md, json]
+  meeting_notes:
+    path: data/inbox/meeting_notes
+    formats: [txt, md, json]
+  after_sales:
+    path: data/inbox/after_sales
+    formats: [xlsx, csv, txt, md, json]
+
+boundaries:
+  - 只处理用户放入 data/inbox/ 的已授权资料。
+  - 不破解微信或企业微信本地数据库。
+  - 不绕过登录、权限、验证码、加密或付费限制。
+  - 不读取私人无关聊天。
+  - 所有客户数据先做脱敏处理。
+  - 所有需求必须绑定原文证据。
+  - 无法判断的内容标记为需人工确认。

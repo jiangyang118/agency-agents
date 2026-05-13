@@ -1,0 +1,44 @@
+field,description,required
+run_date,本次运行日期,yes
+data_date,采集的数据日期，默认前一天,yes
+project_id,项目唯一编号,yes
+source_id,来源平台 ID,yes
+keyword,命中的关键词,no
+source_platform,来源平台名称,yes
+source_type,official_national/province_government_procurement/province_public_resource_exchange/commercial_aggregator,yes
+source_url,原始来源 URL,yes
+source_title,公告标题,yes
+province,省份,no
+city,城市,no
+project_name,项目名称,yes
+project_no,项目编号,no
+stage,采购意向/招标/候选/中标/成交/合同公告/更正/废标,yes
+publish_date,公告发布日期,yes
+bid_deadline,报名或获取文件截止时间,no
+open_date,开标时间,no
+award_date,中标或成交公告时间,no
+budget_amount,预算金额,no
+award_amount,中标或成交金额,no
+buyer_name,采购单位或招标单位,no
+agency_name,代理机构,no
+buyer_contact,采购人或代理联系人,no
+buyer_phone,采购人或代理联系电话,no
+winner_name,中标/成交/第一候选单位,no
+candidate_names,候选单位列表,no
+winner_contact_original,公告原文披露的中标方联系人,no
+winner_phone_original,公告原文披露的中标方电话,no
+final_contact,最终可用联系人,no
+final_phone,最终可用联系电话,no
+phone_type,company_landline/mobile/unknown,no
+contact_source_type,official_announcement/company_site/authorized_tianyancha/authorized_aiqicha/authorized_qichacha/manual_export/other,no
+contact_source_url,联系人来源 URL,no
+contact_evidence_snippet,联系人来源证据片段,no
+query_status,not_started/found/no_hit/auth_required/blocked/manual_review,yes
+auth_required_note,需要账号授权或人工导出的说明,no
+confidence,high/medium/low,no
+relevance_score,0-100 相关性评分,yes
+opportunity_type,large_project/medium_project/standard_project/light_service_or_accessory/noise,yes
+next_sales_action,下一步销售动作,no
+review_status,unreviewed/reviewed/needs_manual_check,yes
+review_reason,需要人工复核原因,no
+notes,备注,no

@@ -1,0 +1,9 @@
+level,workbook_file,dimension,sheets,owner_agent,purpose
+L0,00_weekly_portfolio.xlsx,周度组合视角,周度项目大表;区域客户阶段金额汇总;竞品频次;下周动作,24;35,这一周市场发生了什么
+L1,01_project_global.xlsx,单项目全局视角,项目概览;阶段历史,24;27;34,这个项目值不值得跟以及当前阶段
+L2,02_customer_demand.xlsx,客户与需求视角,客户画像;客户需求清单;建设范围,28,客户为什么买以及覆盖什么范围
+L3,03_procurement_technical_response.xlsx,采购标的与技术响应视角,产品清单;软件端详细参数表;技术参数矩阵,29;30,采购什么以及每个标的和软件参数怎么响应
+L4,04_scoring_compliance.xlsx,评标与合规视角,评分标准;证明材料清单,31,怎么得分以及哪些材料会卡住投标
+L5,05_company_competition.xlsx,竞争与生态视角,投标公司分析;企业画像,32;06,谁在竞争谁能合作
+L6,06_our_strategy.xlsx,我方策略视角,我方产品差异性;应标策略与动作,34;35,我们怎么赢以及下一步怎么做
+L7,07_evidence_governance.xlsx,证据与治理视角,来源证据;待复核项,26;35,每个结论从哪里来以及是否可信

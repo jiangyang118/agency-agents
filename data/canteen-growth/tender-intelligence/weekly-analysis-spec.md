@@ -2,6 +2,11 @@
 
 ## 采集范围
 
+来源和关键词以配置文件为准：
+
+- `config/sources.json`：乙方宝、全国主站、省级政府采购、公共资源交易和其他招标源。
+- `config/keywords.json`：智慧食堂、团餐数字化、食安监管等关键词组和正负向词。
+
 优先关键词：
 
 - 智慧食堂
@@ -34,7 +39,7 @@
 
 ## 大表字段
 
-大表用于市场扫描和销售判断，字段见 `templates/master-table-columns.csv`。最低要求：
+大表用于周度组合视角和销售判断，只放“项目级摘要”，不放产品明细和软件参数原文。正式文件为 `00_weekly_portfolio.xlsx`，字段见 `templates/master-table-columns.csv`。最低要求：
 
 - 招标公司/采购单位
 - 中标公司/候选公司
@@ -43,9 +48,9 @@
 - 发布时间、报名截止、开标时间、中标公告时间
 - 预算金额、中标金额、资金来源
 - 客户类型：教育局、学校、医院、机关、国企、园区、团餐集团等
-- 产品清单摘要
-- 客户需求清单摘要
-- 技术参数关键词
+- 客户需求摘要
+- 采购标的摘要
+- 软件参数摘要
 - 评分标准摘要
 - 我方产品差异性判断
 - 竞品/生态伙伴标签
@@ -55,18 +60,17 @@
 
 ## 项目单表字段
 
-项目单表用于投标拆解和复用，字段见 `templates/project-workbook-sheets.csv`。每个项目至少包含：
+项目拆解表用于投标拆解和复用，必须按 `dimension-model.md` 的 L1-L7 分层拆成多个 Excel。字段见 `templates/project-workbook-sheets.csv` 和 `templates/dimension-workbooks.csv`。每个项目至少包含：
 
-- 项目概览
-- 产品清单
-- 软件端详细参数表
-- 客户需求清单
-- 我方产品差异性
-- 评分标准
-- 建设范围/交付范围
-- 中标公司/投标公司分析
-- 来源证据
-- 待人工复核项
+- `01_project_global.xlsx`：项目概览、阶段历史
+- `02_customer_demand.xlsx`：客户画像、客户需求清单、建设范围
+- `03_procurement_technical_response.xlsx`：产品清单、软件端详细参数表、技术参数矩阵
+- `04_scoring_compliance.xlsx`：评分标准、证明材料清单
+- `05_company_competition.xlsx`：中标公司/投标公司分析、企业画像
+- `06_our_strategy.xlsx`：我方产品差异性、应标策略与动作
+- `07_evidence_governance.xlsx`：来源证据、待人工复核项
+
+`产品清单` 和 `软件端详细参数表` 只属于“采购标的与技术响应视角”，必须放在同一个维度表格 `03_procurement_technical_response.xlsx`，不要和客户需求、评分标准、竞品判断或我方策略混在同一个 Excel；跨维度内容通过 `requirement_id`、`item_id`、`software_req_id`、`score_rule_id` 做引用。
 
 ## 去重规则
 
@@ -90,7 +94,8 @@
 
 ## 输出节奏
 
-- 每周一上午生成上周一至周日的增量分析。
+- 每天 09:00 生成前一天增量 Excel，作为周度分析输入。
+- 每周五 17:00 生成本周一至执行时刻的增量分析。
 - 大表用于发现机会与竞品频次。
 - 项目单表用于深拆 3-10 个高价值项目。
 - 企业池增量只收录出现过采购、中标、候选、投标或频繁关联的公司。

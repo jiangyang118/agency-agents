@@ -1,0 +1,3 @@
+﻿suggestion_id,suggestion_title,background,target_customers,solved_pain_points,function_description,core_features,data_value,commercial_value,priority,version_plan,related_requirement_ids
+sug-0001,报表中心-报表需求,这个系统能不能自动生成监管报表？ / 之前供应商可以直接导出验收材料，你们这边也要支持，不然验收会卡。 / 每周都要导出监管报表，人工整理成本高。,中小学食堂；教育局,监管材料和跨学校数据整理成本高,这个系统能不能自动生成监管报表？,报表中心,教育局/监管方查看食堂运营和食品安全数据,100,P0,V1.0 产品评审,req-报表中心-报表需求
+sug-0002,监管端-监管合规需求,最好能直接给教育局看，不然每次都要人工整理。 / 领导要看所有学校的食安风险数据，最好有监管驾驶舱。,教育局,监管材料和跨学校数据整理成本高,最好能直接给教育局看，不然每次都要人工整理。,监管端,教育局/监管方查看食堂运营和食品安全数据,100.0,P2,持续观察,req-监管端-监管合规需求

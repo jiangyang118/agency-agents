@@ -17,20 +17,23 @@ award_date,中标公告时间,no
 budget_amount,预算金额,no
 award_amount,中标金额,no
 funding_source,资金来源,no
-product_scope_summary,产品清单摘要,yes
-software_scope_summary,软件端需求摘要,yes
-customer_need_summary,客户需求清单摘要,yes
+customer_need_domains,客户需求域摘要：客户为什么买,yes
+procurement_object_summary,采购标的摘要：买什么产品/服务,yes
+software_requirement_summary,软件端参数摘要：软件怎么满足,yes
 scoring_summary,评分标准摘要,no
 key_parameters,核心技术参数关键词,no
+compliance_risk_summary,资质/证明材料/扣分风险摘要,no
 our_gap_summary,我方产品差异性判断,no
 competitor_flags,竞品或生态伙伴标签,no
 company_enrichment_status,企业画像状态,no
 relevance_score,0-100 相关性评分,yes
 opportunity_type,large_project/medium_project/standard_project/light_service_or_accessory/noise,yes
+deep_dive_status,not_started/in_progress/completed/needs_manual_check,no
 next_sales_action,下一步销售动作,no
 source_platform,乙方宝/政府采购网/公共资源交易平台/天眼查/其他,yes
 source_url,原始来源 URL,yes
 evidence_path,截图/PDF/HTML/导出表路径,no
+source_count,关联 source_id 数量,no
 collected_at,采集时间,yes
 review_status,unreviewed/reviewed/needs_manual_check,yes
 notes,备注,no

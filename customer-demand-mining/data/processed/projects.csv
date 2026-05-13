@@ -1,0 +1,4 @@
+﻿project_name,customer_name,customer_type,region,deal_amount,deal_date,project_stage,sales_owner,delivery_owner,modules_purchased,competitors,acceptance_requirements,risk_level,project_id
+A市教育局智慧食堂监管项目,A市教育局,教育局,广东,2000000,2026-04-20,交付中,张销售,李交付,食安监管;监管端;报表中心;明厨亮灶,正元智慧,验收需提供教育局监管报表和多学校风险看板,高,a市教育局智慧食堂监管项目-a市教育局
+B县中小学食堂项目,B县实验小学,中小学食堂,河南,450000,2026-04-28,验收前,王销售,陈交付,留样管理;食材溯源;供应商管理;库存采购,区域集成商,验收需留样记录和供应商资质台账完整导出,中,b县中小学食堂项目-b县实验小学
+C园区员工餐厅结算项目,C科技园区,企业园区食堂,上海,680000,2026-05-03,售前,赵销售,孙交付,智能结算;刷脸支付;一卡通支付;运营分析,浩顺,需确认一卡通对接与高峰结算效率,中,c园区员工餐厅结算项目-c科技园区

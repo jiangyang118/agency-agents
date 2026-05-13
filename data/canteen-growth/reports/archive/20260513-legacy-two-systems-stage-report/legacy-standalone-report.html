@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智慧食堂增长操作系统阶段汇报</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #18212f;
+      --muted: #617083;
+      --line: #d9e0e8;
+      --accent: #ff5011;
+      --accent-soft: #fff0e9;
+      --blue: #1f6feb;
+      --green: #1f8f5f;
+      --purple: #7c3aed;
+      --slate: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.58;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 22px 56px;
+    }
+
+    header {
+      padding: 34px 0 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 900px;
+      color: var(--muted);
+      font-size: 17px;
+      margin: 16px 0 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    section {
+      margin-top: 28px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 0 0 14px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin: 0 0 10px;
+      letter-spacing: 0;
+    }
+
+    p { margin: 0 0 10px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .number {
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tag {
+      display: inline-block;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 6px 6px 0;
+      color: #153447;
+      background: #eaf6ff;
+    }
+
+    .tag.green { background: #e8f6ee; color: #0f5132; }
+    .tag.orange { background: var(--accent-soft); color: #9a3412; }
+    .tag.purple { background: #f1ebff; color: #4c1d95; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: #eef2f6;
+      color: #263445;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .step {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px;
+      min-height: 108px;
+      position: relative;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #102033;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e8f6ee;
+      color: #0f5132;
+      margin-left: 6px;
+    }
+
+    .formula {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+
+    .source-list a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .source-list a:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .span-4, .span-6, .span-8 { grid-column: span 12; }
+      .flow { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+      th, td { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">阶段汇报 · 2026-05-12 · Agency Agents</div>
+      <h1>智慧食堂增长操作系统：招投标情报 + 客户需求挖掘</h1>
+      <p class="subtitle">
+        这两个项目不是两个孤立报表，而是同一个 ToB 软硬件信息化增长闭环：用外部招投标信号提升目标客户覆盖率和建联效率，用内部成交、交付、售后证据提升转化率、产品渗透率、毛利质量和回款确定性。
+      </p>
+      <div class="meta">
+        <span class="pill">目标：月销 300 万经营支撑</span>
+        <span class="pill">主指标：覆盖率（建联）+ 渗透率（转化率）</span>
+        <span class="pill">节奏：周度战情会 + 月度经营会</span>
+        <span class="pill">边界：公开/授权数据，不绕过权限</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>一、总判断</h2>
+      <div class="grid">
+        <div class="card span-6">
+          <h3>1. 招投标情报系统解决“去找谁、为什么现在找、用什么切口找”</h3>
+          <p>
+            它把智慧食堂、校园食安、明厨亮灶、食材验收、食堂结算等公开招标/中标/采购意向，转换为项目级机会、客户需求、竞品频次、技术参数、评分标准和下一步销售动作。
+          </p>
+          <span class="tag orange">商机</span>
+          <span class="tag orange">建联</span>
+          <span class="tag orange">竞品</span>
+          <span class="tag orange">投标复用</span>
+        </div>
+        <div class="card span-6">
+          <h3>2. 客户需求挖掘系统解决“客户为什么买、为什么卡、什么能力能提高转化”</h3>
+          <p>
+            它从已授权导出的项目表、企业微信/微信片段、会议纪要、交付记录、售后问题中抽取客户原话和需求证据，形成需求池、研发 backlog、产品建议周报。
+          </p>
+          <span class="tag green">成交</span>
+          <span class="tag green">验收</span>
+          <span class="tag green">复购</span>
+          <span class="tag green">产品路线图</span>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>经营结论：</strong>
+        要把它做成增长系统，不要只追求“爬到了多少条公告”或“抽取了多少条需求”。真正应该管理的是：
+        目标账户覆盖率、有效建联率、关键人多线程覆盖、需求确认率、投标/报价转化率、中标/成交率、软硬件模块渗透率、验收周期、回款质量和项目毛利。
+      </div>
+    </section>
+
+    <section>
+      <h2>二、两个项目已经干成了什么</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>项目</th>
+            <th>要干什么</th>
+            <th>已完成</th>
+            <th>当前结论</th>
+            <th>本地路径</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>智慧食堂招投标周度分析</strong></td>
+            <td>每周采集智慧食堂相关招标、投标、中标、采购意向和公司信息，按项目、客户、产品、软件参数、评分、竞品、我方策略、证据治理拆分。</td>
+            <td>
+              已建工作区、MECE 维度模型、维度拆分 Excel 模板、企业池模板、周度自动化提示词、24-35 号招投标 Agent 人格；automation-4 已设为每周五 17:00。
+            </td>
+            <td>
+              已从“一个混合项目表”升级为“同维度同表、不同维度分表”。产品清单和软件端详细参数统一归入 L3 采购标的与技术响应，不再和客户需求、评分、竞品混在同层。
+            </td>
+            <td><code>data/canteen-growth/tender-intelligence</code></td>
+          </tr>
+          <tr>
+            <td><strong>智慧食堂客户需求挖掘系统 MVP</strong></td>
+            <td>处理已授权导出的项目表、聊天片段、会议纪要、售后/验收资料，抽取客户需求、证据、优先级、产品建议和研发 backlog。</td>
+            <td>
+              已建 Python MVP、配置体系、mock 数据、解析器、需求信号抽取、分类、聚类、评分、周报/backlog/需求池输出；automation-10 已设为每周五 17:30。
+            </td>
+            <td>
+              已跑通验证链路：3 个项目、14 条消息、10 条需求信号、6 条合并需求。当前数据为 mock 验证，下一步必须导入真实授权资料。
+            </td>
+            <td><code>customer-demand-mining</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>三、面向 ToB 软硬件信息化的经营逻辑</h2>
+      <div class="flow">
+        <div class="step">
+          <strong>市场信号</strong>
+          <span>招标、中标、采购意向、预算、竞品、区域和客户类型。</span>
+        </div>
+        <div class="step">
+          <strong>目标账户</strong>
+          <span>教育局、学校、团餐集团、医院、机关、园区、渠道伙伴。</span>
+        </div>
+        <div class="step">
+          <strong>需求证据</strong>
+          <span>客户原话、验收条件、售后问题、交付卡点、竞品能力。</span>
+        </div>
+        <div class="step">
+          <strong>解决方案</strong>
+          <span>硬件清单、软件参数、平台能力、实施范围、证明材料。</span>
+        </div>
+        <div class="step">
+          <strong>经营结果</strong>
+          <span>建联、转化、中标、验收、回款、毛利、复购和模块渗透。</span>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>上市公司视角下的关键变化：</strong>
+        不能只看“合同额”。软硬件信息化项目要同时看订单额、收入确认、硬件交付、软件激活、服务续费、毛利结构、验收周期、应收账款、回款比例和客户集中度。
+      </div>
+    </section>
+
+    <section>
+      <h2>四、参考上市公司口径后，应增加的经营分析维度</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>上市公司会看的问题</th>
+            <th>落到智慧食堂业务的指标</th>
+            <th>两个系统如何支撑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>增长质量</strong></td>
+            <td>收入是否增长，增长来自新客户、老客户扩容、渠道、区域还是创新业务。</td>
+            <td>新增 ICP 客户数、建联客户数、有效商机金额、老客户扩容金额、区域/客户类型增长。</td>
+            <td>招投标系统提供外部机会和区域趋势；需求挖掘系统提供成交理由和扩容理由。</td>
+          </tr>
+          <tr>
+            <td><strong>收入结构</strong></td>
+            <td>硬件、软件、平台、服务、运维、订阅收入占比是否健康。</td>
+            <td>硬件销售额、软件许可/平台费、实施服务费、运维续费、增购模块收入。</td>
+            <td>L3 产品清单/软件参数拆分硬件和软件；需求池识别哪些模块最能带来增购。</td>
+          </tr>
+          <tr>
+            <td><strong>毛利结构</strong></td>
+            <td>不同业务线毛利是否被硬件成本、定制开发、交付人力稀释。</td>
+            <td>项目综合毛利、硬件毛利、软件毛利、实施人天、定制开发成本、低毛利项目占比。</td>
+            <td>招投标表记录预算、中标价、清单；需求挖掘识别交付高成本和可产品化问题。</td>
+          </tr>
+          <tr>
+            <td><strong>订单到收入</strong></td>
+            <td>签单后是否及时交付、验收、收入确认。</td>
+            <td>中标/签约金额、已交付金额、已验收金额、未验收 backlog、平均验收周期。</td>
+            <td>招投标系统记录项目阶段；需求系统识别验收阻塞需求和待人工确认项。</td>
+          </tr>
+          <tr>
+            <td><strong>现金流质量</strong></td>
+            <td>应收账款是否上升，回款是否慢于收入，坏账风险是否增加。</td>
+            <td>合同回款率、首款到账周期、验收款周期、应收账款账龄、逾期项目数。</td>
+            <td>需在下一步接入项目表/财务回款字段，两个系统提供项目和阻塞原因。</td>
+          </tr>
+          <tr>
+            <td><strong>客户集中度与可复制性</strong></td>
+            <td>是否依赖少数大客户，方案能否跨区域/行业复制。</td>
+            <td>TOP10 客户收入占比、区域覆盖、同类客户复用率、标准方案复用率。</td>
+            <td>招投标系统看区域/客户类型覆盖；需求系统看高频需求是否跨客户复现。</td>
+          </tr>
+          <tr>
+            <td><strong>研发投入产出</strong></td>
+            <td>研发是否形成产品竞争力和第二增长曲线，而不是被项目定制吞掉。</td>
+            <td>P0/P1 需求转产品率、版本上线后转化率提升、交付人天下降、投标加分项增加。</td>
+            <td>需求池和 backlog 给研发排序；招投标评分标准验证研发能力是否能变成销售优势。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>五、覆盖率（建联）指标体系</h2>
+      <p class="muted">覆盖率是前置指标，回答“目标客户池里我们到底认识多少、触达到什么深度、是否掌握关键人”。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>周期</th>
+            <th>指标</th>
+            <th>公式</th>
+            <th>管理意义</th>
+            <th>建议数据源</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>周</td>
+            <td>新增目标账户数</td>
+            <td>本周新增进入 ICP 账户池的客户数</td>
+            <td>衡量市场扫描和线索发现能力。</td>
+            <td>招投标大表、企业池、销售录入</td>
+          </tr>
+          <tr>
+            <td>周</td>
+            <td>有效建联率</td>
+            <td>本周产生有效对话账户 / 本周触达账户</td>
+            <td>区分“发过消息”和“进入真实沟通”。</td>
+            <td>CRM、销售周报、会议记录</td>
+          </tr>
+          <tr>
+            <td>周</td>
+            <td>关键人覆盖率</td>
+            <td>已识别关键角色账户 / 已建联账户</td>
+            <td>ToB 采购通常多人决策，只认识一个经办人不够。</td>
+            <td>客户画像、拜访纪要</td>
+          </tr>
+          <tr>
+            <td>周</td>
+            <td>多线程覆盖率</td>
+            <td>覆盖 2 个及以上关键角色账户 / 已建联账户</td>
+            <td>提高方案推进、内部共识和抗单点丢失能力。</td>
+            <td>CRM、客户地图</td>
+          </tr>
+          <tr>
+            <td>周</td>
+            <td>招投标信号建档率</td>
+            <td>已建档高相关公告 / 本周高相关公告</td>
+            <td>防止公开机会被漏掉。</td>
+            <td>招投标系统</td>
+          </tr>
+          <tr>
+            <td>月</td>
+            <td>ICP 总覆盖率</td>
+            <td>已建档 ICP 账户 / 目标 ICP 账户总数</td>
+            <td>判断区域、行业、渠道的市场覆盖天花板。</td>
+            <td>目标账户总表</td>
+          </tr>
+          <tr>
+            <td>月</td>
+            <td>高价值账户覆盖率</td>
+            <td>已多线程覆盖 A/B 类账户 / A/B 类账户总数</td>
+            <td>管理大客户和标杆客户覆盖质量。</td>
+            <td>客户分层表、CRM</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>六、渗透率（转化率）指标体系</h2>
+      <p class="muted">渗透率不要只看成交率，应拆成销售漏斗渗透、账户内部渗透、产品模块渗透和收入质量渗透。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>周期</th>
+            <th>指标</th>
+            <th>公式</th>
+            <th>管理意义</th>
+            <th>建议数据源</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>周</td>
+            <td>建联到有效对话转化率</td>
+            <td>有效对话账户 / 已建联账户</td>
+            <td>检验触达话术、招投标切口和客户匹配度。</td>
+            <td>CRM、销售周报</td>
+          </tr>
+          <tr>
+            <td>周</td>
+            <td>有效对话到需求确认率</td>
+            <td>确认需求账户 / 有效对话账户</td>
+            <td>检验售前诊断能力。</td>
+            <td>客户需求挖掘系统、拜访纪要</td>
+          </tr>
+          <tr>
+            <td>周</td>
+            <td>需求确认到方案/POC 转化率</td>
+            <td>进入方案或 POC 账户 / 确认需求账户</td>
+            <td>检验解决方案包装和产品匹配度。</td>
+            <td>售前方案、CRM 阶段</td>
+          </tr>
+          <tr>
+            <td>周</td>
+            <td>方案到报价/投标转化率</td>
+            <td>报价或投标项目 / 方案项目</td>
+            <td>检验预算、决策链和采购路径质量。</td>
+            <td>CRM、招投标系统</td>
+          </tr>
+          <tr>
+            <td>月</td>
+            <td>成交/中标率</td>
+            <td>成交或中标项目 / 报价或投标项目</td>
+            <td>判断竞争力、价格、证明材料和关系推进是否有效。</td>
+            <td>招投标系统、合同台账</td>
+          </tr>
+          <tr>
+            <td>月</td>
+            <td>账户渗透率</td>
+            <td>已覆盖学校/食堂/业务单元数 / 客户可覆盖总单元数</td>
+            <td>衡量同一个教育局、集团或园区内部扩展深度。</td>
+            <td>项目表、客户组织地图</td>
+          </tr>
+          <tr>
+            <td>月</td>
+            <td>模块渗透率</td>
+            <td>已购买或已启用模块数 / 可售模块数</td>
+            <td>衡量软硬件组合方案能否从单点交易扩成平台型项目。</td>
+            <td>产品清单、软件参数、实施台账</td>
+          </tr>
+          <tr>
+            <td>月</td>
+            <td>验收转收入率</td>
+            <td>已验收确认收入金额 / 已签约金额</td>
+            <td>把销售结果转成上市公司意义上的收入质量。</td>
+            <td>项目表、财务/回款表</td>
+          </tr>
+          <tr>
+            <td>月</td>
+            <td>回款渗透率</td>
+            <td>已回款金额 / 合同应回款金额</td>
+            <td>防止只签单不回款、收入质量弱化。</td>
+            <td>财务回款表</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>七、月销 300 万目标下的 pipeline 管理</h2>
+      <div class="grid">
+        <div class="card span-6">
+          <h3>推荐不要拍脑袋定“线索数”，而是用转化率反推商机池</h3>
+          <div class="formula">月度合格商机金额 = 月度销售目标 / 预计成交率
+pipeline coverage = 合格商机金额 / 月度销售目标</div>
+          <p>
+            如果月销目标为 300 万，晚期项目成交率按 30% 估算，则月度合格商机金额需要约 1000 万，pipeline coverage 为 3.3 倍；若成交率提升到 40%，合格商机金额约 750 万即可。
+          </p>
+        </div>
+        <div class="card span-6">
+          <h3>对智慧食堂，商机金额还要拆成收入质量</h3>
+          <p>
+            同样 300 万合同额，硬件占比高、定制开发重、验收周期长、回款慢的项目，经营质量可能低于软件平台占比高、标准方案复用、验收路径明确、续费可能性强的项目。
+          </p>
+          <span class="tag">合同额</span>
+          <span class="tag">毛利</span>
+          <span class="tag">验收</span>
+          <span class="tag">回款</span>
+          <span class="tag">复购</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>八、周度战情会和月度经营会怎么开</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>会议</th>
+            <th>输入</th>
+            <th>必须回答的问题</th>
+            <th>输出</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>周五 17:00 招投标情报</strong></td>
+            <td>本周公告、项目大表、项目分维度表、企业池、竞品频次。</td>
+            <td>本周新增哪些目标客户？哪些项目值得马上建联？哪些竞品出现频率上升？哪些评分项要求我们补证明材料？</td>
+            <td>下周建联清单、重点项目拆解、竞品预警、投标复用素材。</td>
+          </tr>
+          <tr>
+            <td><strong>周五 17:30 客户需求挖掘</strong></td>
+            <td>项目表、聊天导出、会议纪要、售后/验收资料、需求池。</td>
+            <td>本周客户反复问什么？什么阻塞成交/验收？什么功能能提高客单价或减少交付人天？哪些需求需要人工确认？</td>
+            <td>需求池更新、产品建议周报、研发 backlog、销售话术/方案修订点。</td>
+          </tr>
+          <tr>
+            <td><strong>周一 30 分钟增长动作会</strong></td>
+            <td>上周两个系统输出、销售手中项目、交付阻塞和研发反馈。</td>
+            <td>本周只抓哪 10 个账户？每个账户找谁、用什么理由、推进到哪个阶段？</td>
+            <td>账户 owner、关键人、触达动作、验收标准、周五复盘口径。</td>
+          </tr>
+          <tr>
+            <td><strong>月度经营会</strong></td>
+            <td>CRM、合同台账、项目交付、回款、需求池、招投标机会池。</td>
+            <td>300 万目标缺口在哪里？覆盖不足、转化不足、毛利不足、验收不足还是回款不足？</td>
+            <td>下月目标账户、pipeline 金额、产品补短板、渠道策略、回款专项。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>九、下一步 30/60/90 天打法</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>阶段</th>
+            <th>目标</th>
+            <th>动作</th>
+            <th>验收口径</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0-30 天</strong></td>
+            <td>把两个系统从“可运行”变成“能服务销售动作”。</td>
+            <td>
+              建目标账户总表；导入最近 10 个真实项目资料；每周跑一次招投标情报和需求挖掘；形成下周建联 Top 10。
+            </td>
+            <td>
+              有账户池、联系人字段、商机阶段、需求证据、下一步动作；每周五能输出可执行清单。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>31-60 天</strong></td>
+            <td>把线索和需求转成 pipeline 与产品打法。</td>
+            <td>
+              建立 A/B/C 账户分层；补关键人多线程；把高频需求转成标准方案、投标证明材料和销售问诊脚本。
+            </td>
+            <td>
+              能看到建联到需求确认、需求到方案、方案到报价/投标的转化率；能解释转化损失原因。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>61-90 天</strong></td>
+            <td>把增长系统接到收入质量。</td>
+            <td>
+              接入合同、验收、回款和交付人天；按硬件/软件/服务拆毛利；把产品 roadmap 和销售打法按月复盘。
+            </td>
+            <td>
+              月度经营会能同时看销售额、毛利、验收、回款、复购、模块渗透率和需求闭环率。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>十、最先进咨询机构打法，落到我们应该怎么干</h2>
+      <div class="grid">
+        <div class="card span-4">
+          <h3>RevOps 化</h3>
+          <p>把市场、销售、售前、交付、产品、财务放到同一个收入过程里，不让数据断在某一个部门。</p>
+          <p class="muted">对应动作：统一账户、项目、需求、商机、合同、验收、回款 ID。</p>
+        </div>
+        <div class="card span-4">
+          <h3>账户制</h3>
+          <p>不要只按线索跑，要按 ICP 账户池跑覆盖率、关键人、多线程和账户内扩容。</p>
+          <p class="muted">对应动作：每周只抓 Top 10 账户，每个账户写清楚角色地图和下一步。</p>
+        </div>
+        <div class="card span-4">
+          <h3>证据制</h3>
+          <p>所有需求、竞品判断、投标策略和产品建议必须绑定原文、公告、项目、客户和人工复核状态。</p>
+          <p class="muted">对应动作：没有证据的需求不能进研发排期，只能进待确认。</p>
+        </div>
+        <div class="card span-4">
+          <h3>产品化</h3>
+          <p>把反复出现的验收、报表、接口、监管、硬件运维问题沉淀成标准模块，而不是每个项目重新定制。</p>
+          <p class="muted">对应动作：高频 P0/P1 需求必须进入产品评审。</p>
+        </div>
+        <div class="card span-4">
+          <h3>经营化</h3>
+          <p>每月不只复盘销售额，还要复盘毛利、交付人天、验收周期、应收账款和续费/增购可能。</p>
+          <p class="muted">对应动作：项目表必须补财务和交付字段。</p>
+        </div>
+        <div class="card span-4">
+          <h3>实验化</h3>
+          <p>把行业话术、解决方案包、报价结构、渠道打法按区域和客户类型做小批量实验。</p>
+          <p class="muted">对应动作：每月保留 win/loss 和转化率变化，而不是只保留主观总结。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>十一、当前缺口和需要补的数据</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>缺口</th>
+            <th>影响</th>
+            <th>补法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>真实项目资料尚未导入需求系统</td>
+            <td>当前需求挖掘输出只能证明流程跑通，不能代表真实客户需求。</td>
+            <td>先导入最近 10 个成交/在交付项目，每个项目至少放项目表、售前聊天、交付/验收问题。</td>
+          </tr>
+          <tr>
+            <td>目标账户总池尚未建立</td>
+            <td>无法计算 ICP 总覆盖率和区域覆盖率。</td>
+            <td>按教育局、学校、团餐、医院、机关、园区、渠道建立账户主数据。</td>
+          </tr>
+          <tr>
+            <td>CRM 阶段和销售动作未接入</td>
+            <td>无法精确计算建联到需求、需求到方案、方案到报价/投标的转化。</td>
+            <td>先用 Excel/CSV 台账承接，再考虑接 CRM/API。</td>
+          </tr>
+          <tr>
+            <td>合同、验收、回款、毛利字段未接入</td>
+            <td>无法按照上市公司口径评估收入质量。</td>
+            <td>在项目表里补合同额、硬件/软件/服务拆分、验收节点、回款节点、交付人天。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>十三、本机已经找到的可装载数据</h2>
+      <p class="muted">
+        本次只做了文件名、路径、Excel 页签和字段头盘点，没有把个人聊天库、浏览器会话、加密数据或无关私人资料装进系统。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>数据类型</th>
+            <th>本机候选文件/目录</th>
+            <th>可装进哪个系统</th>
+            <th>能形成什么指标或分析</th>
+            <th>处理建议</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>乙方宝智慧食堂历史招投标数据</strong></td>
+            <td>
+              <code>/Users/jack/Documents/yifangbao1/dealed/智慧食堂202501-202511_输出_101-300.xlsx</code><br>
+              <code>/Users/jack/Documents/yifangbao1/dealed/智慧食堂202501-202511_输出301-600.xlsx</code><br>
+              <code>/Users/jack/Documents/yifangbao1/dealed/智慧食堂202501-202511_输出601-900.xlsx</code><br>
+              <code>/Users/jack/Documents/yifangbao1/dealed/智慧食堂202501-202511_输出901-1100.xlsx</code><br>
+              <code>/Users/jack/Documents/yifangbao1/dealed/智慧食堂202501-202511_输出1101-1257.xlsx</code>
+            </td>
+            <td>招投标情报系统</td>
+            <td>区域覆盖、公告阶段、中标金额、招标单位、联系人、联系电话、项目热度、竞品出现频次。</td>
+            <td>优先装载；先去重、标准化项目名称和采购单位，再生成周度项目大表和目标账户池。</td>
+          </tr>
+          <tr>
+            <td><strong>海淀区校园食安项目拆解</strong></td>
+            <td>
+              <code>/Users/jack/Desktop/【2025】海淀区校园食安项目.xlsx</code><br>
+              <code>/Users/jack/Downloads/【2025】海淀区校园食安项目.xlsx</code><br>
+              <code>/Users/jack/Downloads/海淀区校园食安项目_招投标分析_领导汇报版.xlsx</code>
+            </td>
+            <td>招投标情报系统</td>
+            <td>产品清单、软件端详细技术参数、评分标准、建设范围、中标厨具商分析、我方差异性。</td>
+            <td>已作为模板参考；后续应抽到 L3 技术响应、L4 评分合规、L5 竞品、L6 我方策略。</td>
+          </tr>
+          <tr>
+            <td><strong>教委/学校智慧食堂项目规划资料</strong></td>
+            <td>
+              <code>/Users/jack/Downloads/教委智慧食堂项目20260420.xlsx</code><br>
+              <code>/Users/jack/Downloads/北京市中小学幼儿园智慧食堂建设指引（试行）-完整版.docx</code><br>
+              <code>/Users/jack/Downloads/北京市智慧食堂建设指引.docx</code>
+            </td>
+            <td>招投标情报系统 + 客户需求挖掘系统</td>
+            <td>教育局/学校场景需求、建设范围、产品清单映射、现场部署建议、政策/指引约束。</td>
+            <td>作为教育局场景标准包输入，沉淀为学校客户画像、问诊脚本和投标参数库。</td>
+          </tr>
+          <tr>
+            <td><strong>项目方案、技术方案、合同附件</strong></td>
+            <td>
+              <code>/Users/jack/Downloads/三全集团职工餐厅信息化项目技术方案.docx</code><br>
+              <code>/Users/jack/Downloads/康比特_洛阳航空城智慧食堂项目_第五部分_技术方案_v1.docx</code><br>
+              <code>/Users/jack/Downloads/合同附件_软件开发内容说明_首都机场智慧餐厅项目_v1.docx</code>
+            </td>
+            <td>客户需求挖掘系统</td>
+            <td>客户需求、交付范围、软件承诺、接口要求、验收边界、定制开发内容。</td>
+            <td>优先进入 <code>data/inbox/meeting_notes</code> 或新建 <code>solution_docs</code>，用于需求和承诺抽取。</td>
+          </tr>
+          <tr>
+            <td><strong>售前采集与客户问诊模板</strong></td>
+            <td>
+              <code>/Users/jack/Downloads/智慧食堂售前信息采集表_还原版_20260506.xlsx</code>
+            </td>
+            <td>客户需求挖掘系统 + 销售转化指标</td>
+            <td>基础信息、前厅、后厨、结算财务、系统集成、设备网络等需求字段。</td>
+            <td>可直接转为标准问诊表和 CRM 字段；用于衡量需求确认率和方案完整度。</td>
+          </tr>
+          <tr>
+            <td><strong>交付进度、上线任务、验收资料</strong></td>
+            <td>
+              <code>/Users/jack/Downloads/智慧食堂交付进度表_企业微信导入版_20260316.xlsx</code><br>
+              <code>/Users/jack/Downloads/智慧食堂上线任务清单.xlsx</code><br>
+              <code>/Users/jack/Downloads/智慧食堂上线任务清单_含优先级.xlsx</code><br>
+              <code>/Users/jack/Desktop/康比特客户资料包202603/5-测试与验证资料/精准膳食营养管理系统验收大纲.docx</code>
+            </td>
+            <td>客户需求挖掘系统</td>
+            <td>交付阶段、任务状态、责任人、计划/实际完成、验收阻塞、交付高成本需求。</td>
+            <td>优先装入 <code>data/inbox/after_sales</code>，用于验收阻塞率、交付周期、产品化机会分析。</td>
+          </tr>
+          <tr>
+            <td><strong>销售目标、项目作战、产品规划</strong></td>
+            <td>
+              <code>/Users/jack/Downloads/康比特智慧食堂_月销300万重点项目作战表_v1.xlsx</code><br>
+              <code>/Users/jack/Downloads/康比特智慧食堂_营养结算标准产品规划_V1.1_月销300万导向.xlsx</code><br>
+              <code>/Users/jack/Downloads/康比特智慧食堂300万元月营收快速发展路径研究报告.pdf</code>
+            </td>
+            <td>两个系统的经营目标层</td>
+            <td>月销目标、项目阶段闸门、产品包、场景方案矩阵、待开发模块、标准化边界。</td>
+            <td>作为 KPI 和产品包字典，不当作客户原话；用于口径校准和月度经营会。</td>
+          </tr>
+          <tr>
+            <td><strong>项目主数据、资源和需求池</strong></td>
+            <td>
+              <code>/Users/jack/Downloads/康比特_轻量项目管理台账_V2_20260421.xlsx</code><br>
+              <code>/Users/jack/Downloads/康比特_项目资源优先级管理台账_V1_20260421.xlsx</code>
+            </td>
+            <td>客户需求挖掘系统 + 月度经营会</td>
+            <td>项目主数据、共性需求池、资源负荷、已承诺工作项、待评审需求。</td>
+            <td>可作为项目表和需求池基线；需保留“已承诺/待评审/资源负荷”的状态字段。</td>
+          </tr>
+          <tr>
+            <td><strong>收入、销售金额、项目成本线索</strong></td>
+            <td>
+              <code>/Users/jack/code/099-github/agency-agents/data/canteen-growth/source-files/2026-05-06/2025-2026年项目收入与支出情况汇总表-团餐 （无成本）.xlsx</code>
+            </td>
+            <td>月度经营会与上市公司口径分析</td>
+            <td>客户名称、项目名称、销售金额、业务类别、供货周期、项目明细和成本核算页。</td>
+            <td>用于收入质量、交付周期、硬件/软件/服务拆分；敏感字段要脱敏后进入周报。</td>
+          </tr>
+          <tr>
+            <td><strong>会议纪要与进展同步</strong></td>
+            <td>
+              <code>/Users/jack/Downloads/本溪智慧食堂会议纪要.docx</code><br>
+              <code>/Users/jack/Downloads/纪要_To B客户调研策略讨论会.txt</code><br>
+              <code>/Users/jack/Downloads/纪要_智慧餐厅与AI协作项目进展同步会.docx</code><br>
+              <code>/Users/jack/Downloads/纪要_项目进展同步与协作模式优化讨论.txt</code>
+            </td>
+            <td>客户需求挖掘系统</td>
+            <td>客户痛点、推进阻塞、内部协作问题、售前/交付/研发共性问题。</td>
+            <td>可装入 <code>data/inbox/meeting_notes</code>；输出时必须区分客户原话、内部判断和模型推断。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>不建议直接装载：</strong>
+        Office 临时锁文件（<code>.~</code> 开头）、重复副本目录、私人微信/企业微信本地数据库、浏览器登录态、未授权聊天全量记录、包含密码/密钥的文件。需要聊天资料时，优先使用人工导出的项目相关片段。
+      </div>
+    </section>
+
+    <section>
+      <h2>十四、资料来源和参考</h2>
+      <div class="card span-12 source-list">
+        <p>
+          <a href="https://www.gartner.com/en/sales/topics/sales-pipeline">Gartner: Sales Pipeline</a>：
+          用于参考 pipeline 阶段、跨职能管道质量、账户增长和多角色购买组管理。
+        </p>
+        <p>
+          <a href="https://www.gartner.com/en/sales/topics/revenue-operations">Gartner: Revenue Operations</a>：
+          用于参考 RevOps 将收入过程、数据和工作流统一为可预测经营系统。
+        </p>
+        <p>
+          <a href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/what-the-future-science-of-b2b-sales-growth-looks-like">McKinsey: The future science of B2B sales growth</a>：
+          用于参考账户画像、外部数据、线索评分和转化率提升方法。
+        </p>
+        <p>
+          <a href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/insights-to-impact-creating-and-sustaining-data-driven-commercial-growth">McKinsey: Insights to impact</a>：
+          用于参考数据驱动商业增长、机会优先级、前线执行和持续学习。
+        </p>
+        <p>
+          <a href="https://finance.sina.com.cn/roll/2025-04-24/doc-ineufwyx3546329.shtml">新开普 2024 年报相关报道</a>：
+          用于参考智慧校园信息化公司对高校覆盖、单应用系统、硬件规模化、研发投入的经营披露口径。
+        </p>
+        <p>
+          <a href="https://www.stcn.com/article/detail/1677590.html">海康威视 2024 年报相关报道</a>：
+          用于参考 AIoT/场景数字化企业按区域、创新业务、研发投入、软硬件产品化的披露口径。
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

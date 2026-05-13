@@ -1,11 +1,17 @@
-sheet_name,purpose,min_columns
-项目概览,记录项目基本信息和销售判断,项目编号;项目名称;采购单位;区域;阶段;预算金额;中标金额;来源URL;复核状态
-产品清单,复刻参考 Excel 的硬件/软件产品清单,序号;分项名称;技术参数;制造商;品牌;规格型号;单价;数量;合价
-软件端详细参数表,拆解软件功能模块与技术要求,序号;功能模块;功能要求;截图/证明要求;是否带重要标识
-客户需求清单,从公告/标书抽取客户需求,需求域;原文需求;业务意图;对应产品能力;证据位置
-我方产品差异性,对齐参考 Excel 的差异性分析,模块域;关键能力点;我方现状判断;差异点评价;落地建议;优先级
-评分标准,记录商务/技术/报价评分规则,序号;评分因素;分值;评分标准;说明
-建设范围,记录学校/食堂/点位/设备覆盖范围,序号;客户/学校名称;分校址;地址;覆盖内容
-中标公司分析,企业画像与竞争判断,维度;中标公司;竞品能力;风险;可突破点
-来源证据,保留每条结论的证据链,证据ID;来源平台;URL;本地路径;采集时间;用于支撑的字段
-待复核项,列出需要人工确认的高风险信息,问题;影响;建议动作;负责人;截止时间
+layer,workbook_file,sheet_name,purpose,min_columns
+L1 项目全局,01_project_global.xlsx,项目概览,记录项目基本信息和是否值得深拆,project_id;项目名称;采购单位;区域;当前阶段;预算金额;中标金额;相关性评分;机会等级;复核状态
+L1 项目全局,01_project_global.xlsx,阶段历史,记录采购意向/招标/变更/候选/中标/废标时间线,project_id;阶段;公告标题;发布时间;关键日期;source_id;备注
+L2 客户与需求,02_customer_demand.xlsx,客户画像,记录采购方画像和销售切入判断,project_id;buyer_id;采购单位;客户类型;主管部门;历史采购;联系人线索;source_id
+L2 客户与需求,02_customer_demand.xlsx,客户需求清单,从公告/标书抽取客户业务需求,requirement_id;project_id;需求域;原文需求;业务意图;验收方式;source_id
+L2 客户与需求,02_customer_demand.xlsx,建设范围,记录学校/食堂/点位/设备覆盖范围,scope_id;project_id;客户/学校名称;分校址;地址;覆盖内容;数量;source_id
+L3 采购标的与技术响应,03_procurement_technical_response.xlsx,产品清单,记录采购对象/BOM/价格/制造商,item_id;project_id;标的类型;分项名称;技术参数摘要;制造商;品牌;规格型号;单价;数量;合价;source_id
+L3 采购标的与技术响应,03_procurement_technical_response.xlsx,软件端详细参数表,只记录软件功能/非功能/安全/集成/数据/运维参数,software_req_id;project_id;关联requirement_id;功能域;功能模块;功能要求;证明要求;重要标识;source_id
+L3 采购标的与技术响应,03_procurement_technical_response.xlsx,技术参数矩阵,关联产品条目/软件参数/证据/我方响应状态,param_id;project_id;关联item_id;关联software_req_id;参数原文;参数类型;是否重要;我方响应状态;source_id
+L4 评标与合规,04_scoring_compliance.xlsx,评分标准,记录商务/技术/报价评分规则,score_rule_id;project_id;评分因素;分值;评分标准;扣分规则;source_id
+L4 评标与合规,04_scoring_compliance.xlsx,证明材料清单,记录证照/检测报告/截图/承诺函等材料要求,evidence_req_id;project_id;材料类型;对应score_rule_id;对应param_id;提交要求;我方状态;负责人
+L5 竞争与生态,05_company_competition.xlsx,投标公司分析,记录中标/候选/投标公司在本项目的竞争位置,project_id;company_id;公司名称;角色;报价;排名;核心产品/能力;风险;source_id
+L5 竞争与生态,05_company_competition.xlsx,企业画像,记录企业级画像和跨项目竞品/伙伴判断,company_id;公司名称;统一信用代码;所在地;资质标签;历史中标;知识产权;风险标签;伙伴可能性;source_id
+L6 我方策略,06_our_strategy.xlsx,我方产品差异性,对需求/参数/评分规则输出我方差距和补齐建议,gap_id;project_id;关联requirement_id/item_id/software_req_id/score_rule_id;模块域;我方现状判断;差异点评价;落地建议;优先级
+L6 我方策略,06_our_strategy.xlsx,应标策略与动作,记录销售/产品/交付下一步动作,action_id;project_id;动作类型;动作内容;目标对象;负责人;截止时间;验收标准
+L7 证据与治理,07_evidence_governance.xlsx,来源证据,保留每条结论的证据链,source_id;project_id;来源平台;URL;本地路径;采集时间;支撑字段;可信度
+L7 证据与治理,07_evidence_governance.xlsx,待复核项,列出需要人工确认的高风险信息,review_id;project_id;问题;影响;建议动作;负责人;截止时间;状态
