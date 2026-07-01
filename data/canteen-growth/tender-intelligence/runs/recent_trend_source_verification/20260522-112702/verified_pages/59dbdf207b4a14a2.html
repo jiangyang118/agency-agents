@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>招采详情_招采信息_安徽省招标投标信息网</title>
+        <meta charset="utf-8"/>
+        <!--<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">-->
+        <meta name="renderer" content="webkit">
+        <meta name="force-rendering" content="webkit">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
+        
+        <link rel="shortcut icon" type="image/x-icon" href="/img/favicon.ico" />
+        <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css"/>
+        <link rel="stylesheet" type="text/css" href="/css/style.css"/>
+        <!--<link rel="stylesheet" type="text/css" href="/css/animate.min.css"/>-->
+        <script type="text/javascript" src="/js/jquery-1.9.1.min.js"></script>
+        <!--<script type="text/javascript" src="/js/layer/layer.js"></script>-->
+        <script type="text/javascript" src="/js/jquery.SuperSlide.2.1.3.js"charset="utf-8"></script>
+        <script type="text/javascript" src="/js/pageMeNew.js" charset="utf-8"></script>
+        <script type="text/javascript" src="/js/index.js" charset="utf-8"></script>
+        <script type="text/javascript" src="/js/bootstrap.min.js" charset="utf-8"></script>
+        <script type="text/javascript" src="https://hm.baidu.com/hm.js?b88419cfd6f98a39770a416b70174fbc"></script>
+        <!--<script type="text/javascript" src="/js/ieBetter.js"></script>-->
+        <!--[if lt IE 9]>
+        <script type="text/javascript" src="/js/json2.js"></script>
+        <script type="text/javascript" src="/js/html5shiv/html5shiv.min.js"></script>
+        <script type="text/javascript" src="/js/respond/respond.min.js"></script>
+        <![endif]-->
+        <!--[if lt IE 10]>
+        <script type="text/javascript" src="/js/jquery.placeholder.min.js"></script>
+        <script type="text/javascript">
+            $(function () {
+                //兼容性处理
+                $('input,textarea').placeholder();
+            });
+        </script>
+        <![endif]-->
+    <script charset="utf-8">
+        function getNotice(type, tenderProjectId) {
+            var type = type == "null" ? "" : type;
+            var tenderProjectId = tenderProjectId == null ? "" : tenderProjectId
+            $.ajax({
+                url: "/site/trade/affiche/notice",
+                type: "POST",
+                async: false,
+                data: {afficheType: type, tenderProjectId: tenderProjectId},
+                success: function (result) {
+                    $("#notice").html(result);
+                }
+            });
+        }
+
+        function getNoticeDetail(afficheId) {
+            $.ajax({
+                url: "/site/trade/affiche/noticeDetail",
+                type: "POST",
+                async: false,
+                data: {afficheId: afficheId},
+                success: function (result) {
+                    $("#noticeDetail").html(result);
+                }
+            });
+        }
+    </script>
+    </head>
+    <body>
+        <!-- 头部 -->
+        <div>
+    <!-- 新增浮动容器 -->
+    <div class="float-container"
+         style="position:fixed;top:45%;right:10px;transform:translateY(-50%);z-index:999;background:#fff;padding:10px;border-radius:5px;box-shadow:0 0 10px rgba(0,0,0,0.2);width: 200px">
+        <div class="close-all"
+             style="text-align:right;margin-bottom:10px;cursor:pointer;color:#333;font-size:18px;padding-right:5px"
+             onclick="this.parentElement.style.display='none'">×
+        </div>
+
+        <div class="float-item"
+             style="margin-bottom:15px;background:#f2b968;padding:10px;border-radius:4px;text-align:center;cursor: pointer;"
+             onclick="window.open('https://zjk.ahtba.org.cn/#/login/expert?redirect=%2F','_blank')">
+            <a href="javascript:;"
+               style="color:#fff;text-decoration:none;font-size:16px;cursor: pointer;">
+                专家抽取
+            </a>
+        </div>
+
+        <div class="float-item"
+             style="margin-bottom:15px;background:#00bfff;padding:10px;border-radius:4px;text-align:center;cursor: pointer;"
+             onclick="window.open('https://jinshuju.net/f/Pqz3kq','_blank')">
+            <a href="javascript:;"
+               style="color:#fff;text-decoration:none;font-size:16px;cursor: pointer;">
+                安徽省招标采购行业<br>营商环境问题征集
+            </a>
+        </div>
+
+        <div class="float-item"
+             style="margin-bottom:15px;background:#5ebfb9;padding:10px;border-radius:4px;text-align:center;cursor: pointer;"
+             onclick="window.open('/site/trade/affiche/countryRelease','_blank')">
+            <a href="javascript:;" 
+               style="color:#fff;text-decoration:none;font-size:16px;cursor: pointer;">
+                全国招标公告公示标准<br>发布工具客户端<br>（安徽版）
+            </a>
+        </div>
+
+        <div class="float-item"
+             style="margin-bottom:15px;background:#96BAF4;padding:10px;border-radius:4px;text-align:center;cursor: pointer;"
+             onclick="window.open('https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzk3NTUzMzQzMg==&action=getalbum&album_id=4115531433840394246#wechat_redirec','_blank')">
+            <a href="javascript:;"
+               style="color:#fff;text-decoration:none;font-size:16px;cursor: pointer;">
+                招标采购热难点问题集
+            </a>
+        </div>
+
+        <div class="float-item">
+            <a href="#">
+                <img src="/img/floatBox.jpg" style="width:130px; display: block; margin: 0 auto;">
+            </a>
+        </div>
+    </div>
+
+    <!--  <div class="floatBox0">-->
+    <!--    <div>-->
+    <!--      <div class="fon14 closeBtn0">关闭</div>-->
+    <!--      <a href="https://jinshuju.net/f/Pqz3kq" target="_blank">-->
+    <!--        <img src="/img/anhuiZBCGYSHJ.png">-->
+    <!--      </a>-->
+    <!--    </div>-->
+    <!--  </div>-->
+    <!--  <div class="floatBox1">-->
+    <!--    <div>-->
+    <!--      <div class="fon14 closeBtn1">关闭</div>-->
+    <!--      <a href="https://zjk.ahtba.org.cn/#/login/expert?redirect=%2F" target="_blank">-->
+    <!--        <img src="/img/lADPD4BhrfTbtFjMjMyC_130_140.jpg">-->
+    <!--      </a>-->
+    <!--    </div>-->
+    <!--  </div>-->
+    <!--  <div class="floatBox2">-->
+    <!--    <div>-->
+    <!--      <div class="fon14 closeBtn2">关闭</div>-->
+    <!--      <a href="http://120.27.216.255:8081" target="_blank">-->
+    <!--        <img src="/img/KBCDYYTC.png">-->
+    <!--      </a>-->
+    <!--    </div>-->
+    <!--  </div>-->
+
+    <!--  <div class="floatBox3">-->
+    <!--    <div>-->
+    <!--      <div class="fon14 closeBtn3">关闭</div>-->
+    <!--      <a href="/site/trade/affiche/countryRelease" target="_blank">-->
+    <!--        <img src="/img/AnnouncementRelease.jpg">-->
+    <!--      </a>-->
+    <!--    </div>-->
+    <!--  </div>-->
+
+    <!--  <div style="position:fixed;top:460px;right:10px;z-index:999">-->
+    <!--    <div>-->
+    <!--      <div>-->
+    <!--        <img src="/img/zhibo.jpg" style="width: 330px">-->
+    <!--      </div>-->
+    <!--    </div>-->
+    <!--  </div>-->
+
+    <!-- top -->
+    <div class="top">
+        <!--<div class="conBox version">-->
+        <!--<div class="fr"><a href="http://old.ahtba.org.cn/" target="_blank">【切换至旧版本】</a></div>-->
+        <!--</div>-->
+
+        <div class="logoBox conBox">
+            <div class="leftLogo fl">
+                <img src="/img/logo.png">
+            </div>
+
+            <div class="rightSearch fr">
+                <div>
+                    <span class="select-tips" style="position: inherit;">
+                        <img src="/img/topIcon01.png"/>
+                        <div class="select-tips-title select-tips-title-l">
+                            <img src="/img/xiehuiweixin.jpg" style="height: 327px;width: 250px;">
+                        </div>
+                    </span>
+                    <span class="select-tips">
+                        <img src="/img/topIcon02.png"/>
+                        <span class="select-tips-title">邮箱：2609994999@qq.com</span>
+                    </span>
+                    <span class="select-tips">
+                        <img src="/img/topIcon03.png"/>
+                        <span class="select-tips-title">联系QQ：2609994999</span>
+                    </span>
+                    <span class="select-tips">
+                        <img src="/img/topIcon04.png"/>
+                        <span class="select-tips-title">联系电话（传真）：0551-62636939</span>
+                    </span>
+                </div>
+
+
+                <div class="input-group index-group">
+                    <select name="" id="selector" style="height:40px;float:left">
+                        <!--            <option value="">全部</option>-->
+                        <option value="notice">通知公告</option>
+                        <option value="affiches">招采信息</option>
+                        <option value="policy">政策法规</option>
+                    </select>
+
+                    <input type="text" class="input-select" placeholder="请输入搜索内容" value="" id="search"
+                           style="float:left">
+                    <span class="input-group-btn" style="float:left">
+                        <button class="btn btn-default input-select-btn" type="button" onclick="search()">
+                            <img src="/img/searchIcon.png"/>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- nav -->
+    <div class="navBox">
+        <div class="conBox navLi">
+            <div class="liBox liHome" data-url="/site/home">
+                <a href="/site/home/index"><i><img src="/img/nav01.png"/></i>首页</a>
+                <div class="slideLi disnone firstLi"></div>
+            </div>
+            <div class="liBox" data-url="/site/news">
+                <a href="/site/news/index"><i><img src="/img/nav02.png"/></i>新闻中心</a>
+                <div class="slideLi disnone">
+                    <ul>
+                        <li><a href="/site/news/list?newsType=1">图片新闻</a></li>
+                        <li><a href="/site/news/list?newsType=2">通知公告</a></li>
+                        <li><a href="/site/news/list?newsType=6">行业要闻</a></li>
+                        <li><a href="/site/news/list?newsType=42">经济要闻</a></li>
+                        <li><a href="/site/news/list?newsType=3">协会动态</a></li>
+                        <li><a href="/site/news/list?newsType=5">会员动态</a></li>
+                        <li><a href="/site/news/list?newsType=4">党建园地</a></li>
+                        <!--                    <li><a th:href="@{/site/news/list?newsType=7}">社会组织风采</a></li>-->
+                    </ul>
+                </div>
+            </div>
+            <!--招采信息-->
+            <div class="liBox" data-url="/site/trade/affiche">
+                <a href="/site/trade/affiche/gotoTradeList"><i><img src="/img/nav03.png"></i>招采信息</a>
+                <!-- <div class="slideLi disnone zhaoLi" >-->
+                <div class="slideLi disnone">
+                    <ul>
+                        <li><a href="/site/trade/affiche/getToolPush">工具发布</a></li>
+                        <li><a href="/site/trade/affiche/gotoTradeList?tradeType=01">依法招标（采购）项目</a>
+                        </li>
+                        <li><a href="/site/trade/affiche/gotoTradeList?tradeType=02">自愿招标（采购）项目</a>
+                        </li>
+                        <li><a href="/site/trade/affiche/tradeStatistsPageList">招采信息发布统计</a></li>
+                        <li><a href="/site/trade/affiche/tradeAffichesHistoryList">历史公告公示</a></li>
+                        <!--历史公告公示在并行期间地址改为老版信息网-->
+                        <!--<li><a href="http://old.ahtba.org.cn/" target="_blank">历史公告公示</a></li>-->
+                    </ul>
+                </div>
+            </div>
+            <!--行业信用-->
+            <div class="liBox" data-url="/site/credit">
+                <a href="/site/credit/index"><i><img src="/img/nav04.png"/></i>行业信用</a>
+                <div class="slideLi disnone">
+                    <ul>
+                        <li><a href="/site/credit/unitList">从业单位</a></li>
+                        <li><a href="/site/employeequery/gotoList" target="_blank">从业人员</a></li>
+                        <li><a href="/site/credit/getHomeCreditByTypePageList?newsType=12">自律公约</a></li>
+                        <li><a href="/site/credit/getHomeCreditByTypePageList?newsType=15">表彰信息</a></li>
+                        <li><a href="/site/credit/getHomeCreditByTypePageList?newsType=16">不良信息</a></li>
+                        <li><a href="/site/credit/getHomeCreditByTypePageList?newsType=14">信用动态</a></li>
+                        <li><a href="/site/credit/getHomeCreditByTypePageList?newsType=52">信用评级</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- 会员服务-->
+            <div class="liBox" data-url="/MemberService">
+                <a href="/MemberService/index"><i><img src="/img/nav05.png"/></i>会员服务</a>
+                <div class="slideLi disnone">
+                    <ul>
+                        <li><a href="/MemberService/list?newsType=43">活动剪影</a></li>
+                        <li><a href="/MemberService/list?newsType=44">服务通道</a></li>
+                        <li><a href="/MemberService/list?newsType=23">会员名录</a></li>
+                        <li><a href="/MemberService/list?newsType=46">交流互动</a></li>
+                        <li><a href="/MemberService/list?newsType=47">咨询服务</a></li>
+                        <li><a href="/MemberService/list?newsType=48">问卷调查</a></li>
+                        <li><a href="/MemberService/list?newsType=49">征求意见</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!--学习中心-->
+            <div class="liBox" data-url="/site/education">
+                <a href="https://app4z4tatix3415.pc.xiaoe-tech.com/index" target="_blank"><i><img src="/img/nav06.png"/></i>学习中心</a>
+                <!--        <div class="slideLi disnone">-->
+                <!--          <ul style="padding-left: 200px;">-->
+                <!--            &lt;!&ndash;                    <li><a th:href="@{/site/education/trainList}">培训信息</a></li>&ndash;&gt;-->
+                <!--            <li><a th:href="@{/site/education/newsList?newsType=11}">图片新闻</a></li>-->
+                <!--            <li><a th:href="@{/site/education/subjectList}">课程中心</a></li>-->
+                <!--            <li><a th:href="@{/site/education/superSubjectList}">精品课程</a></li>-->
+                <!--            <li><a th:href="@{/site/education/teacherList}">讲师简介</a></li>-->
+                <!--            <li><a th:href="@{/site/resource/newsList(newsType=17)}">政策法规</a></li>-->
+                <!--          </ul>-->
+                <!--        </div>-->
+            </div>
+            <!--资源中心-->
+            <div class="liBox" data-url="/site/resource">
+                <a href="/site/resource/index"><i><img src="/img/nav07.png"/></i>资源中心</a>
+                <div class="slideLi disnone">
+                    <ul style="padding-left: 280px;">
+                        <li><a href="/site/resource/newsList?newsType=17">政策法规</a></li>
+                        <li><a href="/site/resource/newsList?newsType=36">交流探讨</a></li>
+                        <li><a href="/site/resource/newsList?newsType=20">招聘信息</a></li>
+                        <li><a href="/site/resource/newsList?newsType=22">人才推荐</a></li>
+                        <li><a href="/site/resource/newsList?newsType=19">资源下载</a></li>
+                        <!--<li><a th:href="@{/site/resource/newsList(newsType=18)}">协会会刊</a></li>-->
+                    </ul>
+                </div>
+            </div>
+            <div class="liBox" data-url="/site/association">
+                <a href="/site/association/list?type=1"><i><img src="/img/nav08.png"/></i>关于协会</a>
+            </div>
+        </div>
+    </div>
+    <script charset="utf-8">
+
+        $(function () {
+            var searchType = null;
+            $("#selector").val(searchType);
+//      $("#selector").change(function () {
+//        search();
+//      });
+        })
+
+
+        $(".navBox .navLi .liBox").removeClass("liBoxAction");
+        var aurl = location.pathname;
+        if (aurl == "/") {
+            $(".liHome").addClass("liBoxAction");
+        } else {
+            $(".navBox .navLi .liBox").each(function () {
+                var liurl = $(this).data('url');
+                if (aurl.indexOf(liurl) > -1) {
+                    $(this).addClass("liBoxAction");
+                }
+            });
+        }
+
+        //搜索
+        function search() {
+            var search = document.getElementById("search").value;
+            var searchType = $("#selector").find("option:selected").val();
+            window.location.href = "/site/home/search?search=" + search + "&searchType=" + searchType;
+        }
+
+        //
+        // //显示微信图片
+        // function showImage() {
+        //     document.getElementById("yqImage").style.display = "block";
+        // }
+        //
+        // function hideImage() {
+        //     document.getElementById("yqImage").style.display = "none";
+        // }
+
+        /**
+         * 点击回车触发的事件
+         */
+        $("#search").keydown(function (event) {
+            if (event.keyCode == "13") {//keyCode=13是回车键；数字不同代表监听的按键不同
+                search();
+            }
+        });
+
+    </script>
+</div>
+        <!--主内容-->
+        <div>
+    <!-- 二级页面列表 -->
+    <div class="biddingDetail">
+        <div class="conBox">
+            <div class="bread">
+              <span>当前位置：<a href="/site/home/index">首页</a>>
+              <a href="/site/trade/affiche/gotoTradeList">招采信息</a>>自愿招标</span>
+            </div>
+            <div class="leftBox fl">
+                <ul class="biddingUl">
+                    <li class="biddingAction"
+                        data-type="Y21" data-tenderProjectId="1e70237a-deaa-403b-bd8f-1469c65efb35"
+                        onclick="getNotice(this.getAttribute(&#39;data-type&#39;),this.getAttribute(&#39;data-tenderProjectId&#39;))">招标公告</li>
+                    <li data-type="Y22" data-tenderProjectId="1e70237a-deaa-403b-bd8f-1469c65efb35"
+                        onclick="getNotice(this.getAttribute(&#39;data-type&#39;),this.getAttribute(&#39;data-tenderProjectId&#39;))">答疑澄清公告</li>
+                    <li data-type="Y23" data-tenderProjectId="1e70237a-deaa-403b-bd8f-1469c65efb35"
+                        onclick="getNotice(this.getAttribute(&#39;data-type&#39;),this.getAttribute(&#39;data-tenderProjectId&#39;))">中标候选人公示</li>
+                </ul>
+                <div class="clear"></div>
+                <div id="notice">
+                    <div class="changeBidding">
+                        <div class="changeBid">
+                            <a class="topBox" data-afficheId="c773303e-5296-11f1-b7f6-00163e1f3e9b"
+                               onclick="getNoticeDetail(this.getAttribute(&#39;data-afficheId&#39;))">
+								<span class="fl left">
+									<i><img src="/img/arrowRightSmall.png"></i>
+									中国银行安庆分行望江县第三中学智慧食堂项目招标公告
+								</span>
+                                <span class="fr times">2026-05-18</span>
+                            </a>
+                            <div id="noticeDetail">
+                                <div>
+                                    <div class="newsTits">
+                                        <div class="titBig">中国银行安庆分行望江县第三中学智慧食堂项目招标公告</div>
+                                        <div class="from">
+                                            <span style="width:49%;text-align: left">发布时间: 2026-05-18</span>
+<!--                                            <span style="width:49%;text-align: right">阅读次数:223</span>-->
+                                        </div>
+                                    </div>
+                                    <div id="divCon" data-url="/htmlUrl/trade_/2026-05-18/c773303e-5296-11f1-b7f6-00163e1f3e9b.html">
+                                        <script type="text/javascript">getConHtml("#divCon");</script>
+                                    </div>
+                                    <div class="clear"></div>
+                                    <div class="detailBox2">
+                                        <div class="shareIcon">
+                                            <span>
+    <link rel="stylesheet" href="/css/shareing.css"></link>
+    <script charset="utf-8">
+
+             $(function () {
+                 data = null;
+                 if (data == null){
+                     data = {"afficheId":"c773303e-5296-11f1-b7f6-00163e1f3e9b","publishTime":"2026-05-18T16:05:56.000+08:00","ggfwUrl":"","tenderProjectId":"1e70237a-deaa-403b-bd8f-1469c65efb35","afficheTitle":"\u4E2D\u56FD\u94F6\u884C\u5B89\u5E86\u5206\u884C\u671B\u6C5F\u53BF\u7B2C\u4E09\u4E2D\u5B66\u667A\u6167\u98DF\u5802\u9879\u76EE\u62DB\u6807\u516C\u544A","afficheSourceType":"1","afficheType":"Y21","hits":223,"regionCode":"340000","saveUrl":"trade_\/2026-05-18\/c773303e-5296-11f1-b7f6-00163e1f3e9b.html","afficheSource":"\u5B89\u5FBD\u7701\u62DB\u6807\u96C6\u56E2\u80A1\u4EFD\u6709\u9650\u516C\u53F8","tradeClassify":"Y2","id":2204538,"isExistsCacheFile":"1","tradeType":"02","tenderProjectType":"D0299"}
+                 }
+                 title = data.title==null?data.afficheTitle:data.title;
+                 url = window.location.href;
+             });
+             function sinaWeiBo(pic) {
+                 var param = {
+                     url: url,
+                     type: '3',
+                     count: '1', /** 是否显示分享数，1显示(可选)*/
+                     appkey: '', /** 您申请的应用appkey,显示分享来源(可选)*/
+                     title: title, /** 分享的文字内容(可选，默认为所在页面的title)*/
+                     pic: pic || '', /**分享图片的路径(可选)*/
+                     ralateUid: '', /**关联用户的UID，分享微博会@该用户(可选)*/
+                     rnd: new Date().valueOf()
+                 }
+                 var temp = [];
+                 for (var p in param) {
+                     temp.push(p + '=' + encodeURIComponent(param[p] || ''))
+                 }
+                 var targetUrl = 'http://service.weibo.com/share/share.php?' + temp.join('&');
+                 window.open(targetUrl, 'sinaweibo', 'height=430, width=400');
+             }
+             function weixin() {
+//                 encodePath = encodeURIComponent(url);
+                 encodePath = url;
+//                 targetUrl = 'http://qr.liantu.com/api.php?text=' + encodePath;
+//                 window.open(targetUrl, 'weixin',  'height=700, width=800, top=50, left=180, toolbar=no, menubar=no, resizable=yes, scrollbars=1, location=no, status=no');
+                 //获得窗口的垂直位置
+                 var iHeight = 320;
+                 var iWidth = 320;
+//                 var iTop = (window.screen.availHeight - 30 - iHeight) / 2;
+//                 //获得窗口的水平位置
+//                 var iLeft = (window.screen.availWidth - 10 - iWidth) / 2;
+                 var iTop = (window.screen.availHeight - 30- iHeight) / 2;
+                 //获得窗口的水平位置
+                 var iLeft = (window.screen.availWidth - 10-iWidth) / 2;
+
+                 $.ajax({
+                     url: "/site/home/getOrCode",
+                     type: "POST",
+                     contentType: "application/json",
+                     data: JSON.stringify({
+                         url: encodePath
+                     }),
+                     success: function (result) {
+                         //看返回值的个数有几个就有几个漂浮框
+                         var data = result.data;
+
+                         $("#weixin").removeClass("bd_weixin_display");
+                         $(".bd_weixin").css("left",iLeft).css("top",iTop).css("display","");
+                         $("#img"). html('<img src=' + 'data:image/png;base64,' + data + '>')
+
+
+                     }
+                 });
+//                 window.open(targetUrl, 'weixin',  'height=320, width=320, top='+iTop+', left='+iLeft+', toolbar=no, menubar=no, resizable=yes, scrollbars=1, location=no, status=no');
+
+             }
+             function weixinclose() {
+                 $("#weixin").addClass("bd_weixin_display");
+             }
+    </script>
+
+      <span><a href="javascript:void(0)"><img src="/img/shareIcon01.png"></a></span>
+      <span><a href="javascript:void(0)" onclick="sinaWeiBo()"><img src="/img/shareIcon02.png"></a></span>
+      <span><a href="javascript:void(0)" onclick="weixin()"><img src="/img/shareIcon03.png"></a></span>
+      <div class="bd_weixin bd_weixin_display" id="weixin" style="position: fixed;">
+         <div class="bd_weixin_popup_head">
+            <span>分享到微信朋友圈</span>
+                <a href="javascript:void(0)" onclick="weixinclose()" class="bd_weixin_popup_close">&times;</a>
+          </div>
+           <div class="bd_weixin_popup_main" id="img">
+
+           </div>
+           <div class="bd_weixin_popup_foot">
+            打开微信，点击底部的“发现”，
+            <br/>使用“扫一扫”即可将网页分享至朋友圈。
+            </div>
+         </div>
+</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="intro m-t-24">
+                    <div class="tits">
+                        <div class="bgLine"></div>
+                        <div class="text">我要投标说明</div>
+                    </div>
+                    <div class="box2">
+                        <div class="topText">各位潜在投标人（供应商）：</div>
+                        <div class="bottom">
+                            您【当前】浏览的是招标信息的【详情页】。如您有意参与投标，请您阅读招标信息【原文中】关于【投标报名】方面的内容，根据其具体要求进行【现场】或【线上（注意网址）】报名等。
+                        </div>
+                    </div>
+                    <div class="box3">
+                        <div>
+                            “安徽省招标采购信息网”是链接招标采购各方市场主体【发布】和【获取】招标信息的枢纽平台，致力于提供 【公益性】的招标采购公共服务，打造安徽省最具影响力的招标采购综合性网络门户。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rightBox fr">
+                <div>
+    <div class="adBox m-t-24">
+        <div class="adBox m-t-24">
+            <div class="conBox">
+                <div class="adImg" style="display: flex; justify-content: space-between; overflow: hidden">
+                    <div id="adRecruitmentBoxTop" class="adBox">
+                        <div class="bd">
+                            <ul id="advertiseRecruitmentTop" style="width: 260px; overflow: hidden">
+                                <li style="float: left">
+                                    <a href="http://www.ahtba.org.cn/site/trade/affiche/tradeAffichesHistoryList" target="_blank">
+                                        <img src="http://www.ahtba.org.cn/fileUrl/106.514106250933082.jpg" style="display: block;width: 260px;height: 150px"/>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(function () {
+            const oneSize = 1;
+            if (oneSize > 1) {
+                $("#adRecruitmentBoxTop").slide({
+                    mainCell: ".bd ul",
+                    autoPlay: true,
+                    interTime: 3000,
+                    effect: "topLoop",
+                    vis: 1
+                });
+            }
+        });
+    </script>
+</div>
+                <div class="con">
+                    <div class="tit">同地区交易</div>
+                    <ul>
+                        <li>
+                            <a href="/site/trade/affiche/detail/f39b214b-558d-11f1-b7f6-00163e1f3e9b">2026年5月合肥机场自助行李托运设备维护(二次)结果公示(合肥机场公司)</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/f3a7d7e1-558d-11f1-b7f6-00163e1f3e9b">2026年中国教育工会安徽师范大学委员会在会会员普惠型慰问品采购项目（标包一）中标候选人公示</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/4312db1c-558d-11f1-b7f6-00163e1f3e9b">安徽省建设工程测试研究院有限责任公司检测劳务配合服务供应商库采购（二次）(项目编号： AHCJ-2026-070)中标候选人公示</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/f049c9b3-558d-11f1-b7f6-00163e1f3e9b">龙口首站出站管线改建工程泥浆添加剂采购项目结果公示</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/f04826a3-558d-11f1-b7f6-00163e1f3e9b">铜冠黄铜移动空调公开竞价公告</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/f03d9555-558d-11f1-b7f6-00163e1f3e9b">锂电池单轨吊检测项目成交候选人公示</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/b09c8788-558d-11f1-b7f6-00163e1f3e9b">关于安徽省潜川监狱工会会员生日蛋糕券采购澄清公告</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/b09ae419-558d-11f1-b7f6-00163e1f3e9b">肥西县能源管理服务及分布式光伏建设项目监理成交候选人公示</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/b099275d-558d-11f1-b7f6-00163e1f3e9b">华腾公司2026年生产技术服务采购项目招标公告</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/b097776c-558d-11f1-b7f6-00163e1f3e9b">巢湖皖维-泰州海企精甲酯醋酸运输采购采购公告(安徽皖维集团物资有限公司)</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="con m-t-24">
+                    <div class="tit">同类型交易</div>
+                    <ul>
+                        <li>
+                            <a href="/site/trade/affiche/detail/3fb6e2f3-558d-11f1-b7f6-00163e1f3e9b">怀远县新星社区民生广场建设项目成交候选人公示</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/361d5f4f-558d-11f1-b7f6-00163e1f3e9b">怀宁蓝天生态农业有限公司粮食产后初加工及仓储能力提升项目招标公告</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/af279c6d-558d-11f1-b7f6-00163e1f3e9b">安徽中医药大学少荃湖校区风雨操场室内改建项目终止公告</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/f1f03fbb-558d-11f1-b7f6-00163e1f3e9b">安徽省天堂寨旅游发展有限公司多云山宿设计项目成交结果公告</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/ac2b061a-558d-11f1-b7f6-00163e1f3e9b">濉溪第二污水处理厂尾水深度处理及区域再生水循环利用工程碎石（填料）采购中标候选人公示</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/a591c776-558d-11f1-b7f6-00163e1f3e9b">智质公司盘式震动研磨仪采购询价单</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/a58f9217-558d-11f1-b7f6-00163e1f3e9b">智质公司减速机（含电机，二级能效）采购询价单</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/27c3c7c0-5588-11f1-b7f6-00163e1f3e9b">安徽省地质矿产勘查局324地质队2026-2027年度钻探劳务 施工工作供应商入围（324DKS-2026-04）结果公告</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/197d134b-5588-11f1-b7f6-00163e1f3e9b">蚌埠市淮上区春江明月小区外墙维修工程中止公告</a>
+                        </li>
+                        <li>
+                            <a href="/site/trade/affiche/detail/9416d192-558d-11f1-b7f6-00163e1f3e9b">安徽恒光料位监测系统询价</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="m-t-24">
+                    <a href="https://fwpt.ahtba.org.cn/#/login?redirect=%2F" target="_blank"><img src="/img/faBoxLarge.png"></a>
+                </div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+    <div class="clear"></div>
+</div>
+        <!-- footer开始 -->
+        <div>
+    <!--		<div class="clear"></div>-->
+    <div class="bottomBg">
+        <div class="maps conBox">
+            <div class="fl mapsBox">
+                <p class="mapsTit">新闻中心</p>
+                <ul class="mapsLink">
+                    <li><a href="/site/news/list?newsType=1">图片新闻</a></li>
+                    <li><a href="/site/news/list?newsType=2">通知公告</a></li>
+                    <li><a href="/site/news/list?newsType=6">行业要闻</a></li>
+                    <li><a href="/site/news/list?newsType=42">经济要闻</a></li>
+                    <li><a href="/site/news/list?newsType=3">协会动态</a></li>
+                    <li><a href="/site/news/list?newsType=5">会员动态</a></li>
+                    <li><a href="/site/news/list?newsType=4">党建园地</a></li>
+
+                </ul>
+            </div>
+            <div class="fl mapsBox">
+                <p class="mapsTit">招采信息</p>
+                <ul class="mapsLink">
+                    <li><a href="/site/trade/affiche/getToolPush">工具发布</a></li>
+                    <li><a href="/site/trade/affiche/gotoTradeList?tradeType=01">依法招标（采购）项目</a></li>
+                    <li><a href="/site/trade/affiche/gotoTradeList?tradeType=02">自愿招标（采购）项目</a></li>
+                    <li><a href="/site/trade/affiche/tradeStatistsPageList">招采信息发布统计</a></li>
+                    <li><a href="/site/trade/affiche/tradeAffichesHistoryList">历史公告公示</a></li>
+                    <!--            历史公告公示在并行期间地址改为老版信息网-->
+                    <!--<li><a href="http://old.ahtba.org.cn/" target="_blank">历史公告公示</a></li>-->
+                </ul>
+            </div>
+            <div class="fl mapsBox">
+                <p class="mapsTit">行业信用</p>
+                <ul class="mapsLink">
+                    <li><a href="/site/credit/unitList">从业单位</a></li>
+                    <li><a href="/site/employeequery/gotoList" target="_blank">从业人员</a></li>
+                    <li><a href="/site/credit/getHomeCreditByTypePageList?newsType=12">自律公约</a></li>
+                    <li><a href="/site/credit/getHomeCreditByTypePageList?newsType=15">表彰信息</a></li>
+                    <li><a href="/site/credit/getHomeCreditByTypePageList?newsType=16">不良信息</a></li>
+                    <li><a href="/site/credit/getHomeCreditByTypePageList?newsType=14">信用动态</a></li>
+                    <li><a href="/site/credit/getHomeCreditByTypePageList?newsType=52">信用评级</a></li>
+                </ul>
+            </div>
+            <div class="fl mapsBox">
+                <p class="mapsTit">会员服务</p>
+                <ul class="mapsLink">
+                    <!--          <li><a href="#">会员名录</a></li>-->
+                    <!--          <li><a href="#">服务内容</a></li>-->
+                    <!--          <li><a href="#">公益活动</a></li>-->
+                    <!--          <li><a href="#">会员交流活动</a></li>-->
+                    <!--          <li><a href="#">问卷调查</a></li>-->
+                    <!--          <li><a href="#">征求意见</a></li>-->
+                    <li><a href="/MemberService/list?newsType=43">活动剪影</a></li>
+                    <li><a href="/MemberService/list?newsType=44">服务通道</a></li>
+                    <li><a href="/MemberService/list?newsType=23">会员名录</a></li>
+                    <li><a href="/MemberService/list?newsType=46">交流互动</a></li>
+                    <li><a href="/MemberService/list?newsType=47">咨询服务</a></li>
+                    <li><a href="/MemberService/list?newsType=48">问卷调查</a></li>
+                    <li><a href="/MemberService/list?newsType=49">征求意见</a></li>
+                </ul>
+            </div>
+            <div class="fl mapsBox">
+                <p class="mapsTit">学习中心</p>
+                <ul class="mapsLink">
+                    <li><a><!--<a th:href="@{/site/education/newsList?newsType=11}">-->图片新闻</a></li>
+                    <li><a><!--<a th:href="@{/site/education/subjectList}">-->课程中心</a></li>
+                    <li><a><!--<a th:href="@{/site/education/superSubjectList}">-->精品课程</a></li>
+                    <li><a><!--<a th:href="@{/site/education/teacherList}">-->讲师简介</a></li>
+                    <li><a><!--<a th:href="@{/site/resource/newsList(newsType=17)}">-->政策法规</a></li>
+                </ul>
+            </div>
+            <div class="fl mapsBox noma">
+                <p class="mapsTit">资源中心</p>
+                <ul class="mapsLink">
+                    <li><a href="/site/resource/newsList?newsType=17">政策法规</a></li>
+                    <li><a href="/site/resource/newsList?newsType=36">交流探讨</a></li>
+                    <li><a href="/site/resource/newsList?newsType=20">招聘信息</a></li>
+                    <li><a href="/site/resource/newsList?newsType=22">人才推荐</a></li>
+                    <li><a href="/site/resource/newsList?newsType=19">资源下载</a></li>
+                </ul>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div>
+<style>
+  .friendBox .link-select{
+    width: 235px;
+    margin-left: 35px;
+    background-color: #ebebeb;
+    height: 30px;
+    border-radius: 0;
+    padding: 0 6px;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #555;
+    background-image: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+    -webkit-transition: border-color ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;
+    -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+    transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+  }
+</style>
+  <script charset="utf-8">
+    $(function () {
+      getAllList();
+    });
+    function openWebsite(url) {
+      if (url !== "") {
+        window.open(url, "_blank");
+      }
+    };
+    function getAllList() {
+      $.ajax({
+        url: "/site/friendlink/getAllList",
+        type: "POST",
+        // async: false,
+        success: function (result) {
+          var data = result.data;
+          var html = "";
+          for (var i = 0; i < data.length; i++) {
+            html = html + '<select class="link-select"  onchange="openWebsite(this.value)">' +
+              '<option value="0">' + data[i].name + '</option>';
+            var chlidList = data[i].list;
+            var option = ''
+            for (var j = 0; j < chlidList.length; j++) {
+              option = option + '<option value="' + chlidList[j].linkUrl + '">'+chlidList[j].linkName+'</option>'
+            }
+            html = html + option +'</select>'
+          }
+          $("#link").html(html);
+        }
+      });
+    }
+  </script>
+  <div class="friendBox conBox">
+    <span style="font-size: 14px;font-weight: bold;">友情链接</span>
+    <span id="link"></span>
+  </div>
+</div>
+        <div class="footer">
+            <div class="conBox">
+                <p>
+                    <span>业务指导单位：安徽省发展和改革委员会</span>
+                    <span>主办单位：安徽省招标采购协会</span>
+                    <span><a href="http://beian.miit.gov.cn/" target="_blank" style="text-decoration: none;color: #666;">皖ICP备09019960号</a></span>
+
+                </p>
+                <p>
+                    <span>联系电话（传真）：0551-62636939</span>
+                    <span>联系QQ：2609994999</span>
+                    <span>EMail：2609994999@qq.com</span>
+                    <span>地址：安徽省合肥市滨湖新区紫云路与嵩山路交口高速中央广场B座1203室</span>
+                </p>
+                <div class="bottomBox">
+                    <span>
+                        © <span id="span_foot_c_year">2019<script type="text/javascript">document.getElementById("span_foot_c_year").innerText = new Date().getFullYear();</script></span>安徽省招标投标信息网版权所有
+                    </span>
+                    <span>技术支持：<a href="http://www.ahanxun.com" target="_blank" style="text-decoration: none;color: #666;">安徽安讯信息科技有限公司</a></span>
+                    <span>
+                    <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=34011102001863" target="_blank" style="text-decoration: none;color: #666;">
+                      <img src="/img/wgba.png" style="vertical-align: middle;"/> 皖公网安备 34011102001863号 </a>
+                     </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    </body>
+</html>

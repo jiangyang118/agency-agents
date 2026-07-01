@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-05-22T10:17:06+08:00",
+  "raw_root": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/raw/daily",
+  "raw_html_file_count": 37,
+  "detail_row_count": 11,
+  "item_row_count": 78,
+  "outputs": {
+    "detail_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/local_public_detail_mining/20260522-101706/local_public_smart_canteen_details.csv",
+    "item_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/local_public_detail_mining/20260522-101706/local_public_smart_canteen_items.csv",
+    "workbook": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/local_public_detail_mining/20260522-101706/local_public_smart_canteen_detail_mining.xlsx"
+  },
+  "caveat": "Mines only locally archived public HTML. It complements authorized exports and does not bypass login, CAPTCHA, or paywalls."
+}

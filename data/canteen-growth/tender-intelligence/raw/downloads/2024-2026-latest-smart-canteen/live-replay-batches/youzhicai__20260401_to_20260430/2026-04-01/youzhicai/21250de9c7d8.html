@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+
+
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+        <meta name="renderer" content="webkit">
+        <meta name="viewport" content="width=device-width" />
+                        <meta name="csrf-token" content="xBYg8bz2Wq2U0VMHGQbZJtSk3mX4kCM5e0bH2sCk" />
+        <script src="https://wnmc.youzhicai.com/js/jquery.js"></script>
+        <script src="https://wnmc.youzhicai.com/js/jquery.SuperSlide.js"></script>
+        <script type="text/javascript" src="//cdn.youzhicai.com/Bscene/js/dialog-plus-min.js"></script>
+        <script type="text/javascript" src="//cdn.youzhicai.com/js/ComJS.js"></script>
+        <script type="text/javascript" src="//cdn.youzhicai.com/Bscene/js/dialog-content.js"></script>
+        <script src="//cdn.youzhicai.com/Bscene/js/Message.js"></script>
+                <link rel="stylesheet" href="https://wnmc.youzhicai.com/css/base.css">
+        <link rel="stylesheet" href="https://wnmc.youzhicai.com/css/style.css">
+<!--        <script src="https://wnmc.youzhicai.com/js/jquery.js"></script>
+        <script src="https://wnmc.youzhicai.com/js/jquery.SuperSlide.js"></script>-->
+        <link rel="stylesheet" href="//cdn.youzhicai.com/Css/ui-dialog.css">
+<!--        <script type="text/javascript" src="//cdn.youzhicai.com/Bscene/js/dialog-plus-min.js"></script>
+        <script type="text/javascript" src="//cdn.youzhicai.com/js/ComJS.js"></script>
+        <script type="text/javascript" src="//cdn.youzhicai.com/Bscene/js/dialog-content.js"></script>
+        <script src="//cdn.youzhicai.com/Bscene/js/Message.js"></script>-->
+        <style>
+            input:-moz-placeholder {
+                color: #fff;
+                opacity: 1;
+            }
+
+            input::-moz-placeholder {
+                color: #fff;
+                opacity: 1;
+            }
+
+            input:-ms-input-placeholder {
+                color: #fff;
+            }
+
+            input::-webkit-input-placeholder {
+                color: #fff;
+            }
+        </style>
+            </head>
+    <body>
+        
+
+        <div class="banner-li">
+            <img class="bannerImg" src="https://wnmc.youzhicai.com/picture/banner_wnmc.png" alt="" style="height:283px">
+            <div class="container">
+                <div class="banner-nav" style="background:#004e8a ">
+                    <ul>
+                        <li><a href="//wnmc.youzhicai.com">首 页</a></li>
+                        <!--                        <li>
+                                                    <a href="/home/notice-list?name=采购公告&acqtype=0&type=0">采购信息</a>
+                                                </li>-->
+
+                        <li><a href="https://wnmc.youzhicai.com/home/news?type=4">办事指南</a></li>
+                        <li><a href="https://gzc.wnmc.edu.cn/" target="_blank">国资处主页</a></li>
+
+                                                <li id="cs-login"><a  onclick='dialog.OpenDialogUrl("login_dialog", "用户登录", "//passport.youzhicai.com//home/SmallLogin2?title=用户登录&cd=wnmc", "290px", "290px");' href="javascript:void(0)" >采购系统登录</a></li>
+                                            </ul>
+                 
+                </div>
+            </div>
+        </div>
+                <script>
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+        </script>
+                <script type="text/javascript">
+     
+
+            function search(){
+                var keyword = $("#keyword").val();
+                var url = "https://wnmc.youzhicai.com/home/notice-list?name=采购公告&acqtype=0&type=0"+"&keyword="+keyword;
+                window.location.href = url;
+            }
+   
+            $(function(){
+
+                var messenger = new Messenger('parent');
+
+                var iframe = document.getElementById('login_dialog');
+
+
+
+                messenger.listen(function (msg) {
+
+                    if(msg == 'reload'){
+
+
+
+
+                        location.reload();
+
+                    }
+                });
+            });
+
+        </script><title>皖南医学院网上采购平台</title>
+<div class="main">
+    <div class="container">
+        <div class="left-content-main">
+            <div class="left-content-main-item">
+                <div class="leftContent-banner" style="width:900px">
+                    <div class="hd hd-leftContent" style="width:auto">
+                        <ul class="clearfix">
+                                                                                                                
+                            <li class="OneTLeft hd-li on ">1</li>
+                                                                                   
+                            <li class="OneTLeft hd-li ">2</li>
+                                                                                   
+                            <li class="OneTLeft hd-li ">3</li>
+                                                                                                            </ul>
+                    </div>
+                    <div class="bd">
+                        <ul class="clearfix banner-leftContent">
+                                                                                    <li>
+                                <a href="/">
+                                    <img src="/product_img/1615359712100.jpg" style="width:900px;height: 320px" alt="" class="banner-img">
+                                </a>
+                                <span></span>
+                                <p style="height:55px"></p>
+                            </li>
+                                                        <li>
+                                <a href="/">
+                                    <img src="/product_img/161535970248.jpg" style="width:900px;height: 320px" alt="" class="banner-img">
+                                </a>
+                                <span></span>
+                                <p style="height:55px"></p>
+                            </li>
+                                                        <li>
+                                <a href="/">
+                                    <img src="/product_img/161535969288.jpg" style="width:900px;height: 320px" alt="" class="banner-img">
+                                </a>
+                                <span></span>
+                                <p style="height:55px"> </p>
+                            </li>
+                                                                                </ul>
+                    </div>
+                    <!-- <span class="prev"></span>
+                    <span class="next"></span> -->
+                </div>
+              
+            </div>
+            <div class="left-content-main-item">
+                <img class="adBanner" src="/picture/Banner_199.png" alt="">
+            </div>
+            <div class="left-content-main-item">
+                <div class="purchase-list-slide">
+                    <div class="hd hd-purchase">
+                        <p class="title">学校统一采购</p>
+                        <ul class="clearfix">
+                            <li class="OneTLeft hd-li on">采购公告</li>
+                            <li class="OneTLeft hd-li">变更公告</li>
+                            <li class="OneTLeft hd-li">结果公示</li>
+                        </ul>
+                    </div>
+                    <div class="bd">
+                        <ul class="clearfix banner-purchase">
+                                                        
+                            <li>
+           
+                                <a class="title"  target="_blank" href="https://www.youzhicai.com/pd/dd101602-2eaf-4d7d-93a2-dbabcb9330e6-1.html?cd=wnmc">
+                                    皖南医学院2024-2026创新创业竞赛培训指导项目招标公告
+                                </a>
+                                                                   <p class="time">已截止</p>
+                                    <a   target="_blank" href="https://www.youzhicai.com/pd/dd101602-2eaf-4d7d-93a2-dbabcb9330e6-1.html?cd=wnmc"  class="sbtn"> 查看详情</a>
+                                  
+                                                               </li>
+
+                            
+                            <li>
+           
+                                <a class="title"  target="_blank" href="https://www.youzhicai.com/pd/b6fd3dc7-cf56-41a3-90e9-db21a83776c5-1.html?cd=wnmc">
+                                    皖南医学院2024-2026年重大项目建议书及可行性研究报告编制项目磋商公告
+                                </a>
+                                                                   <p class="time">已截止</p>
+                                    <a   target="_blank" href="https://www.youzhicai.com/pd/b6fd3dc7-cf56-41a3-90e9-db21a83776c5-1.html?cd=wnmc"  class="sbtn"> 查看详情</a>
+                                  
+                                                               </li>
+
+                            
+                            <li>
+           
+                                <a class="title"  target="_blank" href="https://www.youzhicai.com/pd/302f220d-057c-40a9-89b3-fd699551f24e-1.html?cd=wnmc">
+                                    皖南医学院《高等学校知识产权管理规范》贯标认证和辅导服务项目磋商公告
+                                </a>
+                                                                   <p class="time">已截止</p>
+                                    <a   target="_blank" href="https://www.youzhicai.com/pd/302f220d-057c-40a9-89b3-fd699551f24e-1.html?cd=wnmc"  class="sbtn"> 查看详情</a>
+                                  
+                                                               </li>
+
+                            
+                            <li>
+           
+                                <a class="title"  target="_blank" href="https://www.youzhicai.com/pd/9e16e31f-c49f-41ab-ba6b-1bf82039759a-2.html?cd=wnmc">
+                                    皖南医学院询比函－智慧校园信息系统持续性运维保障--UPS模块扩容及认证系统模块扩容项目采购公告
+                                </a>
+                                                                   <p class="time">已截止</p>
+                                    <a   target="_blank" href="https://www.youzhicai.com/pd/9e16e31f-c49f-41ab-ba6b-1bf82039759a-2.html?cd=wnmc"  class="sbtn"> 查看详情</a>
+                                  
+                                                               </li>
+
+                            
+                            <li>
+           
+                                <a class="title"  target="_blank" href="https://www.youzhicai.com/pd/9f77e233-d1d6-4fda-b4b4-171f93c4cc33-2.html?cd=wnmc">
+                                    皖南医学院询比函－2024年临床医学水平测试专用设备购置项目采购公告
+                                </a>
+                                                                   <p class="time">已截止</p>
+                                    <a   target="_blank" href="https://www.youzhicai.com/pd/9f77e233-d1d6-4fda-b4b4-171f93c4cc33-2.html?cd=wnmc"  class="sbtn"> 查看详情</a>
+                                  
+                                                               </li>
+
+                            
+                            <li>
+           
+                                <a class="title"  target="_blank" href="https://www.youzhicai.com/pd/c70358cf-b86d-4d78-a022-c83312d98e22-1.html?cd=wnmc">
+                                    皖南医学院毕业（学位）证书封皮制作项目谈判公告(三次)
+                                </a>
+                                                                   <p class="time">已截止</p>
+                                    <a   target="_blank" href="https://www.youzhicai.com/pd/c70358cf-b86d-4d78-a022-c83312d98e22-1.html?cd=wnmc"  class="sbtn"> 查看详情</a>
+                                  
+                                                               </li>
+
+                            
+                            <li>
+           
+                                <a class="title"  target="_blank" href="https://www.youzhicai.com/pd/2768ce16-2e9e-4fd8-8deb-85fbdcb7429b-1.html?cd=wnmc">
+                                    皖南医学院信息安全服务项目磋商公告
+                                </a>
+                                                                   <p class="time">已截止</p>
+                                    <a   target="_blank" href="https://www.youzhicai.com/pd/2768ce16-2e9e-4fd8-8deb-85fbdcb7429b-1.html?cd=wnmc"  class="sbtn"> 查看详情</a>
+                                  
+                                                               </li>
+
+                            
+                            <li>
+           
+                                <a class="title"  target="_blank" href="https://www.youzhicai.com/pd/1e42d6bf-5ada-414a-887f-72a5954a4f1c-1.html?cd=wnmc">
+                                    皖南医学院2024-2026年因公出访团组境外接待服务项目招标公告
+                                </a>
+                                                                   <p class="time">已截止</p>
+                                    <a   target="_blank" href="https://www.youzhicai.com/pd/1e42d6bf-5ada-414a-887f-72a5954a4f1c-1.html?cd=wnmc"  class="sbtn"> 查看详情</a>
+                                  
+                                                               </li>
+
+                            
+                            <li>
+           
+                                <a class="title"  target="_blank" href="https://www.youzhicai.com/pd/54b67ef3-5278-4e27-ab2b-5db2f6962ea9-1.html?cd=wnmc">
+                                    皖南医学院校方责任险购置项目谈判公告(二次)
+                                </a>
+                                                                   <p class="time">已截止</p>
+                                    <a   target="_blank" href="https://www.youzhicai.com/pd/54b67ef3-5278-4e27-ab2b-5db2f6962ea9-1.html?cd=wnmc"  class="sbtn"> 查看详情</a>
+                                  
+                                                               </li>
+
+                            
+                            <li>
+           
+                                <a class="title"  target="_blank" href="https://www.youzhicai.com/pd/e63b2d15-9be5-413d-afb7-85ad21186642-2.html?cd=wnmc">
+                                    皖南医学院心理热线系统及3d沙盘购置项目(二次)采购公告
+                                </a>
+                                                                   <p class="time">已截止</p>
+                                    <a   target="_blank" href="https://www.youzhicai.com/pd/e63b2d15-9be5-413d-afb7-85ad21186642-2.html?cd=wnmc"  class="sbtn"> 查看详情</a>
+                                  
+                                                               </li>
+
+                                                           <li class="seeMoreBtn">
+                                <a  target="_blank" href="/home/notice-list?name=集中采购-采购公告&acqtype=1&type=1">查看更多>></a>
+                            </li>
+                               
+                         
+                        </ul>
+                        <ul class="clearfix banner-purchase">
+                                                                                        <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/92a0204c-9140-469d-b730-4a572826d6ba-1.html?cd=wnmc">
+                                    皖南医学院2024-2026年重大项目建议书及可行性研究报告编制项目
+                                </a>
+                              <p class="time">已截止</p>
+                                  
+                                     <a  target="_blank" href="https://www.youzhicai.com/pd/92a0204c-9140-469d-b730-4a572826d6ba-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+                          
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/3d2de447-05fe-4fc1-a7b1-0555349a0409-1.html?cd=wnmc">
+                                    皖南医学院2024-2026年修缮工程工程量清单及招标控制价编制项目变更公告
+                                </a>
+                              <p class="time">已截止</p>
+                                  
+                                     <a  target="_blank" href="https://www.youzhicai.com/pd/3d2de447-05fe-4fc1-a7b1-0555349a0409-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+                          
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/ab1aaeb4-3915-4923-8c7a-b39f663e0ec7-1.html?cd=wnmc">
+                                    皖南医学院2024-2026年修缮工程施工图设计项目变更公告
+                                </a>
+                              <p class="time">已截止</p>
+                                  
+                                     <a  target="_blank" href="https://www.youzhicai.com/pd/ab1aaeb4-3915-4923-8c7a-b39f663e0ec7-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+                          
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/5e3f189c-f91f-4912-a9f3-d6ae7b79b921-1.html?cd=wnmc">
+                                    更正公告
+                                </a>
+                              <p class="time">已截止</p>
+                                  
+                                     <a  target="_blank" href="https://www.youzhicai.com/pd/5e3f189c-f91f-4912-a9f3-d6ae7b79b921-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+                          
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/1031984d-08ce-4fae-9e19-fae9c6c2f186-1.html?cd=wnmc">
+                                    皖南医学院滨江校区垃圾车清洗台建设更正公告
+                                </a>
+                              <p class="time">已截止</p>
+                                  
+                                     <a  target="_blank" href="https://www.youzhicai.com/pd/1031984d-08ce-4fae-9e19-fae9c6c2f186-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+                          
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/ce89e11b-4855-4b1a-a0e4-76e3c8f17c39-1.html?cd=wnmc">
+                                    皖南医学院2023-2025年研究生招生网络远程复试系统项目（二）次更正公告
+                                </a>
+                              <p class="time">已截止</p>
+                                  
+                                     <a  target="_blank" href="https://www.youzhicai.com/pd/ce89e11b-4855-4b1a-a0e4-76e3c8f17c39-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+                          
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/4034bb33-570f-4a10-9f08-7b1f9fe7c754-1.html?cd=wnmc">
+                                    皖南医学院清洁级动物房维保及空调维修项目更正公告
+                                </a>
+                              <p class="time">已截止</p>
+                                  
+                                     <a  target="_blank" href="https://www.youzhicai.com/pd/4034bb33-570f-4a10-9f08-7b1f9fe7c754-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+                          
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/e227fcb9-8576-4621-89e4-77afc4735ddc-1.html?cd=wnmc">
+                                    皖南医学院图书馆网络运维服务项目更正公告
+                                </a>
+                              <p class="time">已截止</p>
+                                  
+                                     <a  target="_blank" href="https://www.youzhicai.com/pd/e227fcb9-8576-4621-89e4-77afc4735ddc-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+                          
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/3f80ea04-6dd7-43a3-8f8b-0e6bf6fa21f3-1.html?cd=wnmc">
+                                    皖南医学院2023-2025年硕士学位论文评审服务项目更正公告
+                                </a>
+                              <p class="time">已截止</p>
+                                  
+                                     <a  target="_blank" href="https://www.youzhicai.com/pd/3f80ea04-6dd7-43a3-8f8b-0e6bf6fa21f3-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+                          
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/af82c4df-e3fd-4fb7-bb6f-442dc53326c8-1.html?cd=wnmc">
+                                    皖南医学院校园快递服务项目更正公告2
+                                </a>
+                              <p class="time">已截止</p>
+                                  
+                                     <a  target="_blank" href="https://www.youzhicai.com/pd/af82c4df-e3fd-4fb7-bb6f-442dc53326c8-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+                          
+                                                         <li class="seeMoreBtn">
+                                 <a  target="_blank" href="/home/notice-list?name=集中采购-变更公告&acqtype=1&type=2">查看更多>></a>
+                            </li>
+                                                          
+                        </ul>
+                        <ul class="clearfix banner-purchase">
+                                                                                       <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/239a76fc-f8a0-41a1-bdc6-6681dd7cf726-1.html?cd=wnmc">
+                                    皖南医学院校园文化系统设计与制作一体化项目中标候选人公示
+                                </a>
+                          <p class="time">已截止</p>
+                               
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/239a76fc-f8a0-41a1-bdc6-6681dd7cf726-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/5286fd4c-98c5-44b1-8586-d643d1fa82a7-1.html?cd=wnmc">
+                                    皖南医学院SPF级动物实验室维护项目成交候选人公示
+                                </a>
+                          <p class="time">已截止</p>
+                               
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/5286fd4c-98c5-44b1-8586-d643d1fa82a7-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/47a95980-e144-4442-bfbc-a57cfd3aa7c4-1.html?cd=wnmc">
+                                    皖南医学院2024-2025年普教招生宣传材料设计服务项目中标候选人公示
+                                </a>
+                          <p class="time">已截止</p>
+                               
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/47a95980-e144-4442-bfbc-a57cfd3aa7c4-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/e3046649-c054-4077-a6d1-4868f4525e49-1.html?cd=wnmc">
+                                    皖南医学院2024年教师赴新加坡交流学习服务项目中标候选人公示
+                                </a>
+                          <p class="time">已截止</p>
+                               
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/e3046649-c054-4077-a6d1-4868f4525e49-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/2d52b7d5-ba75-42b6-96ee-99d7c65526f3-1.html?cd=wnmc">
+                                    皖南医学院基础医学院维修改造工程项目中标候选人公示
+                                </a>
+                          <p class="time">已截止</p>
+                               
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/2d52b7d5-ba75-42b6-96ee-99d7c65526f3-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/7eaefbee-3a9a-4e75-a248-ad896ecd21d3-1.html?cd=wnmc">
+                                    2024-2026届毕业生图像信息采集项目成交候选人公示
+                                </a>
+                          <p class="time">已截止</p>
+                               
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/7eaefbee-3a9a-4e75-a248-ad896ecd21d3-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/67bccb0f-873b-482d-a2dd-5a5bcc6b7002-1.html?cd=wnmc">
+                                    皖南医学院滨江校区一站式学生社区改造工程项目中标候选人公示
+                                </a>
+                          <p class="time">已截止</p>
+                               
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/67bccb0f-873b-482d-a2dd-5a5bcc6b7002-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/0f770edd-61c6-491e-911f-b4da7250a453-1.html?cd=wnmc">
+                                    皖南医学院学科发展数据检测云平台建设项目成交候选人公示
+                                </a>
+                          <p class="time">已截止</p>
+                               
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/0f770edd-61c6-491e-911f-b4da7250a453-1.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/fd7980eb-1e7d-4531-a558-da8352d01d9b-2.html?cd=wnmc">
+                                    2023年窗帘购置项目流标公示
+                                </a>
+                          <p class="time">已截止</p>
+                               
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/fd7980eb-1e7d-4531-a558-da8352d01d9b-2.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+
+                                                           <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/2b4d61e8-d334-4f50-a82e-9234a8bfe903-2.html?cd=wnmc">
+                                    护理学院高级心电监护综合急救模拟人购置项目结果公示
+                                </a>
+                          <p class="time">已截止</p>
+                               
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/2b4d61e8-d334-4f50-a82e-9234a8bfe903-2.html?cd=wnmc" class="sbtn">查看详情</a>
+                                                               </li>
+
+                                                           <li class="seeMoreBtn">
+                                  <a   target="_blank" href="/home/notice-list?name=集中采购-结果公示&acqtype=1&type=3">查看更多>></a>
+                            </li>
+                                                     
+                        </ul>
+                    </div>
+                    <!-- <span class="prev"></span>
+                <span class="next"></span> -->
+                </div>
+                <div class="purchase-list-slide">
+                    <div class="hd hd-purchase">
+                        <p class="title">部门自行采购</p>
+                        <ul class="clearfix">
+                            <li class="OneTLeft hd-li on">采购公告</li>
+                            <li class="OneTLeft hd-li">变更公告</li>
+                            <li class="OneTLeft hd-li">结果公示</li>
+                        </ul>
+                    </div>
+                    <div class="bd">
+                        <ul class="clearfix banner-purchase">
+                                                       <p style="text-align:center;margin-top: 10px">暂无数据</p>
+                            
+                          
+                          
+                          
+                          
+                            
+                        </ul>
+                        <ul class="clearfix banner-purchase">
+                                                            <p style="text-align:center;margin-top: 10px">暂无数据</p>
+                                                      
+                        </ul>
+                        <ul class="clearfix banner-purchase">
+                                                         <p style="text-align:center;margin-top: 10px">暂无数据</p>
+                                                      
+                        </ul>
+                    </div>
+                    <!-- <span class="prev"></span>
+                <span class="next"></span> -->
+                </div>
+
+
+
+
+                              <div class="purchase-list-slide">
+                        <div class="hd hd-purchase">
+                            <p class="title">委托采购</p>
+                            <ul class="clearfix">
+                                <li class="OneTLeft hd-li on">招标公告</li>
+                                <li class="OneTLeft hd-li">变更公告</li>
+                                <li class="OneTLeft hd-li">结果公示</li>
+                            </ul>
+                        </div>
+                        <div class="bd">
+                            <ul class="clearfix banner-purchase">
+                                                                                                      <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/9450c351-3314-2b03-3cbf-9351ee2a8791-1.html?cd=wnmc">
+                                    多模态脑影像与人工智能融合分析平台设备采购项目招标公告（三次）
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/9450c351-3314-2b03-3cbf-9351ee2a8791-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/eadb8565-d36c-dac7-3bea-7eb2cb3c6f48-1.html?cd=wnmc">
+                                    皖南医学院大门字体更换安装采购项目询比公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/eadb8565-d36c-dac7-3bea-7eb2cb3c6f48-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/b72c843e-11e0-168b-24bd-6db167391a9f-1.html?cd=wnmc">
+                                    皖南医学院大学生活动中心消防设施设备更新项目询比公告（三次）
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/b72c843e-11e0-168b-24bd-6db167391a9f-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/301ae5d5-65a9-f780-c699-903bbf793569-1.html?cd=wnmc">
+                                    皖南医学院大学生活动中心消防设施设备更新项目询比公告（二次）
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/301ae5d5-65a9-f780-c699-903bbf793569-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/0108a69b-49a8-0191-845c-8b6f2d184cf2-1.html?cd=wnmc">
+                                    多模态脑影像与人工智能融合分析平台设备采购项目招标公告（二次）
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/0108a69b-49a8-0191-845c-8b6f2d184cf2-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/a7a69aa2-ba6c-e8be-689a-1ff05a17e4fc-1.html?cd=wnmc">
+                                    皖南医学院大学生活动中心消防设施设备更新项目询比公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/a7a69aa2-ba6c-e8be-689a-1ff05a17e4fc-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/a8b71bc0-8537-d682-0659-6519f6c40295-1.html?cd=wnmc">
+                                    皖南医学院校医院药品配送服务项目询比公告（三次）
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/a8b71bc0-8537-d682-0659-6519f6c40295-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/00aa10d1-0450-c99b-1a29-50b126bb376c-1.html?cd=wnmc">
+                                    多模态脑影像与人工智能融合分析平台设备采购项目招标公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/00aa10d1-0450-c99b-1a29-50b126bb376c-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/1fd68c82-cfef-1671-2309-3a6de2579390-1.html?cd=wnmc">
+                                    皖南医学院光缆专线租赁服务竞价谈判公告（二次）
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/1fd68c82-cfef-1671-2309-3a6de2579390-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/8bfece93-bd46-9838-7d04-d13901e527fd-1.html?cd=wnmc">
+                                    皖南医学院2025-2027年度维修工程造价咨询服务（二次）磋商公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/8bfece93-bd46-9838-7d04-d13901e527fd-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li class="seeMoreBtn">
+                                        <a   target="_blank" href="/home/notice-list?name=委托采购-采购公告&acqtype=3&type=1">查看更多>></a>
+                                </li>
+                               
+                            </ul>
+                            <ul class="clearfix banner-purchase">
+                                                                                                    <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/fe7b1f8b-3574-01c5-094d-4b7f98535493-1.html?cd=wnmc">
+                                    皖南医学院大学生活动中心消防设施设备更新项目澄清公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/fe7b1f8b-3574-01c5-094d-4b7f98535493-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/0d7d019e-d4d3-ca8a-ca86-f8892c67cabc-1.html?cd=wnmc">
+                                    皖南医学院校医院药品配送服务项目澄清公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/0d7d019e-d4d3-ca8a-ca86-f8892c67cabc-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/0079902b-464e-6dc0-d43d-d4b15725e97e-1.html?cd=wnmc">
+                                    2025-2026年皖南医学院消防设施设备维保服务项目澄清公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/0079902b-464e-6dc0-d43d-d4b15725e97e-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/c1ad2cc6-5bfd-fedb-ba87-b7efc9f51bec-1.html?cd=wnmc">
+                                    皖南医学院便携式医用自动体外除颤器（AED）购置项目澄清公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/c1ad2cc6-5bfd-fedb-ba87-b7efc9f51bec-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/84983cef-611d-0e3d-b9de-9b48dddaf055-1.html?cd=wnmc">
+                                    皖南医学院滨江校区学生食堂委托经营项目澄清公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/84983cef-611d-0e3d-b9de-9b48dddaf055-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/36a1f737-62dd-a1d6-2fab-aba4ffd5d2ef-1.html?cd=wnmc">
+                                    皖南医学院2025届毕业生纪念徽章购置项目澄清公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/36a1f737-62dd-a1d6-2fab-aba4ffd5d2ef-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/7819c59f-443d-484f-fb03-d97050d88b2e-1.html?cd=wnmc">
+                                    皖南医学院2025-2027年财务类审计服务项目澄清公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/7819c59f-443d-484f-fb03-d97050d88b2e-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/29d6c8fb-18cf-5a09-57c4-1da66e079c68-1.html?cd=wnmc">
+                                    皖南医学院滨江校区（南区）10号学生公寓维修工程澄清公告二
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/29d6c8fb-18cf-5a09-57c4-1da66e079c68-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/95470ae1-f2b8-0212-f933-f434395acbd6-1.html?cd=wnmc">
+                                    皖南医学院滨江校区（南区）10号学生公寓维修工程澄清公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/95470ae1-f2b8-0212-f933-f434395acbd6-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a   target="_blank" class="title" href="https://www.youzhicai.com/pd/b0883e0d-8e92-481b-4d0e-7a1e908d9a9d-1.html?cd=wnmc">
+                                    外汇银行账户开立项目澄清公告三
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a   target="_blank" href="https://www.youzhicai.com/pd/b0883e0d-8e92-481b-4d0e-7a1e908d9a9d-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                  <li class="seeMoreBtn">
+                                   <a  target="_blank" href="/home/notice-list?name=委托采购-变更公告&acqtype=3&type=2">查看更多>></a>
+                                </li>
+                               
+                            </ul>
+                            <ul class="clearfix banner-purchase">
+                                                                                                           <li>
+                                <a  target="_blank" class="title" href="https://www.youzhicai.com/pd/337ab3a4-7586-2cec-22ec-0afd82d77d1f-1.html?cd=wnmc">
+                                    多模态脑影像与人工智能融合分析平台设备采购项目中标结果公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/337ab3a4-7586-2cec-22ec-0afd82d77d1f-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a  target="_blank" class="title" href="https://www.youzhicai.com/pd/8a3c4459-b5a8-5086-369e-8eb43f0a9e5a-1.html?cd=wnmc">
+                                    皖南医学院大门字体更换安装采购项目成交结果公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/8a3c4459-b5a8-5086-369e-8eb43f0a9e5a-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a  target="_blank" class="title" href="https://www.youzhicai.com/pd/39880c4f-1d15-20cf-b147-609b59b21ead-1.html?cd=wnmc">
+                                    皖南医学院大学生活动中心消防设施设备更新项目成交结果公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/39880c4f-1d15-20cf-b147-609b59b21ead-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a  target="_blank" class="title" href="https://www.youzhicai.com/pd/99410cc1-6f40-fca3-3764-5b8ba16c0c3b-1.html?cd=wnmc">
+                                    皖南医学院校医院药品配送服务项目成交结果公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/99410cc1-6f40-fca3-3764-5b8ba16c0c3b-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a  target="_blank" class="title" href="https://www.youzhicai.com/pd/20be1f04-18bd-2aa5-b18a-5e77aa9f45b1-1.html?cd=wnmc">
+                                    皖南医学院2025-2027年度维修工程造价咨询服务（二次）成交结果公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/20be1f04-18bd-2aa5-b18a-5e77aa9f45b1-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a  target="_blank" class="title" href="https://www.youzhicai.com/pd/b2c7fe82-888f-ed03-15d9-c66d5a843f40-1.html?cd=wnmc">
+                                    皖南医学院线上&ldquo;一站式&rdquo;学生社区服务平台项目成交结果公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/b2c7fe82-888f-ed03-15d9-c66d5a843f40-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a  target="_blank" class="title" href="https://www.youzhicai.com/pd/a20cfd42-29cd-d4ad-1bde-c88c9f8d90fd-1.html?cd=wnmc">
+                                    皖南医学院学生公寓水电管理系统和数字化能源监管平台维保成交结果公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/a20cfd42-29cd-d4ad-1bde-c88c9f8d90fd-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a  target="_blank" class="title" href="https://www.youzhicai.com/pd/2f72a8fd-3a52-fc93-7df6-ffcbc82a3ce2-1.html?cd=wnmc">
+                                    皖南医学院2025年度内部控制评价和内部控制风险评估服务成交结果公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/2f72a8fd-3a52-fc93-7df6-ffcbc82a3ce2-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a  target="_blank" class="title" href="https://www.youzhicai.com/pd/9a7b4f4e-c256-af31-abac-008871dae4a8-1.html?cd=wnmc">
+                                    皖南医学院光缆专线租赁服务成交结果公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/9a7b4f4e-c256-af31-abac-008871dae4a8-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                   <li>
+                                <a  target="_blank" class="title" href="https://www.youzhicai.com/pd/e4c0e862-5013-f0ba-834f-92dd00b9eca7-1.html?cd=wnmc">
+                                    皖南医学院便携式医用自动体外除颤器（AED）购置项目成交结果公告
+                                </a>
+                                 <p class="time">已截止</p>
+                           
+                                     <a href="https://www.youzhicai.com/pd/e4c0e862-5013-f0ba-834f-92dd00b9eca7-1.html?cd=wnmc" class="sbtn" >查看详情</a>
+                                                               </li>
+                                                                 <li class="seeMoreBtn">
+                                  <a href="/home/notice-list?name=委托采购-结果公示&acqtype=3&type=3" target="_blank" >查看更多>></a>
+                                </li>
+                               
+                            </ul>
+                        </div>
+                        <!-- <span class="prev"></span>
+                    <span class="next"></span> -->
+                    </div>
+
+            </div>
+
+        </div>
+        <div class="right-content-main-item">
+                <div class="contact-info" style="height: 160px">
+                    <p class="contact-title" style="background:#004e8a ">联系方式</p>
+                    <p class="contact-detail">电&nbsp;&nbsp;&nbsp;话：0553-3932052（国资处）</p>
+                    <p class="contact-detail">所在地：安徽芜湖高教园区文昌西路22号</p>
+                    <p class="contact-detail">浏览量：<span class="number-orange">1943517</span></p>
+             
+                
+                  
+          
+                </div>
+                <div class="contact-info">
+                    <p class="contact-title" style="margin-bottom: 5px;background:#004e8a ">相关链接</p>
+                    <a href="http://czt.ah.gov.cn/"> <img class="relevantLinkPic" src="/picture/relevantLink01.png" alt=""></a>
+                    <a href="http://www.ccgp-anhui.gov.cn/"> <img class="relevantLinkPic" src="/picture/relevantLink02.png" alt=""></a>
+                    <a href="http://whsggzy.wuhu.gov.cn/search/fullsearch.html?wd=皖南医学院&lanmu=&cnmu=002"><img class="relevantLinkPic" src="/picture/relevantLink04.png" alt=""></a>
+                </div>
+            </div>
+    </div>
+</div>
+   <div class="footer-box" style="margin-top: 20px">
+        <p style="margin-top: 35px;">地址: 安徽芜湖高教园区文昌西路22号</p>
+        <p>版权所有：皖南医学院 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; 技术支持：安徽省优质采科技发展有限责任公司</p>
+    </div></body>
+<script>
+    //banner
+    jQuery(".leftContent-banner").slide({
+        mainCell: ".bd ul",
+        effect: "left",
+        // autoPlay: true,
+        delayTime: 1500,
+        interTime: 1500
+    });
+    //banner
+    jQuery(".purchase-list-slide").slide({
+        mainCell: ".bd",
+        effect: "fade",
+        // autoPlay: true,
+        delayTime: 1500,
+        interTime: 1500
+    });
+</script>
+
+</html>

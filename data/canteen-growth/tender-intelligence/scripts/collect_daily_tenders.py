@@ -38,9 +38,17 @@ WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCE_CONFIG = WORKSPACE_ROOT / "config" / "sources.json"
 DEFAULT_KEYWORD_CONFIG = WORKSPACE_ROOT / "config" / "keywords.json"
 DEFAULT_COMPETITOR_CONFIG = WORKSPACE_ROOT / "config" / "competitor-companies.json"
-DEFAULT_OUTPUT_ROOT = WORKSPACE_ROOT / "runs" / "daily"
-DEFAULT_RANGE_OUTPUT_ROOT = WORKSPACE_ROOT / "runs" / "range"
+DEFAULT_SEED_URLS = WORKSPACE_ROOT / "config" / "seed-urls.json"
+DEFAULT_OUTPUT_ROOT = WORKSPACE_ROOT / "runs" / "smart" / "tender_daily"
+DEFAULT_RANGE_OUTPUT_ROOT = WORKSPACE_ROOT / "runs" / "smart" / "cutting_daily" / "range"
 DEFAULT_RAW_ROOT = WORKSPACE_ROOT / "raw" / "daily"
+LEGACY_DAILY_OUTPUT_ROOT = WORKSPACE_ROOT / "runs" / "daily"
+LEGACY_MASTER_OUTPUT_ROOT = WORKSPACE_ROOT / "runs" / "master"
+CUTTING_DAILY_DIRNAME = "cutting_daily"
+DAILY_RECORDS_FILENAME = "smart_canteen_tender_daily_records.csv"
+DAILY_YIFANGBAO_FILENAME = "smart_canteen_tender_daily_yifangbao_fields.csv"
+DAILY_WORKBOOK_FILENAME = "smart_canteen_tender_daily.xlsx"
+DAILY_RUN_LOG_FILENAME = "smart_canteen_tender_daily_run_log.json"
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -92,6 +100,32 @@ MASTER_COLUMNS = [
     "review_status",
     "detail_fetch_status",
     "notes",
+]
+
+YIFANGBAO_EXPORT_COLUMNS = [
+    "关键词",
+    "项目名称",
+    "信息发布时间",
+    "项目编号",
+    "发布省份",
+    "发布市级",
+    "发布区级",
+    "中标阶段",
+    "中标金额（元）",
+    "招标单位名称",
+    "招标单位联系人",
+    "招标单位联系人电话",
+    "中标单位名称",
+    "中标单位联系人",
+    "中标单位联系人电话",
+    "合同开始时间",
+    "合同结束时间",
+    "合同工期",
+    "官网查看地址",
+    "正文摘要",
+    "公告内容",
+    "包含附件",
+    "html内容",
 ]
 
 
@@ -179,6 +213,31 @@ def parse_date(value: str | None) -> dt.date:
     return (now_shanghai() - dt.timedelta(days=1)).date()
 
 
+def date_query_variants(target_date: dt.date) -> list[str]:
+    return [
+        target_date.isoformat(),
+        target_date.strftime("%Y/%m/%d"),
+        target_date.strftime("%Y.%m.%d"),
+        f"{target_date.year}年{target_date.month}月{target_date.day}日",
+        f"{target_date.year}年{target_date.month:02d}月{target_date.day:02d}日",
+    ]
+
+
+def date_match_variants(target_date: dt.date) -> list[str]:
+    values = date_query_variants(target_date)
+    values.extend(
+        [
+            target_date.strftime("%m-%d"),
+            f"{target_date.month}-{target_date.day}",
+            target_date.strftime("%m/%d"),
+            f"{target_date.month}/{target_date.day}",
+            target_date.strftime("%m.%d"),
+            f"{target_date.month}.{target_date.day}",
+        ]
+    )
+    return values
+
+
 def date_span(start_date: dt.date, end_date: dt.date) -> list[dt.date]:
     if start_date > end_date:
         raise ValueError(f"start_date must be <= end_date: {start_date} > {end_date}")
@@ -220,6 +279,16 @@ def same_domain_or_subdomain(url: str, domain: str) -> bool:
     host = urllib.parse.urlparse(url).netloc.lower().split(":")[0]
     domain = domain.lower()
     return host == domain or host.endswith("." + domain) or domain in host
+
+
+def source_allows_url(url: str, source: dict[str, Any]) -> bool:
+    if not same_domain_or_subdomain(url, source.get("domain", "")):
+        return False
+    home_path = urllib.parse.urlparse(source.get("home_url", "")).path
+    if not home_path or home_path == "/":
+        return True
+    path = urllib.parse.urlparse(url).path
+    return path == home_path.rstrip("/") or path.startswith(home_path)
 
 
 def find_source_for_url(url: str, sources: list[dict[str, Any]]) -> dict[str, Any]:
@@ -282,9 +351,10 @@ def http_get(url: str, timeout: int = 12) -> tuple[str, str]:
 def build_search_query(source: dict[str, Any], group: dict[str, Any], target_date: dt.date, stage_terms: list[str]) -> str:
     domain = source["domain"]
     keyword_clause = " OR ".join(f'"{kw}"' for kw in group.get("keywords", []))
-    stage_clause = " OR ".join(f'"{term}"' for term in stage_terms[:8])
-    zh_date = f"{target_date.year}年{target_date.month}月{target_date.day}日"
-    return f"site:{domain} ({keyword_clause}) ({stage_clause}) ({target_date.isoformat()} OR {zh_date})"
+    stage_keep = ["招标", "采购", "中标", "成交", "合同公告", "更正"]
+    stage_clause = " OR ".join(f'"{term}"' for term in stage_terms if term in stage_keep)
+    date_clause = " OR ".join(f'"{value}"' for value in date_query_variants(target_date))
+    return f"site:{domain} ({keyword_clause}) ({stage_clause}) ({date_clause})"
 
 
 def month_windows(start_date: dt.date, end_date: dt.date) -> list[tuple[dt.date, dt.date]]:
@@ -310,7 +380,8 @@ def build_range_search_query(
 ) -> str:
     domain = source["domain"]
     keyword_clause = " OR ".join(f'"{kw}"' for kw in group.get("keywords", []))
-    stage_clause = " OR ".join(f'"{term}"' for term in stage_terms[:8])
+    stage_keep = ["招标", "采购", "中标", "成交", "合同公告", "更正"]
+    stage_clause = " OR ".join(f'"{term}"' for term in stage_terms if term in stage_keep)
     zh_month = f"{window_start.year}年{window_start.month}月"
     zh_month_padded = f"{window_start.year}年{window_start.month:02d}月"
     iso_month = f"{window_start.year}-{window_start.month:02d}"
@@ -322,6 +393,62 @@ def build_broad_range_search_query(group: dict[str, Any], window_start: dt.date,
     keyword = keywords[0] if keywords else "智慧食堂"
     zh_month = f"{window_start.year}年{window_start.month}月"
     return f"{keyword} {stage_term} {zh_month}"
+
+
+def build_broad_daily_search_query(group: dict[str, Any], target_date: dt.date, stage_term: str) -> str:
+    keywords = group.get("keywords", [])
+    keyword = keywords[0] if keywords else "智慧食堂"
+    zh_date = f"{target_date.year}年{target_date.month}月{target_date.day}日"
+    return f"{keyword} {stage_term} ({target_date.isoformat()} OR {zh_date})"
+
+
+def group_terms(group: dict[str, Any], keywords: dict[str, Any]) -> list[str]:
+    terms: list[str] = []
+    terms.extend(group.get("keywords", []))
+    terms.extend(keywords.get("positive_terms", []))
+    return [normalize_space(term) for term in dict.fromkeys(terms) if normalize_space(term)]
+
+
+def has_any_term(text: str, terms: list[str]) -> bool:
+    return any(term and term in text for term in terms)
+
+
+def discover_home_hits(
+    source: dict[str, Any],
+    group: dict[str, Any],
+    html_text: str,
+    target_date: dt.date,
+    keywords: dict[str, Any],
+    max_hits: int,
+    base_url: str | None = None,
+) -> list[SearchHit]:
+    terms = group_terms(group, keywords)
+    date_terms = date_match_variants(target_date)
+    hits: list[SearchHit] = []
+    seen: set[str] = set()
+    base_url = base_url or source.get("home_url", "")
+    for match in re.finditer(r"<a\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", html_text, re.I | re.S):
+        href = html.unescape(match.group(1))
+        url = normalize_url(urllib.parse.urljoin(base_url, href), base_url)
+        if not source_allows_url(url, source) or is_noise_hit(SearchHit("", url, "")):
+            continue
+        start = max(0, match.start() - 600)
+        end = min(len(html_text), match.end() + 600)
+        snippet = strip_tags(html_text[start:end])
+        title = strip_tags(match.group(2)) or snippet[:120] or url
+        combined = f"{title} {snippet} {url}"
+        if not has_any_term(combined, terms):
+            continue
+        if not has_any_term(combined, date_terms):
+            continue
+        key = canonical_url(url)
+        if key in seen:
+            continue
+        seen.add(key)
+        hits.append(SearchHit(title=title, url=url, snippet=snippet[:500]))
+        if len(hits) >= max_hits:
+            break
+    return hits
 
 
 def search_bing(query: str, timeout: int) -> tuple[list[SearchHit], str]:
@@ -449,10 +576,7 @@ def guess_stage(text: str) -> str:
 def guess_date(text: str, target_date: dt.date | None) -> tuple[str, str]:
     if target_date:
         target_patterns = [
-            target_date.isoformat(),
-            target_date.strftime("%Y/%m/%d"),
-            f"{target_date.year}年{target_date.month}月{target_date.day}日",
-            f"{target_date.year}年{target_date.month:02d}月{target_date.day:02d}日",
+            *date_match_variants(target_date),
         ]
         for pattern in target_patterns:
             if pattern in text:
@@ -600,6 +724,8 @@ def build_record(
             return None
     elif range_start and range_end:
         return None
+    elif target_date and not publish_date:
+        return None
     if record_date is None:
         return None
     stage = guess_stage(combined)
@@ -688,6 +814,126 @@ def build_record(
         "review_status": review_status,
         "detail_fetch_status": detail_status,
         "notes": notes if access_level == "public_web" else f"{notes}; access_level={access_level}",
+    }
+
+
+DISCARDED_HIT_COLUMNS = [
+    "source_id",
+    "source_name",
+    "query_group",
+    "title",
+    "url",
+    "reject_reason",
+    "publish_date",
+    "date_status",
+    "relevance_score",
+    "matched_keywords",
+    "stage",
+    "detail_fetch_status",
+    "snippet",
+]
+
+CUMULATIVE_EXTRA_COLUMNS = [
+    "first_seen_date",
+    "latest_seen_date",
+    "seen_count",
+    "seen_dates",
+    "record_key",
+]
+
+DAILY_OBSERVATION_COLUMNS = ["run_date", "record_key"] + MASTER_COLUMNS
+
+HISTORICAL_IMPORT_DIRNAME = "history"
+HISTORICAL_RECORDS_FILENAME = "historical_tender_records.csv"
+HISTORICAL_ORIGINAL_FILENAME = "historical_tender_original.csv"
+ENRICHMENT_IMPORT_DIRNAME = "enrichment"
+
+
+def cumulative_output_dir(output_root: Path) -> Path:
+    """Stable cumulative output root beside the flat tender-daily ledger."""
+    return output_root.parent / CUTTING_DAILY_DIRNAME
+
+
+def historical_records_path(cumulative_dir: Path) -> Path:
+    return cumulative_dir / "smart_canteen_tender_historical_records.csv"
+
+
+def historical_original_path(cumulative_dir: Path) -> Path:
+    return cumulative_dir / "smart_canteen_tender_historical_original.csv"
+
+
+def legacy_historical_records_path() -> Path:
+    return LEGACY_MASTER_OUTPUT_ROOT / HISTORICAL_IMPORT_DIRNAME / HISTORICAL_RECORDS_FILENAME
+
+
+def legacy_historical_original_path() -> Path:
+    return LEGACY_MASTER_OUTPUT_ROOT / HISTORICAL_IMPORT_DIRNAME / HISTORICAL_ORIGINAL_FILENAME
+
+
+def daily_records_path(output_root: Path) -> Path:
+    return output_root / DAILY_RECORDS_FILENAME
+
+
+def daily_yifangbao_path(output_root: Path) -> Path:
+    return output_root / DAILY_YIFANGBAO_FILENAME
+
+
+def daily_workbook_path(output_root: Path) -> Path:
+    return output_root / DAILY_WORKBOOK_FILENAME
+
+
+def daily_run_log_path(output_root: Path) -> Path:
+    return output_root / DAILY_RUN_LOG_FILENAME
+
+
+def diagnose_discarded_hit(
+    source: dict[str, Any],
+    group: dict[str, Any],
+    hit: SearchHit,
+    detail_text: str,
+    detail_status: str,
+    keywords: dict[str, Any],
+    target_date: dt.date | None,
+    range_start: dt.date | None = None,
+    range_end: dt.date | None = None,
+) -> dict[str, Any]:
+    title = normalize_space(hit.title)
+    combined = "\n".join([title, hit.snippet, detail_text[:12000]])
+    publish_date, date_status = guess_date(combined, target_date)
+    relevance, matched = compute_relevance(combined, keywords)
+    stage = guess_stage(combined)
+    reject_reason = "record_builder_rejected_unknown"
+    parsed_publish_date = None
+    if publish_date:
+        try:
+            parsed_publish_date = dt.date.fromisoformat(publish_date)
+        except ValueError:
+            reject_reason = "invalid_date"
+    if reject_reason == "record_builder_rejected_unknown":
+        if not publish_date and range_start and range_end:
+            reject_reason = "date_not_found_for_range"
+        elif target_date and publish_date and publish_date != target_date.isoformat():
+            reject_reason = "publish_date_not_target_date"
+        elif range_start and range_end and parsed_publish_date and not (range_start <= parsed_publish_date <= range_end):
+            reject_reason = "publish_date_outside_range"
+        elif target_date is None and not (range_start and range_end):
+            reject_reason = "record_date_not_available"
+        elif relevance < 20 and not matched:
+            reject_reason = "low_relevance"
+    return {
+        "source_id": source.get("id", ""),
+        "source_name": source.get("name", ""),
+        "query_group": group.get("id", ""),
+        "title": title[:240],
+        "url": canonical_url(hit.url),
+        "reject_reason": reject_reason,
+        "publish_date": publish_date,
+        "date_status": date_status,
+        "relevance_score": relevance,
+        "matched_keywords": "；".join(matched),
+        "stage": stage,
+        "detail_fetch_status": detail_status,
+        "snippet": normalize_space(hit.snippet)[:500],
     }
 
 
@@ -784,6 +1030,64 @@ def write_csv(path: Path, rows: list[dict[str, Any]], columns: list[str]) -> Non
             writer.writerow({col: row.get(col, "") for col in columns})
 
 
+def note_value(notes: str, key: str) -> str:
+    pattern = rf"(?:^|;\s*){re.escape(key)}=([^;]*)"
+    match = re.search(pattern, notes or "")
+    return clean_cell(match.group(1)) if match else ""
+
+
+def split_region(region: str) -> tuple[str, str, str]:
+    parts = [part.strip() for part in re.split(r"\s*/\s*", clean_cell(region)) if part.strip()]
+    province = parts[0] if len(parts) >= 1 else ""
+    city = parts[1] if len(parts) >= 2 else ""
+    district = parts[2] if len(parts) >= 3 else ""
+    return province, city, district
+
+
+def yifangbao_export_row(row: dict[str, Any]) -> dict[str, Any]:
+    notes = clean_cell(row.get("notes", ""))
+    province, city, district = split_region(row.get("buyer_region", ""))
+    summary = clean_cell(row.get("procurement_object_summary", ""))
+    content_parts = [
+        clean_cell(row.get("software_requirement_summary", "")),
+        clean_cell(row.get("key_parameters", "")),
+        clean_cell(row.get("scoring_summary", "")),
+        clean_cell(row.get("compliance_risk_summary", "")),
+        clean_cell(row.get("our_gap_summary", "")),
+        notes,
+    ]
+    content = "\n".join(part for part in content_parts if part)
+    return {
+        "关键词": clean_cell(row.get("matched_keywords", "")) or clean_cell(row.get("customer_need_domains", "")),
+        "项目名称": clean_cell(row.get("project_name", "")),
+        "信息发布时间": clean_cell(row.get("publish_date", "")) or clean_cell(row.get("target_date", "")),
+        "项目编号": clean_cell(row.get("project_no", "")),
+        "发布省份": province,
+        "发布市级": city,
+        "发布区级": district,
+        "中标阶段": clean_cell(row.get("stage", "")),
+        "中标金额（元）": clean_cell(row.get("award_amount", "")) or clean_cell(row.get("budget_amount", "")),
+        "招标单位名称": clean_cell(row.get("buyer_name", "")),
+        "招标单位联系人": note_value(notes, "buyer_contact"),
+        "招标单位联系人电话": note_value(notes, "buyer_phone"),
+        "中标单位名称": clean_cell(row.get("winner_name", "")),
+        "中标单位联系人": note_value(notes, "winner_contact"),
+        "中标单位联系人电话": note_value(notes, "winner_phone"),
+        "合同开始时间": note_value(notes, "contract_start"),
+        "合同结束时间": note_value(notes, "contract_end"),
+        "合同工期": note_value(notes, "contract_duration"),
+        "官网查看地址": clean_cell(row.get("source_url", "")),
+        "正文摘要": summary,
+        "公告内容": content or summary,
+        "包含附件": note_value(notes, "has_attachment"),
+        "html内容": "",
+    }
+
+
+def yifangbao_export_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [yifangbao_export_row(row) for row in rows]
+
+
 COMPETITOR_COLUMNS = [
     "company_id",
     "company_name",
@@ -824,11 +1128,692 @@ def competitor_rows(competitor_cfg: dict[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
+def record_dedupe_key(row: dict[str, Any]) -> str:
+    if row.get("source_category") == "authorized_or_user_provided_enrichment":
+        market_record_id = note_value(row.get("notes", ""), "market_record_id")
+        if market_record_id:
+            return f"enrichment:{row.get('source_id', '')}:{market_record_id}"
+    if row.get("source_id") == "historical_2023_2025_export":
+        parts = [
+            row.get("target_date", ""),
+            normalize_space(row.get("project_no", "")),
+            normalize_space(row.get("project_name", "")),
+            normalize_space(row.get("buyer_name", "")),
+            normalize_space(row.get("winner_name", "")),
+            normalize_space(str(row.get("award_amount", ""))),
+        ]
+        return "historical:" + hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()
+    source_url = canonical_url(row.get("source_url", ""))
+    if source_url:
+        return "url:" + source_url
+    parts = [
+        row.get("target_date", ""),
+        normalize_space(row.get("project_name", "")),
+        normalize_space(row.get("buyer_name", "")),
+        normalize_space(row.get("stage", "")),
+        normalize_space(row.get("source_id", "")),
+    ]
+    return "fallback:" + hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()
+
+
+def score_int(value: Any) -> int:
+    try:
+        return int(float(value or 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def merge_master_record(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
+    merged = dict(existing)
+    if score_int(incoming.get("relevance_score")) > score_int(existing.get("relevance_score")):
+        for col in MASTER_COLUMNS:
+            merged[col] = incoming.get(col, "")
+    else:
+        for col in MASTER_COLUMNS:
+            if not merged.get(col) and incoming.get(col):
+                merged[col] = incoming.get(col, "")
+    return merged
+
+
+def rebuild_master_outputs(output_root: Path, competitor_cfg: dict[str, Any]) -> dict[str, Any]:
+    """Rebuild cumulative accepted-record outputs from the flat daily ledger."""
+    observations: list[dict[str, Any]] = []
+    by_key: dict[str, dict[str, Any]] = {}
+    seen_dates: dict[str, set[str]] = {}
+    daily_summary: list[dict[str, Any]] = []
+    source_rollup: dict[str, dict[str, Any]] = {}
+    keyword_rollup: dict[str, dict[str, Any]] = {}
+    discarded_history: list[dict[str, Any]] = []
+    master_dir = cumulative_output_dir(output_root)
+
+    historical_rows = read_first_csv_rows([historical_records_path(master_dir), legacy_historical_records_path()])
+    for row in historical_rows:
+        key = record_dedupe_key(row)
+        run_date = row.get("target_date", "") or row.get("publish_date", "") or "historical"
+        observation = {"run_date": run_date, "record_key": key}
+        observation.update({col: row.get(col, "") for col in MASTER_COLUMNS})
+        observations.append(observation)
+        if key in by_key:
+            by_key[key] = merge_master_record(by_key[key], row)
+        else:
+            by_key[key] = {col: row.get(col, "") for col in MASTER_COLUMNS}
+        if run_date != "historical":
+            seen_dates.setdefault(key, set()).add(run_date)
+        source_id = row.get("source_id", "historical_2023_2025_export")
+        source_row = source_rollup.setdefault(
+            source_id,
+            {
+                "source_id": source_id,
+                "source_name": row.get("source_platform", "历史招投标导出"),
+                "category": row.get("source_category", "authorized_or_user_provided_export"),
+                "province": "",
+                "domain": "",
+                "run_days": 0,
+                "queries": 0,
+                "search_hits": 0,
+                "records": 0,
+                "failed_days": 0,
+                "latest_status": "historical_import",
+                "notes": "Historical 2023-2025 tender export imported from local file.",
+            },
+        )
+        source_row["records"] += 1
+        source_row["search_hits"] += 1
+        group_id = row.get("query_group", "historical_import")
+        keyword_row = keyword_rollup.setdefault(
+            group_id,
+            {"query_group": group_id, "keywords": row.get("matched_keywords", ""), "queries": 0, "hits": 0},
+        )
+        keyword_row["hits"] += 1
+
+    enrichment_rows = read_enrichment_rows(master_dir)
+    for row in enrichment_rows:
+        key = record_dedupe_key(row)
+        run_date = row.get("target_date", "") or row.get("publish_date", "") or "enrichment"
+        observation = {"run_date": run_date, "record_key": key}
+        observation.update({col: row.get(col, "") for col in MASTER_COLUMNS})
+        observations.append(observation)
+        if key in by_key:
+            by_key[key] = merge_master_record(by_key[key], row)
+        else:
+            by_key[key] = {col: row.get(col, "") for col in MASTER_COLUMNS}
+        if run_date != "enrichment":
+            seen_dates.setdefault(key, set()).add(run_date)
+        source_id = row.get("source_id", "master_enrichment")
+        source_row = source_rollup.setdefault(
+            source_id,
+            {
+                "source_id": source_id,
+                "source_name": row.get("source_platform", "结构化补充导入"),
+                "category": row.get("source_category", "enrichment_import"),
+                "province": "",
+                "domain": "",
+                "run_days": 0,
+                "queries": 0,
+                "search_hits": 0,
+                "records": 0,
+                "failed_days": 0,
+                "latest_status": "enrichment_import",
+                "notes": "Structured enrichment records imported from vetted local runs.",
+            },
+        )
+        source_row["records"] += 1
+        source_row["search_hits"] += 1
+        group_id = row.get("query_group", "master_enrichment")
+        keyword_row = keyword_rollup.setdefault(
+            group_id,
+            {"query_group": group_id, "keywords": row.get("matched_keywords", ""), "queries": 0, "hits": 0},
+        )
+        keyword_row["hits"] += 1
+
+    for daily_input in daily_run_inputs(output_root):
+        run_date = daily_input["run_date"]
+        csv_path = daily_input["csv_path"]
+        log_path = daily_input["log_path"]
+        rows = daily_input["rows"]
+        manual_count = 0
+        for row in rows:
+            key = record_dedupe_key(row)
+            observation = {"run_date": run_date, "record_key": key}
+            observation.update({col: row.get(col, "") for col in MASTER_COLUMNS})
+            observations.append(observation)
+            if row.get("review_status") == "needs_manual_check" or row.get("deep_dive_status") == "needs_manual_check":
+                manual_count += 1
+            if key in by_key:
+                by_key[key] = merge_master_record(by_key[key], row)
+            else:
+                by_key[key] = {col: row.get(col, "") for col in MASTER_COLUMNS}
+            seen_dates.setdefault(key, set()).add(run_date)
+
+        log_data: dict[str, Any] = daily_input.get("log_data", {})
+        warnings = [entry for entry in log_data.get("run_log", []) if entry.get("level") == "warning"]
+        discarded = log_data.get("discarded_hits", [])
+        daily_summary.append(
+            {
+                "run_date": run_date,
+                "record_count": len(rows),
+                "manual_review_count": manual_count,
+                "discarded_hit_count": len(discarded),
+                "source_count": log_data.get("source_count", ""),
+                "query_group_count": log_data.get("query_group_count", ""),
+                "warning_count": len(warnings),
+                "csv_path": str(csv_path),
+                "run_log_path": str(log_path) if log_path is not None else "",
+            }
+        )
+        for item in discarded:
+            discarded_row = {"run_date": run_date}
+            discarded_row.update({col: item.get(col, "") for col in DISCARDED_HIT_COLUMNS})
+            discarded_history.append(discarded_row)
+        for item in log_data.get("source_coverage", []):
+            source_id = item.get("source_id", "")
+            if not source_id:
+                continue
+            row = source_rollup.setdefault(
+                source_id,
+                {
+                    "source_id": source_id,
+                    "source_name": item.get("source_name", ""),
+                    "category": item.get("category", ""),
+                    "province": item.get("province", ""),
+                    "domain": item.get("domain", ""),
+                    "run_days": 0,
+                    "queries": 0,
+                    "search_hits": 0,
+                    "records": 0,
+                    "failed_days": 0,
+                    "latest_status": "",
+                    "notes": item.get("notes", ""),
+                },
+            )
+            row["run_days"] += 1
+            row["queries"] += int(item.get("queries") or 0)
+            row["search_hits"] += int(item.get("search_hits") or 0)
+            row["records"] += int(item.get("records") or 0)
+            row["latest_status"] = item.get("last_status", "")
+            if "failed" in str(item.get("last_status", "")):
+                row["failed_days"] += 1
+        for item in log_data.get("keyword_coverage", []):
+            group_id = item.get("query_group", "")
+            if not group_id:
+                continue
+            row = keyword_rollup.setdefault(
+                group_id,
+                {"query_group": group_id, "keywords": item.get("keywords", ""), "queries": 0, "hits": 0},
+            )
+            row["queries"] += int(item.get("queries") or 0)
+            row["hits"] += int(item.get("hits") or 0)
+
+    master_rows: list[dict[str, Any]] = []
+    for key, row in by_key.items():
+        dates = sorted(seen_dates.get(key, set()))
+        enriched = {col: row.get(col, "") for col in MASTER_COLUMNS}
+        enriched.update(
+            {
+                "first_seen_date": dates[0] if dates else "",
+                "latest_seen_date": dates[-1] if dates else "",
+                "seen_count": len(dates),
+                "seen_dates": "；".join(dates),
+                "record_key": key,
+            }
+        )
+        master_rows.append(enriched)
+    master_rows.sort(key=lambda r: (r.get("latest_seen_date", ""), score_int(r.get("relevance_score"))), reverse=True)
+    observations.sort(key=lambda r: (r.get("run_date", ""), score_int(r.get("relevance_score"))), reverse=True)
+    daily_summary.sort(key=lambda r: r.get("run_date", ""), reverse=True)
+
+    master_csv_path = master_dir / "smart_canteen_tender_master.csv"
+    observations_csv_path = master_dir / "smart_canteen_tender_daily_observations.csv"
+    yifangbao_csv_path = master_dir / "smart_canteen_tender_master_yifangbao_fields.csv"
+    master_xlsx_path = master_dir / "smart_canteen_tender_master.xlsx"
+    master_log_path = master_dir / "smart_canteen_tender_master_run_log.json"
+    master_columns = CUMULATIVE_EXTRA_COLUMNS + MASTER_COLUMNS
+    yifangbao_rows = yifangbao_export_rows(master_rows)
+    write_csv(master_csv_path, master_rows, master_columns)
+    write_csv(observations_csv_path, observations, DAILY_OBSERVATION_COLUMNS)
+    write_csv(yifangbao_csv_path, yifangbao_rows, YIFANGBAO_EXPORT_COLUMNS)
+
+    manual_review_rows = [
+        row
+        for row in master_rows
+        if row.get("review_status") == "needs_manual_check" or row.get("deep_dive_status") == "needs_manual_check"
+    ]
+    duplicate_rows = [
+        row
+        for row in master_rows
+        if int(row.get("seen_count") or 0) > 1
+    ]
+    sheets = {
+        "乙方宝字段": [YIFANGBAO_EXPORT_COLUMNS]
+        + [[row.get(col, "") for col in YIFANGBAO_EXPORT_COLUMNS] for row in yifangbao_rows],
+        "master_records": [master_columns] + [[row.get(col, "") for col in master_columns] for row in master_rows],
+        "daily_observations": [DAILY_OBSERVATION_COLUMNS]
+        + [[row.get(col, "") for col in DAILY_OBSERVATION_COLUMNS] for row in observations],
+        "manual_review": [master_columns] + [[row.get(col, "") for col in master_columns] for row in manual_review_rows],
+        "duplicate_or_repeat": [master_columns] + [[row.get(col, "") for col in master_columns] for row in duplicate_rows],
+        "daily_summary": [
+            ["run_date", "record_count", "manual_review_count", "discarded_hit_count", "source_count", "query_group_count", "warning_count", "csv_path", "run_log_path"]
+        ]
+        + [
+            [
+                row.get("run_date", ""),
+                row.get("record_count", ""),
+                row.get("manual_review_count", ""),
+                row.get("discarded_hit_count", ""),
+                row.get("source_count", ""),
+                row.get("query_group_count", ""),
+                row.get("warning_count", ""),
+                row.get("csv_path", ""),
+                row.get("run_log_path", ""),
+            ]
+            for row in daily_summary
+        ],
+        "source_coverage_history": [
+            ["source_id", "source_name", "category", "province", "domain", "run_days", "queries", "search_hits", "records", "failed_days", "latest_status", "notes"]
+        ]
+        + [
+            [
+                row.get("source_id", ""),
+                row.get("source_name", ""),
+                row.get("category", ""),
+                row.get("province", ""),
+                row.get("domain", ""),
+                row.get("run_days", ""),
+                row.get("queries", ""),
+                row.get("search_hits", ""),
+                row.get("records", ""),
+                row.get("failed_days", ""),
+                row.get("latest_status", ""),
+                row.get("notes", ""),
+            ]
+            for row in sorted(source_rollup.values(), key=lambda r: r.get("source_id", ""))
+        ],
+        "keyword_coverage_history": [["query_group", "keywords", "queries", "hits"]]
+        + [[row.get("query_group", ""), row.get("keywords", ""), row.get("queries", ""), row.get("hits", "")] for row in sorted(keyword_rollup.values(), key=lambda r: r.get("query_group", ""))],
+        "discarded_history": [["run_date"] + DISCARDED_HIT_COLUMNS]
+        + [[row.get(col, "") for col in ["run_date"] + DISCARDED_HIT_COLUMNS] for row in discarded_history],
+        "competitor_watchlist": [COMPETITOR_COLUMNS]
+        + [[row.get(col, "") for col in COMPETITOR_COLUMNS] for row in competitor_rows(competitor_cfg)],
+    }
+    write_xlsx(master_xlsx_path, sheets)
+    yearly_outputs = write_yearly_master_outputs(master_dir, master_rows, observations, competitor_cfg)
+    log_payload = {
+        "generated_at": now_shanghai().replace(microsecond=0).isoformat(),
+        "historical_import_count": len(historical_rows),
+        "enrichment_import_count": len(enrichment_rows),
+        "daily_run_count": len(daily_summary),
+        "observation_count": len(observations),
+        "unique_record_count": len(master_rows),
+        "manual_review_count": len(manual_review_rows),
+        "duplicate_or_repeat_count": len(duplicate_rows),
+        "discarded_history_count": len(discarded_history),
+        "xlsx_path": str(master_xlsx_path),
+        "csv_path": str(master_csv_path),
+        "observations_csv_path": str(observations_csv_path),
+        "yifangbao_fields_csv_path": str(yifangbao_csv_path),
+        "yearly_outputs": yearly_outputs,
+    }
+    master_log_path.write_text(json.dumps(log_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return {**log_payload, "log_path": str(master_log_path)}
+
+
+def record_year(row: dict[str, Any]) -> str:
+    for field in ("target_date", "publish_date", "latest_seen_date", "first_seen_date"):
+        value = clean_cell(row.get(field, ""))
+        match = re.match(r"^(20\d{2})", value)
+        if match:
+            return match.group(1)
+    return "unknown"
+
+
+def write_yearly_master_outputs(
+    master_dir: Path,
+    master_rows: list[dict[str, Any]],
+    observations: list[dict[str, Any]],
+    competitor_cfg: dict[str, Any],
+) -> dict[str, str]:
+    master_dir.mkdir(parents=True, exist_ok=True)
+    master_columns = CUMULATIVE_EXTRA_COLUMNS + MASTER_COLUMNS
+    outputs: dict[str, str] = {}
+    years = sorted({record_year(row) for row in master_rows if record_year(row) != "unknown"})
+    for year in years:
+        year_rows = [row for row in master_rows if record_year(row) == year]
+        year_observations = [row for row in observations if record_year(row) == year or str(row.get("run_date", "")).startswith(year)]
+        manual_rows = [
+            row
+            for row in year_rows
+            if row.get("review_status") == "needs_manual_check" or row.get("deep_dive_status") == "needs_manual_check"
+        ]
+        repeat_rows = [row for row in year_rows if int(row.get("seen_count") or 0) > 1]
+        xlsx_path = master_dir / f"smart_canteen_tender_{year}.xlsx"
+        csv_path = master_dir / f"smart_canteen_tender_{year}.csv"
+        yifangbao_csv_path = master_dir / f"smart_canteen_tender_{year}_yifangbao_fields.csv"
+        yifangbao_rows = yifangbao_export_rows(year_rows)
+        write_csv(csv_path, year_rows, master_columns)
+        write_csv(yifangbao_csv_path, yifangbao_rows, YIFANGBAO_EXPORT_COLUMNS)
+        sheets = {
+            "乙方宝字段": [YIFANGBAO_EXPORT_COLUMNS]
+            + [[row.get(col, "") for col in YIFANGBAO_EXPORT_COLUMNS] for row in yifangbao_rows],
+            f"{year}_records": [master_columns] + [[row.get(col, "") for col in master_columns] for row in year_rows],
+            "daily_observations": [DAILY_OBSERVATION_COLUMNS]
+            + [[row.get(col, "") for col in DAILY_OBSERVATION_COLUMNS] for row in year_observations],
+            "manual_review": [master_columns] + [[row.get(col, "") for col in master_columns] for row in manual_rows],
+            "duplicate_or_repeat": [master_columns] + [[row.get(col, "") for col in master_columns] for row in repeat_rows],
+            "year_summary": [
+                ["field", "value"],
+                ["year", year],
+                ["record_count", len(year_rows)],
+                ["observation_count", len(year_observations)],
+                ["manual_review_count", len(manual_rows)],
+                ["duplicate_or_repeat_count", len(repeat_rows)],
+                ["generated_at", now_shanghai().replace(microsecond=0).isoformat()],
+            ],
+            "competitor_watchlist": [COMPETITOR_COLUMNS]
+            + [[row.get(col, "") for col in COMPETITOR_COLUMNS] for row in competitor_rows(competitor_cfg)],
+        }
+        write_xlsx(xlsx_path, sheets)
+        outputs[year] = str(xlsx_path)
+    return outputs
+
+
 def read_csv_rows(path: Path) -> list[dict[str, str]]:
     if not path.exists():
         return []
     with path.open("r", encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def read_first_csv_rows(paths: list[Path]) -> list[dict[str, str]]:
+    for path in paths:
+        rows = read_csv_rows(path)
+        if rows:
+            return rows
+    return []
+
+
+def read_legacy_daily_rows() -> list[dict[str, str]]:
+    rows: list[dict[str, str]] = []
+    if not LEGACY_DAILY_OUTPUT_ROOT.exists():
+        return rows
+    for run_dir in sorted(p for p in LEGACY_DAILY_OUTPUT_ROOT.iterdir() if p.is_dir()):
+        run_date = run_dir.name
+        csv_path = run_dir / f"smart_canteen_tender_daily_{run_date}.csv"
+        for row in read_csv_rows(csv_path):
+            normalized = {col: row.get(col, "") for col in MASTER_COLUMNS}
+            if normalized.get("project_name") or normalized.get("source_url"):
+                rows.append(normalized)
+    return rows
+
+
+def read_legacy_daily_log(run_date: str) -> dict[str, Any]:
+    log_path = LEGACY_DAILY_OUTPUT_ROOT / run_date / f"smart_canteen_tender_daily_{run_date}_run_log.json"
+    if not log_path.exists():
+        return {}
+    try:
+        return json.loads(log_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+
+
+def append_daily_records(output_root: Path, new_records: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """Maintain one flat daily ledger instead of one folder per date."""
+    output_root.mkdir(parents=True, exist_ok=True)
+    existing = read_csv_rows(daily_records_path(output_root))
+    if not existing:
+        existing = read_legacy_daily_rows()
+    by_key: dict[str, dict[str, Any]] = {}
+    for row in existing:
+        key = f"{row.get('target_date', '')}|{record_dedupe_key(row)}"
+        by_key[key] = dict(row)
+    for row in new_records:
+        key = f"{row.get('target_date', '')}|{record_dedupe_key(row)}"
+        by_key[key] = {col: row.get(col, "") for col in MASTER_COLUMNS}
+    rows = list(by_key.values())
+    rows.sort(key=lambda r: (r.get("target_date", ""), score_int(r.get("relevance_score"))), reverse=True)
+    write_csv(daily_records_path(output_root), rows, MASTER_COLUMNS)
+    write_csv(daily_yifangbao_path(output_root), yifangbao_export_rows(rows), YIFANGBAO_EXPORT_COLUMNS)
+    return [{col: str(row.get(col, "")) for col in MASTER_COLUMNS} for row in rows]
+
+
+def daily_run_inputs(output_root: Path) -> list[dict[str, Any]]:
+    """Return daily run inputs from the new flat ledger plus legacy dated folders."""
+    inputs: list[dict[str, Any]] = []
+    flat_rows = read_csv_rows(daily_records_path(output_root))
+    flat_dates: set[str] = set()
+    if flat_rows:
+        grouped: dict[str, list[dict[str, str]]] = {}
+        for row in flat_rows:
+            run_date = row.get("target_date", "") or row.get("publish_date", "") or "unknown"
+            grouped.setdefault(run_date, []).append(row)
+            flat_dates.add(run_date)
+        current_log: dict[str, Any] = {}
+        log_path = daily_run_log_path(output_root)
+        if log_path.exists():
+            try:
+                current_log = json.loads(log_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                current_log = {}
+        for run_date, rows in sorted(grouped.items()):
+            if current_log.get("target_date") == run_date:
+                log_data = current_log
+                input_log_path: Path | None = log_path
+            else:
+                log_data = read_legacy_daily_log(run_date)
+                legacy_log_path = LEGACY_DAILY_OUTPUT_ROOT / run_date / f"smart_canteen_tender_daily_{run_date}_run_log.json"
+                input_log_path = legacy_log_path if legacy_log_path.exists() else None
+            inputs.append(
+                {
+                    "run_date": run_date,
+                    "rows": rows,
+                    "csv_path": daily_records_path(output_root),
+                    "log_path": input_log_path,
+                    "log_data": log_data,
+                }
+            )
+    legacy_root: Path | None = LEGACY_DAILY_OUTPUT_ROOT
+    if output_root.resolve() == legacy_root.resolve():
+        legacy_root = None
+    if legacy_root is not None and legacy_root.exists():
+        for run_dir in sorted(p for p in legacy_root.iterdir() if p.is_dir()):
+            run_date = run_dir.name
+            if run_date in flat_dates:
+                continue
+            csv_path = run_dir / f"smart_canteen_tender_daily_{run_date}.csv"
+            if not csv_path.exists():
+                continue
+            log_path = run_dir / f"smart_canteen_tender_daily_{run_date}_run_log.json"
+            log_data: dict[str, Any] = {}
+            if log_path.exists():
+                try:
+                    log_data = json.loads(log_path.read_text(encoding="utf-8"))
+                except json.JSONDecodeError:
+                    log_data = {}
+            inputs.append(
+                {
+                    "run_date": run_date,
+                    "rows": read_csv_rows(csv_path),
+                    "csv_path": csv_path,
+                    "log_path": log_path,
+                    "log_data": log_data,
+                }
+            )
+    inputs.sort(key=lambda row: row["run_date"])
+    return inputs
+
+
+def read_enrichment_rows(master_dir: Path) -> list[dict[str, str]]:
+    """Read durable supplemental records that should be included in master rebuilds."""
+    rows: list[dict[str, str]] = []
+    for enrichment_dir in [master_dir / ENRICHMENT_IMPORT_DIRNAME, LEGACY_MASTER_OUTPUT_ROOT / ENRICHMENT_IMPORT_DIRNAME]:
+        if not enrichment_dir.exists():
+            continue
+        for path in sorted(enrichment_dir.glob("*.csv")):
+            for row in read_csv_rows(path):
+                normalized = {col: row.get(col, "") for col in MASTER_COLUMNS}
+                if normalized.get("project_name"):
+                    rows.append(normalized)
+    return rows
+
+
+def parse_loose_date(value: Any) -> dt.date | None:
+    text = normalize_space(str(value or ""))
+    if not text or text.lower() in {"nan", "nat", "none"}:
+        return None
+    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%Y.%m.%d", "%Y-%m-%d %H:%M:%S", "%Y/%m/%d %H:%M:%S"):
+        try:
+            return dt.datetime.strptime(text[:19], fmt).date()
+        except ValueError:
+            pass
+    match = re.search(r"(20\d{2})[-/.年](\d{1,2})[-/.月](\d{1,2})", text)
+    if match:
+        try:
+            return dt.date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+        except ValueError:
+            return None
+    return None
+
+
+def clean_cell(value: Any) -> str:
+    if value is None:
+        return ""
+    text = normalize_space(str(value))
+    return "" if text.lower() in {"nan", "nat", "none"} else text
+
+
+def money_cell(value: Any) -> str:
+    text = clean_cell(value)
+    if not text:
+        return ""
+    try:
+        return str(round(float(text), 2)).rstrip("0").rstrip(".")
+    except ValueError:
+        return text
+
+
+def iso_week(value: dt.date | None) -> str:
+    if not value:
+        return ""
+    year, week, _ = value.isocalendar()
+    return f"{year}-W{week:02d}"
+
+
+def normalize_historical_tender_row(row: dict[str, Any], source_file: Path, row_number: int) -> dict[str, Any]:
+    publish_date = parse_loose_date(row.get("信息发布时间"))
+    project_name = clean_cell(row.get("项目名称"))
+    source_url = clean_cell(row.get("官网查看地址"))
+    project_no = clean_cell(row.get("项目编号"))
+    buyer_name = clean_cell(row.get("招标单位名称"))
+    winner_name = clean_cell(row.get("中标单位名称"))
+    stage = clean_cell(row.get("中标阶段")) or "历史导入"
+    summary = clean_cell(row.get("正文摘要"))
+    content = strip_tags(clean_cell(row.get("公告内容")))[:500]
+    keyword = clean_cell(row.get("关键词")) or "智慧食堂"
+    key_material = "|".join([source_url, project_no, project_name, buyer_name, publish_date.isoformat() if publish_date else ""])
+    project_id = "hist-" + hashlib.sha1(key_material.encode("utf-8")).hexdigest()[:12]
+    region = " / ".join(
+        part
+        for part in [
+            clean_cell(row.get("发布省份")),
+            clean_cell(row.get("发布市级")),
+            clean_cell(row.get("发布区级")),
+        ]
+        if part
+    )
+    notes_parts = [
+        "Imported from historical authorized/user-provided tender export.",
+        f"source_file={source_file}",
+        f"source_row={row_number}",
+    ]
+    for label, column in [
+        ("buyer_contact", "招标单位联系人"),
+        ("buyer_phone", "招标单位联系人电话"),
+        ("winner_contact", "中标单位联系人"),
+        ("winner_phone", "中标单位联系人电话"),
+        ("contract_start", "合同开始时间"),
+        ("contract_end", "合同结束时间"),
+        ("contract_duration", "合同工期"),
+        ("has_attachment", "包含附件"),
+    ]:
+        value = clean_cell(row.get(column))
+        if value:
+            notes_parts.append(f"{label}={value}")
+    return {
+        "project_id": project_id,
+        "week": iso_week(publish_date),
+        "target_date": publish_date.isoformat() if publish_date else "",
+        "stage": stage,
+        "project_name": project_name,
+        "project_no": project_no,
+        "buyer_name": buyer_name,
+        "buyer_type": "",
+        "buyer_region": region,
+        "agency_name": "",
+        "winner_name": winner_name,
+        "candidate_names": "",
+        "publish_date": publish_date.isoformat() if publish_date else "",
+        "bid_deadline": "",
+        "open_date": "",
+        "award_date": publish_date.isoformat() if publish_date and "中标" in stage else "",
+        "budget_amount": "",
+        "award_amount": money_cell(row.get("中标金额（元）")),
+        "funding_source": "",
+        "customer_need_domains": keyword,
+        "procurement_object_summary": summary[:500] or content[:500],
+        "software_requirement_summary": "",
+        "scoring_summary": "",
+        "key_parameters": "",
+        "compliance_risk_summary": "",
+        "our_gap_summary": "",
+        "competitor_flags": "",
+        "company_enrichment_status": "not_started",
+        "relevance_score": 60,
+        "opportunity_type": "historical_tender_export",
+        "deep_dive_status": "needs_manual_check",
+        "next_sales_action": "历史项目池复核：确认项目真实性、客户类型、是否可复购/同类拓展，再进入销售动作。",
+        "source_platform": "历史招投标导出",
+        "source_id": "historical_2023_2025_export",
+        "source_category": "authorized_or_user_provided_export",
+        "source_url": source_url,
+        "evidence_path": str(source_file),
+        "query_group": "historical_import",
+        "matched_keywords": keyword,
+        "source_count": 1,
+        "collected_at": now_shanghai().replace(microsecond=0).isoformat(),
+        "review_status": "needs_manual_check",
+        "detail_fetch_status": "historical_export",
+        "notes": "; ".join(notes_parts),
+    }
+
+
+def import_historical_tender_file(input_path: Path, output_root: Path, competitor_cfg: dict[str, Any]) -> dict[str, Any]:
+    try:
+        import pandas as pd  # type: ignore
+    except ImportError as exc:
+        raise RuntimeError("pandas is required only for importing historical Excel exports") from exc
+    try:
+        df = pd.read_excel(input_path)
+    except Exception:
+        df = pd.read_excel(input_path, engine="openpyxl")
+    history_dir = cumulative_output_dir(output_root)
+    history_dir.mkdir(parents=True, exist_ok=True)
+    original_csv_path = historical_original_path(history_dir)
+    records_csv_path = historical_records_path(history_dir)
+    original_rows = []
+    normalized_rows = []
+    for idx, raw in df.iterrows():
+        row = {str(col): raw[col] for col in df.columns}
+        original_rows.append({str(col): clean_cell(raw[col]) for col in df.columns})
+        normalized_rows.append(normalize_historical_tender_row(row, input_path, int(idx) + 2))
+    write_csv(original_csv_path, original_rows, [str(col) for col in df.columns])
+    write_csv(records_csv_path, normalized_rows, MASTER_COLUMNS)
+    master_outputs = rebuild_master_outputs(output_root, competitor_cfg)
+    return {
+        "input_path": str(input_path),
+        "historical_record_count": len(normalized_rows),
+        "historical_records_csv_path": str(records_csv_path),
+        "historical_original_csv_path": str(original_csv_path),
+        "master_outputs": master_outputs,
+    }
 
 
 def filter_sources(sources: list[dict[str, Any]], source_ids: str, max_sources: int) -> list[dict[str, Any]]:
@@ -864,6 +1849,73 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
         for g in groups
     }
     records_by_url: dict[str, dict[str, Any]] = {}
+    discarded_hits: list[dict[str, Any]] = []
+    sources_by_id = {source.get("id", ""): source for source in sources}
+    sources_for_url = source_cfg.get("sources", []) if not args.source_ids else sources
+
+    def process_candidate_hit(source: dict[str, Any], group: dict[str, Any], hit: SearchHit) -> bool:
+        source_id = source["id"]
+        canonical = canonical_url(hit.url)
+        if canonical in records_by_url:
+            return False
+        detail_text = ""
+        detail_status = "not_fetched"
+        detail_html = ""
+        try:
+            detail_html, content_type = http_get(hit.url, timeout=args.timeout)
+            detail_text = html_to_text(detail_html)
+            detail_status = f"ok:{content_type[:60]}"
+            time.sleep(args.request_delay)
+        except Exception as exc:
+            detail_status = f"fetch_failed:{type(exc).__name__}"
+        if detail_html:
+            expanded_hits = discover_home_hits(
+                source=source,
+                group=group,
+                html_text=detail_html,
+                target_date=target_date,
+                keywords=keyword_cfg,
+                max_hits=args.max_results_per_query,
+                base_url=hit.url,
+            )
+            expanded_hits = [expanded for expanded in expanded_hits if canonical_url(expanded.url) != canonical]
+            if expanded_hits:
+                accepted = False
+                for expanded in expanded_hits:
+                    if process_candidate_hit(source, group, expanded):
+                        accepted = True
+                if accepted:
+                    return True
+        record = build_record(
+            source=source,
+            group=group,
+            hit=hit,
+            detail_text=detail_text,
+            evidence_path=None,
+            detail_status=detail_status,
+            keywords=keyword_cfg,
+            competitors=competitor_cfg,
+            target_date=target_date,
+        )
+        if record:
+            if detail_html:
+                evidence_path = save_raw_html(raw_root, target_date, source_id, hit.url, detail_html)
+                record["evidence_path"] = str(evidence_path.relative_to(REPO_ROOT))
+            records_by_url[canonical] = record
+            coverage[source_id]["records"] += 1
+            return True
+        discarded_hits.append(
+            diagnose_discarded_hit(
+                source=source,
+                group=group,
+                hit=hit,
+                detail_text=detail_text,
+                detail_status=detail_status,
+                keywords=keyword_cfg,
+                target_date=target_date,
+            )
+        )
+        return False
 
     for source in sources:
         source_id = source["id"]
@@ -879,18 +1931,44 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
             "last_status": "not_started",
             "notes": source.get("notes", ""),
         }
+        home_html = ""
+        home_status = "not_fetched"
+        if not args.dry_run and source.get("home_url"):
+            try:
+                home_html, home_content_type = http_get(source["home_url"], timeout=args.timeout)
+                home_status = f"ok:{home_content_type[:60]}"
+            except Exception as exc:
+                home_status = f"fetch_failed:{type(exc).__name__}"
         for group in groups:
             query = build_search_query(source, group, target_date, keyword_cfg.get("stage_terms", []))
             coverage[source_id]["queries"] += 1
             keyword_coverage[group["id"]]["queries"] += 1
+            home_hits: list[SearchHit] = []
+            if home_html:
+                home_hits = discover_home_hits(
+                    source=source,
+                    group=group,
+                    html_text=home_html,
+                    target_date=target_date,
+                    keywords=keyword_cfg,
+                    max_hits=args.max_results_per_query,
+                )
             try:
                 if args.dry_run:
                     hits: list[SearchHit] = []
                     search_url = "dry-run"
                 else:
                     hits, search_url = search_web(query, args.timeout)
-                hits = [h for h in hits if same_domain_or_subdomain(h.url, source.get("domain", ""))]
-                hits = hits[: args.max_results_per_query]
+                hits = [h for h in hits if source_allows_url(h.url, source) and not is_noise_hit(h)]
+                combined_hits: list[SearchHit] = []
+                seen_hit_urls: set[str] = set()
+                for hit in [*home_hits, *hits]:
+                    key = canonical_url(hit.url)
+                    if key in seen_hit_urls:
+                        continue
+                    seen_hit_urls.add(key)
+                    combined_hits.append(hit)
+                hits = combined_hits[: args.max_results_per_query]
                 coverage[source_id]["search_hits"] += len(hits)
                 keyword_coverage[group["id"]]["hits"] += len(hits)
                 coverage[source_id]["last_status"] = "searched"
@@ -899,7 +1977,7 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
                         "level": "info",
                         "source_id": source_id,
                         "query_group": group["id"],
-                        "message": f"{len(hits)} search hits",
+                        "message": f"{len(hits)} candidate hits; home={len(home_hits)}; home_status={home_status}",
                         "search_url": search_url,
                     }
                 )
@@ -914,49 +1992,91 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
                         "search_url": "",
                     }
                 )
-                continue
+                if home_hits:
+                    hits = home_hits[: args.max_results_per_query]
+                    coverage[source_id]["search_hits"] += len(hits)
+                    keyword_coverage[group["id"]]["hits"] += len(hits)
+                    coverage[source_id]["last_status"] = "home_scanned_search_failed"
+                    run_log.append(
+                        {
+                            "level": "info",
+                            "source_id": source_id,
+                            "query_group": group["id"],
+                            "message": f"{len(hits)} home candidate hits used after search failure; home_status={home_status}",
+                            "search_url": source.get("home_url", ""),
+                        }
+                    )
+                else:
+                    continue
             for hit in hits:
-                if is_noise_hit(hit):
-                    continue
-                canonical = canonical_url(hit.url)
-                if canonical in records_by_url:
-                    continue
-                detail_text = ""
-                evidence_path: Path | None = None
-                detail_status = "not_fetched"
-                try:
-                    detail_html, content_type = http_get(hit.url, timeout=args.timeout)
-                    evidence_path = save_raw_html(raw_root, target_date, source_id, hit.url, detail_html)
-                    detail_text = html_to_text(detail_html)
-                    detail_status = f"ok:{content_type[:60]}"
-                    time.sleep(args.request_delay)
-                except Exception as exc:
-                    detail_status = f"fetch_failed:{type(exc).__name__}"
-                record = build_record(
-                    source=source,
-                    group=group,
-                    hit=hit,
-                    detail_text=detail_text,
-                    evidence_path=evidence_path,
-                    detail_status=detail_status,
-                    keywords=keyword_cfg,
-                    competitors=competitor_cfg,
-                    target_date=target_date,
-                )
-                if record:
-                    records_by_url[canonical] = record
-                    coverage[source_id]["records"] += 1
+                process_candidate_hit(source, group, hit)
             if not args.dry_run:
                 time.sleep(args.request_delay)
 
+    if args.include_broad_search and not args.dry_run:
+        broad_stage_terms = ["招标", "采购", "中标", "成交", "合同公告", "更正"]
+        for group in groups:
+            for stage_term in broad_stage_terms:
+                query = build_broad_daily_search_query(group, target_date, stage_term)
+                try:
+                    hits, search_url = search_web(query, args.timeout)
+                    run_log.append(
+                        {
+                            "level": "info",
+                            "source_id": "broad_web_search",
+                            "query_group": group["id"],
+                            "message": f"{len(hits)} broad search hits",
+                            "search_url": search_url,
+                        }
+                    )
+                except Exception as exc:
+                    run_log.append(
+                        {
+                            "level": "warning",
+                            "source_id": "broad_web_search",
+                            "query_group": group["id"],
+                            "message": f"broad_search_failed: {type(exc).__name__}: {exc}",
+                            "search_url": "",
+                        }
+                    )
+                    continue
+                accepted_for_query = 0
+                for hit in hits:
+                    hit_source = find_source_for_url(hit.url, sources_for_url)
+                    source_id = hit_source.get("id", "")
+                    if source_id not in sources_by_id:
+                        continue
+                    source = sources_by_id[source_id]
+                    if not source_allows_url(hit.url, source) or is_noise_hit(hit):
+                        continue
+                    canonical = canonical_url(hit.url)
+                    if canonical in records_by_url:
+                        continue
+                    coverage[source_id]["search_hits"] += 1
+                    keyword_coverage[group["id"]]["hits"] += 1
+                    if process_candidate_hit(source, group, hit):
+                        coverage[source_id]["last_status"] = "broad_search_recorded"
+                        accepted_for_query += 1
+                if accepted_for_query:
+                    run_log.append(
+                        {
+                            "level": "info",
+                            "source_id": "broad_web_search",
+                            "query_group": group["id"],
+                            "message": f"{accepted_for_query} broad records accepted for stage={stage_term}",
+                            "search_url": search_url,
+                        }
+                    )
+                time.sleep(args.request_delay)
+
     records = list(records_by_url.values())
-    run_dir = output_root / target_date.isoformat()
-    run_dir.mkdir(parents=True, exist_ok=True)
-    basename = f"smart_canteen_tender_daily_{target_date.isoformat()}"
-    csv_path = run_dir / f"{basename}.csv"
-    xlsx_path = run_dir / f"{basename}.xlsx"
-    log_path = run_dir / f"{basename}_run_log.json"
-    write_csv(csv_path, records, MASTER_COLUMNS)
+    output_root.mkdir(parents=True, exist_ok=True)
+    csv_path = daily_records_path(output_root)
+    yifangbao_csv_path = daily_yifangbao_path(output_root)
+    xlsx_path = daily_workbook_path(output_root)
+    log_path = daily_run_log_path(output_root)
+    ledger_rows = append_daily_records(output_root, records)
+    yifangbao_rows = yifangbao_export_rows(ledger_rows)
     winner_contact_columns = [
         "project_id",
         "target_date",
@@ -1022,7 +2142,10 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
         if row.get("review_status") == "needs_manual_check" or row.get("deep_dive_status") == "needs_manual_check"
     ]
     sheets = {
-        "daily_records": [MASTER_COLUMNS] + [[row.get(col, "") for col in MASTER_COLUMNS] for row in records],
+        "乙方宝字段": [YIFANGBAO_EXPORT_COLUMNS]
+        + [[row.get(col, "") for col in YIFANGBAO_EXPORT_COLUMNS] for row in yifangbao_rows],
+        "daily_records": [MASTER_COLUMNS] + [[row.get(col, "") for col in MASTER_COLUMNS] for row in ledger_rows],
+        "current_run_records": [MASTER_COLUMNS] + [[row.get(col, "") for col in MASTER_COLUMNS] for row in records],
         "winner_contacts": [winner_contact_columns]
         + [[row.get(col, "") for col in winner_contact_columns] for row in contact_rows],
         "source_evidence": [source_evidence_columns]
@@ -1046,6 +2169,8 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
         "competitor_watchlist": [COMPETITOR_COLUMNS]
         + [[row.get(col, "") for col in COMPETITOR_COLUMNS] for row in competitor_rows(competitor_cfg)],
         "manual_review": [MASTER_COLUMNS] + [[row.get(col, "") for col in MASTER_COLUMNS] for row in manual_review_rows],
+        "discarded_hits": [DISCARDED_HIT_COLUMNS]
+        + [[row.get(col, "") for col in DISCARDED_HIT_COLUMNS] for row in discarded_hits],
         "source_coverage": [
             ["source_id", "source_name", "category", "province", "domain", "queries", "search_hits", "records", "last_status", "notes"]
         ]
@@ -1078,32 +2203,38 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
         + [[row.get("level", ""), row.get("source_id", ""), row.get("query_group", ""), row.get("message", ""), row.get("search_url", "")] for row in run_log],
     }
     write_xlsx(xlsx_path, sheets)
-    log_path.write_text(
-        json.dumps(
-            {
-                "target_date": target_date.isoformat(),
-                "generated_at": now_shanghai().replace(microsecond=0).isoformat(),
-                "record_count": len(records),
-                "source_count": len(sources),
-                "query_group_count": len(groups),
-                "competitor_count": len(competitor_cfg.get("companies", [])),
-                "xlsx_path": str(xlsx_path),
-                "csv_path": str(csv_path),
-                "run_log": run_log,
-                "source_coverage": list(coverage.values()),
-                "keyword_coverage": list(keyword_coverage.values()),
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    log_payload = {
+        "target_date": target_date.isoformat(),
+        "generated_at": now_shanghai().replace(microsecond=0).isoformat(),
+        "record_count": len(records),
+        "source_count": len(sources),
+        "query_group_count": len(groups),
+        "competitor_count": len(competitor_cfg.get("companies", [])),
+        "include_broad_search": args.include_broad_search,
+        "xlsx_path": str(xlsx_path),
+        "csv_path": str(csv_path),
+        "yifangbao_fields_csv_path": str(yifangbao_csv_path),
+        "run_log": run_log,
+        "discarded_hits": discarded_hits,
+        "source_coverage": list(coverage.values()),
+        "keyword_coverage": list(keyword_coverage.values()),
+    }
+    log_path.write_text(json.dumps(log_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    master_outputs = rebuild_master_outputs(output_root, competitor_cfg)
+    log_payload["master_outputs"] = master_outputs
+    log_path.write_text(json.dumps(log_payload, ensure_ascii=False, indent=2), encoding="utf-8")
     return {
         "target_date": target_date.isoformat(),
         "records": len(records),
         "xlsx_path": str(xlsx_path),
         "csv_path": str(csv_path),
+        "yifangbao_fields_csv_path": str(yifangbao_csv_path),
         "log_path": str(log_path),
+        "master_xlsx_path": master_outputs["xlsx_path"],
+        "master_csv_path": master_outputs["csv_path"],
+        "master_log_path": master_outputs["log_path"],
+        "master_unique_records": master_outputs["unique_record_count"],
+        "master_observations": master_outputs["observation_count"],
     }
 
 
@@ -1165,7 +2296,7 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
                         search_url = "dry-run"
                     else:
                         hits, search_url = search_web(query, args.timeout)
-                    hits = [h for h in hits if same_domain_or_subdomain(h.url, source.get("domain", ""))]
+                    hits = [h for h in hits if source_allows_url(h.url, source) and not is_noise_hit(h)]
                     hits = hits[: args.max_results_per_query]
                     source_summary[source_id]["search_hits"] += len(hits)
                     keyword_summary[group["id"]]["hits"] += len(hits)
@@ -1197,17 +2328,14 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
                     warnings.append(warning)
                     continue
                 for hit in hits:
-                    if is_noise_hit(hit):
-                        continue
                     canonical = canonical_url(hit.url)
                     if canonical in records_by_url:
                         continue
                     detail_text = ""
-                    evidence_path: Path | None = None
                     detail_status = "not_fetched"
+                    detail_html = ""
                     try:
                         detail_html, content_type = http_get(hit.url, timeout=args.timeout)
-                        evidence_path = save_raw_html(raw_root, window_start, source_id, hit.url, detail_html)
                         detail_text = html_to_text(detail_html)
                         detail_status = f"ok:{content_type[:60]}"
                         time.sleep(args.request_delay)
@@ -1218,7 +2346,7 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
                         group=group,
                         hit=hit,
                         detail_text=detail_text,
-                        evidence_path=evidence_path,
+                        evidence_path=None,
                         detail_status=detail_status,
                         keywords=keyword_cfg,
                         competitors=competitor_cfg,
@@ -1227,6 +2355,9 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
                         range_end=end_date,
                     )
                     if record:
+                        if detail_html:
+                            evidence_path = save_raw_html(raw_root, window_start, source_id, hit.url, detail_html)
+                            record["evidence_path"] = str(evidence_path.relative_to(REPO_ROOT))
                         records_by_url[canonical] = record
                         source_summary[source_id]["records"] += 1
                 if not args.dry_run:
@@ -1275,27 +2406,11 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
                             continue
                         hit_source = find_source_for_url(hit.url, sources)
                         source_id = hit_source["id"]
-                        if source_id not in source_summary:
-                            source_summary[source_id] = {
-                                "source_id": source_id,
-                                "source_name": hit_source.get("name", ""),
-                                "category": hit_source.get("category", ""),
-                                "province": hit_source.get("province", ""),
-                                "domain": hit_source.get("domain", ""),
-                                "queries": 0,
-                                "search_hits": 0,
-                                "records": 0,
-                                "failed_queries": 0,
-                                "latest_status": "searched",
-                                "notes": hit_source.get("notes", ""),
-                            }
-                        source_summary[source_id]["search_hits"] += 1
                         detail_text = ""
-                        evidence_path: Path | None = None
                         detail_status = "not_fetched"
+                        detail_html = ""
                         try:
                             detail_html, content_type = http_get(hit.url, timeout=args.timeout)
-                            evidence_path = save_raw_html(raw_root, window_start, source_id, hit.url, detail_html)
                             detail_text = html_to_text(detail_html)
                             detail_status = f"ok:{content_type[:60]}"
                             time.sleep(args.request_delay)
@@ -1306,7 +2421,7 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
                             group=group,
                             hit=hit,
                             detail_text=detail_text,
-                            evidence_path=evidence_path,
+                            evidence_path=None,
                             detail_status=detail_status,
                             keywords=keyword_cfg,
                             competitors=competitor_cfg,
@@ -1315,10 +2430,103 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
                             range_end=end_date,
                         )
                         if record:
+                            if source_id not in source_summary:
+                                source_summary[source_id] = {
+                                    "source_id": source_id,
+                                    "source_name": hit_source.get("name", ""),
+                                    "category": hit_source.get("category", ""),
+                                    "province": hit_source.get("province", ""),
+                                    "domain": hit_source.get("domain", ""),
+                                    "queries": 0,
+                                    "search_hits": 0,
+                                    "records": 0,
+                                    "failed_queries": 0,
+                                    "latest_status": "searched",
+                                    "notes": hit_source.get("notes", ""),
+                                }
+                            source_summary[source_id]["search_hits"] += 1
+                            if detail_html:
+                                evidence_path = save_raw_html(raw_root, window_start, source_id, hit.url, detail_html)
+                                record["evidence_path"] = str(evidence_path.relative_to(REPO_ROOT))
                             records_by_url[canonical] = record
                             source_summary[source_id]["records"] += 1
                     if not args.dry_run:
                         time.sleep(args.request_delay)
+
+    seed_cfg = load_json_if_exists(Path(args.seed_urls)) if args.seed_urls else {}
+    seed_source_by_id = {source.get("id"): source for source in source_cfg.get("sources", [])}
+    seed_rows = [row for row in seed_cfg.get("urls", []) if row.get("enabled", True)]
+    if seed_rows and groups:
+        group_by_id = {group.get("id"): group for group in groups}
+        default_group = groups[0]
+        for seed in seed_rows:
+            seed_url = seed.get("url", "")
+            if not seed_url:
+                continue
+            canonical = canonical_url(seed_url)
+            if canonical in records_by_url:
+                continue
+            group = group_by_id.get(seed.get("query_group", ""), default_group)
+            hit = SearchHit(title=seed.get("title", seed_url), url=seed_url, snippet=seed.get("snippet", ""))
+            hit_source = seed_source_by_id.get(seed.get("source_id", "")) or find_source_for_url(seed_url, source_cfg.get("sources", []))
+            source_id = hit_source["id"]
+            detail_text = ""
+            detail_status = "not_fetched"
+            detail_html = ""
+            try:
+                detail_html, content_type = http_get(seed_url, timeout=args.timeout)
+                detail_text = html_to_text(detail_html)
+                detail_status = f"ok:{content_type[:60]}"
+                time.sleep(args.request_delay)
+            except Exception as exc:
+                detail_status = f"fetch_failed:{type(exc).__name__}"
+            record = build_record(
+                source=hit_source,
+                group=group,
+                hit=hit,
+                detail_text=detail_text,
+                evidence_path=None,
+                detail_status=detail_status,
+                keywords=keyword_cfg,
+                competitors=competitor_cfg,
+                target_date=None,
+                range_start=start_date,
+                range_end=end_date,
+            )
+            if record:
+                if source_id not in source_summary:
+                    source_summary[source_id] = {
+                        "source_id": source_id,
+                        "source_name": hit_source.get("name", ""),
+                        "category": hit_source.get("category", ""),
+                        "province": hit_source.get("province", ""),
+                        "domain": hit_source.get("domain", ""),
+                        "queries": 0,
+                        "search_hits": 0,
+                        "records": 0,
+                        "failed_queries": 0,
+                        "latest_status": "seeded",
+                        "notes": hit_source.get("notes", ""),
+                    }
+                source_summary[source_id]["search_hits"] += 1
+                source_summary[source_id]["records"] += 1
+                if detail_html:
+                    evidence_date = dt.date.fromisoformat(record["target_date"])
+                    evidence_path = save_raw_html(raw_root, evidence_date, source_id, seed_url, detail_html)
+                    record["evidence_path"] = str(evidence_path.relative_to(REPO_ROOT))
+                record["notes"] = f"{record.get('notes', '')}; seeded_url={seed.get('id', '')}".strip("; ")
+                records_by_url[canonical] = record
+                run_log.append(
+                    {
+                        "level": "info",
+                        "source_id": source_id,
+                        "query_group": group.get("id", ""),
+                        "window_start": start_date.isoformat(),
+                        "window_end": end_date.isoformat(),
+                        "message": f"seed accepted: {seed.get('id', seed_url)}",
+                        "search_url": seed_url,
+                    }
+                )
 
     records = list(records_by_url.values())
     write_csv(range_csv_path, records, MASTER_COLUMNS)
@@ -1387,6 +2595,8 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
             ["query_group_limit", args.max_query_groups],
             ["max_results_per_query", args.max_results_per_query],
             ["competitor_count", len(competitor_cfg.get("companies", []))],
+            ["include_broad_search", args.include_broad_search],
+            ["seed_url_count", len(seed_rows)],
             ["warning_count", len(warnings)],
         ],
     }
@@ -1404,6 +2614,8 @@ def collect_range(args: argparse.Namespace) -> dict[str, Any]:
                 "query_group_limit": args.max_query_groups,
                 "max_results_per_query": args.max_results_per_query,
                 "competitor_count": len(competitor_cfg.get("companies", [])),
+                "include_broad_search": args.include_broad_search,
+                "seed_url_count": len(seed_rows),
                 "xlsx_path": str(range_xlsx_path),
                 "csv_path": str(range_csv_path),
                 "query_count": sum(row.get("queries", 0) for row in source_summary.values()),
@@ -1437,6 +2649,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sources", default=str(DEFAULT_SOURCE_CONFIG), help="Source registry JSON.")
     parser.add_argument("--keywords", default=str(DEFAULT_KEYWORD_CONFIG), help="Keyword registry JSON.")
     parser.add_argument("--competitors", default=str(DEFAULT_COMPETITOR_CONFIG), help="Competitor watchlist JSON.")
+    parser.add_argument("--seed-urls", default="", help="Optional seed URL JSON for range experiments; daily automation leaves this empty.")
     parser.add_argument("--output-root", default=str(DEFAULT_OUTPUT_ROOT), help="Output root directory.")
     parser.add_argument("--range-output-root", default=str(DEFAULT_RANGE_OUTPUT_ROOT), help="Range output root directory.")
     parser.add_argument("--raw-root", default=str(DEFAULT_RAW_ROOT), help="Raw evidence root directory.")
@@ -1446,10 +2659,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-results-per-query", type=int, default=5)
     parser.add_argument("--timeout", type=int, default=12)
     parser.add_argument("--request-delay", type=float, default=0.8)
-    parser.add_argument("--include-broad-search", action="store_true", help="Range mode only: add non-site web search and map discovered domains back to sources.")
+    parser.add_argument("--include-broad-search", action="store_true", help="Add non-site web search and map discovered domains back to configured sources.")
     parser.add_argument("--dry-run", action="store_true", help="Validate config and write empty workbook without network calls.")
+    parser.add_argument("--rebuild-master-only", action="store_true", help="Rebuild cumulative master workbook/CSV from existing daily run outputs without network collection.")
+    parser.add_argument("--import-historical-tender-file", default="", help="Import a local 2023-2025 historical tender Excel export into the cumulative master store.")
     args = parser.parse_args(argv)
-    if args.start_date or args.end_date:
+    if args.import_historical_tender_file:
+        competitor_cfg = load_json_if_exists(Path(args.competitors))
+        result = import_historical_tender_file(Path(args.import_historical_tender_file), Path(args.output_root), competitor_cfg)
+    elif args.rebuild_master_only:
+        competitor_cfg = load_json_if_exists(Path(args.competitors))
+        result = rebuild_master_outputs(Path(args.output_root), competitor_cfg)
+    elif args.start_date or args.end_date:
         if not args.start_date or not args.end_date:
             parser.error("--start-date and --end-date must be provided together")
         result = collect_range(args)

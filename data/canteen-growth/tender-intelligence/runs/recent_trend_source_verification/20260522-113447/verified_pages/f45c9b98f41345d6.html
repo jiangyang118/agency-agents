@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="cache-control" content="no-cache">
+    <meta http-equiv="expires" content="0">
+    <meta name="viewport" content="width=device-width">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="中国南方电网-供应链统一服务平台"> <link href="/r/cms/www/red/style/swiper.min.css" type="text/css" rel="stylesheet" />
+    <link href="/r/cms/www/red/style/global.css?v=1.0" type="text/css" rel="stylesheet" />
+    <link href="/r/cms/www/red/style/index.css?v=12.01" type="text/css" rel="stylesheet" />
+    <script type="text/javascript" src="/r/cms/www/red/style/jquery-3.3.1.min.js"></script>
+    <script type="text/javascript" src="/r/cms/www/red/style/swiper.min.js"></script>
+    <title>中国南方电网-供应链统一服务平台</title>
+</head>
+
+<body onbeforecopy="return false" ondragstart="return false" onselectstart="return false" oncontextmenu="return false" onselect="document.selection.empty()" oncopy="document.selection.empty()">
+<!--[if lte IE 9]>
+<style>
+    #indexBg1 .swiper-slide{float:left!important;width:20%!important;}
+    #indexBg1 .swiper-slide img{margin-left:-70px!important;}
+    #indexBg1 .swiper-bullet{margin: 0; width: 220px;  height: 80px; background:none; border-radius: 100px; opacity: 1; color:#333;font-size:28px;line-height: 75px;display:inline-block; _zoom:1;*display:inline;}
+    #indexBg1 .swiper-bullet-active {background-color: #0A4CB5;color:#fff;}
+    .swiper-button-prev,.swiper-button-next{display:none!important;}
+    .Font16{font-size:12px!important;}
+
+    #gys .swiper-slide{float:left!important;margin-top:10px!important;margin-bottom:10px!important;width:252px;margin-right:20px;}
+    #gys .swiper-slide img{margin-top:20px!important;}
+    .platValue li{width:25%;height:100%;float:left;margin-right:8%;}
+</style>
+<![endif]-->
+<header>
+    <!---飘浮窗口开始---->
+
+
+
+    <SCRIPT type=text/javascript>
+
+        function addEvent(obj,evtType,func,cap){
+
+            cap=cap||false;
+
+            if(obj.addEventListener){
+
+                obj.addEventListener(evtType,func,cap);
+
+                return true;
+
+            }else if(obj.attachEvent){
+
+                if(cap){
+
+                    obj.setCapture();
+
+                    return true;
+
+                }else{
+
+                    return obj.attachEvent("on" + evtType,func);
+
+                }
+
+            }else{
+
+                return false;
+
+            }
+
+        }
+
+        function getPageScroll(){
+
+            var xScroll,yScroll;
+
+            if (self.pageXOffset) {
+
+                xScroll = self.pageXOffset;
+
+            } else if (document.documentElement && document.documentElement.scrollLeft){
+
+                xScroll = document.documentElement.scrollLeft;
+
+            } else if (document.body) {
+
+                xScroll = document.body.scrollLeft;
+
+            }
+
+            if (self.pageYOffset) {
+
+                yScroll = self.pageYOffset;
+
+            } else if (document.documentElement && document.documentElement.scrollTop){
+
+                yScroll = document.documentElement.scrollTop;
+
+            } else if (document.body) {
+
+                yScroll = document.body.scrollTop;
+
+            }
+
+            arrayPageScroll = new Array(xScroll,yScroll);
+
+            return arrayPageScroll;
+
+        }
+
+        function GetPageSize(){
+
+            var xScroll, yScroll;
+
+            if (window.innerHeight && window.scrollMaxY) {
+
+                xScroll = document.body.scrollWidth;
+
+                yScroll = window.innerHeight + window.scrollMaxY;
+
+            } else if (document.body.scrollHeight > document.body.offsetHeight){
+
+                xScroll = document.body.scrollWidth;
+
+                yScroll = document.body.scrollHeight;
+
+            } else {
+
+                xScroll = document.body.offsetWidth;
+
+                yScroll = document.body.offsetHeight;
+
+            }
+
+            var windowWidth, windowHeight;
+
+            if (self.innerHeight) {
+
+                windowWidth = self.innerWidth;
+
+                windowHeight = self.innerHeight;
+
+            } else if (document.documentElement && document.documentElement.clientHeight) {
+
+                windowWidth = document.documentElement.clientWidth;
+
+                windowHeight = document.documentElement.clientHeight;
+
+            } else if (document.body) {
+
+                windowWidth = document.body.clientWidth;
+
+                windowHeight = document.body.clientHeight;
+
+            }
+
+            if(yScroll < windowHeight){
+
+                pageHeight = windowHeight;
+
+            } else {
+
+                pageHeight = yScroll;
+
+            }
+
+            if(xScroll < windowWidth){
+
+                pageWidth = windowWidth;
+
+            } else {
+
+                pageWidth = xScroll;
+
+            }
+
+            arrayPageSize = new Array(pageWidth,pageHeight,windowWidth,windowHeight)
+
+            return arrayPageSize;
+
+        }
+
+
+        var AdMoveConfig=new Object();
+
+        AdMoveConfig.IsInitialized=false;
+
+        AdMoveConfig.ScrollX=0;
+
+        AdMoveConfig.ScrollY=0;
+
+        AdMoveConfig.MoveWidth=0;
+
+        AdMoveConfig.MoveHeight=0;
+
+        AdMoveConfig.Resize=function(){
+
+            var winsize=GetPageSize();
+
+            AdMoveConfig.MoveWidth=winsize[2];
+
+            AdMoveConfig.MoveHeight=winsize[3];
+
+            AdMoveConfig.Scroll();
+
+        }
+
+        AdMoveConfig.Scroll=function(){
+
+            var winscroll=getPageScroll();
+
+            AdMoveConfig.ScrollX=winscroll[0];
+
+            AdMoveConfig.ScrollY=winscroll[1];
+
+        }
+
+        addEvent(window,"resize",AdMoveConfig.Resize);
+
+        addEvent(window,"scroll",AdMoveConfig.Scroll);
+
+        function AdMove(id){
+
+            if(!AdMoveConfig.IsInitialized){
+
+                AdMoveConfig.Resize();
+
+                AdMoveConfig.IsInitialized=true;
+
+            }
+
+            var obj=document.getElementById(id);
+
+            obj.style.position="absolute";
+
+            var W=AdMoveConfig.MoveWidth-obj.offsetWidth;
+
+            var H=AdMoveConfig.MoveHeight-obj.offsetHeight;
+
+            var x = W*Math.random(),y = H*Math.random();
+
+            var rad=(Math.random()+1)*Math.PI/6;
+
+            var kx=Math.sin(rad),ky=Math.cos(rad);
+
+            var dirx = (Math.random()<0.5?1:-1), diry = (Math.random()<0.5?1:-1);
+
+            var step = 1;
+
+            var interval;
+
+            this.SetLocation=function(vx,vy){x=vx;y=vy;}
+
+            this.SetDirection=function(vx,vy){dirx=vx;diry=vy;}
+
+            obj.CustomMethod=function(){
+
+                obj.style.left = (x + AdMoveConfig.ScrollX) + "px";
+
+                obj.style.top = (y + AdMoveConfig.ScrollY) + "px";
+
+                rad=(Math.random()+1)*Math.PI/6;
+
+                W=AdMoveConfig.MoveWidth-obj.offsetWidth;
+
+                H=AdMoveConfig.MoveHeight-obj.offsetHeight;
+
+                x = x + step*kx*dirx;
+
+                if (x < 0){dirx = 1;x = 0;kx=Math.sin(rad);ky=Math.cos(rad);}
+
+                if (x > W){dirx = -1;x = W;kx=Math.sin(rad);ky=Math.cos(rad);}
+
+                y = y + step*ky*diry;
+
+                if (y < 0){diry = 1;y = 0;kx=Math.sin(rad);ky=Math.cos(rad);}
+
+                if (y > H){diry = -1;y = H;kx=Math.sin(rad);ky=Math.cos(rad);}
+
+            }
+            this.Run=function(){
+
+                var delay = 10;
+
+                interval=setInterval(obj.CustomMethod,delay);
+
+                obj.onmouseover=function(){clearInterval(interval);}
+
+                obj.onmouseout=function(){interval=setInterval(obj.CustomMethod, delay);}
+            }
+        }
+    </SCRIPT>
+  <style>
+		.closeImg {
+            color: white;
+            cursor: pointer;
+            display: block;
+            font-family: Simsun;
+            font-size: 12px;
+            font-style: normal;
+            height: 11px;
+            line-height: 11px;
+            padding: 3px;
+            position: absolute;
+            right: 0;
+            text-align: center;
+            top: 0;
+            width: 11px;
+        }
+        .closeImg:hover{ transform: scale(1.0);} 
+		.showImg:hover{ transform: scale(1.0);} 
+    </style>
+    <!--漂浮开始-->
+    <!--<div id="img">-->
+        <!--<DIV id=ad1 style="Z-INDEX:50000">-->
+            <!--<a href="https://www.bidding.csg.cn/gywgg/1200296717.jhtml" target="_blank"><img src="/r/cms/www/red/images/float_xptsj.png"></a>-->
+            <!--<em class="closeImg" onclick="javascript:img.style.visibility='hidden';"></em>-->
+        <!--</DIV>-->
+    <!--</div>-->
+    <div id="img2">
+        <DIV id=ad2 style="Z-INDEX:50000">
+            <!-- <a href="https://www.bidding.csg.cn/gywgg/1200371046.jhtml" target="_blank"><img class="showImg"  src="/r/cms/www/red/images/ic_fuchuang_new.png"></a>-->
+            <!-- <img class="closeImg"  onclick="javascript:img2.style.visibility='hidden';"  src="/r/cms/www/red/images/ic_close_new.png" style="width:50px;height:50px;">-->
+            <a href="https://www.bidding.csg.cn/gywgg/1200371046.jhtml" target="_blank"><img class="showImg"  src="/r/cms/www/red/images/ic_fuchuang_new.png"></a>
+             <img class="closeImg"  onclick="javascript:img2.style.visibility='hidden';"  src="/r/cms/www/red/images/ic_close_new.png" style="width:50px;height:50px;">
+        </DIV>
+    </div>
+    <!--漂浮结束-->
+
+    <SCRIPT type="text/javascript">
+
+        // var ad1=new AdMove("ad1");
+        //
+        // ad1.Run();
+
+        //多组漂浮
+        if(0 == null || 0 == 'undefined' || 0 == 1){
+        	//后台没有配置浮窗的社会不展示浮窗
+        	$("#img2").css("display","none");
+        	
+        }else{
+        	var ad2=new AdMove("ad2");
+            ad2.Run();
+
+        }
+
+        
+    </SCRIPT>
+
+
+
+    <!---飘浮窗口结束---->
+    <script type="text/javascript">
+        //前台查询验证
+        function checkSearch(){
+            var txtValue = document.getElementById("txtKey").value;
+            if((txtValue=="" || txtValue=="请输入搜索关键字")){
+                alert("请输入搜索关键字");
+                return false;
+            }
+            return true;
+        }
+    </script>
+    <!--header Beign-->
+    <div class="logoBg">
+        <!--logo Begin-->
+        <div class="logo">
+            <div class="W1200 Center"><a href="/"><img src="/r/cms/www/red/images/logo.png" alt="中国南方电网-供应链统一服务平台" title="中国南方电网-供应链统一服务平台" /></a></div>
+        </div>
+        <!--logo End-->
+        <!-- Swiper begin-->
+        <div class="swiper-container">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide" style="background:url(/r/cms/www/red/images/banner1.jpg?v=2.0) top center no-repeat;background-size:cover;"></div>
+                <div class="swiper-slide" style="background:url(/r/cms/www/red/images/banner2.jpg) top center no-repeat;background-size:cover;"></div>
+                <div class="swiper-slide" style="background:url(/r/cms/www/red/images/banner3.jpg) top center no-repeat;background-size:cover;"></div>
+            </div>
+            <!-- Add Pagination -->
+            <div class="swiper-pagination"></div>
+            <!-- Add Arrows -->
+            <div class="swiper-button-next swiper-button-white"></div>
+            <div class="swiper-button-prev swiper-button-white"></div>
+        </div>
+        <!-- Swiper end-->
+    </div>
+    <!--header End-->
+    <!--login Beign-->
+    <div class="login">
+        <div class="W1200 Center loginBox">
+            <ul>
+                <li><a href="https://www.bidding.csg.cn:9090/gmp/login.html" target="_blank"><i class="ico1"></i><h2>供应商登录</h2></a></li>
+                <li><a href="https://www.bidding.csg.cn:9090/gmp/static/mm/supplier/suppliermanage/supplierregister/registers/RegisterAgreement.html" target="_blank"><i class="ico2"></i><h2>供应商注册</h2></a></li>
+                <!----<li><a href="https://www.bidding.csg.cn:9090/gmp/login.html" target="_blank"><i class="ico3"></i><h2>外部专家登录</h2></a></li>---->
+                <li><div class = "wbzj">
+                    	<div class = "wbzjdl"><a href="https://www.bidding.csg.cn:9090/gmp/login.html" target="_blank"><i class="ico3"></i><h2>外部专家登录</h2></a></div>
+                    	<div class="wbzjzc"><a href="https://www.bidding.csg.cn:9090/gmp/static/mm/expert/base/AppNavExpand.html?menuType=4" target="_blank"><i class="ico3"></i><h2>外部专家密码修改</h2></a></div>
+                	</div>
+                </li>
+                <li><a href="https://www.bidding.csg.cn:9090/gmp/static/mm/expert/externalExpertManage/expertRegister/StepRegister.html" target="_blank"><i class="ico4"></i><h2>外部专家注册</h2></a></li>
+                <!----<li><a href="###"><i class="ico5"></i><h2>企业商城入口</h2></a>
+                    <div class="zdy">
+                        <ul >
+                            <li><a href="https://b.csgmall.com.cn" target="_blank"><i class="ico1"><img src="/r/cms/www/red/images/logo_hezigongye.png"/></i></a></li>
+                            <li><a href="https://l.csgmall.com.cn/man/index" target="_blank"><i class="ico2"><img src="/r/cms/www/red/images/logo_heziyunli.png"/></i></a></li>
+                            <li><a href="https://j.csgmall.com.cn" target="_blank"><i class="ico3"><img src="/r/cms/www/red/images/logo_nanwangronge.png"/></i></a></li>
+                        </ul>
+                    </div>
+                </li>---->
+            </ul>
+        </div>
+    </div>
+    <!--Login End-->
+</header>
+<section>
+    <!-- indexBg1 begin -->
+    <div id="indexBg1">
+        <div class="W1200 Center">
+            <!-- Swiper begin -->
+            <div class="swiper-container">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <a href="/contract/index.jhtml">
+                            <img src="/r/cms/www/red/images/img01.jpg"/>
+                            <h1>供货商协同</h1>
+                            <p class="Gray TxtCenter Font16">The Coordinations Of Supplier</p>
+                            <p class="Font16">采购大量的物资类生产物资，包括电气机械及器材、仪器仪表、配件、办公类用品、计算机设备及软件、生产机具、通信产品等，具备完善的管理制度，以及公平公开公正的良 好生态，期待卓越的您加入，共同打造优质产品与服务，共同服务社会。</p>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="/productContrl/index.jhtml">
+                            <img src="/r/cms/www/red/images/img02.jpg"/>
+                            <h1>承包商协同</h1>
+                            <p class="Gray TxtCenter Font16">The Coordinations Of Contractor</p>
+                            <p class="Font16">建设大量生产相关的工程项目，包括等电网工程勘测、设计、电网工程施工、电网工程施工监理、工程试验、咨询服务、其它工程等相关的基建建设及咨询服务，需要优秀的您 的加入，共同建设美好的明天。</p>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="/zbcg/index.jhtml">
+                            <img src="/r/cms/www/red/images/img03.jpg"/>
+                            <h1>标讯</h1>
+                            <p class="Gray TxtCenter Font16">Public Announcement</p>
+                            <p class="Font16">南方电网统一对外招标采购标讯与标讯结果发布窗口，为供应商提供及时、准确的招标信息，让您不再 错过每一个项目机会，同时打造公平、公正、公开的平台服务。</p>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="/logistics/index.jhtml">
+                            <img src="/r/cms/www/red/images/img04.jpg"/>
+                            <h1>服务商协同</h1>
+                            <p class="Gray TxtCenter Font16">The Coordinations Of Service Provider</p>
+                            <p class="Font16">生产过程中南方电网每年需要大量专业优质的服务，包括技术咨询、试验、信息服务、会计服务、设备维保、广告服务、培训服务、运输物流服务等相关的服务，服务的质量为生产的灵魂，敬请专业优质的您加入，创造生态，服务人民。</p>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="/tzgg/index.jhtml">
+                            <img src="/r/cms/www/red/images/img05.jpg"/>
+                            <h1>通知与规范</h1>
+                            <p class="Gray TxtCenter Font16">Notice And Regulation</p>
+                            <p class="Font16">南方电网统一对外供应商管理制度与规范的公告发布窗口，为供应商及时了解南方电网最新的管理要求 和规范，让您提前做好相关的准备，同时打造相互促进、共同提高的平台服务。</p>
+                        </a>
+                    </div>
+                </div>
+                <!-- search -->
+                <div class="searchBox">
+                    <form action="/dbsearch.jspx" target="_blank">
+                        <input name="q" value="请输入搜索关键字" type="text" id="txtKey" onfocus="if(this.value=='请输入搜索关键字')this.value=''" onblur="if(this.value=='')this.value='请输入搜索关键字'" class="searchTxt" maxlength="50" autocomplete="off" / >
+                        <input type="submit" class="seachBtn" onclick="return checkSearch()" value="搜 索"/>
+                    </form>
+                </div>
+                <div class="swiper-pagination">
+                    <!--[if lte IE 9]>
+                    <li class="swiper-bullet">物资</li>
+                    <li class="swiper-bullet">工程</li>
+                    <li class="swiper-bullet swiper-bullet-active">公告</li>
+                    <li class="swiper-bullet">服务</li>
+                    <li class="swiper-bullet">管理</li>
+                    <![endif]-->
+                </div><!-- fenye -->
+                <div class="swiper-button-prev"></div> <!-- prev -->
+                <div class="swiper-button-next"></div> <!-- next -->
+            </div>
+            <!-- Swiper end -->
+            <a href="/zbcg/index.jhtml" class="more"><i></i>查看更多</a>
+        </div>
+    </div>
+    <!-- indexBg1 end -->
+    <div id="gys">
+        <!-- platfrom gys begin-->
+        <h1 class="TxtCenter Padding30 Top10">平台对接的合作伙伴</h1>
+        <div class="swiper-container">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><a target="_blank" href="http://www.baoshengcable.com"><img src="/r/cms/www/red/images/gys01.jpg"/></a></div>
+                <div class="swiper-slide"><a target="_blank" href="http://www.zjscs.com/"><img src="/r/cms/www/red/images/gys02.jpg"/></a></div>
+                <div class="swiper-slide"><a target="_blank" href="http://www.gdnfzb.com/"><img src="/r/cms/www/red/images/gys03.jpg"/></a></div>
+                <div class="swiper-slide"><a target="_blank" href="http://www.creat-da.com.cn/"><img src="/r/cms/www/red/images/gys04.jpg"/></a></div>
+                <div class="swiper-slide"><a target="_blank" href="http://www.nrec.com"><img src="/r/cms/www/red/images/gys05.jpg"/></a></div>
+                <div class="swiper-slide"><a target="_blank" href="http://www.sanxing.com/"><img src="/r/cms/www/red/images/gys06.jpg"/></a></div>
+                <div class="swiper-slide"><a href="###"><img src="/r/cms/www/red/images/gys100.jpg"/></a></div>
+            </div>
+            <!-- Add Pagination -->
+            <div class="swiper-button-prev"></div> <!-- prev -->
+            <div class="swiper-button-next"></div> <!-- next -->
+        </div>
+        <!--more gys-->
+        <div class="W1200 Center">
+            <div class="Padding30 Top10"><a href="/pingtaiduijie/index.jhtml" class="more"><i></i>申请对接</a></div>
+        </div>
+        <!-- platfrom gys end-->
+        <!-- platfrom value begin-->
+        <div class="W1200 Center">
+            <h1 class="TxtCenter Padding30">供应链统一服务平台价值</h1>
+            <div class="platValue">
+                <ul>
+                    <li><h1>业务协同</h1><p>供应链对外资源管理统一，整合上下游业务，促进南网与外部资源共同提高抵御市场风险能力。</p></li>
+                    <li><h1>数据驱动</h1><p>聚合各平台散落数据，生产数据互联互通，以数据为驱动力，提升管理以及决策能力。</p></li>
+                    <li><h1>共建生态</h1><p>生产运营中紧密高效配合，相互促进相互提高，以平台为核心塑造多方合作的生态圈，实现互利共赢。</p></li>
+                </ul>
+            </div>
+        </div>
+        <!-- platfrom value end-->
+    </div>
+</section>
+<footer>
+		<!--Nav Begin-->
+		<div class="navBg">
+			<div class="W1200 Center" style="overflow:inherit;">
+			<div class="nav">
+			<ul>
+								<li><a href="/zbcg/index.jhtml">采购公告</a>
+				 <!--判断是否有子栏目-->
+				  <ul class="nav_xl">
+				  	<h3>采购公告</h3>
+					<a href="/zbgg/index.jhtml" target="_blank">招标公告</a>
+					<a href="/fzbgg/index.jhtml" target="_blank">非招标公告</a>
+					<a href="/zbhxrgs/index.jhtml" target="_blank">公示公告</a>
+					<a href="/fbgg/index.jhtml" target="_blank">流标公告</a>
+					<a href="/xygg/index.jhtml" target="_blank">寻源公告</a>
+				  </ul>
+				</li>
+				<li><a href="/lxcggg/index.jhtml">零星采购公告</a>
+				 <!--判断是否有子栏目-->
+				  <ul class="nav_xl">
+				  	<h3>零星采购公告</h3>
+					<a href="/zzgg/index.jhtml" target="_blank">中止公告</a>
+					<a href="/lxcgcqgg/index.jhtml" target="_blank">零星采购澄清公告</a>
+				  </ul>
+				</li>
+				<li><a href="/tzgg/index.jhtml">通知公告</a>
+				 <!--判断是否有子栏目-->
+				  <ul class="nav_xl">
+				  	<h3>通知公告</h3>
+					<a href="/gysgl/index.jhtml" target="_blank">供应商管理</a>
+					<a href="/ggxx/index.jhtml" target="_blank">公共信息</a>
+					<a href="/slgl/index.jhtml" target="_blank">合约品控</a>
+					<a href="/cgbz/index.jhtml" target="_blank">标准规范</a>
+				  </ul>
+				</li>
+				<li><a href="/zcfg/index.jhtml">政策法规</a>
+				 				  <ul class="nav_xl">
+				  	<h3>政策法规</h3>
+				  </ul>
+				</li>
+				<li><a href="/down/index.jhtml">下载中心</a>
+				 				  <ul class="nav_xl">
+				  	<h3>下载中心</h3>
+					<a href="/down/1200251437.jhtml" target="_blank">中国南方电网有限责任公司供应链...</a>
+					<a href="/down/1200402866.jhtml" target="_blank">南方电网公司供应链统一服务平台...</a>
+					<a href="/down/1200402761.jhtml" target="_blank">供应链统一服务平台操作手册（供...</a>
+					<a href="/down/1200357199.jhtml" target="_blank">南方电网公司2023年承包商资质能...</a>
+					<a href="/down/1200356737.jhtml" target="_blank">南方电网公司2024年资格预审及资...</a>
+					<a href="/down/1200330192.jhtml" target="_blank">中国南方电网公司供应链统一服务...</a>
+					<a href="/down/1200300023.jhtml" target="_blank">供应链统一服务平台（新系统）供...</a>
+					<a href="/down/1200278661.jhtml" target="_blank">报废物资线上竞价平台用户手册</a>
+				  </ul>
+				</li>
+				<li><a href="/about.jhtml">关于我们</a>
+				 <!--判断是否有子栏目-->
+				  <ul class="nav_xl">
+				  	<h3>关于我们</h3>
+					<a href="/lxwm/index.jhtml" target="_blank">联系我们</a>
+				  </ul>
+				</li>
+				<li><a href="/xtgg/index.jhtml">系统公告</a>
+				 				  <ul class="nav_xl">
+				  	<h3>系统公告</h3>
+					<a href="/xtgg/1200362038.jhtml" target="_blank">【注意】供应链统一服务平台系统...</a>
+					<a href="/xtgg/1200351598.jhtml" target="_blank">【注意】系统预计2024年2月7日00...</a>
+					<a href="/xtgg/1200328364.jhtml" target="_blank">【注意】系统预计2023年2月24日2...</a>
+					<a href="/xtgg/1200327618.jhtml" target="_blank">【注意】系统预计2023年2月10日1...</a>
+					<a href="/xtgg/1200325979.jhtml" target="_blank">【注意】系统作业变更公告</a>
+					<a href="/xtgg/1200325978.jhtml" target="_blank">【注意】系统预计2023年1月8日18...</a>
+					<a href="/xtgg/1200325738.jhtml" target="_blank">【注意】系统预计2023年1月3日22...</a>
+					<a href="/xtgg/1200324048.jhtml" target="_blank">【注意】系统预计2022年12月9日...</a>
+					<a href="/xtgg/1200321041.jhtml" target="_blank">【注意】系统预计2022年11月3日...</a>
+					<a href="/xtgg/1200320653.jhtml" target="_blank">【注意】系统预计于2022年10月28...</a>
+					<a href="/xtgg/1200320571.jhtml" target="_blank">【注意】系统预计于2022年10月27...</a>
+					<a href="/xtgg/1200319999.jhtml" target="_blank">【注意】系统预计于2022年10月20...</a>
+					<a href="/xtgg/1200317993.jhtml" target="_blank">【注意】系统预计于2022年9月17...</a>
+					<a href="/xtgg/1200315444.jhtml" target="_blank">【注意】系统维护完成公告</a>
+					<a href="/xtgg/1200314289.jhtml" target="_blank">【注意】系统维护公告</a>
+					<a href="/xtgg/1200311601.jhtml" target="_blank">【注意】系统预计于2022年6月10...</a>
+					<a href="/xtgg/1200309917.jhtml" target="_blank">【注意】系统预计于2022年5月13...</a>
+					<a href="/xtgg/1200308105.jhtml" target="_blank">【注意】系统预计于2022年4月8日...</a>
+					<a href="/xtgg/1200303761.jhtml" target="_blank">【注意】系统预计于2022年1月8日...</a>
+					<a href="/xtgg/1200303492.jhtml" target="_blank">【注意】系统预计于2022年1月4日...</a>
+				  </ul>
+				</li>
+				<li><a href="https://www.bidding.csg.cn:9090/gmp/login.html" target="_blank">三公信箱</a>
+					<ul class="nav_xl">
+					<h3>三公信箱</h3>
+					<a target="_blank" href="https://www.bidding.csg.cn:9090/gmp/login.html">署名投诉（已注册登记）</a>
+					<a target="_blank" href="https://www.bidding.csg.cn:9090/gmp/static/mm/supplier/suppliercreditmanage/feedbackemial/feedbackEmailRealName.html">署名投诉（未注册登记）</a>
+					<a target="_blank" href="https://www.bidding.csg.cn:9090/gmp/static/mm/supplier/suppliercreditmanage/feedbackemial/feedbackEmailfakeName.html">匿名投诉</a>
+					<a target="_blank" href="https://www.bidding.csg.cn:9090/gmp/login.html">建议</a>
+					</ul>
+				</li>
+				<li><a href="###">公司网站群</a>
+				  <ul class="nav_xl">
+				  	<h3>公司网站群</h3>
+						<a target="_blank" href="http://www.csg.cn/">中国南方电网</a>
+						<a target="_blank" href="http://tc.csg.cn/">南网党校和培训中心</a>
+						<a target="_blank" href="http://www.ehv.csg.cn/">超高压输电公司</a>
+						<a target="_blank" href="http://www.es.csg.cn/">南方电网储能股份有限公司</a>
+						<a target="_blank" href="http://www.gd.csg.cn/">广东电网公司</a>
+						<a target="_blank" href="http://www.gx.csg.cn/">广西电网公司</a>
+						<a target="_blank" href="http://www.yn.csg.cn/">云南电网公司</a>
+						<a target="_blank" href="http://www.gz.csg.cn/">贵州电网公司</a>
+						<a target="_blank" href="http://www.hn.csg.cn/">海南电网公司</a>
+						<a target="_blank" href="http://www.guangzhou.csg.cn/">广州供电局有限公司</a>
+						<a target="_blank" href="http://www.sz.csg.cn/">深圳供电局有限公司</a>
+						<a target="_blank" href="http://www.sepri.csg.cn/">南方电网科研院</a>
+						<a target="_blank" href="http://ny.csg.cn/">南方电网能源公司</a>
+						<a target="_blank" href="http://csgi.csg.cn/">南网国际有限责任公司</a>
+						<a target="_blank" href="http://fc.csg.cn/">南方电网财务公司</a>
+						<a target="_blank" href="http://cm.csg.cn/">南方电网传媒有限公司</a>
+				 </ul>
+				</li>
+			</ul>
+			</div>
+			</div>
+		</div>			   
+		<!--Nav End-->
+		<!-- copyright begin -->
+		<div class="SiteBottom">
+			<div class="W1200 Center">
+				<span class="Right Right10 Top10"><img src="/r/cms/www/red/images/gysMa.png"/></span>
+				<a href="###">友情链接</a> |  <a href="###">法律声明</a> |  <a href="###">网站地图</a> |  <a href="###">服务条款</a>
+				<p class="Top5">Copyright &copy All Rights Reserved 中国南方电网有限责任公司版权所有 <a href="http://www.miibeian.gov.cn" target="_blank">粤ICP备06044847号</a></p>
+				<p>技术支持：南方电网数字平台科技（广东）有限公司<!-- | 网站运营：南方电网产投集团--> 
+	<script type="text/javascript">var cnzz_protocol = (("https:" == document.location.protocol) ? " https://" : " http://");document.write(unescape("%3Cspan id='cnzz_stat_icon_1257696019'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s11.cnzz.com/z_stat.php%3Fid%3D1257696019%26show%3Dpic' type='text/javascript'%3E%3C/script%3E"));</script>
+				<!-- <script type="text/javascript">
+				$(".znkf a").on("click",function(){
+					window.open("http://218.19.148.219/imc/","CLIENT_SERVER","scrollbars=no,resizable=no,location=no,toolbar=no,modal=false,alwaysRaised=no,height=720,width=800,left=400,top=100");
+				});
+				</script>-->
+				</p>
+				<p class="Top10"><a href="###"><img src="/r/cms/www/red/images/miniLogo.png"/></a>
+				</p>
+			</div>
+		</div>
+		<!-- copyright end -->
+		<!--fudong begin-->
+		<div class="fudong">
+			<!-- <div class="fudong1 fudong3 Blue">
+				<a href="https://www.bidding.csg.cn:9090/gmp/login.html"><i></i><p>三公信箱</p></a>
+			</div> -->
+			<div id="fudongkefu" class="fudong7 Blue" class="Top5" style="height:180px;"><a href="https://www.bidding.csg.cn:9090/zxkf/chat.html"  target="_blank"><i></i><p>在线客服</p></a></div>
+			<div class="fudong6 Blue">
+				<a href="https://www.bidding.csg.cn:9090/gmp/login.html" target="_blank"><i></i><p>三公信箱</p></a>
+				<div class="sangongMailbox">
+					<div class="complaint">
+					<a href="https://www.bidding.csg.cn:9090/gmp/static/mm/supplier/supplierregisterinfo/supplierregisterinfo/Complaint.html" target="_blank">
+						<i></i><p>投诉</p>
+					</a>
+					</div>
+					<div class="proposal">
+					<a href="https://www.bidding.csg.cn:9090/gmp/login.html" target="_blank">
+						<i></i><p>建议</p>
+					</a>
+					</div>
+				</div>
+			</div>
+			<!--<div class="znkf fudong1 Blue" class="Top5"><a href="###"><i></i><p>智能客服</p></a></div>-->
+			<div class="fudong2 Blue" class="Top5"><a href="/gysvideo.jhtml"><i></i><p>供应商热线</p></a></div>
+			<div class="fudong4 Blue" class="Top5"><a href="https://www.bidding.csg.cn:9090/gmp/static/mm/app/static/app/index.html" target="_blank"><i></i><p>供应商APP</p></a></div>
+		</div>
+		<script>
+		if(0 ==  1){
+			//$("#fudongkefu").css("display","none");
+			document.getElementById("fudongkefu").setAttribute('style','display:none')
+		}
+			
+		</script>
+		<!--<script type="text/javascript">
+		$(".znkf a").on("click",function(){
+			window.open("http://218.19.148.219/imc/","CLIENT_SERVER","scrollbars=no,resizable=no,location=no,toolbar=no,modal=false,alwaysRaised=no,height=720,width=800,left=400,top=100");
+		});
+		</script>-->
+		<!--fudong End--></footer>
+<script>
+    //index banner
+    var swiper = new Swiper('.logoBg .swiper-container', {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true, autoplay: true,
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+    });
+
+    //hezuo gys
+    var swiper = new Swiper('#gys .swiper-container', {
+        slidesPerView: 4,
+        slidesPerColumn:2,
+        slidesPerColumnFill:'row',
+        spaceBetween:30,
+        autoplay: true,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+    });
+    //indexBg1 Swiper
+    var certifySwiper = new Swiper('#indexBg1 .swiper-container', {
+        watchSlidesProgress: true,
+        slidesPerView: 'auto',
+        centeredSlides: true,
+        loop: true,
+        loopedSlides: 5,
+        initialSlide :2,//默认第二个
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+            renderBullet:function (index, className) {
+                var text = '';
+                switch (index){
+                    case 0:
+                        text = '物资';
+                        break;
+                    case 1:
+                        text = '工程';
+                        break;
+                    case 2:
+                        text = '公告';
+                        break;
+                    case 3:
+                        text = '服务';
+                        break;
+                    case 4:
+                        text = '管理';
+                        break;
+                }
+                return '<li class="'+className+'" id="'+index+'">' + text + '</li>'
+            }
+        },
+        on: {
+            progress: function (progress) {
+                for (i = 0; i < this.slides.length; i++) {
+                    var slide = this.slides.eq(i);
+                    var slideProgress = this.slides[i].progress;
+                    modify = 1;
+                    if (Math.abs(slideProgress) > 1) {
+                        modify = (Math.abs(slideProgress) - 1) * 0.1 + 1;
+                    }
+                    translate = slideProgress * modify * 180 + 'px';
+                    scale = 1 - Math.abs(slideProgress) / 9;
+                    zIndex = 999 - Math.abs(Math.round(10 * slideProgress));
+                    slide.transform('translateX(' + translate + ') scale(' + scale + ')');
+                    slide.css('zIndex', zIndex);
+                    slide.css('opacity', 1);
+                    if (Math.abs(slideProgress) > 2) {
+                        slide.css('opacity', 0);
+                    }
+                }
+            },
+            setTransition: function (transition) {
+                for (var i = 0; i < this.slides.length; i++) {
+                    var slide = this.slides.eq(i)
+                    slide.transition(transition);
+                }
+
+            }
+        }
+
+    })
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <title>腾讯新闻客户端下载-腾讯新闻</title>
+    <meta name="keywords" content="腾讯网,腾讯新闻,客户端,APP,应用,下载,新闻,资讯,热点,早报,晚报,腾讯">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover,minimal-ui">
+  <meta name="x5-orientation" content="portrait">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="screen-orientation" content="portrait">
+  <link rel="apple-touch-icon" href="https://mat1.gtimg.com/qqcdn/xw/20211215/images/apple-touch-icon.png"/>
+  <link rel="icon" sizes="192x192" href="https://mat1.gtimg.com/qqcdn/xw/20211215/images/192.png"/>
+  <link rel="shortcut icon" href="https://mat1.gtimg.com/qqcdn/xw/favicon.ico" type="image/x-icon"/>
+  <link href="https://mat1.gtimg.com/qqcdn/qqindex2021/common-static/hel/qqnews-pc_20260519024416/static/css/download.css" rel="stylesheet">
+</head>
+
+<body>
+  <div id="root"></div>
+    <iframe style="display: none;" src="https://i.news.qq.com/web_backend/getWebPacUid"></iframe>
+<script>
+  try {
+    if (!window.isPcClient) {
+      var iframe = document.createElement('iframe');
+      iframe.id = 'storageFrame';
+      iframe.style.display = 'none';
+      iframe.src = 'https://www.qq.com/storage-proxy';
+      document.body.appendChild(iframe);
+    }
+  } catch {}
+</script>
+<script src="https://mat1.gtimg.com/qqcdn/qqindex2021/common-static/20240805160928/react.production.min.js"></script>
+<script src="https://mat1.gtimg.com/qqcdn/qqindex2021/common-static/20240805160928/react-dom.production.min.js"></script>
+<script src="https://mat1.gtimg.com/qqcdn/qqindex2021/common-static/20241018171503/universal-report.min.js"></script>
+<script defer type="text/javascript" src="https://mat1.gtimg.com/qqcdn/qqindex2021/libs/barrier/aria.js?appid=9327b8b06379d9d1728bbfbe2025ef9c" charset="utf-8"></script>
+<script>document.cookie="hel_err=;path=/;";</script>
+<script type="text/javascript" src="https://mat1.gtimg.com/qqcdn/qqindex2021/common-static/hel/qqnews-pc_20260519024416/static/js/download.js"></script>
+<iframe id="videoFrame" style="display: none;" src="https://video.qq.com/cookie/sync_qqnews.html"></iframe>
+</body>
+
+</html>

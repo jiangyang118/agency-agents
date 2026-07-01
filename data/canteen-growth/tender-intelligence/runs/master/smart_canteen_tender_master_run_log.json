@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-06-18T09:27:48+08:00",
+  "historical_import_count": 3999,
+  "enrichment_import_count": 4687,
+  "daily_run_count": 73,
+  "observation_count": 8802,
+  "unique_record_count": 7825,
+  "manual_review_count": 7825,
+  "duplicate_or_repeat_count": 30,
+  "discarded_history_count": 3264,
+  "xlsx_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/master/smart_canteen_tender_master.xlsx",
+  "csv_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/master/smart_canteen_tender_master.csv",
+  "observations_csv_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/master/smart_canteen_tender_daily_observations.csv",
+  "yifangbao_fields_csv_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/master/smart_canteen_tender_master_yifangbao_fields.csv",
+  "yearly_outputs": {
+    "2023": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/master/by_year/smart_canteen_tender_2023.xlsx",
+    "2024": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/master/by_year/smart_canteen_tender_2024.xlsx",
+    "2025": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/master/by_year/smart_canteen_tender_2025.xlsx",
+    "2026": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/master/by_year/smart_canteen_tender_2026.xlsx"
+  }
+}

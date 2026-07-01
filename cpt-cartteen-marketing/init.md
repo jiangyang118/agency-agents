@@ -776,3 +776,26 @@ AI视觉结算 食堂
 ```
 
 这样生成出来的内容会更像企业内部市场简报，而不是普通餐饮资讯。
+
+---
+
+# 十、PPT 图文版固定交付要求
+
+后续生成智慧食堂市场资讯简报时，默认不仅交付 Markdown，还必须交付可直接阅读和转 PPT 的康比特风格图文版 HTML/PDF。
+
+固定要求沉淀在项目文件：
+
+`/Users/jack/code/099-github/agency-agents/cpt-cartteen-marketing/PPT_OUTPUT_REQUIREMENTS.md`
+
+执行时必须遵守以下摘要规则：
+
+- 每页已有【配图建议】时，必须基于建议生成真实图片，不要只保留“配图建议”文字。
+- 图片生成模型优先固定使用 `gpt-image-2`。
+- 每页图片命名为 `page-01.png`、`page-02.png` 等，并整合进最终 PDF/HTML。
+- 风格使用康比特市场中心咨询简报风格：白底、浅灰信息卡、康比特橙 `#FF5011`、深灰 `#111827`、浅灰 `#F3F4F6`，克制、专业、企业内部高层汇报感。
+- AI 图片不要生成可读文字、Logo、品牌名、水印，不要卡通化，不要夸张科幻风。
+- 图文整合版渲染优先使用：
+  `/Users/jack/code/099-github/agency-agents/cpt-cartteen-marketing/scripts/render_weekly_with_images.cjs`
+- 渲染器默认必须在缺少 `page-*.png` 图片资产时失败，避免把 `IMAGE SLOT` 占位版误发为最终版；只有明确生成“占位预览版”时才允许使用 `--allow-placeholders`。
+- 如果 `OPENAI_API_KEY` 缺失或图片 API 失败，不得伪造图片结果；必须生成 `image_jobs.jsonl`、`image_prompts.md` 和占位图文版，并明确说明当前不是最终 AI 配图版。
+- 最终交付至少包括 Markdown、sources Markdown、HTML、PDF、预览图；如果图片生成成功，还必须包括每页图片资产。

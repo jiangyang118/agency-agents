@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="Keywords">
+    <title>深圳政府采购自行采购系统</title>
+    <script type="text/javascript">
+        document.write('<link media="screen" type="text\/css" rel="stylesheet" href="..\/css\/reset.css?' + Math.random() + '" \/>');
+        document.write('<link media="screen" type="text\/css" rel="stylesheet" href="..\/css\/common.css?' + Math.random() + '" \/>');
+        document.write('<link media="screen" type="text\/css" rel="stylesheet" href="..\/css\/pagination.css?' + Math.random() + '" \/>');
+        document.write('<link media="screen" type="text\/css" rel="stylesheet" href="..\/css\/laydate.css?' + Math.random() + '" \/>');
+        document.write('<link media="screen" type="text\/css" rel="stylesheet" href="..\/css\/index.css" \/>');
+        document.write('<link media="screen" type="text\/css" rel="stylesheet" href="..\/css\/swiper.min.css?' + Math.random() + '" \/>');
+        document.write('<script src="..\/js\/jquery-3.6.1.min.js"><\/script>');
+        // document.write('<script src="..\/js\/dialog\/dialog.js"><\/script>');
+        document.write('<script src="..\/config\/config.js?' + Math.random() + '"><\/script>');
+        // document.write('<script src="..\/js\/browser.min.js?' + Math.random() + '"><\/script>');
+        document.write('<script src="..\/js\/browser-polyfill.min.js?' + Math.random() + '"><\/script>');
+        document.write('<script src="..\/js\/browser.min.js?' + Math.random() + '"><\/script>');
+        document.write('<script src="..\/js\/swiper.min.js"><\/script>');
+        document.write('<script src="..\/js\/jquery.pagination.js"><\/script>');
+        document.write('<script src="..\/js\/laydate.js"><\/script>');
+        document.write('<script src="..\/js\/home.js?' + Math.random() + '"><\/script>');
+        document.write('<script type="text/babel" src="..\/js\/contactUsData.js"><\/script>');
+        document.write('<script type="text/babel" src="..\/js\/index.js"><\/script>');
+    </script>
+</head>
+
+<body>
+    <!-- 头部 -->
+    <div class="header">
+        <div class="header-content">
+            <div class="header_left">
+                <div class="logo" onclick="jyjtLogo()"></div>
+                <div class="verticalLine"></div>
+                <div class="logoText" onclick="ygwyLogo()">深圳政府采购自行采购系统</div>
+            </div>
+            <div class="header_right">
+                <div class="systemBtn">进入系统</div>
+            </div>
+        </div>
+    </div>
+    <!-- banner图 -->
+    <div class="zxcgjy-swiper header-swiper-box ">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <div class="zxcgjy-banner-1"></div>
+            </div>
+            <!-- <div class="swiper-slide">
+                <div class="zxcgjy-banner-2"></div>
+            </div>
+            <div class="swiper-slide">
+                <div class="zxcgjy-banner-3"></div>
+            </div>
+            <div class="swiper-slide">
+                <div class="zxcgjy-banner-4"></div>
+            </div> -->
+        </div>
+        <div class="bannerText">
+            <div>阳光采购</div>
+            <div>实施便捷</div>
+            <div>降本增效</div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+    <!-- 类别 -->
+    <div class="kjrkTabsBox">
+        <ul>
+            <li code="采购公告" class="activegg" onclick="filterGglxChange(this)">
+                <div class="tabsList"><span><img src="../images/qggg.png" alt=""></span><span>采购公告</span></div>
+            </li>
+            <li code="更正公告" onclick="filterGglxChange(this)">
+                <div class="tabsList"><span><img src="../images/qzgg.png" alt=""></span><span>更正公告</span></div>
+            </li>
+            <li code="采购结果公告" onclick="filterGglxChange(this)">
+                <div class="tabsList"><span><img src="../images/jggg.png" alt=""></span><span>结果公告</span></div>
+            </li>
+            <li code="服务指南" onclick="filterGglxChange(this)">
+                <div class="tabsList"><span><img src="../images/fwzn.png" alt=""></span><span>服务指南</span></div>
+            </li>
+            <li code="政策法规" onclick="filterGglxChange(this)">
+                <div class="tabsList"><span><img src="../images/zcfg.png" alt=""></span><span>政策法规</span></div>
+            </li>
+        </ul>
+    </div>
+    <!-- 公告数据 -->
+    <div class="listBox margin" id="listContent">
+        <div class="listBoxTitle">
+            <div class="listBoxTitle_text" id="noticeName">采购公告</div>
+        </div>
+        <div class="vab-text-box">
+
+            <div class="search-wrapper">
+                <input id="keywards" autocomplete="off" onchange="keywardsChange(this.value)" class="search-input"
+                    type="text" placeholder="请输入关键字" />
+                <div onclick='search()' class="submit-btn">
+                    <img src="../images/icon_search.png" />
+                </div>
+            </div>
+        </div>
+        <div class="tab-select">
+            <!-- 交易公告 -->
+            <div class="jygg-content" style="margin-top: 21px;">
+                <!-- <div class="search">
+                <div class="search-wrapper">
+                    <input id="keyInput" autocomplete="off" onchange="keywardsChange(this.value)" class="search-input"
+                        type="text" placeholder="请输入关键字">
+                    <div onclick="search()" class="submit-btn">
+                        <img src="../images/icon_search.png">
+                    </div>
+                </div>
+            </div> -->
+                <div id="tab-select">
+                    <ul class="select">
+                        <li class="select-list">
+                            <dl class="selectRegion">
+                                <dt>项目区域:</dt>
+                                <dd class="selected" data-type="selectAll">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="">全部</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="市本级">市本级</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="罗湖区">罗湖区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="福田区">福田区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="南山区">南山区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="宝安区">宝安区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="龙岗区">龙岗区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="盐田区">盐田区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="龙华区">龙华区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="坪山区">坪山区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="光明区">光明区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)" code="大鹏新区">大鹏新区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterXMQYChange(this)"
+                                        code="深汕特别合作区">深汕特别合作区</a>
+                                </dd>
+                            </dl>
+                        </li>
+                        <li class="select-list" id="gglx-filter" style="display: none;">
+                          <dl class="selectClassType">
+                              <dt>公告类型:</dt>
+                              <dd class="selected" data-type="selectAll">
+                                  <a href="javascript:void(0);" onclick="filterGzggChange(this)" code="">全部</a>
+                              </dd>
+                              <dd class="">
+                                  <a href="javascript:void(0);" onclick="filterGzggChange(this)" code="澄清公告">澄清公告</a>
+                              </dd>
+                              <dd class="">
+                                  <a href="javascript:void(0);" onclick="filterGzggChange(this)" code="更正公告">更正公告</a>
+                              </dd>
+                              <dd class="">
+                                  <a href="javascript:void(0);" onclick="filterGzggChange(this)" code="自行采购信息公开">自行采购信息公开</a>
+                              </dd>
+                              <dd class="">
+                                  <a href="javascript:void(0);" onclick="filterGzggChange(this)" code="其他公告">其他公告</a>
+                              </dd>
+                          </dl>
+                      </li>
+                        <li class="select-list">
+                            <dl class="selectClassType">
+                                <dt>采购类型:</dt>
+                                <dd class="selected" data-type="selectAll">
+                                    <a href="javascript:void(0);" onclick="filterCglxChange(this)" code="">全部</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterCglxChange(this)" code="货物">货物</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterCglxChange(this)" code="服务">服务</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterCglxChange(this)" code="工程">工程</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterCglxChange(this)" code="其他">其他</a>
+                                </dd>
+                            </dl>
+                        </li>
+                        <li class="select-list">
+                            <dl class="selectDateRange">
+                                <dt>发布时间:</dt>
+                                <dd class="selected" data-type="selectAll">
+                                    <a href="javascript:void(0);" onclick="dateRangeChange(null,null,this)"
+                                        code="">全部</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);"
+                                        onclick="dateRangeChange(daytime(0,true) + ' 00:00:00',daytime(0,true) + ' 23:59:59',this)"
+                                        code="当天">当天</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="dateRangeChange(daytime(-3),daytime(0),this)"
+                                        code="近三天">近三天</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="dateRangeChange(daytime(-7),daytime(0),this)"
+                                        code="近一周">近一周</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);"
+                                        onclick="dateRangeChange(daytime(-30),daytime(0), this)" code="近一个月">近一个月</a>
+                                </dd>
+                            </dl>
+                            <dl id="select4">
+                                <dt>时间区间:</dt>
+                                <dd>
+                                    <input style="outline: none;" type="text" class="time-input" placeholder="请选择日期范围"
+                                        lay-key="1">
+                                </dd>
+                            </dl>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tableTitke">
+                    <div style="width: 40%;">名称</div>
+                    <div style="width: 20%;">区域</div>
+                    <div style="width: 25%;">采购人</div>
+                    <div style="width: 13%;">发布时间</div>
+                </div>
+                <ul class="list" id="list_jygg">
+
+                </ul>
+                <div class="flickr" id="pager_jygg"></div>
+            </div>
+            <!-- 服务指南 -->
+            <div class="fwzn-content" style="display: none;">
+                <div id="tab-select">
+                    <ul class="select">
+                        <li class="select-list">
+                            <dl class="selectRegion" id="ywbxzhengfcaigouParent">
+
+                                <dd class="selected" data-type="selectAll" onclick="bsznBtn(this)" code="3990">
+                                    <a href="javascript:void(0);">服务指南</a>
+                                </dd>
+                                <dd class="" onclick="bsznBtn(this)" code="3991">
+                                    <a href="javascript:void(0);">交易流程</a>
+                                </dd>
+                                <dd class="" onclick="bsznBtn(this)" code="3992">
+                                    <a href="javascript:void(0);">资料下载</a>
+                                </dd>
+                                <dd class="" onclick="bsznBtn(this)" code="3993">
+                                    <a href="javascript:void(0);">业务咨询</a>
+                                </dd>
+                            </dl>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tableTitke">
+                    <div style="width: 10%;">序号</div>
+                    <div style="width: 65%;">标题</div>
+                    <div style="width: 20%;">发布时间</div>
+                </div>
+                <ul class="list" id="list_fwzn">
+
+                </ul>
+                <div class="flickr" id="pager_fwzn"></div>
+            </div>
+            <!-- 政策法规 -->
+            <div class="zcfg-content" style="margin-top: 21px;display: none;">
+                <!-- <div class="search">
+                <div class="search-wrapper">
+                    <input id="keyInput" autocomplete="off" onchange="keywardsChange(this.value)" class="search-input"
+                        type="text" placeholder="请输入关键字">
+                    <div onclick="search()" class="submit-btn">
+                        <img src="../images/icon_search.png">
+                    </div>
+                </div>
+            </div> -->
+                <div id="tab-select">
+                    <ul class="select">
+                        <li class="select-list">
+                            <dl class="selectRegion">
+                                <dt>政策法规类型:</dt>
+                                <dd class="selected" data-type="selectAll">
+                                    <a href="javascript:void(0);" onclick="filterZcfgChange(this)" code="">全部</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterZcfgChange(this)"
+                                        code="国家政策法规">国家政策法规</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterZcfgChange(this)"
+                                        code="广东省政策法规">广东省政策法规</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterZcfgChange(this)"
+                                        code="深圳市政策法规">深圳市政策法规</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterZcfgChange(this)"
+                                        code="各区规范性文件">各区规范性文件</a>
+                                </dd>
+                            </dl>
+                        </li>
+                        <li class="select-list" id="zcfg_area" style="display: none;">
+                            <dl class="selectRegion">
+                                <dt>项目区域:</dt>
+                                <dd class="selected" data-type="selectAll">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)" code="">全部</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)" code="罗湖区">罗湖区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)" code="福田区">福田区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)" code="南山区">南山区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)" code="宝安区">宝安区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)" code="龙岗区">龙岗区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)" code="盐田区">盐田区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)" code="龙华区">龙华区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)" code="坪山区">坪山区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)" code="光明区">光明区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)" code="大鹏新区">大鹏新区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)"
+                                        code="深汕特别合作区">深汕特别合作区</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="filterAreaChange(this)"
+                                        code="前海深港现代服务业合作区">前海深港现代服务业合作区</a>
+                                </dd>
+                            </dl>
+                        </li>
+                        <li class="select-list filter-date-zcfg">
+                            <dl class="selectDateRange">
+                                <dt>时间筛选:</dt>
+                                <dd class="selected" data-type="selectAll">
+                                    <a href="javascript:void(0);" onclick="dateRangeChange(null,null,this)"
+                                        code="">全部</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);"
+                                        onclick="dateRangeChange(daytime(0,true) + ' 00:00:00',daytime(0,true) + ' 23:59:59',this)"
+                                        code="当天">当天</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="dateRangeChange(daytime(-3),daytime(0),this)"
+                                        code="近三天">近三天</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);" onclick="dateRangeChange(daytime(-7),daytime(0),this)"
+                                        code="近一周">近一周</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);"
+                                        onclick="dateRangeChange(daytime(-30),daytime(0), this)" code="近一个月">近一个月</a>
+                                </dd>
+                                <dd class="">
+                                    <a href="javascript:void(0);"
+                                        onclick="dateRangeChange(daytime(-365),daytime(0), this)" code="近一年">近一年</a>
+                                </dd>
+                            </dl>
+                            <dl id="select4">
+                                <dt>时间区间:</dt>
+                                <dd>
+                                    <input style="outline: none;" type="text" class="time-input" placeholder="请选择日期范围">
+                                </dd>
+                            </dl>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tableTitke">
+                    <div style="width: 5%;">序号</div>
+                    <div style="width: 40%;">标题</div>
+                    <div style="width: 35%;">类型</div>
+                    <div style="width: 13%;">发布时间</div>
+                </div>
+                <ul class="list" id="list_zcfg">
+
+                </ul>
+                <div class="flickr" id="pager_zcfg"></div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+    <!-- 推荐平台 -->
+    <div class="recommend">
+        <div class="listBoxTitle">
+            <div class="listBoxTitle_text">推荐平台</div>
+        </div>
+        <div class="platform">
+            <div class="platform-item" onclick='openPlatForm("https://www.szexgrp.com/")'>
+                <img class="platform-icon" src="../images/pt1.png" alt="">
+                <span class="platform-txt">深圳交易集团官网</span>
+            </div>
+            <div class="platform-item" onclick='openPlatForm("https://www.szggzy.com/")'>
+                <img class="platform-icon" src="../images/pt2.png" alt="">
+                <span class="platform-txt">深圳公共资源交易平台</span>
+            </div>
+            <div class="platform-item" onclick='openPlatForm("https://ygsc.szexgrp.com/#/mall")'>
+                <img class="platform-icon" src="../images/pt3.png" alt="">
+                <span class="platform-txt">深圳阳光采购商城</span>
+            </div>
+            <div class="platform-item" onclick='openPlatForm("http://zfcg.szggzy.com:8081/mall/index.html")'>
+                <img class="platform-icon" src="../images/pt4.png" alt="">
+                <span class="platform-txt">深圳政府采购电子卖场</span>
+            </div>
+        </div>
+    </div>
+    <!-- 联系我们 -->
+    <div class="contactUs">
+        <div class="listBoxTitle">
+            <div class="listBoxTitle_text">联系我们</div>
+        </div>
+        <div class="lxwmBox">
+            <div class="jtzb">
+                <ul id="fgslxfs">
+                    <li class="Highlight">政采分公司</li>
+                    <li>福田分公司</li>
+                    <li>南山分公司</li>
+                    <li>罗湖分公司</li>
+                    <li>盐田分公司</li>
+                    <li>龙岗分公司</li>
+                    <li>坪山分公司</li>
+                    <li>大鹏分公司</li>
+                    <li>宝安分公司</li>
+                    <li>龙华分公司</li>
+                    <li>光明分公司</li>
+                    <li>深汕分公司</li>
+                </ul>
+            </div>
+            <div class="lxwmInfo">
+                <div class="lxwmcontent">
+                    <div class="lxwmImg"><span><img class="lxwmImgBox" src="../images/phone.png"
+                                alt="电话"></span><span>电话</span></div>
+                    <div class="lxwmText"><span class="lxname lxnameright">张祖海</span><span
+                            class="telphone">0755-86500045</span>
+                    </div>
+                </div>
+                <div class="lxwmcontent">
+                    <div class="lxwmImg"><span><img class="lxwmImgBox" src="../images/email-icon.png"
+                                alt="邮箱"></span><span>邮箱</span></div>
+                    <div class="lxwmText email">zhangzuhai@szexgrp.com</div>
+                </div>
+                <div class="lxwmcontent">
+                    <div class="lxwmImg"><span><img class="lxwmImgBox" src="../images/addres.png"
+                                alt="地址"></span><span>地址</span></div>
+                    <div class="lxwmText address">深圳市南山区沙河西路3185号南山智谷A座（深圳交易集团总部大楼）27楼</div>
+                </div>
+            </div>
+        </div>
+        <!-- 试运行弹窗 -->
+        <div class="runMessageBox">
+            <script>getMessageHtml();</script>
+        </div>
+    </div>
+    <!-- 底部 -->
+    <div class="footer-wrapper">
+        <script>footerContent();</script>
+    </div>
+</body>
+<script type="text/javascript">
+    // 时间区间选择
+    lay(".time-input").each(function () {
+        laydate.render({
+            elem: this, //指定元素
+            range: "至",
+            // min: getMinTime(),
+            // max: getMaxTime(),
+            done: function (value, date, endDate) {
+                if (!value) {
+                    dateRangeChange("", "");
+                    return;
+                }
+                var start = {
+                    year: date.year,
+                    month: date.month < 10 ? "0" + date.month : date.month,
+                    date: date.date < 10 ? "0" + date.date : date.date,
+                    hours: date.hours < 10 ? "0" + date.hours : date.hours,
+                    minutes: date.minutes < 10 ? "0" + date.minutes : date.minutes,
+                    seconds: date.seconds < 10 ? "0" + date.seconds : date.seconds,
+                };
+                var startTime = start.year + "-" + start.month + "-" + start.date + " " + start.hours + ":" + start.minutes + ":" + start.seconds;
+                var end = {
+                    year: endDate.year,
+                    month: endDate.month < 10 ? "0" + endDate.month : endDate.month,
+                    date: endDate.date < 10 ? "0" + endDate.date : endDate.date,
+                    hours: endDate.hours < 10 ? "0" + endDate.hours : endDate.hours,
+                    minutes:
+                        endDate.minutes < 10 ? "0" + endDate.minutes : endDate.minutes,
+                    seconds:
+                        endDate.seconds < 10 ? "0" + endDate.seconds : endDate.seconds,
+                };
+                var endTime = end.year + "-" + end.month + "-" + end.date + " " + "23:59:59";
+                $(".filter-date dd:eq(0)").addClass("selected").siblings().removeClass("selected");
+                dateRangeChange(startTime, endTime);
+            },
+        });
+    });
+
+    // 快捷入口系统跳转
+    function jumpSystem(dom) {
+        var textSystem = $(dom).find("span:nth-child(1)").text().trim();
+        console.log(textSystem);
+        if (textSystem == '深圳市物业管理信息平台') {
+            window.open('https://zjj.sz.gov.cn/szwyweb');
+        } else if (textSystem == '深圳市物业服务招标投标交易平台') {
+            window.open('https://trade.szggzy.com/ggzy/center/#/login', '_blank', 'noopener=yes,noreferrer=yes');
+        } else if (textSystem == '物业服务评价信息查询') {
+            window.open('https://zjj.sz.gov.cn/ztfw/wyrq/fwpj/index.html');
+        }
+    }
+    // logo跳转
+    function jyjtLogo() {
+        window.location.href = 'https://www.szexgrp.com/'
+    }
+    //logo文字跳转
+    function ygwyLogo() {
+        // return
+        window.open('https://trade.szggzy.com/ggzy/center/#/login', '_blank', 'noopener=yes,noreferrer=yes');
+        // window.location.href = 'https://trade.szggzy.com/ggzy/center/#/login'
+    }
+
+</script>
+
+</html>

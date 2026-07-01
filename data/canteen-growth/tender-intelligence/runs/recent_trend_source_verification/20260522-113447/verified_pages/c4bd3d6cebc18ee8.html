@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>金采网</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="keywords" content="金采,金融采购,cfcpn,cfcpn.com,采购公告,招标网,投标网,招投标网,中国金融采购网">
+  <meta name="description" content="金采网(域名www.cfcpn.com)作为金融行业采购服务平台,长期从事金融采购服务,对金融采购行业具有深刻理解及较强的行业公信力.">
+
+  <link rel="icon" href="/static/common/img/ico.png" type="image/x-icon">
+  <link rel="stylesheet" href="/static/assets/css/cfcpn2021/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/assets/css/cfcpn2021/cfcpn2021_css.css">
+  <link href="/static/assets/css/cfcpn2021/index/index.css" rel="stylesheet"/>
+
+  <script src="/static/assets/js/cfcpn2021/jquery-2.1.3.min.js"></script>
+  <script src="/static/assets/jsnew/popper.min.js"></script>
+  <!--<script src="https://cdn.staticfile.org/popper.js/1.15.0/umd/popper.min.js"></script>-->
+  <script src="/static/assets/jsnew/bootstrap.min.js"></script>
+  <!--<script src="https://cdn.staticfile.org/twitter-bootstrap/4.3.1/js/bootstrap.min.js"></script>-->
+  <script src="/static/assets/js/cfcpn2021/cfcpn_js.js"></script>
+  <script type="text/javascript" src="/static/plugin/layui/layer/layer.js"></script>
+  <script type="text/javascript" src="/static/common/js/jeeplus.js"></script>
+  <script type="text/javascript" src="/static/assets/js/cfcpn2021/index/public.js"></script>
+  <script type="text/javascript" src="/static/assets/js/cfcpn2021/index/index.js"></script>
+</head>
+<body>
+
+<input type="hidden" id="ctx" value="/jcw">
+<!-- 顶部栏 -->
+<div id="head"></div>
+<!-- 顶部栏End -->
+<div class="clearfix"></div>
+<!-- 导航栏 -->
+<div id="nav-bar"></div>
+<!-- 导航栏End -->
+<!-- 轮播图 -->
+<div id="banner"></div>
+<!-- 轮播图End -->
+
+<div class="clearfix"></div>
+
+<!-- 公告信息 -->
+<!-- 银行Logo -->
+<div class="container border-bottom text-center cfcpn-margin-top60">
+  <div>
+    <h3><strong>项目公告</strong></h3>
+    <img src="/static/assets/img/cfcpn2021/line_red.jpg" style="margin-top:-10px;">
+  </div>
+  <!-- Logo -->
+  <div id="cfcpn-bank-notice" class="row"></div>
+  <!-- Logo End -->
+  <div class="clearfix"></div>
+  <a href="/jcw/purchaserDetail" target="_blank">
+    <button type="button" class="btn btn-sm btn-warning cfcpn-bankbtn" style="margin: 50px 0 40px 0;">更多</button>
+  </a>
+</div>
+<!-- 银行Logo End -->
+
+<div class="clearfix"></div>
+
+<!-- 四块公告信息 -->
+<div class="container cfcpn-margin-top60">
+  <div class="row">
+    <!-- 采购公告 -->
+    <div class="col-lg-6">
+      <div class="cfcpn-info-container">
+        <div class="row">
+          <div class="col-lg-9 col-sm-9 cfcpn-padding-top35">
+            <div class="cfcpn-info-tlt">
+              <h4><strong>采购公告</strong></h4>
+            </div>
+            <div class="cfcpn-info-total">
+              <h2 class="cfcpn-font-red d-inline"><strong id="cgggNum"></strong></h2>
+              <h6 class="cfcpn-font-red d-inline"><strong> 条/共计</strong></h6>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-3">
+            <div class="cfcpn-info-weeknum">
+              <h4><strong id="bzCgggNum"></strong></h4>
+              <h6><strong>条/本周</strong></h6>
+            </div>
+          </div>
+        </div>
+        <ul id="cgNoticeList" class="list-group cfcpn-info-list notice-list">
+        </ul>
+        <div class="clearfix"></div>
+        <span class="cfcpn-info-more">
+          <a href="javascript:void(0);" onclick="goUrl('modules/sys/login/list','cggg');">更多</a>
+        </span>
+      </div>
+    </div>
+    <!-- 采购公告 End -->
+
+    <!-- 征集公告 -->
+    <div class="col-lg-6">
+      <div class="cfcpn-info-container">
+        <div class="row">
+          <div class="col-lg-9 col-sm-9 cfcpn-padding-top35">
+            <div class="cfcpn-info-tlt">
+              <h4><strong>征集公告</strong></h4>
+            </div>
+            <div class="cfcpn-info-total">
+              <h2 class="cfcpn-font-red d-inline"><strong id="zjggNum"></strong></h2>
+              <h6 class="cfcpn-font-red d-inline"><strong> 条/共计</strong></h6>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-3">
+            <div class="cfcpn-info-weeknum">
+              <h4><strong id="bzZjggNum"></strong></h4>
+              <h6><strong>条/本周</strong></h6>
+            </div>
+          </div>
+        </div>
+        <ul id="zjNoticeList" class="list-group cfcpn-info-list notice-list"></ul>
+        <div class="clearfix"></div>
+        <span class="cfcpn-info-more">
+          <a href="javascript:void(0);" onclick="goUrl('modules/sys/login/list','zjgg');">更多</a>
+        </span>
+      </div>
+    </div>
+    <!-- 征集公告 End -->
+
+    <!-- 结果公告 -->
+    <div class="col-lg-6">
+      <div class="cfcpn-info-container">
+        <div class="row">
+          <div class="col-lg-9 col-sm-9 cfcpn-padding-top35">
+            <div class="cfcpn-info-tlt">
+              <h4><strong>结果公告</strong></h4>
+            </div>
+            <div class="cfcpn-info-total">
+              <h2 class="cfcpn-font-red d-inline"><strong id="jgggNum"></strong></h2>
+              <h6 class="cfcpn-font-red d-inline"><strong> 条/共计</strong></h6>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-3">
+            <div class="cfcpn-info-weeknum">
+              <h4><strong id="bzJgggNum"></strong></h4>
+              <h6><strong>条/本周</strong></h6>
+            </div>
+          </div>
+        </div>
+        <ul id="jgNoticeList" class="list-group cfcpn-info-list notice-list">
+        </ul>
+        <div class="clearfix"></div>
+        <span class="cfcpn-info-more">
+          <a href="javascript:void(0);" onclick="goUrl('modules/sys/login/list','jggg');">更多</a>
+        </span>
+      </div>
+    </div>
+    <!-- 结果公告 End -->
+
+    <!-- 更正公告 -->
+    <div class="col-lg-6">
+      <div class="cfcpn-info-container">
+        <div class="row">
+          <div class="col-lg-9 col-sm-9 cfcpn-padding-top35">
+            <div class="cfcpn-info-tlt">
+              <h4><strong>更正公告</strong></h4>
+            </div>
+            <div class="cfcpn-info-total">
+              <h2 class="cfcpn-font-red d-inline"><strong id="gzggNum"></strong></h2>
+              <h6 class="cfcpn-font-red d-inline"><strong> 条/共计</strong></h6>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-3">
+            <div class="cfcpn-info-weeknum">
+              <h4><strong id="bzGzggNum"></strong></h4>
+              <h6><strong>条/本周</strong></h6>
+            </div>
+          </div>
+        </div>
+        <ul id="gzNoticeList" class="list-group cfcpn-info-list notice-list">
+        </ul>
+        <div class="clearfix"></div>
+        <span class="cfcpn-info-more">
+            <a href="javascript:void(0);" onclick="goUrl('modules/sys/login/list','gzgg');">更多</a>
+        </span>
+      </div>
+    </div>
+    <!-- 更正公告 End -->
+  </div>
+</div>
+<!-- 四块公告信息End -->
+<!-- 公告信息End -->
+
+<!-- 重点推荐 -->
+<div class="container-fluid cfcpn-guokai-bg cfcpn-margin-top60">
+  <div class="container text-center cfcpn-margin-top60">
+    <div>
+      <h3><strong>重点推荐</strong></h3>
+      <img src="/static/assets/img/cfcpn2021/line_red.jpg" style="margin-top:-10px;">
+    </div>
+    <!-- 国家银行重点推荐专区 -->
+    <div class="border bg-white text-left cfcpn-guokai-container">
+      <div class="row">
+        <div class="col-lg-9">
+          <ul id="noticeGkList" class="list-group">
+          </ul>
+        </div>
+        <div id="gkNoticeNum" class="col-lg-3 text-center">
+        </div>
+      </div>
+        <div class="dropdown-divider" style="margin:20px 0;"></div>
+
+        <!-- 建设银行重点推荐专区 -->
+
+        <div class="row">
+            <div class="col-lg-9">
+                <ul id="noticeJsList" class="list-group">
+                </ul>
+            </div>
+            <div id="jsNoticeNum" class="col-lg-3 text-center">
+            </div>
+        </div>
+
+        <div class="dropdown-divider" style="margin:20px 0;"></div>
+
+        <!-- 华夏银行重点推荐专区 -->
+        <div class="row">
+            <div class="col-lg-9">
+                <ul id="noticeHxList" class="list-group">
+                </ul>
+            </div>
+            <div id="hxNoticeNum" class="col-lg-3 text-center">
+            </div>
+        </div>
+        <div class="dropdown-divider" style="margin:20px 0;"></div>
+        <!-- 中信银行重点推荐专区 -->
+        <div class="row">
+            <div class="col-lg-9">
+                <ul id="noticeZxList" class="list-group">
+                </ul>
+            </div>
+            <div id="zxNoticeNum" class="col-lg-3 text-center">
+            </div>
+        </div>
+        <!-- 推荐专区End -->
+    </div>
+
+  </div>
+</div>
+<!-- 重点推荐End -->
+
+<div class="clearfix"></div>
+
+<!-- 金采云 -->
+<div class="container text-center cfcpn-margin-top60">
+    <div>
+        <h3><strong>金采云开放平台</strong></h3>
+        <img src="/static/assets/images_plat/line_red.jpg" style="margin-top:-10px;">
+    </div>
+
+    <div class="container text-center" style="padding-bottom:70px; margin-top:15px;">
+
+        <!-- 标签切换 -->
+        <ul class="nav nav-pills cfcpn-tab-pills row" role="tablist" style="margin-top:0;">
+            <li class="nav-item col-lg-2 col-md-4 cfcpn-cloud-nav" style="margin-top:0; margin-right:0;">
+                <a class="nav-link active" data-toggle="pill" href="#yunHome">
+                    <img src="/static/assets/images_plat/icon_cloud07.png">
+                    <p>采购云</p>
+                </a>
+            </li>
+            <li class="nav-item col-lg-2 col-md-4 cfcpn-cloud-nav" style="margin-top:0; margin-right:0;">
+                <a class="nav-link" data-toggle="pill" href="#yunMenu1">
+                    <img src="/static/assets/images_plat/icon_cloud08.png">
+                    <p>财费税控云</p>
+                </a>
+            </li>
+            <li class="nav-item col-lg-2 col-md-4 cfcpn-cloud-nav" style="margin-top:0; margin-right:0;">
+                <a class="nav-link" data-toggle="pill" href="#yunMenu2">
+                    <img src="/static/assets/images_plat/icon_cloud11.png">
+                    <p>管理效率云</p>
+                </a>
+            </li>
+            <li class="nav-item col-lg-2 col-md-4 cfcpn-cloud-nav" style="margin-top:0; margin-right:0;">
+                <a class="nav-link" data-toggle="pill" href="#yunMenu3">
+                    <img src="/static/assets/images_plat/icon_cloud09.png">
+                    <p>营销云</p>
+                </a>
+            </li>
+            <li class="nav-item col-lg-2 col-md-4 cfcpn-cloud-nav" style="margin-top:0; margin-right:0;">
+                <a class="nav-link" data-toggle="pill" href="#yunMenu4">
+                    <img src="/static/assets/images_plat/icon_cloud06.png">
+                    <p>业务智能云</p>
+                </a>
+            </li>
+            <li class="nav-item col-lg-2 col-md-4 cfcpn-cloud-nav" style="margin-top:0; margin-right:0;">
+                <a class="nav-link" data-toggle="pill" href="#yunMenu5">
+                    <img src="/static/assets/images_plat/icon_cloud10.png">
+                    <p>认证与合规</p>
+                </a>
+            </li>
+        </ul>
+        <!-- 标签切换End -->
+
+        <!-- 内容切换 -->
+        <div class="tab-content cfcpn-guokai-bg" style="margin-top:0px;">
+
+            <!-- 采购云 -->
+            <div id="yunHome" class="container tab-pane active">
+                <!-- 产品01 -->
+                <div id="CaiGou"  class="row" style="padding:30px 10px;">
+                    <div  >未找到匹配记录</div>
+                </div>
+                <!-- 产品01End -->
+
+            </div>
+            <!-- 采购云End -->
+
+            <!-- 财费税控云 -->
+            <div id="yunMenu1" class="container tab-pane fade" style="margin-top:-22px;"><br>
+                <!-- 产品01 -->
+                <div id="CaiFei" class="row" style="padding:30px 10px;">
+                    <div  >未找到匹配记录</div>
+                </div>
+                <!-- 产品01End -->
+
+            </div>
+            <!-- 财费税控云End -->
+
+            <!-- 管理效率云 -->
+            <div id="yunMenu2" class="container tab-pane fade" style="margin-top:-22px;"><br>
+                <!-- 产品01 -->
+                <div id="GuanLi" class="row" style="padding:30px 10px;">
+                    <div  >未找到匹配记录</div>
+                </div>
+                <!-- 产品01End -->
+
+            </div>
+            <!-- 管理效率云End -->
+
+            <!-- 营销云 -->
+            <div id="yunMenu3" class="container tab-pane fade" style="margin-top:-22px;"><br>
+                <!-- 产品01 -->
+                <div id="YingXiao" class="row" style="padding:30px 10px;">
+                    <div  >未找到匹配记录</div>
+                </div>
+                <!-- 产品01End -->
+
+            </div>
+            <!-- 营销云End -->
+
+            <!-- 业务智能云 -->
+            <div id="yunMenu4" class="container tab-pane fade" style="margin-top:-22px;"><br>
+                <!-- 产品01 -->
+                <div id="YeWu"  class="row" style="padding:30px 10px;">
+                    <div  >未找到匹配记录</div>
+                </div>
+                <!-- 产品01End -->
+
+            </div>
+            <!-- 业务智能云End -->
+
+            <!-- 认证与合规 -->
+            <div id="yunMenu5" class="container tab-pane fade" style="margin-top:-22px;"><br>
+                <!-- 产品01 -->
+                <div id="RenZhen" class="row" style="padding:30px 10px;">
+                    <div  >未找到匹配记录</div>
+                </div>
+                <!-- 产品01End -->
+
+            </div>
+            <!-- 认证与合规End -->
+
+        </div>
+        <!-- 内容切换End -->
+
+    </div>
+    <!-- 金采云End -->
+
+    <!-- 注册供应商 >
+    <div class="container text-center cfcpn-margin-top60">
+      <div>
+        <h3><strong>注册供应商公示</strong></h3>
+        <img src="assets/images_plat/line_red.jpg" style="margin-top:-10px;">
+      </div>-->
+
+      <!-- 折叠 -->
+      <!--<div class="border cfcpn-supplier">
+        <div class="row">
+          <div class="col-lg-2 cfcpn-supplier-title">注册最新动态</div>
+          <div class="col-lg-9">
+            <span class="cfcpn-supplier-show">
+              最新注册供应商名称最新注册供应商名称，资料齐全，通过审核。
+            </span>
+              <div id="btnshow" style="display: none;">
+                <span class="bg-light cfcpn-supplier-show">
+                  最新注册供应商名称最新注册供应商名称，资料齐全，通过审核。
+                </span>
+                <span class="cfcpn-supplier-show">
+                  最新注册供应商名称最新注册供应商名称，资料齐全，通过审核。
+                </span>
+                <span class="bg-light cfcpn-supplier-show">
+                  最新注册供应商名称最新注册供应商名称，资料齐全，通过审核。
+                </span>
+                <span class="cfcpn-supplier-show">
+                  最新注册供应商名称最新注册供应商名称，资料齐全，通过审核。
+                </span>
+              </div>
+            </div>
+            <div class="col-lg-1 cfcpn-supplier-toggle">
+              <span>
+                <a href="javascript:divShow();" id="btnhref">展开+</a>
+              </span>
+            </div>
+          </div>
+        </div>-->
+        <!-- 折叠End -->
+      </div>
+</div>
+<!-- 金采云End -->
+
+
+<!-- 注册供应商 -->
+<!--<div class="container text-center cfcpn-margin-top60">
+  <div>
+    <h3><strong>注册供应商公示</strong></h3>
+    <img src="/static/assets/img/cfcpn2021/line_red.jpg" style="margin-top:-10px;">
+  </div>
+  <div class="border cfcpn-supplier">
+    <div class="row">
+      <div class="col-lg-2 cfcpn-supplier-title">注册最新动态</div>
+      <div id="auditSupplierList" class="col-lg-9">
+
+      </div>
+      <div class="col-lg-1 cfcpn-supplier-toggle">
+        <span>
+          <a href="javascript:divShow();" id="btnhref">展开+</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>-->
+<!-- 注册供应商End -->
+
+<div class="clearfix"></div>
+
+<!-- 行业活动 -->
+<div class="container-fluid cfcpn-guokai-bg">
+  <div class="container text-center cfcpn-margin-top60">
+    <div>
+      <h3><strong>行业活动</strong></h3>
+      <img src="/static/assets/img/cfcpn2021/line_red.jpg" style="margin-top:-10px;">
+    </div>
+
+    <!-- 活动展示 -->
+    <div id="activityReviewDiv" class="row">
+
+    </div>
+    <!-- 活动展示End -->
+
+    <a href="javascript:void(0);" onclick="goUrl('modules/sys/login/hdhg_index','');">
+      <button type="button" class="btn btn-sm btn-danger cfcpn-bankbtn" style="margin: 50px 0 70px 0;">更多</button>
+    </a>
+
+  </div>
+</div>
+<!-- 行业活动End -->
+
+<div class="clearfix"></div>
+
+<!-- 同业交流 -->
+<div class="container text-center cfcpn-margin-top60" style="padding-bottom:70px;">
+  <div>
+    <h3><strong>同业交流</strong></h3>
+    <img src="/static/assets/img/cfcpn2021/line_red.jpg" style="margin-top:-10px;">
+  </div>
+
+  <!-- 标签切换 -->
+  <ul id="nav-tab" class="nav nav-pills cfcpn-tab-pills" role="tablist">
+    <li class="nav-item">
+      <a class="nav-link active" data-toggle="pill" href="#home">行业资讯</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-toggle="pill" href="#menu1">工作交流</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-toggle="pill" href="#menu2">政策法规</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-toggle="pill" href="#menu3">金采学堂</a>
+    </li>
+  </ul>
+  <!-- 标签切换End -->
+
+  <!-- 内容切换 -->
+  <div class="tab-content">
+    <!-- 行业资讯 -->
+    <div id="home" class="container tab-pane active">
+      <div id="hyzxList"></div>
+      <div class="clearfix"></div>
+
+      <div class="text-center">
+        <a href="javascript:void(0);" onclick="goUrl('modules/sys/login/index_list','hyzx');" class="text-center">
+          <button type="button" class="btn btn-sm btn-warning cfcpn-bankbtn" style="margin-top: 50px;">更多</button>
+        </a>
+      </div>
+    </div>
+    <!-- 行业资讯End -->
+
+    <!-- 工作交流 -->
+    <div id="menu1" class="container tab-pane fade" style="margin-top:-22px;"><br>
+      <div id="gzjlList"></div>
+
+      <div class="clearfix"></div>
+
+      <div class="text-center">
+        <a href="javascript:void(0);" onclick="goUrl('modules/sys/login/index_list','gzjl');" class="text-center">
+          <button type="button" class="btn btn-sm btn-warning cfcpn-bankbtn" style="margin-top: 50px;">更多</button>
+        </a>
+      </div>
+    </div>
+    <!-- 工作交流End -->
+
+    <!-- 政策法规 -->
+    <div id="menu2" class="container tab-pane fade" style="margin-top:-22px;"><br>
+      <div id="zcfgList"></div>
+
+      <div class="clearfix"></div>
+
+      <div class="text-center">
+        <a href="javascript:void(0);" onclick="goUrl('modules/sys/login/index_list','zcfg');" class="text-center">
+          <button type="button" class="btn btn-sm btn-warning cfcpn-bankbtn" style="margin-top: 50px;">更多</button>
+        </a>
+      </div>
+    </div>
+    <!-- 政策法规End -->
+
+    <!-- 金采学堂 -->
+    <div id="menu3" class="container tab-pane fade" style="margin-top:-22px;"><br>
+      <div id="jcxtList"></div>
+
+      <div class="clearfix"></div>
+
+      <div class="text-center">
+        <a href="javascript:void(0);" onclick="goUrl('modules/sys/login/index_list','jcxt');" class="text-center">
+          <button type="button" class="btn btn-sm btn-warning cfcpn-bankbtn" style="margin-top: 50px;">更多</button>
+        </a>
+      </div>
+    </div>
+    <!-- 金采学堂End -->
+  </div>
+  <!-- 内容切换End -->
+
+</div>
+<!-- 同业交流End -->
+
+<div class="clearfix"></div>
+
+<!-- 金融机构 -->
+<div class="container-fluid cfcpn-guokai-bg cfcpn-padding-bottom80">
+  <div class="container text-center cfcpn-margin-top60">
+    <div>
+      <h3><strong>金融机构</strong></h3>
+      <img src="/static/assets/img/cfcpn2021/line_red.jpg" style="margin-top:-10px;">
+    </div>
+
+    <!-- 机构名称 -->
+    <p id="purchaserListDiv" class="cfcpn-bankname">
+    </p>
+    <!-- 机构名称End -->
+  </div>
+</div>
+<!-- 金融机构End -->
+
+<div class="clearfix"></div>
+
+<!-- 采购平台链接 -->
+<div class="container border-bottom text-center cfcpn-margin-top60">
+  <div>
+    <h3><strong>金融机构采购管理系统</strong></h3>
+    <img src="/static/assets/img/cfcpn2021/line_red.jpg" style="margin-top:-10px;">
+  </div>
+
+  <!-- Logo -->
+  <div id="cgpt" class="row">
+  </div>
+  <!-- Logo End -->
+
+  <div class="clearfix"></div>
+
+  <a href="/jcw/purchasingPlatformDetail" target="_blank">
+    <button type="button" class="btn btn-sm btn-danger cfcpn-bankbtn" style="margin:50px 0;">更多</button>
+  </a>
+</div>
+<!-- 采购平台链接End -->
+
+<!-- 页脚 -->
+<div id="footer"></div>
+<!-- 页脚End -->
+
+<!-- 右下方悬浮 -->
+<div class="cfcpn-sidebar" id="cfcpn-sidebar">
+  <div class="cfcpn-sidebar-main" title="二维码">
+    <img src="/static/assets/img/cfcpn2021/icon_rightbar01.png">
+    <span><img src="/static/assets/img/cfcpn2021/icon_code03.jpg"></span>
+  </div>
+  <div onclick="checkLogin()" class="cfcpn-sidebar-main" title="业务咨询">
+    <img src="/static/assets/img/cfcpn2021/icon_rightbar02.png">
+  </div>
+</div>
+<!-- 右下方悬浮End -->
+
+<!-- 模态框-留言 -->
+<div class="modal fade" id="modalMsg">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <!-- 模态框头部 -->
+      <div class="modal-header bg-primary cfcpn-msg-modal-header">
+        <p>
+          如果您想进一步了解金采网业务，或对我们的解决方案感兴趣，<br>欢迎填写并提交您的需求！
+        </p>
+      </div>
+      <!-- 模态框主体 -->
+      <div class=" text-center cfcpn-msg-modal">
+        <form id="form-consult" class="text-center">
+          <div class="cfcpn-register-form-main">
+            <input class="form-control" id="name" name="name" type="text" placeholder="请输入姓名" maxlength="100">
+            <div id="alert-name" style="display: none;" class="alert alert-danger cfcpn-register-error">
+            </div>
+          </div>
+          <div class="cfcpn-register-form-main">
+            <input id="company" name="company" class="form-control" type="text" placeholder="请输入企业名称" maxlength="100">
+            <div id="alert-company" style="display: none;" class="alert alert-danger cfcpn-register-error">
+            </div>
+          </div>
+          <div class="cfcpn-register-form-main">
+            <input class="form-control" id="phone" name="phone" type="tel" placeholder="请输入手机号码" maxlength="11">
+            <div id="alert-phone" style="display: none;" class="alert alert-danger cfcpn-register-error">
+            </div>
+          </div>
+          <div class="cfcpn-register-form-main">
+            <input class="form-control" id="email" name="email" type="email" placeholder="请输入邮箱">
+            <div id="alert-email" style="display: none;" class="alert alert-danger cfcpn-register-error">
+            </div>
+          </div>
+          <div class="cfcpn-register-form-main">
+            <textarea class="form-control" id="comment" name="comment" rows="5" placeholder="请输入您的需求"></textarea>
+            <div id="alert-comment" style="display: none;" class="alert alert-danger cfcpn-register-error">
+            </div>
+          </div>
+          <div class="clearfix"></div>
+          <button type="button" class="btn btn-sm btn-primary btn-danger cfcpn-bankbtn"
+                  onclick="saveBusinessConsulting()">提交
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 模态框-留言End -->
+
+</body>
+
+<script type="text/javascript">
+  function divShow() {
+    document.getElementById("btnshow").style.display = "block";
+    document.getElementById("btnhref").innerHTML = "收起-";
+    document.getElementById("btnhref").href = "javascript:divhidden()";
+  }
+
+  function divhidden() {
+    document.getElementById("btnshow").style.display = "none";
+    document.getElementById("btnhref").innerHTML = "展开+";
+    document.getElementById("btnhref").href = "javascript:divShow()";
+  }
+
+  $('#modalMsg').on('hidden.bs.modal', function () {
+    // 业务咨询模态框隐藏时，隐藏当前的错误提示信息
+    $('.alert-danger').hide();
+    // 清空填写的信息
+    $('#form-consult').find('input, textarea').each(function () {
+      $(this).val('');
+    });
+  });
+</script>
+
+</html>

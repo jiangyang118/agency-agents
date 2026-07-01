@@ -132,6 +132,9 @@
 ## 交付物
 
 - 目标账户CSV：`data/canteen-growth/opportunities/smart-canteen-7day-validation-targets.csv`
+- Aaru 启发的合成调研双轨实验：`docs/smart-canteen-aaru-synthetic-research-dual-track.md`
+- 合成调研角色面板：`data/canteen-growth/opportunities/smart-canteen-synthetic-research-panel.csv`
+- 合成调研首轮效果样例：`data/canteen-growth/opportunities/smart-canteen-synthetic-research-day1-2026-06-08.md`
 - 外联脚本：`templates/canteen-growth/sales-brief/smart-canteen-7day-outreach.md`
 - 机会卡模板：`templates/canteen-growth/opportunity-cards/smart-canteen-validation-card.md`
 
@@ -142,4 +145,3 @@
 3. Owner：Jack/销售增长负责人。
 4. 验收方式：以报价机会数量和真实访谈记录验收。
 5. 不做的影响：会影响高客单B端机会来源，因此进入7天验证；未达标则不升级重投入。
-

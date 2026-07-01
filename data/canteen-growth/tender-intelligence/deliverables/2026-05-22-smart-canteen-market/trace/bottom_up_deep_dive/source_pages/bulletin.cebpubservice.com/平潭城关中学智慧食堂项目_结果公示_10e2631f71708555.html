@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html style="min-height:101%;position: relative;overflow:-moz-scrollbars-vertical;">
+	<head>
+		<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE10" />
+<title>中国招标投标公共服务平台</title>
+<meta name="keywords"content="中国招标投标公共服务平台,招标投标公共服务平台,招投标公共服务平台,电子招标,电子招投标,中国招标,中国投标,公共服务平台,公共平台,招标公告,评标公示,中标公告,招投标法规,行政监督,平台互联。">
+<meta name="description"content="中国招标投标公共服务平台为招标投标交易平台和当事人提供市场公共信息服务，实现市场信息汇集、共享、动态、公开，为调控和监督市场秩序和配合社会进行社会监督提供数据支持。"> 	
+<link rel="SHORTCUT ICON" href="https://bulletin.cebpubservice.com//resource/ceb/images/bidder.ico" />
+<link type="text/css" rel="stylesheet" href="https://bulletin.cebpubservice.com//resource/ceb/css/style.css?ver=1"/>
+<link type="text/css" rel="stylesheet" href="https://bulletin.cebpubservice.com//resource/ad/css/pic_tab2.css">
+<link type="text/css" rel="stylesheet" href="https://bulletin.cebpubservice.com//QRcode.css">
+<script src="//g.alicdn.com/frontend-lib/frontend-lib/2.3.74/antidom.js"></script><script src="//o.alicdn.com/frontend-lib/common-lib/jquery.min.js"></script><script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/jquery-2.0.0.min.js" charset="utf-8"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/DatePicker/WdatePicker.js" charset="utf-8"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/DatePicker/calendar.js" charset="utf-8"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/jq_scroll.js" charset="utf-8"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/flexpaper_flash.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/layer/layer.js"></script>
+<script type="text/javascript" src="https://dup.baidustatic.com/js/ds.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ad/js/pic_tab.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/tripledes.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/mode-ecb.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/pdfjs-dist/build/pdf.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/qrcode.js" charset="utf-8"></script>
+<script type="text/javascript">
+	$(document).ready(function(){
+		$("#scrollDiv").Scroll({line:1,speed:500,timer:2000,up:"but_up",down:"but_down"});
+	});
+</script>
+<script>
+	var _hmt = _hmt || [];
+	(function() {
+		var hm = document.createElement("script");
+		hm.src = "https://hm.baidu.com/hm.js?da6ebc493961b944c4bf10a22517a198";
+		var s = document.getElementsByTagName("script")[0]; 
+		s.parentNode.insertBefore(hm, s);
+	})();
+</script>
+<script>	
+	Date.prototype.Format = function(fmt)
+	{
+		//author: meizz
+		var o =
+			{
+				"M+" : this.getMonth() + 1, //月份
+				"d+" : this.getDate(), //日
+				"H+" : this.getHours(), //小时
+				"m+" : this.getMinutes(), //分
+				"s+" : this.getSeconds(), //秒
+				"q+" : Math.floor((this.getMonth() + 3) / 3), //季度
+				"S" : this.getMilliseconds() //毫秒
+			};
+		if (/(y+)/.test(fmt))
+			fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+		for (var k in o)
+			if (new RegExp("(" + k + ")").test(fmt))
+				fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+		return fmt;
+	}
+
+	Date.prototype.addDays = function(d)
+	{
+		this.setDate(this.getDate() + d);
+	};
+
+	Date.prototype.minusDays = function(d)
+	{
+		if(d==3||d==7){
+			this.setDate(this.getDate() - d+1);
+		}else{
+			this.setDate(this.getDate() - d);
+		}
+	};	
+
+	Date.prototype.addWeeks = function(w)
+	{
+		this.addDays(w * 7);
+	};
+
+	Date.prototype.addMonths= function(m)
+	{
+		var d = this.getDate();
+		this.setMonth(this.getMonth() + m);
+		if (this.getDate() < d)
+			this.setDate(0);
+	};
+
+	Date.prototype.minusMonths= function(m)
+	{
+		var d = this.getDate();
+		this.setMonth(this.getMonth() - m);
+		if (this.getDate() < d)
+			this.setDate(0);
+	};
+
+	Date.prototype.addYears = function(y)
+	{
+		var m = this.getMonth();
+		this.setFullYear(this.getFullYear() + y);
+		if (m < this.getMonth())
+		{
+			this.setDate(0);
+		}
+	};
+	const link = document.createElement('link');  
+	link.rel = 'preload';  
+	link.as = 'font';  
+	link.href = 'https://bulletin.cebpubservice.com//resource/ceb/css/font/AlibabaPuHuiTi-3-55-Regular.woff2';  
+	document.head.appendChild(link);
+	var style = document.createElement('style');  
+	style.innerHTML = `@font-face { font-family: 'Noto Sans TC, sans-serif;'}`;  
+	document.head.appendChild(style);
+</script> 
+		<!--<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">-->
+	</head>
+
+	<body>
+		<!--top begin-->
+             <div class="top">
+	<div class="contents clear">
+		<div class="topl fl">
+		</div>
+		<div class="topr fr">
+			<p><a href="http://www.cebpubservice.com/" target="_blank" rel="noopener noreferrer">首页</a><span>&nbsp;|&nbsp;</span>
+				   <a href="http://www.cebpubservice.com/low/us/index.shtml">联系我们</a>
+			</p>
+		</div>
+	</div>
+</div>
+ 
+		<!--top end-->
+		<!--banner begin--> 
+		     <div class="banner">
+	 <img src="https://bulletin.cebpubservice.com//resource/ceb/images/banner.png" border="0" usemap="#Map"/>
+	 <map name="Map">
+		<area shape="rect" coords="598,172,988,199" href="http://www.cebpubservice.com/ctpsp_policylaw/jsp/zz/policies_info.jsp?documentId=d781730fb00947299d1202204d7bdc60" target="_blank" rel="noopener noreferrer">
+		<area shape="rect" coords="1031,169,1243,195" href="http://bulletin.cebpubservice.com/tools/bulletin-info.rar" target="_blank" rel="noopener noreferrer">
+	 </map>
+</div>
+<div class="banner_btn_pos" style="display:none">
+	<div class="banner_btn">
+		<a href="https://bulletin.cebpubservice.com/service/ " target="_blank" rel="noopener noreferrer"><img src="https://bulletin.cebpubservice.com//resource/ceb/images/login_btn.jpg"/></a>
+		<a href="https://bulletin.cebpubservice.com/service/userRegister.do?goAdd" target="_blank" rel="noopener noreferrer"><img src="https://bulletin.cebpubservice.com//resource/ceb/images/registered_btn.jpg"/></a>
+	</div>
+</div>
+
+ 
+		<!--banner end-->
+		<!--nav begin-->
+		     <div class="nav">
+	<div class="contents">
+		<ul class="clear">
+			<li><a href="https://bulletin.cebpubservice.com/" class="on">专栏首页</a></li>
+			<!--<li><a href="https://bulletin.cebpubservice.com/guide.html">发布指南</a></li>-->				
+			<li><a href="https://bulletin.cebpubservice.com/tools.html">发布工具</a></li>
+			<li><a href="https://bulletin.cebpubservice.com/media.html">发布媒介</a></li>
+			<!--<li><a href="https://bulletin.cebpubservice.com/standard.html">数据规范</a></li>-->
+			<li><a href="https://bulletin.cebpubservice.com/consult.html">问题清单</a></li>
+			<li><a href="http://ctbpsp.com/">搜索引擎</a></li>
+		</ul>
+	</div>
+</div>
+ 
+		<!--nav end-->
+		
+		<!--关键词-->
+		<input type="hidden" id ="word" name="word" value=""/>
+		<!--地区、行业-->
+		<input type="hidden" id ="area" name="area" value=""/> 
+		<input type="hidden" id ="industryName" name="industryName" value=""/>
+		<!--时间、有效期-->
+		<input type="hidden" id ="dates" name="dates" value=""/>
+		<input type="hidden" id ="status" name="status" value=""/>
+		<input type="hidden" id ="signDate" name="signDate" value=""/>
+		<!--时间搜索-->	
+		<input type="hidden" id ="startcheckDate" name="startcheckDate" value=""/> 		
+		<input type="hidden" id ="endcheckDate" name="endcheckDate" value=""/>
+		<!--分类、页码-->
+		<input type="hidden" id ="categoryId" name="categoryId" value="88"/> 
+		<input type="hidden" id ="page" name="page" value=""/>
+		<!--发布媒介、来源渠道-->
+		<input type="hidden" id ="sourceInfo" name="sourceInfo" value=""/> 
+		<input type="hidden" id ="InfoCode" name="InfoCode" value=""/> 	
+		<input type="hidden" id ="Publishing " name="Publishing " value=""/> 	
+		<input type="hidden" id ="mediaCode" name="mediaCode" value=""/> 
+		<input type="hidden" id ="publishMedia" name="publishMedia" value=""/> 
+		<!--显示类型-->
+		<input type="hidden" id ="showStatus" name="showStatus" value=""/> 
+		
+		<!--con begin-->
+		<div class="con">
+			
+			<!--data begin-->
+			      <div class="lunbo scrollbox contents">
+	<div id="scrollDiv">
+		<ul>
+			<li>
+											<span class="red">今日发布:</span>
+									<span>资格预审公告<a href="">27</a></span>
+									<span>招标公告<a href="">796</a></span>
+									<span>中标候选人公示<a href="">268</a></span>
+									<span>中标结果公示<a href="">835</a></span>
+									<span>更正公告公示<a href="">230</a></span>
+									<span class="red_02" style="padding-left: 60px;">总<a href="">2156条</a></span>
+			</li>
+			<li>
+						<span class="red">累计发布:</span>
+								<span>资格预审公告<a href="">21859</a></span>
+								<span>招标公告<a href="">1553313</a></span>
+								<span>中标候选人公示<a href="">540776</a></span>
+								<span>中标结果公示<a href="">1202495</a></span>
+								<span>更正公告公示<a href="">423036</a></span>
+								<span class="red_02" style="padding-left: 30px;">总<a href="">3741479条</a></span>
+			</li>
+		</ul>
+	</div>
+</div>
+
+<!--<div style="margin: 20px auto;"></div>-->
+ 
+			<!--data end-->
+
+			<div class="mian contents clear">
+				<div class="mian_left fl">
+					<div class="list_01" style="padding-bottom:0px;">
+	<!--轮播图start-->
+	<div id="adFlash_02">
+		<div class="release-tool">
+			<a href="https://bulletin.cebpubservice.com/tools.html">
+				<img src="https://bulletin.cebpubservice.com//resource/ceb/images/release-tool.png" style="cursor: pointer;">
+			</a>
+		</div>
+		<!-- 广告位：M-公告公示专栏-左侧广告位 -->
+		<!--<script>
+		(function() {
+			var s = "_" + Math.random().toString(36).slice(2);
+			document.write('<div id="' + s + '"></div>');
+			(window.slotbydup=window.slotbydup || []).push({
+				id: '6490340',
+				container: s,
+				size: '230,125',
+				display: 'inlay-fix'
+			});
+		})();
+		</script> -->
+		<script src="https://dup.baidustatic.com/js/os.js"></script>
+		<!-- 广告位：M1-公告公示专栏-左侧广告位-第一屏 -->
+		<!--<script>
+			(function() {
+				var s = "_" + Math.random().toString(36).slice(2);
+				document.write('<div id="' + s + '" class="core"></div>');
+				(window.slotbydup = window.slotbydup || []).push({
+					id: '5890432',
+					container: s,
+					size: '230,256',
+					display: 'inlay-fix'
+				});
+			})();
+		</script>-->
+
+		<!-- 广告位：M2-公告公示专栏-左侧广告位-第二屏 -->
+		<!--<script>
+			(function() {
+				var s = "_" + Math.random().toString(36).slice(2);
+				document.write('<div id="' + s + '" class="core"></div>');
+				(window.slotbydup = window.slotbydup || []).push({
+					id: '5890433',
+					container: s,
+					size: '230,256',
+					display: 'inlay-fix'
+				});
+			})();
+		</script>-->
+
+		<!-- 广告位：M3-公告公示专栏-左侧广告位-第三屏 -->
+		<!--<script>
+			(function() {
+				var s = "_" + Math.random().toString(36).slice(2);
+				document.write('<div id="' + s + '" class="core"></div>');
+				(window.slotbydup = window.slotbydup || []).push({
+					id: '5890434',
+					container: s,
+					size: '230,256',
+					display: 'inlay-fix'
+				});
+			})();
+		</script>-->
+		<!--<div class="dot">
+			<ul>
+				<li class=""></li>
+				<li class="on"></li>
+				<li class=""></li>
+
+			</ul>
+		</div>-->
+	</div>
+
+	<!--轮播图end-->
+</div>
+ 
+					<div class="mian_left fl">
+	<!-- 世行链接-->
+	<!--<div class="shzq clear" style="border: solid 1px #cccccc;padding-bottom: 5px;text-align: center;margin-bottom:20px;">
+				<div class="shzq_top" style="height: 30px;background: #eff9ff;line-height: 30px;padding: 0 14px;font-size: 14px;">
+						<a href="" class="fl" style="float: left;    color: #0465aa;font-weight: bold;">专区</a>
+					   <a href="javascript:void(0);" class="fr" style="float:right;"><span style="font-weight: normal; font-size: 12px;color: #444444;">更多</span></a>
+				</div>
+				<div style="margin-top:10px;float: left;margin-bottom: 8px;margin-left:4px;" class="clear"><!--border-bottom: 2px dashed #ccc;-->
+					<!--<a href="http://bulletin.cebpubservice.com/bank/index.html" target="_blank" style="color: #0465aa;font-weight: bold;float: left;" class="clear"><img src="http://bulletin.cebpubservice.com/resource/ceb/images/worldBank.png" width="120" height="35" style="display:block;float:left" class="clear"></a>
+				</div>
+	</div>-->
+	<!--
+	<div class="shihang_1">
+		<a href="https://bulletin.cebpubservice.com/bank/index.html" target="_blank">
+				<img src="https://bulletin.cebpubservice.com//resource/ad/img/shihang.png"  class="shihangImg">
+		</a>
+	</div>
+	<div class="shihang_1">
+		<a href="https://bulletin.cebpubservice.com/asiancms/" target="_blank">
+				<img src="https://bulletin.cebpubservice.com//resource/ad/img/asian.png"  class="shihangImg">
+		</a>
+	</div>
+	-->
+	<div class="shihang_1" style="width:230px;height:167px;margin-bottom:10px;">
+		<a href="https://bulletin.cebpubservice.com/bank/" target="_blank">
+				<img src="https://bulletin.cebpubservice.com//resource/ad/img/shihang.png" width="230" height="167" style="vertical-align: top;cursor: pointer">
+		</a>
+	</div>
+	<div class="shihang_1">
+		<a href="https://bulletin.cebpubservice.com/asiancms/" target="_blank">
+				<img src="https://bulletin.cebpubservice.com//resource/ad/img/asian.png"  class="shihangImg" style="cursor: pointer;">
+		</a>
+	</div>
+	<div class="shihang_1" style="width:230px;height:167px;margin-bottom:10px;">
+		<a href="https://bulletin.cebpubservice.com/asianaiib/" target="_blank">
+				<img src="https://bulletin.cebpubservice.com//resource/ad/img/logo-aiib.png" width="230" height="167" style="vertical-align: top;cursor: pointer;">
+		</a>
+	</div>	
+	<div class="list_01">
+		<div class="list_top clear">
+			<a href="" class="fl">行业</a><a href="javascript:void(0);" onclick="resetIndustry(this,event);" class="fr"><span>重置</span></a>
+		</div>
+		<ul class="clear">
+			<li id="能源电力"><a id="G08" href="javascript:void(0);" onclick="industry(this,event);">能源电力</a></li>
+			<li id="公路"><a id="G03" href="javascript:void(0);" onclick="industry(this,event);">公路</a></li>
+			<li id="房屋建筑"><a id="G01" href="javascript:void(0);" onclick="industry(this,event);">房屋建筑</a></li>
+			<li id="化学工业"><a id="G10" href="javascript:void(0);" onclick="industry(this,event);">化学工业</a></li>
+		</ul>
+		<ul class="clear">
+			<li id="石油石化"><a id="G11" href="javascript:void(0);" onclick="industry(this,event);">石油石化</a></li>
+			<li id="铁路"><a id="G04" href="javascript:void(0);" onclick="industry(this,event);">铁路</a></li>
+			<li id="园林绿化"><a id="G12" href="javascript:void(0);" onclick="industry(this,event);">园林绿化</a></li>
+			<li id="生物医药"><a id="G13" href="javascript:void(0);" onclick="industry(this,event);">生物医药</a></li>
+		</ul>
+		<ul class="clear">
+			<li id="水利水电"><a id="G07" href="javascript:void(0);" onclick="industry(this,event);">水利水电</a></li>
+			<li id="水运"><a id="G06" href="javascript:void(0);" onclick="industry(this,event);">水运</a></li>
+			<li id="港口航道"><a id="G14" href="javascript:void(0);" onclick="industry(this,event);">港口航道</a></li>
+			<li id="纺织轻工"><a id="G15" href="javascript:void(0);" onclick="industry(this,event);">纺织轻工</a></li>
+		</ul>
+		<ul class="clear">
+			<li id="矿产冶金"><a id="G16" href="javascript:void(0);" onclick="industry(this,event);">矿产冶金</a></li>
+			<li id="民航"><a id="G05" href="javascript:void(0);" onclick="industry(this,event);">民航</a></li>
+			<li id="生态环保"><a id="G18" href="javascript:void(0);" onclick="industry(this,event);">生态环保</a></li>
+			<li id="地球科学"><a id="G19" href="javascript:void(0);" onclick="industry(this,event);">地球科学</a></li>
+		</ul>
+		<ul class="clear">
+			<li id="信息电子"><a id="G20" href="javascript:void(0);" onclick="industry(this,event);">信息电子</a></li>
+			<li id="市政"><a id="G02" href="javascript:void(0);" onclick="industry(this,event);">市政</a></li>			
+			<li id="广电通信"><a id="G09" href="javascript:void(0);" onclick="industry(this,event);">广电通信</a></li>
+			<li id="科教文卫"><a id="G21" href="javascript:void(0);" onclick="industry(this,event);">科教文卫</a></li>
+		</ul>
+		<ul class="clear">
+			<li id="商业服务"><a id="G22" href="javascript:void(0);" onclick="industry(this,event);">商业服务</a></li>
+			<li id="农林牧渔"><a id="G23" href="javascript:void(0);" onclick="industry(this,event);">农林牧渔</a></li>
+			<li id="保险金融"><a id="G24" href="javascript:void(0);" onclick="industry(this,event);">保险金融</a></li>
+		</ul>
+		<ul class="clear">
+			<li id="机械设备"><a id="G25" href="javascript:void(0);" onclick="industry(this,event);">机械设备</a></li>
+			<li id="航空航天"><a id="G17" href="javascript:void(0);" onclick="industry(this,event);">航空航天</a></li>
+			<li id="其他"><a id="G99" href="javascript:void(0);" onclick="industry(this,event);">其他</a></li>
+		</ul>
+	</div>
+	<div class="list_02">
+		<div class="list_top clear">
+			<a href="" class="fl">地区</a><a href="javascript:void(0);" onclick="resetArea(this,event);" class="fr"><span>重置</span></a>
+		</div>
+		<ul class="clear">
+			<span>华北</span>
+			<li id="北京"><a id="110000" href="javascript:void(0);" onclick="area(this,event);">北京</a></li>
+			<li id="天津"><a id="120000" href="javascript:void(0);" onclick="area(this,event);">天津</a></li>
+			<li id="河北"><a id="130000" href="javascript:void(0);" onclick="area(this,event);">河北</a></li>
+			<li id="山西"><a id="140000" href="javascript:void(0);" onclick="area(this,event);">山西</a></li>
+			<li id="内蒙古"><a id="150000" href="javascript:void(0);" onclick="area(this,event);">内蒙古</a></li>
+		</ul>
+		<ul class="clear">
+			<span>东北</span>
+			<li id="吉林"><a id="220000" href="javascript:void(0);" onclick="area(this,event);">吉林</a></li>
+			<li id="辽宁"><a id="210000" href="javascript:void(0);" onclick="area(this,event);">辽宁</a></li>
+			<li id="黑龙江"><a id="230000" href="javascript:void(0);" onclick="area(this,event);">黑龙江</a></li>
+		</ul>
+		<ul class="clear">
+			<span>西北</span>
+			<li id="陕西"><a id="610000" href="javascript:void(0);" onclick="area(this,event);">陕西</a></li>
+			<li id="甘肃"><a id="620000" href="javascript:void(0);" onclick="area(this,event);">甘肃</a></li>
+			<li id="宁夏"><a id="640000" href="javascript:void(0);" onclick="area(this,event);">宁夏</a></li>
+			<li id="青海"><a id="630000" href="javascript:void(0);" onclick="area(this,event);">青海</a></li>
+			<li id="新疆"><a id="650000" href="javascript:void(0);" onclick="area(this,event);">新疆</a></li>
+			<li id="兵团"><a id="660000" href="javascript:void(0);" onclick="area(this,event);">兵团</a></li>
+		</ul>
+		<ul class="clear">
+			<span>华东</span>
+			<li id="山东"><a id="370000" href="javascript:void(0);" onclick="area(this,event);">山东</a></li>
+			<li id="安徽"><a id="340000" href="javascript:void(0);" onclick="area(this,event);">安徽</a></li>
+			<li id="上海"><a id="310000" href="javascript:void(0);" onclick="area(this,event);">上海</a></li>
+			<li id="江苏"><a id="320000" href="javascript:void(0);" onclick="area(this,event);">江苏</a></li>
+			<li id="浙江"><a id="330000" href="javascript:void(0);" onclick="area(this,event);">浙江</a></li>
+			<li id="福建"><a id="350000" ref="javascript:void(0);" onclick="area(this,event);">福建</a></li>
+		</ul>
+		<ul class="clear">
+			<span>华中</span>
+			<li id="河南"><a id="410000" href="javascript:void(0);" onclick="area(this,event);">河南</a></li>
+			<li id="湖北"><a id="420000" href="javascript:void(0);" onclick="area(this,event);">湖北</a></li>
+			<li id="湖南"><a id="430000" href="javascript:void(0);" onclick="area(this,event);">湖南</a></li>
+			<li id="江西"><a id="360000" href="javascript:void(0);" onclick="area(this,event);">江西</a></li>
+		</ul>
+		<ul class="clear">
+			<span>华南</span>
+			<li id="广东"><a id="440000" href="javascript:void(0);" onclick="area(this,event);">广东</a></li>
+			<li id="广西"><a id="450000" href="javascript:void(0);" onclick="area(this,event);">广西</a></li>
+			<li id="海南"><a id="460000" href="javascript:void(0);" onclick="area(this,event);">海南</a></li>
+		</ul>
+		<ul class="clear">
+			<span>西南</span>
+			<li id="云南"><a id="530000" href="javascript:void(0);" onclick="area(this,event);">云南</a></li>
+			<li id="贵州"><a id="520000" href="javascript:void(0);" onclick="area(this,event);">贵州</a></li>
+			<li id="四川"><a id="510000" href="javascript:void(0);" onclick="area(this,event);">四川</a></li>
+			<li id="重庆"><a id="500000" href="javascript:void(0);" onclick="area(this,event);">重庆</a></li>
+			<li id="西藏"><a id="540000" href="javascript:void(0);" onclick="area(this,event);">西藏</a></li>
+		</ul>
+	</div>
+	<div style="border:1px #eee solid;margin-top:10px;display:none;">
+		<a href="http://publicforum.cebpubservice.com/publicForum/opinion/keywordPage.do" target="_blank" rel="noopener noreferrer"><img src="https://bulletin.cebpubservice.com//resource/ceb/images/yijianzj.jpg" width="230" height="75"></a>
+    </div>
+</div>
+ 
+				</div>
+				<div class="mian_right fr">
+
+					<script>
+	function Hsearch(){
+			var display =$('.hid_list').css('display');
+			if(display == 'none'){		
+				$(".hid_list").show();	
+				$('.search ul li p').css({
+					"background-image":"url('/resource/ceb/images/arrow-up.png')"
+				})
+				$('.search').css({
+				   "margin-bottom":"11.5px"
+				})
+			}else{
+				$(".hid_list").hide();
+				$('.search ul li p').css({
+					"background-image":"url('/resource/ceb/images/arrow-down.png')"
+				})
+				$('.search').css({
+				   "margin-bottom":"3.5px"
+				})
+			}
+		}
+	  function isChrome(){
+            var ua = navigator.userAgent.toLowerCase();
+            return ua.indexOf("chrome") > 1;
+        }
+        function _mime(option, value) {
+            var mimeTypes = navigator.mimeTypes;
+            for (var mt in mimeTypes) {
+                if (mimeTypes[mt][option] == value) {
+                    return true;
+                }
+            }
+            return false;
+        }
+function isIE() { //ie?
+     if (!!window.ActiveXObject || "ActiveXObject" in window){
+		 $("body").css({
+		 	"font-size":"12.05px"
+		 })
+		 $(".tab_list").css({
+		 	"margin-top":"42px"
+		 })
+	 }
+ }
+	window.onload=function(){
+		isIE()
+	}
+</script>
+<link type="text/css" rel="stylesheet" href="/Linkage.css" ?version=1/>
+<div class="search"  style="margin-bottom:3.5px;">
+	<ul class="clear" style="padding:0 10px 35px 10px;">	
+		<li><b>未按10号令《招标公告和公示数据接口规范》对接交互的，请在<a href="http://www.cebpubservice.com/ctpsp_iiss/searchbusinesstypebeforedooraction/getSearch.do" target="_blank">【交易公开】</a>栏目查看公告和公示信息！</b></li>
+	</ul>	
+	<ul class="clear">	
+		<!--<div class="searchTitle">
+			<li style=" position: relative;z-index: 2;float: right;"><a href="javascript:Hsearch();"><p><span>高级<br />搜索</span></p></a></li>
+			<iframe src="https://custominfo.cebpubservice.com/test-searchengine/#/searchTitle" width="650px"  frameborder="no" border="0" marginwidth="0" marginheight="0" scrolling="no" allowtransparency="yes" height="43" id="pageFrame"></iframe>
+		</div>-->
+		<li style="opacity: 0;position: absolute;z-index: -1;"><input type="text" id="wordkey" name="wordkey" value="" style="width:585px;"></li>
+		<li style="opacity: 0;position: absolute;z-index: -1;"><a href="javascript:void(0);" onclick="openPage();" class="search_btn">全文检索</a></li>
+		<iframe src="https://ctbpsp.com/#/bulletin_index" width="100%" height="50px" frameborder="no" border="0" marginwidth="0" marginheight="0" scrolling="no" allowtransparency="yes" style="position: relative;z-index: 100;"></iframe>
+		<li style=" position: relative;z-index: 2;float: right;width: 100%;background-color: rgba(239, 249, 255, 1);"><a href="javascript:Hsearch();"><p><span>高级搜索</span></p></a></li>
+	</ul>
+</div>
+<div class="hid_list">
+	<div class="hid_list_top clearfix">
+		<ul>
+			<!--<li><b>按来源搜索：</b></li>
+			<li><input type="radio" name="allEL" id="allEL" value="0" onclick="sourceMedia('00')" checked="checked"/>全部&nbsp;</li>
+			<li><input type="radio" name="toolEL" id="toolEL" value="1" onclick="sourceMedia('01')" check=""/>发布工具&nbsp;</li>
+			<li><input type="radio" name="mediaEL" id="mediaEL" value="2" onclick="sourceMedia('02')" check=""/>发布媒介&nbsp;</li>
+			<li><input type="radio" name="sourceWD" id="sourceWD" value="4" onclick="sourceMedia('04')" check=""/>发布窗口&nbsp;</li>
+			<li><input type="radio" name="sourceEL" id="sourceEL" value="3" onclick="sourceMedia('03')" check=""/>交易平台&nbsp;</li>-->
+			<div class="hid_list_box" id="platform">
+				<span class="hid_list_text">信息来源：</span>
+				<!-- <li name="allEL" id="allEL" value="0" onclick="sourceMedia('00')"  class='active' >全部</li>
+				<li name="toolEL" id="toolEL" value="1" onclick="sourceMedia('01')">发布工具</li> -->
+				<li name="mediaEL" id="mediaEL" value="2" onclick="sourceMedia('02')"   class='active'>发布媒介</li>
+				<li name="sourceWD" id="sourceWD" value="4" onclick="sourceMedia('04')">发布窗口</li>
+				<li name="sourceEL" id="sourceEL" value="3" onclick="sourceMedia('03')">交易平台</li>
+			 </div>
+			<div class="hid_list_box" id="channel">
+				<span class="hid_list_text">信息类别：</span>
+				<!--<li id="bid" name="bid"><a class="a_block" href="javascript:bidSearch('')">全部</a></li>-->
+				<li id="bid_88" name="bid" class='active'><a class="a_block" href="javascript:bidSearch('88')">招标公告</a></li>
+				<li id="bid_92" name="bid"><a class="a_block" href="javascript:bidSearch('92')">资格预审公告</a></li>
+				<li id="bid_91" name="bid"><a class="a_block" href="javascript:bidSearch('91')">中标候选人公示</a></li>
+				<li id="bid_90" name="bid"><a class="a_block" href="javascript:bidSearch('90')">中标结果公示</a></li>
+				<li id="bid_89" name="bid"><a class="a_block" href="javascript:bidSearch('89')">更正公告公示</a></li>
+       		</div>
+			<div class="hid_list_box">
+				<span class="hid_list_text">发布时间：</span>
+				<input id="bulletinBeginTime" class="Wdate" type="text" onclick="WdatePicker({dateFmt:'yyyy-MM-dd',onpicked:searchBeginDate,maxDate:'%y-%M-%d',minDate:'{%y-1}-%M-%d}'})">
+				<span> 至 </span>
+				<input id="bulletinEndTime" class="Wdate" type="text" onclick="WdatePicker({dateFmt:'yyyy-MM-dd',onpicked:searchEndDate,minDate:'#F{$dp.$D(\'bulletinBeginTime\')}',maxDate:'%y-%M-%d'})">
+       		</div>
+		</ul>
+	</div>
+	<div class="hid_list_con" style="display:none;">
+		<p><b id="searchArea">发布媒介：</b><input type="text" name="searchValue" id="searchValue" value="" /><span><a href=""><img src="https://bulletin.cebpubservice.com//resource/ceb/images/hid_icon.png"/></a></span></p>		
+	</div>
+	<div class="hid_list_bottom" id="checkAll" style="display:none;">
+		<p class="clear"><span>全部：</span>
+			<span>全部</span>
+		</p>
+		<ul class="clear">
+			<li>
+				<input type="radio" checked="checked" value="全部" disable="disabled" />全部
+			</li>
+		</ul>
+	</div>
+	<div class="hid_list_bottom" id="checkTool" style="display:none;">
+		<p class="clear"><span>全部：</span>
+			<span>发布工具</span>
+		</p>
+		<ul class="clear">
+			<li>
+				<input type="radio" checked="checked"  value="发布工具" disable="disabled" />发布工具
+			</li>
+		</ul>
+	</div>
+	<div class="hid_list_bottom" id="checkMedia" style="display:block;">
+		<p class="clear"><span>全部：</span>
+			<a href="">A</a>
+			<a href="">B</a>
+			<a href="">C</a>
+			<a href="">D</a>
+			<a href="">E</a>
+			<a href="">F</a>
+			<a href="">G</a>
+			<a href="">H</a>
+			<a href="">I</a>
+			<a href="">J</a>
+			<a href="">K</a>
+			<a href="">L</a>
+			<a href="">M</a>
+			<a href="">N</a>
+			<a href="">O</a>
+			<a href="">P</a>
+			<a href="">Q</a>
+			<a href="">R</a>
+			<a href="">S</a>
+			<a href="">T</a>
+			<a href="">U</a>
+			<a href="">V</a>
+			<a href="">W</a>
+			<a href="">X</a>
+			<a href="">Y</a>
+			<a href="">Z</a>
+		</p>
+
+		<ul class="clear">
+				<!--<li><input type="radio" name="media" id="A1100000001" check="" title="http://bulletin.cebpubservice.com/" value="中国招标投标公共服务平台" onclick="showSearch(this,event);">中国招标投标公共服务平台</li> -->
+				<li><input type="radio" name="media" id="X4500000007" check="" title="http://ztb.gxi.gov.cn/" value="广西招标投标公共服务平台" onclick="showSearch(this,event);">广西招标投标公共服务平台</li>
+				<li><input type="radio" name="media" id="X3200000028" check="" title="http://www.jszbtb.com/" value="江苏省招标投标公共服务平台" onclick="showSearch(this,event);">江苏省招标投标公共服务平台</li>
+				<li><input type="radio" name="media" id="X6100000031" check="" title="http://www.sntba.com/" value="陕西采购与招标网" onclick="showSearch(this,event);">陕西采购与招标网</li>
+				<li><input type="radio" name="media" id="1401000004P" check="" title="http://www.sxbid.com.cn" value="山西省招标投标公共服务平台" onclick="showSearch(this,event);">山西省招标投标公共服务平台</li>
+				<li><input type="radio" name="media" id="X2300000025" check="" title="http://hljggzyjyw.gov.cn" value=" 黑龙江公共资源交易网" onclick="showSearch(this,event);"> 黑龙江公共资源交易网</li>
+				<li><input type="radio" name="media" id="X4100000017" check="" title="http://hndzzbtb.hndrc.gov.cn/" value=" 河南省电子招标投标公共服务平台" onclick="showSearch(this,event);">河南省电子招标投标公共服务平台</li>
+				<li><input type="radio" name="media" id="E6401060141" check="" title="http://www.nxggzyjy.org/ningxiaweb/" value=" 宁夏公共资源交易平台" onclick="showSearch(this,event);">宁夏公共资源交易平台</li>			
+				<li><input type="radio" name="media" id="X1100000015" check="" title="https://ggzyfw.beijing.gov.cn/" value="北京市公共资源交易服务平台" onclick="showSearch(this,event);">北京市公共资源交易服务平台</li>	
+				<li><input type="radio" name="media" id="X4300000011" check="" title="http://www.bidding.hunan.gov.cn/" value="湖南省招标投标监管网" onclick="showSearch(this,event);">湖南省招标投标监管网</li>	
+				<li><input type="radio" name="media"  id="X2100000027" check=""  title="http://www.lntb.gov.cn/#/home" value="辽宁省招标投标监管网" onclick="showSearch(this,event);">辽宁监管网</li>
+				<li><input type="radio" name="media"  id="X5200000020" check=""  title="http://ztb.guizhou.gov.cn/" value="贵州省招标投标公共服务平台" onclick="showSearch(this,event);">贵州省招标投标公共服务平台</li>
+			    <li><input type="radio" name="media"  id="X4400000030" check=""  title="http://zbtb.gd.gov.cn/" value="广东省招投标监管网" onclick="showSearch(this,event);">广东省招标投标监管网</li>
+			    <li><input type="radio" name="media"  id="X3600000016" check=""  title="https://www.jxsggzy.cn/web/" value="江西省公共资源交易网" onclick="showSearch(this,event);"><span>江西省公共资源交易网</span></li>
+			    <li><input type="radio" name="media"  id="X3100000035" check=""  title="https://www.shggzy.com/"  value="上海市公共资源交易平台" onclick="showSearch(this,event);"><span>上海市公共资源交易平台</span></li>
+			   <li><input type="radio" name="media"  id="X6501000032" check=""  title="http://ggzy.xjbt.gov.cn/"  value="兵团公共资源平台" onclick="showSearch(this,event);"><span>兵团公共资源 </span></li>
+			   <li><input type="radio" name="media"  id="X2200000019" check=""  title="http://www.jl.gov.cn/ggzy/"  value="吉林省公共资源交易公共服务平台" onclick="showSearch(this,event);"><span>吉林省公共资源交易公共服务平台 </span></li>
+		</ul>
+		<!--<div class="hid_list_bottom_button clear">
+			<a href="javascript:void(0);" class="on" onclick="okHearch();">确定</a>
+			<a href="javascript:void(0);" onclick="resetHearch();">取消</a>
+		</div>-->
+	</div>
+	<!--发布窗口 -->
+	<div class="hid_list_bottom" id="checkMediaFbck" style="display:none;">
+		<p class="clear"><span>全部：</span>
+			<a href="">A</a>
+			<a href="">B</a>
+			<a href="">C</a>
+			<a href="">D</a>
+			<a href="">E</a>
+			<a href="">F</a>
+			<a href="">G</a>
+			<a href="">H</a>
+			<a href="">I</a>
+			<a href="">J</a>
+			<a href="">K</a>
+			<a href="">L</a>
+			<a href="">M</a>
+			<a href="">N</a>
+			<a href="">O</a>
+			<a href="">P</a>
+			<a href="">Q</a>
+			<a href="">R</a>
+			<a href="">S</a>
+			<a href="">T</a>
+			<a href="">U</a>
+			<a href="">V</a>
+			<a href="">W</a>
+			<a href="">X</a>
+			<a href="">Y</a>
+			<a href="">Z</a>
+		</p>
+		<ul class="clear">
+			<li><input type="radio" name="source" id="E3401000905" check="" title="http://www.ahtba.org.cn/" value="安徽省招标投标信息网" onclick="showSearch(this,event);">安徽省招标投标信息网</li>	
+			<li><input type="radio" name="source" id="L5201000945" check="" title="http://member.gztba.org.cn:50003/site/home/index" value="贵州省招标采购协会" onclick="showSearch(this,event);">贵州省招标采购协会</li>	
+			<li><input type="radio" name="source" id="E4200005021" check="" title="http://hbzb.hbtba.com/" value="湖北省招标投标协会" onclick="showSearch(this,event);">湖北省招标投标协会</li>	
+			<li><input type="radio" name="source" id="L4400000961" check="" title="http://www.gtba.org.cn/" value="广东省招标投标协会服务平台" onclick="showSearch(this,event);">广东省招标投标协会服务平台</li>
+			<li><input type="radio" name="source" id="X1500000018" check="" title="https://www.nmgztb.com.cn/" value="内蒙古招标投标网" onclick="showSearch(this,event);">内蒙古招标投标网</li>
+		</ul>
+		<!--<div class="hid_list_bottom_button clear">
+			<a href="javascript:void(0);" class="on" onclick="okHearch();">确定</a>
+			<a href="javascript:void(0);" onclick="resetHearch();">取消</a>
+		</div>-->
+	</div>
+	<!-- end-->
+	<div class="hid_list_bottom" id="checkSource" style="display:none;">
+		<p class="clear"><span>全部：</span>
+			<a href="">A</a>
+			<a href="">B</a>
+			<a href="">C</a>
+			<a href="">D</a>
+			<a href="">E</a>
+			<a href="">F</a>
+			<a href="">G</a>
+			<a href="">H</a>
+			<a href="">I</a>
+			<a href="">J</a>
+			<a href="">K</a>
+			<a href="">L</a>
+			<a href="">M</a>
+			<a href="">N</a>
+			<a href="">O</a>
+			<a href="">P</a>
+			<a href="">Q</a>
+			<a href="">R</a>
+			<a href="">S</a>
+			<a href="">T</a>
+			<a href="">U</a>
+			<a href="">V</a>
+			<a href="">W</a>
+			<a href="">X</a>
+			<a href="">Y</a>
+			<a href="">Z</a>
+		</p>
+		<ul class="clear">
+			<li><input type="radio" name="source" id="M1100000015" check="" title="http://www.e-bidding.org/" value="国信创新招标投标电子交易平台" onclick="showSearch(this,event);">国信创新招标投标电子交易平台</li>
+			<li><input type="radio" name="source" id="D1100000269" check="" title="http://bid.cdt-ec.com/" value="大唐电子商务平台" onclick="showSearch(this,event);">大唐电子商务平台</li>
+			<li><input type="radio" name="source" id="I1101080265" check="" title="" value="国信乐采招投标交易平台" onclick="showSearch(this,event);">国信乐采招投标交易平台</li>
+			<li><input type="radio" name="source" id="D1501000258" check="" title="http://impc.e-bidding.org/" value="内蒙古电力集团电子商务系统" onclick="showSearch(this,event);">内蒙古电力集团电子商务系统</li>
+			<li><input type="radio" name="source" id="M4201000268" check="" title="" value="内蒙古电力集团电子采购系统" onclick="showSearch(this,event);">内蒙古电力集团电子采购系统</li>
+			<li><input type="radio" name="source" id="M4101000065" check="" title="http://www.zybtp.com/" value="中原招标采购交易平台" onclick="showSearch(this,event);">中原招标采购交易平台</li>
+			<li><input type="radio" name="source" id="M1100000146" check="" title="http://www.365trade.com.cn/" value="中招联合招标采购平台" onclick="showSearch(this,event);">中招联合招标采购平台</li>
+			<li><input type="radio" name="source" id="C2103000033" check="" title="http://bid.ansteel.cn/" value="鞍钢集团电子招标投标交易平台" onclick="showSearch(this,event);">鞍钢集团电子招标投标交易平台</li>
+			<li><input type="radio" name="source" id="S3401000273" check="" title="http://www.anzhaocai.com/" value="安招采" onclick="showSearch(this,event);">安招采</li>
+			<li><input type="radio" name="source" id="C1101080263" check="" title="www.norincogroup-ebuy.com" value="中国兵器装备集团有限公司招标投标交易平台" onclick="showSearch(this,event);">中国兵器装备集团有限公司招标投标交易平台</li>
+			<li><input type="radio" name="source" id="I1100000755" check="" title="https://caigou.chinatelecom.com.cn/MSS-PORTAL/account/login.do" value="中国电信阳光采购网电子招投标交易平台" onclick="showSearch(this,event);">中国电信阳光采购网电子招投标交易平台</li>
+			<li><input type="radio" name="source" id="D4401000176" check="" title="http://www.bidding.csg.cn/" value="中国南方电网电子商务系统" onclick="showSearch(this,event);">中国南方电网电子商务系统</li>
+			<li><input type="radio" name="source" id="D1200000199" check="" title="http://z.esgcc.com.cn/" value="国网企购招投标专区" onclick="showSearch(this,event);">国网企购招投标专区</li>
+			<li><input type="radio" name="source" id="M1100000147" check="" title="www.bdebid.com" value="比德电子采购平台" onclick="showSearch(this,event);">比德电子采购平台</li>
+			<li><input type="radio" name="source" id="M1100000751" check="" title="http://e.sinochemitc.com" value="中化商务电子招投标平台" onclick="showSearch(this,event);">中化商务电子招投标平台</li>
+			<li><input type="radio" name="source" id="D1100000011" check="" title="http://www.cgdcbidding.com" value="国电集团电子招投标平台" onclick="showSearch(this,event);">国电集团电子招投标平台</li>
+			<li><input type="radio" name="source" id="D1100000279" check="" title="http://ec.ceec.net.cn/" value="中国能源建设集团电子采购平台" onclick="showSearch(this,event);">中国能源建设集团电子采购平台</li>
+			<li><input type="radio" name="source" id="D4403000371" check="" title="https://ecp.cgnpc.com.cn/" value="中广核电子商务平台" onclick="showSearch(this,event);">中广核电子商务平台</li>
+			<li><input type="radio" name="source" id="B1100000286" check="" title="eb.chinalco.com.cn" value="中铝集团电子招投标平台" onclick="showSearch(this,event);">中铝集团电子招投标平台</li>
+			<li><input type="radio" name="source" id="L1100000165" check="" title="http://eps.sdic.com.cn/" value="国家开发投资公司（集团）电子采购平台" onclick="showSearch(this,event);">国家开发投资公司（集团）电子采购平台</li>
+        	<li><input type="radio" name="source" id="E1100000084" check="" title="www.ebnew.com" value="必联电子招标投标平台" onclick="showSearch(this,event);">必联电子招标投标平台</li>
+			<li><input type="radio" name="source" id="M4401000017" check="" title="www.ebidding.com" value="国义招标采购平台" onclick="showSearch(this,event);">国义招标采购平台</li>
+			<li><input type="radio" name="source" id="C2105000283" check="" title="http://bid.bxsteel.com" value="本钢集团电子招标采购交易平台" onclick="showSearch(this,event);">本钢集团电子招标采购交易平台</li>
+			<li><input type="radio" name="source" id="M4400000776" check="" title="www.chengezhao.com" value="诚E招电子采购交易平台" onclick="showSearch(this,event);">诚E招电子采购交易平台</li>
+			<li><input type="radio" name="source" id="C3100000019" check="" title="http://www.eastbidding.com/" value="上海宝华电子招标投标交易平台" onclick="showSearch(this,event);">上海宝华电子招标投标交易平台</li>
+			<li><input type="radio" name="source" id="E2301000290" check="" title="http://www.yicaie-bidding.com/" value="黑龙江易采招标投标交易平台" onclick="showSearch(this,event);">黑龙江易采招标投标交易平台</li>
+			<li><input type="radio" name="source" id="D4101000293" check="" title="http://www.zyepp.com/" value="中原云商电子采购平台" onclick="showSearch(this,event);">中原云商电子采购平台</li>
+			<li><input type="radio" name="source" id="E1100000294" check="" title="http://cpt.24home.net/" value="物业行业电子招标采购平台" onclick="showSearch(this,event);">物业行业电子招标采购平台</li>
+			<li><input type="radio" name="source" id="B1100000009" check="" title="www.zmzb.com" value="中煤电子招投标平台" onclick="showSearch(this,event);">中煤电子招投标平台</li>
+			<li><input type="radio" name="source" id="E3701000292" check="" title="www.ygcgfw.com/" value="阳光采购服务平台" onclick="showSearch(this,event);">阳光采购服务平台</li>
+			<li><input type="radio" name="source" id="E3717250298" check="" title="www.ycjsztbgl.com" value="郓城县建设工程招标发布报名系统" onclick="showSearch(this,event);">郓城县建设工程招标发布报名系统</li>
+			<li><input type="radio" name="source" id="E3401000905" check="" title="http://www.ahtba.org.cn/" value="安徽省招标投标信息网" onclick="showSearch(this,event);">安徽省招标投标信息网</li>			
+			<li><input type="radio" name="source" id="L1100000076" check="" title="http://www.china-tender.com.cn/" value="中国通用招标网暨电子招标投标平台" onclick="showSearch(this,event);">中国通用招标网暨电子招标投标平台</li>			
+			<li><input type="radio" name="source" id="G1100000908" check="" title="http://caigou.cbwtc.com/" value="北京国际贸易公司电子招投标平台" onclickk="showSearch(this,event);">北京国际贸易公司电子招投标平台</li>			
+			<li><input type="radio" name="source" id="D1100000098" check="" title="https://ecn.cypc.com.cn/ " value="中国长江三峡集团公司电子采购平台" onclick="showSearch(this,event);">中国长江三峡集团公司电子采购平台</li>
+			<li><input type="radio" name="source" id="E1100000285" check="" title="http://ebidding.shoukaigufen.com.cn/" value="首开股份工程电子招标采购交易平台" onclick="showSearch(this,event);">首开股份工程电子招标采购交易平台</li>
+			<li><input type="radio" name="source" id="B3701000902" check="" title="http://www.nxggzyjy.org/ningxiaweb/" value="山东能源集团电子招标投标交易平台" onclick="showSearch(this,event);">山东能源集团电子招标投标交易平台</li>
+			 <li><input type="radio" name="source" id="I3100000068" check="" title="https://www.etu365.com" value="易土365电子招投标平台" onclick="showSearch(this,event);">易土365电子招投标平台</li>
+			 <li><input type="radio" name="source" id="D1101080711" check="" title="http://bid.powerchina.cn/" value="中国电建公共资源交易系统" onclick="showSearch(this,event);">中国电建公共资源交易系统</li>
+			 <li><input type="radio" name="source" id="J3702000923" check="" title="http://eps.qdgxjt.com/cms/index.htm" value="青岛国信招投标采购平台" onclick="showSearch(this,event);">青岛国信招投标采购平台</li>
+			 <li><input type="radio" name="source" id="G1100000175" check="" title="https://dzzb.ciesco.com.cn/" value=" 招商局集团电子招标采购交易平台" onclick="showSearch(this,event);">招商局集团电子招标采购交易平台</li> 
+		     <li><input type="radio" name="source" id="I3100000071" check="" title="http://www.ebid.sh.cn" value="一联易招电子招投标交易平台" onclick="showSearch(this,event);">一联易招电子招投标交易平台</li>  	
+			 <li><input type="radio" name="source" id="G3100000295" check="" title="http://eps.shmetro.com/portal/  " value="上海地铁采购电子商务平台" onclick="showSearch(this,event);">上海地铁采购电子商务平台</li>
+			<li><input type="radio" name="source" id="D1200000921" check="" title="http://www.changanjyzx.com/" value="天津能源集团电子商务平台" onclick="showSearch(this,event);">天津能源集团电子商务平台</li>
+			<li><input type="radio" name="source" id="J1100000930" check="" title="https://cg.11185.cn" value="中国邮政电子采购与供应平台" onclick="showSearch(this,event);">中国邮政电子采购与供应平台</li>
+			<li><input type="radio" name="source" id="D1100000942" check="" title="http://ecp.capitalwater.cn/" value="首创环保电子商务平台 " onclick="showSearch(this,event);">首创环保电子商务平台 </li>
+			<li><input type="radio" name="source" id="E6101000801" check="" title="https://www.elongbiao.com/" value="龙标电子招标投标交易平台" onclick="showSearch(this,event);">龙标电子招标投标交易平台</li>
+			<li><input type="radio" name="source" id="I5300000051" check="" title="http://www.caiyunzhaobiao.com/" value="彩云电子招标采购平台" onclick="showSearch(this,event);">彩云电子招标采购平台</li>
+			<li><input type="radio" name="source" id="I1100000181" check="" title="http://zbcg.nsbd.cn/" value="南水北调中线干线工程建设管理局招标采购交易平台" onclick="showSearch(this,event);">南水北调中线干线工程建设管理局招标采购交易平台</li>
+			<li><input type="radio" name="source" id="C1100000938" check="" title="www.longdaoyun.com" value="隆道云E采供协同平台" onclick="showSearch(this,event);">隆道云E采供协同平台</li>
+			<li><input type="radio" name="source" id="E3309000192" check="" title="http://zjzs.e-bidding.org" value="中交舟山千岛中央商务区开发有限公司招标采购平台" onclick="showSearch(this,event);">中交舟山招采平台</li>
+				<li><input type="radio" name="source" id="D1100000933" check="" title=" http://lygccgpt.gdlygc.cn" value="国能节能技术有限公司" onclick="showSearch(this,event);">国能节能技术有限公司</li>
+				<li><input type="radio" name="source" id="B1100000958" check="" title="http://ecp.cnmc.com.cn/" value="中国有色集团采购招标电子商务平台" onclick="showSearch(this,event);">中国有色集团采购招标电子商务平台</li>
+				<li><input type="radio" name="source" id="C6101000939" check="" title="http://dzcg.westaport.com:8080/xbjc_las_web/register/supplierRegisterController/c/index.htm" value="西部机场集团集中电子采购平台" onclick="showSearch(this,event);">西部机场集团集中电子采购平台</li>
+			    <li><input type="radio" name="source" id="E4201000914" check="" title="https://www.epc1688.com/index" value="建筑施工供应链全球移动采购平台" onclick="showSearch(this,event);">建筑施工供应链全球移动采购平台</li>
+				<li><input type="radio" name="source" id="D3300000954" check="" title="https://www.zdjtqybpp.com/tendering_hy/dist/index.html#/ycg?bloc=null" value=" 浙江云采购中心" onclick="showSearch(this,event);"> 浙江云采购中心</li>
+			  <li><input type="radio" name="source"  id="I6200000050" check=""  title="http://www.gsebidding.com/gszftz_web/" value="甘肃海联公共资源交易平台" onclick="showSearch(this,event);"><span>甘肃海联公共资源交易平台</span></li> 
+			 <li><input type="radio" name="source"  id="I3300000047" check=""  title="https://jypt.zhaotx.cn/" value="招天下招投标交易平台" onclick="showSearch(this,event);"><span>招天下招投标交易平台</span></li> 
+			<li><input type="radio" name="source"  id="D1100000927" check=""  title="http://cg.bdc.cn/ " value="北京城市排水集团有限责任公司电子招标投标交易平台" onclick="showSearch(this,event);"><span>北排电招平台</span></li> 
+			<li><input type="radio" name="source"  id="D4403030148" check=""  title="https://szecp.crc.com.cn/ " value="华润集团守正电子招标采购平台" onclick="showSearch(this,event);"><span>华润集团守正电子招标采购平台</span></li> 
+			<li><input type="radio" name="source"  id="C1100000187" check=""  title="http://ebid.aecc-mall.com/ " value="中国航发电子招投标平台" onclick="showSearch(this,event);"><span>中国航发电子招标</span></li>
+			<li><input type="radio" name="source"  id="M3600000705" check=""  title="http://www.jczh100.com/ " value="精彩纵横电子交易平台" onclick="showSearch(this,event);"><span>精彩纵横电子交易平台</span></li> 
+			<!--<li><input type="radio" name="source"  id="D1100000965" check=""  title="http://www.jczh100.com/ " value=" 北京能源集团有限责任公司电子商务平台" onclick="showSearch(this,event);"><span>京能电子商务平台</span></li> -->
+			<li><input type="radio" name="source"  id="J4403000964" check=""  title="https://zcpt.ebchinaintl.com.cn/ " value="光大环境招标采购电子交易平台" onclick="showSearch(this,event);"><span>光大环境招标采购电子交易平台</span></li> 
+			<li><input type="radio" name="source"  id="M4201000034" check=""  title="http://www.hjztb.com" value="华杰电子招标投标交易平台" onclick="showSearch(this,event);"><span>华杰电子招标平台</span></li> 
+			<li><input type="radio" name="source"  id="E1300000972" check=""  title="http://www.xaprtc.com" value="河北雄安新区公共资源交易服务平台" onclick="showSearch(this,event);"><span>雄安新区交易平台</span></li> 
+			<li><input type="radio" name="source"  id="E1100000973" check=""  title="http://103.235.227.101:1589/xjxtWeb/ " value=" 北斗星云采购平台" onclick="showSearch(this,event);"><span>北斗星云采购平台</span></li> 
+			<li><input type="radio" name="source"  id="C2113820959" check=""  title="http://lgzb.lgjt.com.cn/ " value="凌钢集团电子招标投标交易平台" onclick="showSearch(this,event);"><span>凌钢招标平台</span></li>
+			<li><input type="radio" name="source"  id="E3701000983" check=""  title="http://www.sdtlzb.com/ " value="山东铁投集团电子招标采购综合监管服务平台" onclick="showSearch(this,event);"><span>山东铁投招采平台</span></li>
+			<li><input type="radio" name="source"  id="E5201000991" check=""  title="http://www.ahhzc.com/ " value="徽智采安徽中技电子招标投标系统" onclick="showSearch(this,event);"><span>徽智采</span></li>
+			<li><input type="radio" name="source"  id="C1100000005" check=""  title="http://bid.aited.cn/" value="中航招标与采购网" onclick="showSearch(this,event);"><span>中航招标与采购网</span></li>
+			<li><input type="radio" name="source"  id="D1100000965" check=""  title="https://www.powerbeijing-ec.com/" value="北京能源集团有限责任公司电子商务平台" onclick="showSearch(this,event);"><span>京能电子商务平台</span></li>
+			<li><input type="radio" name="source"  id="K3101000924" check=""  title="https://dhtz.mycaigou.com/" value="上海东航投资有限公司采招门户" onclick="showSearch(this,event);"><span>东航投资采招门户</span></li>
+			<li><input type="radio" name="source"  id="E3200000998" check=""  title="http://180.117.162.14:7090/TPFrame/customframe4bid/login_TP" value="相城区限额以下建设工程承发包系统" onclick="showSearch(this,event);"><span>相城区限额平台</span></li>
+			<li><input type="radio" name="source"  id="E2306000197" check=""  title="http://cg.bdc.cn/web/main/index.jsp?a=9765987" value="大庆市公共资源交易管理平台" onclick="showSearch(this,event);"><span>大庆市交易平台</span></li>
+			<li><input type="radio" name="source"  id="C1100000952" check=""  title="http://ebid.eavic.com/cms/index.htm" value="航空工业电子招投标平台" onclick="showSearch(this,event);"><span>航空电子招投标</span></li>
+			<li><input type="radio" name="source"  id="M3500000703" check=""  title="http://www.fycbid.com/" value="福易采电子交易平台 " onclick="showSearch(this,event);"><span>福易采</span></li>
+			<li><input type="radio" name="source"  id="C1100000982" check=""  title="http://tendering.sinosteel.com" value="中钢招标电子招标系统" onclick="showSearch(this,event);"><span>中钢招标</span></li>
+			<li><input type="radio" name="source"  id="E1100005044" check=""  title="http://findbidding.com/" value="竞采招标投标交易平台" onclick="showSearch(this,event);"><span>竞采招标投标交易平台</span></li>
+			<li><input type="radio" name="source"  id="C1100000986" check=""  title="http://www.zzcycn.com/" value="中铸产业网电子招标采购平台" onclick="showSearch(this,event);"><span>中铸产业网电子招标采购平台</span></li>
+			<li><input type="radio" name="source"  id="M1101085050" check=""  title="https://www.ronghw.cn/" value="中国融通电子商务平台" onclick="showSearch(this,event);"><span>中国融通电商平台</span></li>
+			<li><input type="radio" name="source"  id="E5300000838" check=""  title="https://www.ebidcn.com/" value="云采招阳专业第三方招采服务平台" onclick="showSearch(this,event);"><span>云采招阳 </span></li>
+			<li><input type="radio" name="source"  id="D1100000028" check=""  title="http://101.201.169.110/ebidding" value="中国华能集团有限公司电子招投标系统" onclick="showSearch(this,event);"><span>中国华能集团</span></li>
+			<li><input type="radio" name="source"  id="E5301005054" check=""  title="https://www.e-czt.com/" value="木典采招投交易网" onclick="showSearch(this,event);"><span>云南木典采招投交易网</span></li>
+			<li><input type="radio" name="source"  id="E4601005060" check=""  title="http://hainanhpc.com/" value="海南招协公共资源交易中心" onclick="showSearch(this,event);"><span>海南招协公共资源交易中心</span></li>
+			<li><input type="radio" name="source"  id="G1100005034" check=""  title="https://cgpts.bdia.com.cn/" value="北京大兴国际机场电子化采购平台" onclick="showSearch(this,event);"><span>北京大兴国际机场电子化采购平台</span></li>
+			<li><input type="radio" name="source"  id="D4401000946" check=""  title="https://ecsg.com.cn/" value="南方电网电子采购交易平台" onclick="showSearch(this,event);"><span>南方电网电子采购交易平台</span></li>
+			<li><input type="radio" name="source"  id="D1501000720" check=""  title="http://jc.imeec.cn/"  value="内蒙古能建电子招投标交易平台" onclick="showSearch(this,event);"><span>内蒙古能建电子招投标交易平台</span></li>
+			<li><input type="radio" name="source"  id="E1100005094" check=""  title="http://ebid.gxzb.com.cn/"  value="国信招标集团电子交易平台" onclick="showSearch(this,event);"><span>国信招标集团电子交易平台</span></li>
+			<li><input type="radio" name="source"  id="E3310005086" check=""  title="http://8.136.146.41:8010/login"  value="浙江伟邺电子交易系统" onclick="showSearch(this,event);"><span>伟邺电子交易系统</span></li>
+			<li><input type="radio" name="source"  id="E4501005102" check=""  title="http://dljg.hcjyun.cn/"  value="代理机构一站式平台" onclick="showSearch(this,event);"><span>代理机构一站式平台</span></li>
+			<li><input type="radio" name="source"  id="E2301005128" check=""  title="http://www.ycybj.com/"  value="易采云交易平台" onclick="showSearch(this,event);"><span>易采云交易平台</span></li>
+			<li><input type="radio" name="source"  id="E1501005132" check=""  title="http://nmgyc.e-bidding.org/"  value="内蒙古易采科技招标采购交易平台" onclick="showSearch(this,event);"><span>内蒙古易采</span></li>
+			<li><input type="radio" name="source"  id="E3717005133" check=""  title="https://www.lucaicai.com/"  value="鲁采采电子招投标交易平台" onclick="showSearch(this,event);"><span>鲁采采</span></li>
+			<li><input type="radio" name="source"  id="E1100005136" check=""  title="http://www.zlcost.net/portal/index.html "  value="中联招标网" onclick="showSearch(this,event);"><span>中联招标网</span></li>      
+			<li><input type="radio" name="source"  id="C5301005137" check=""  title="http://47.93.78.237/"  value="云南航空产业投资集团电子交易平台" onclick="showSearch(this,event);">云南机场电子平台<span></span></li>
+			<li><input type="radio" name="source"  id="D1100005141" check=""  title="http://47.93.28.90/bidweb/#/login"  value="电能易购招标采购平台" onclick="showSearch(this,event);"><span>电能e招采</span></li>
+			<li><input type="radio" name="source"  id="E5401005143" check=""  title="http://szcg.xzjgjc.com"  value="西藏藏建数智采购管理系统" onclick="showSearch(this,event);"><span>数智采购管理系统</span></li>	
+			<li><input type="radio" name="source"  id="G4404005188" check=""  title="https://www.zhairport.com/about/caigou.html"  value="珠海机场采购信息平台" onclick="showSearch(this,event);"><span>珠海机场采购信息</span></li>	
+			<li><input type="radio" name="source"  id="I1100005208" check=""  title="https://huiyuan.sungodo.com"  value="北京管道汇园公司电子招标投标交易平台" onclick="showSearch(this,event);"><span>汇园招标交易平台</span></li>	
+			<li><input type="radio" name="source"  id="E1100005209" check=""  title="https://cgpt.china-an.cn"  value="中国安能电子采购平台" onclick="showSearch(this,event);"><span>安能电子采购平台</span></li>	
+			<li><input type="radio" name="source"  id="M3301005106" check=""  title="https://www.zhengcaiyun.cn/"  value="政采云电子招投标系统" onclick="showSearch(this,event);"><span>政采云</span></li>	
+			<li><input type="radio" name="source"  id="I1100005211" check=""  title="http://srm.cestc.cn/"  value="中国系统招采平台" onclick="showSearch(this,event);"><span>中国系统招采平台</span></li>	
+			<li><input type="radio" name="source"  id="C1100005226" check=""  title="http://sinopharmzc.com/"  value="国药器材电子招标采购平台" onclick="showSearch(this,event);"><span>国药器材电子招标采购平台</span></li>
+			<li><input type="radio" name="source"  id="D1101025235" check=""  title=""  value="中国中化数字化采购平台" onclick="showSearch(this,event);"><span>中国中化数字化采购平台</span></li>
+			<li><input type="radio" name="source"  id="I3100005248" check=""  title="https://zb.shabidding.com/ebidding/"  value="上海国际招标有限公司电子采购平台" onclick="showSearch(this,event);"><span>上海国际招标有限公司电子采购平台</span></li>
+			<li><input type="radio" name="source"  id="E1100005214" check=""  title="https://jzcg.chinagoldgroup.com/"  value="中国黄金集团有限公司电子招标商务平台" onclick="showSearch(this,event);"><span>中国黄金集团有限公司电子招标商务平台</span></li>
+			<li><input type="radio" name="source"  id="M3701020925" check=""  title="http://hz.fzbidding.com/home"  value="赢标电子招标采购交易平台" onclick="showSearch(this,event);"><span>赢标电子招标采购交易平台</span></li>
+			<li><input type="radio" name="source"  id="I4101005254" check=""  title="http://yxec.hniii.com"  value="豫信e采" onclick="showSearch(this,event);"><span>豫信e采</span></li>
+			<li><input type="radio" name="source"  id="I5400005260" check=""  title="http://xzkt.bossbolo.com/"  value="西藏开发投资集团有限公司电子交易平台" onclick="showSearch(this,event);"><span>西藏开投电子交易平台</span></li>
+			<li><input type="radio" name="source"  id="G2301005263" check=""  title="http://zc.hljsjtjt.com"  value="龙江交投招采数字服务平台" onclick="showSearch(this,event);"><span>龙江交投招采平台</span></li>
+			<li><input type="radio" name="source"  id="G3301005272" check=""  title="http://ebid.zjairports.com"  value="浙江省机场集团招标管理系统" onclick="showSearch(this,event);"><span>浙江机场招标平台</span></li>
+			<li><input type="radio" name="source"  id="L1200005300" check=""  title="http://cgo.tpre.cn"  value="天津阳光采购平台" onclick="showSearch(this,event);"><span>阳光采购平台</span></li>
+			<li><input type="radio" name="source"  id="I1401005303" check=""  title="http://www.mp12345.com/"  value="煤婆网电子招投标平台" onclick="showSearch(this,event);"><span>煤婆网</span></li>
+			<li><input type="radio" name="source"  id="L1200005318" check=""  title="http://ecai.teda.com.cn"  value="泰达控股阳光E采平台 " onclick="showSearch(this,event);"><span>泰达阳光E采</span></li>
+			<li><input type="radio" name="source"  id="I3701005319" check=""  title="https://www.sdbidding.org.cn/"  value="山东省采购与招标网 " onclick="showSearch(this,event);"><span>山东省采购与招标网</span></li>
+			<li><input type="radio" name="source"  id="G4300005326" check=""  title="https://bid.hngs.net:12500"  value="湖南高速电子采购交易平台 " onclick="showSearch(this,event);"><span>湖南高速电子采购交易平台</span></li>
+			<li><input type="radio" name="source"  id="I1100005327" check=""  title="https://ebid.chinatowercom.cn"  value="中国铁塔电子采购平台 " onclick="showSearch(this,event);"><span>中国铁塔电子采购平台</span></li>
+			<li><input type="radio" name="source"  id="I1100005332" check=""  title="https://hlxzhjy.com/"  value="合力信智慧招投标中心 " onclick="showSearch(this,event);"><span>合力信智慧招投标中心</span></li>
+			<li><input type="radio" name="source"  id="C1304005337" check=""  title="https://www.shuimore.com"  value="新兴铸管客商服务平台 " onclick="showSearch(this,event);"><span>新兴铸管客商服务平台</span></li>
+			<li><input type="radio" name="source"  id="G1506005340" check=""  title=""  value="鄂尔多斯市国资招标采购平台 " onclick="showSearch(this,event);"><span>鄂尔多斯市国资招标采购平台</span></li>
+			<li><input type="radio" name="source"  id="D3201005027" check=""  title="https://eb.hnzhgyl.com"  value="能采宝智慧供应链招标采购交易平台 " onclick="showSearch(this,event);"><span>能采宝智慧供应链招标采购交易平台</span></li>
+			<li><input type="radio" name="source"  id="F1100005341" check=""  title="https://bid.cnic.com.cn"  value="通用技术中仪公司招投标采购平台 " onclick="showSearch(this,event);"><span>中仪招投标平台</span></li>
+			<li><input type="radio" name="source"  id="C1200005343" check=""  title="http://60.28.48.82:6666"  value="力生制药招标采购交易平台 " onclick="showSearch(this,event);"><span>力生制药招标采购交易平台</span></li>
+			<li><input type="radio" name="source"  id="I1100005348" check=""  title="http://www.yjsc.com.cn"  value="一键商城交易平台 " onclick="showSearch(this,event);"><span>一键商城交易平台</span></li>
+			<li><input type="radio" name="source"  id="I1100005356" check=""  title="http://caigou.cbwtc.com"  value="北京国际贸易有限公司阳光采购平台 " onclick="showSearch(this,event);"><span>阳光采购平台</span></li>
+			<li><input type="radio" name="source"  id="G4201005368" check=""  title="http://ec.hbjttz.com:8443/"  value=" 湖北交通投资集团有限公司电子采购平台 " onclick="showSearch(this,event);"><span>湖北交投集团电子采购平台</span></li>
+			<li><input type="radio" name="source"  id="C3700005372" check=""  title="http://www.ztb.sdgtdckj.com:20066/"  value=" 山东国泰大成科技有公司招标采购网 " onclick="showSearch(this,event);"><span>山东国泰大成科技有公司招标采购网 </span></li>
+			<li><input type="radio" name="source"  id="I2101005381" check=""  title="http://10.60.40.10:8980"  value=" 沈阳辉山经济发展集团采购服务中心 " onclick="showSearch(this,event);"><span>沈阳辉山经济发展集团采购服务中心 </span></li>
+			<li><input type="radio" name="source"  id="D1500005374" check=""  title="http://jc.mengtaigroup.com"  value=" 蒙泰集团集采（电商）平台 " onclick="showSearch(this,event);"><span>蒙泰集团集采（电商）平台 </span></li>
+			<li><input type="radio" name="source"  id="E1100005376" check=""  title="https://zbtb.caac.gov.cn/index.html"  value=" 民航专业工程建设项目招标投标管理系统" onclick="showSearch(this,event);"><span>民航电子招投标系统</span></li>
+			<li><input type="radio" name="source"  id="I4401005392" check=""  title="https://kuaicai.zztender.com/sso/login"  value=" 志正快速采购平台" onclick="showSearch(this,event);"><span>志正快速采购平台</span></li>
+			<li><input type="radio" name="source"  id="D1100005399" check=""  title="http://cg.bdc.cn/"  value=" 北京排水集团智慧采购管理系统（自采）" onclick="showSearch(this,event);"><span>北排智慧采购系统</span></li>
+			<li><input type="radio" name="source"  id="I1100000073" check=""  title="http://b2b.10086.cn"  value="中国移动电子采购与招标投标系统" onclick="showSearch(this,event);"><span>中国移动电子采购与招标投标系统</span></li>
+			<li><input type="radio" name="source"  id="C1100005379" check=""  title="https://www.e-casic.com/"  value="航天科工集中采购平台" onclick="showSearch(this,event);"><span>航天科工集中采购平台</span></li>
+			<li><input type="radio" name="source"  id="B3607005420" check=""  title="https://caigou.regcc.cn:8099/"  value="中国稀土集团电子采购平台" onclick="showSearch(this,event);"><span>中稀电采</span></li>
+		  <li><input type="radio" name="source"  id="I1200005428" check=""  title="https://tjeco-city.com/"  value="天津生态城投资开发有限公司电子采购平台" onclick="showSearch(this,event);"><span>天津生态城电子采购平台</span></li>
+		  <li><input type="radio" name="source"  id="C1100005438" check=""  title="http://www.jihuacaigou.com/"  value="际华集团电子化采购平台" onclick="showSearch(this,event);"><span>际华集团采购平台</span></li>
+		  <li><input type="radio" name="source"  id="E3707005433" check=""  title="http://zc.wfjtfzjt.com:9000/logins"  value="潍坊交通发展集团招采服务平台" onclick="showSearch(this,event);"><span>潍坊交发招采服务平台</span></li>
+		  <li><input type="radio" name="source"  id="I3701005380" check=""  title="http://www.qlgsh.com"  value="齐鲁观水电子招采平台" onclick="showSearch(this,event);"><span>齐鲁观水</span></li>
+		  <li><input type="radio" name="source"  id="E1201005090" check=""  title="http://www.zcqzc.com"  value="政村企阳光招采平台" onclick="showSearch(this,event);"><span>政村企阳光招采</span></li>
+		 <li><input type="radio" name="source"  id="E1100005055" check=""  title="http://www.zchzb.com"  value="中采惠招电子招投标交易平台" onclick="showSearch(this,event);"><span>中采惠招</span></li>
+		<li><input type="radio" name="source"  id="I1100005398" check=""  title="https://www.cse-ssc.com"  value="南方数字供应链" onclick="showSearch(this,event);"><span>南方数字供应链</span></li>
+		<li><input type="radio" name="source"  id="I3310005410" check=""  title="http://www.glztb.cn"  value="浙江国链电子招采平台" onclick="showSearch(this,event);"><span>浙江国链电子招采平台</span></li>
+		<li><input type="radio" name="source"  id="E1100005417" check=""  title="https://tendering.cnbm.com.cn/"  value="中国建材集团采购平台" onclick="showSearch(this,event);"><span>中国建材采购平台</span></li>
+		<li><input type="radio" name="source"  id="E3100005430" check=""  title="https://stecmart.stec.net/"  value="供应链数字化管理平台" onclick="showSearch(this,event);"><span>供应链数字化管理平台</span></li>
+		<li><input type="radio" name="source"  id="I3700005434" check=""  title="https://zc.shandonghealthcare.com/"  value="山东健康集团招标采购数字化监督系统" onclick="showSearch(this,event);"><span>山东健康招采平台</span></li>
+		<li><input type="radio" name="source"  id="I1302005436" check=""  title="https://www.bbmgzc.com/"  value="金隅集团阳光招采平台" onclick="showSearch(this,event);"><span>金隅阳采</span></li>
+		<li><input type="radio" name="source"  id="B3701005437" check=""  title="http://scm.sd-gold.com"  value="山东黄金供应链管理系统" onclick="showSearch(this,event);"><span>山东黄金供应链</span></li>
+		<li><input type="radio" name="source"  id="I3700005442" check=""  title="http://www.sdtba.org.cn/"  value="山东省招标采购服务平台" onclick="showSearch(this,event);"><span>山东省招标采购服务平台</span></li>
+		<li><input type="radio" name="source"  id="I1400005446" check=""  title="http://www.qianjilink.com/"  value="千极数采" onclick="showSearch(this,event);"><span>千极数采</span></li>
+		<li><input type="radio" name="source"  id="I3716005445" check=""  title="http://xm.hdrh-group.com:20251/jyweb/login"  value="惠达瑞和全过程工程咨询智控管理平台-惠达瑞和招采平台" onclick="showSearch(this,event);"><span>惠达瑞和招采平台</span></li>
+		<li><input type="radio" name="source"  id="l1100005470" check=""  title="https://jw626.cn/"  value="旌旺电子交易平台" onclick="showSearch(this,event);"><span>旌旺电子交易平台</span></li>
+		<li><input type="radio" name="source"  id="C5101005247" check=""  title="https://nsrm.dongfang.com"  value="东方电气采购管理平台" onclick="showSearch(this,event);"><span>东方电气采购管理平台</span></li>
+		<li><input type="radio" name="source"  id="I3501005479" check=""  title="https://easy-prt.com"  value="工采通电子招投标交易平台" onclick="showSearch(this,event);"><span>工采通</span></li>
+		<li><input type="radio" name="source"  id="G1100005339" check=""  title="https://www.csscbidding.com/"  value="中国船舶电子招标投标平台" onclick="showSearch(this,event);"><span>中船电子招投标平台</span></li>	
+	    <li><input type="radio" name="source"  id="E3100005482" check=""  title="https://xsjypt.fgj.sh.gov.cn"  value="上海市住宅修缮工程招投标电子交易平台" onclick="showSearch(this,event);"><span>上海市住宅修缮</span></li>	
+		 <li><input type="radio" name="source"  id="I3100005246" check=""  title="https://supplier.unionpay.com/ "  value="银联数据采购平台" onclick="showSearch(this,event);"><span>银联数据采购平台</span></li>
+		<li><input type="radio" name="source"  id="C2301005451" check=""  title="http://lczt.93.com.cn"  value="九三集团流程中台" onclick="showSearch(this,event);"><span>九三集团流程中台</span></li>	
+		<li><input type="radio" name="source"  id="E3100005494" check=""  title="https://cggl.ces-invest.cn"  value="云锦智建招标平台" onclick="showSearch(this,event);"><span>云锦智建招标平台</span></li>	
+	    <li><input type="radio" name="source"  id="I1100005413" check=""  title="http://ifb.fitapark.com"  value="融信联盟招标投标交易平台" onclick="showSearch(this,event);"><span>融信联盟招标投标交易平台</span></li>
+		<li><input type="radio" name="source"  id="E4403000004" check=""  title="http://www.szjs.gov.cn/jsjy"  value="深圳市建设工程交易服务中心" onclick="showSearch(this,event);"><span>深圳市建设工程交易服务中心</span></li>
+		<li><input type="radio" name="source"  id="L6401225151" check=""  title="https://www.gcygov.com/f"  value="国采云电子招标投标公共服务平台" onclick="showSearch(this,event);"><span>国采云电子交易平台</span></li>
+		<li><input type="radio" name="source"  id="E3701005507" check=""  title="https://lszy.lushang.com.cn"  value="鲁商招采平台" onclick="showSearch(this,event);"><span>鲁商招采平台</span></li>
+		<li><input type="radio" name="source"  id="I4601005540" check=""   title="https://jc.hsf.com.cn/"  value="海垦集团集采平台" onclick="showSearch(this,event);"><span>海垦集团集采平台</span></li>
+		<li><input type="radio" name="source" id="I6211000906" title="http://www.lxjypt.cn/w" value="陇西县公共资源交易平台" onclick="showSearch(this,event);"><span>陇西县公共资源交易平台</span></li>
+		<li><input type="radio" name="source" id="E3301005478" title="https://jczx.hzcjtz.com/ztk_web/#/login" value="杭州市城市建设投资集团有限公司采购平台" onclick="showSearch(this,event);"><span>杭州城投采购平台</span></li>
+		<li><input type="radio" name="source" id="C1100005528" title="https://cgjy.tobacco.com.cn/" value="中烟电子采购平台" onclick="showSearch(this,event);"><span>中烟电子采购平台</span></li>
+		<li><input type="radio" name="source" id="I3714005505" title="https://www.dzszzc.com/" value="德州数智招标采购交易平台" onclick="showSearch(this,event);"><span>德州数智招采</span></li>
+		<li><input type="radio" name="source" id="I1501005516" title="https://ygcg.nmgdkcx.com/#/" value="内蒙古地质矿产集团阳光采购平台" onclick="showSearch(this,event);"><span>内蒙地矿采购平台</span></li>
+		<li><input type="radio" name="source" id="E2301005011" title="https://www.ruicw.com/" value="黑龙江省建投集团智慧采购平台" onclick="showSearch(this,event);"><span>睿采网</span></li>
+		<li><input type="radio" name="source" id="E2101005556" title="https://www.lnycst.com/" value="易采叁通电子招标采购平台" onclick="showSearch(this,event);"><span>易采叁通</span></li>
+		<li><input type="radio" name="source" id="D6101005572" title="https://zshzc.com:5200/login.html" value="中陕核工业集团有限公司数字化招采平台" onclick="showSearch(this,event);"><span>中陕核数招平台</span></li>
+		<li><input type="radio" name="source" id="I4403005501" title="https://www.aipuret.cn/" value="AiPRT公共资源数智采平台" onclick="showSearch(this,event);"><span>AiPRT公共资源数智采平台</span></li>
+		<li><input type="radio" name="source" id="D3100005512" title="https://sxtsrm.sngbs.com.cn/" value="申享通供应链平台" onclick="showSearch(this,event);"><span>申享通供应链平台</span></li>
+		<li><input type="radio" name="source" id="E1100005575" title="https://zb.zzgcgl.com/" value="中咨工程管理咨询有限公司电子化招投标交易平台" onclick="showSearch(this,event);"><span>中咨招采平台</span></li>
+		<li><input type="radio" name="source" id="M2101005579" title="https://zbcg.ln-synccq.org.cn/" value="沈阳农交中心电子招标采购交易平台" onclick="showSearch(this,event);"><span>沈阳农交招采平台</span></li>
+		<li><input type="radio" name="source" id="I3100005483" title="https://bid.huganggroup.com/#/" value="沪港国际电子招投标交易服务平台" onclick="showSearch(this,event);"><span>沪港国际招投标平台</span></li>
+		<li><input type="radio" name="source" id="R5101005485" title="https://ygcg.sc96655.com/" value="中国广电四川公司阳光采购平台" onclick="showSearch(this,event);"><span>四川广电阳光采购平台</span></li>
+		<li><input type="radio" name="source" id="I1100005384" title="https://www.cfet.com.cn/" value="中国远东国际招标有限公司电科诚采平台" onclick="showSearch(this,event);"><span>远东招标电子招采平台</span></li>
+		<li><input type="radio" name="source" id="M3701005570" title="http://www.sdwszb.com/" value="山东金卫医药信息有限公司医慧采E平台" onclick="showSearch(this,event);"><span>山东金卫医慧采E平台 </span></li>
+		<li><input type="radio" name="source" id="C3707005552" title="https://srm.haihua.com.cn" value="山东海化采办业务管理与交易系统" onclick="showSearch(this,event);"><span>海化采购系统</span></li>
+		<li><input type="radio" name="source" id="I5101005587" title="https://www.hubofbid.com/#/home" value="汇聚通采电子化采购平台" onclick="showSearch(this,event);"><span>汇聚通采</span></li>
+		<li><input type="radio" name="source" id="M5115005580" title="https://ybqyygcgfwpt.com/web-portal/#/home" value="宜宾企业阳光采购服务平台" onclick="showSearch(this,event);"><span>宜企采</span></li>
+		<li><input type="radio" name="source" id="M5323005571" title="http://61.166.43.9:8002/" value="楚雄州国企招采管理平台" onclick="showSearch(this,event);"><span>楚雄州国企招采管理平台</span></li>
+	    <li><input type="radio" name="source" id="M4401005024" title="https://www.gpdi.com/homepage/" value="采易招电子采购与招标平台" onclick="showSearch(this,event);"><span>采易招</span></li>
+		<li><input type="radio" name="source" id="M4403005607" title="http://zzpt.kuang-chi.com" value="光启招标公告发布平台" onclick="showSearch(this,event);"><span>光启招标平台</span></li>
+		<li><input type="radio" name="source" id="E1100005577" title="https://minmetals.ewkzb.com/" value="五矿国际招标有限责任公司招标采购交易平台" onclick="showSearch(this,event);"><span>五矿招标采购交易平台</span></li>
+		<li><input type="radio" name="source" id="E3301005594" title="https://srm.cnzgc.com/portalv2/view" value="浙建采绿色供应链服务平台" onclick="showSearch(this,event);"><span>浙建采</span></li>
+		<li><input type="radio" name="source" id="M5301005604" title="https://www.kmjszxzb.com/" value="昆咨智采阳光电子招标投标交易平台" onclick="showSearch(this,event);"><span>昆咨智采</span></li>
+		<li><input type="radio" name="source" id="N2102005609" title="http://pms.dl-water.com/" value="大连市水务集团有限公司数字化采购管理平台" onclick="showSearch(this,event);"><span>大连水务招采平台</span></li>
+		<li><input type="radio" name="source" id="C6501005596" title="https://ec.xj-tianye.com/#/portalsitehome" value="天业e采供应链平台" onclick="showSearch(this,event);"><span>天业e采</span></li>
+		<li><input type="radio" name="source" id="C4205005347" title="https://angelyeast.going-link.com/" value="安琪电子采购平台" onclick="showSearch(this,event);"><span>安琪SRM</span></li>
+		<li><input type="radio" name="source" id="I3100005589" title="https://www.cairuibidding.com.cn/" value="上海财瑞电子招投标平台" onclick="showSearch(this,event);"><span>财瑞招投标</span></li>
+		<li><input type="radio" name="source" id="L6540005644" title="http://ylygcg.cn" value="伊犁州国有企业阳光采购平台" onclick="showSearch(this,event);"><span>伊犁州阳光采购平台</span></li>
+		<li><input type="radio" name="source" id="C1100005638" title="http://www.ec.beiec.com.cn" value="北京电控电子招采平台" onclick="showSearch(this,event);"><span>电控招采平台</span></li>
+		 <li><input type="radio" name="source" id="I3100005322" title="https://e-tender.jczh.com/" value="上海工商鑫链招采交易服务平台" onclick="showSearch(this,event);"><span>上海工商鑫链招采</span	     ></li>
+ 		<li><input type="radio" name="source" id="E3702005555" title="https://ec.slccltd.cn/#/mainContent" value="海陆建设(青岛)有限公司招标采购平台" onclick="showSearch(this,event);"><span>海陆招采平台</span></li>
+ 		 <li><input type="radio" name="source" id="G3100000948" title="https://caigou.ceair.com" value="东航集团集采实施平台" onclick="showSearch(this,event);"><span>东航集采实施平台</span></li>
+  		<li><input type="radio" name="source" id="M3501005630" title="https://www.fjwater.com/" value="福水e采平台" onclick="showSearch(this,event);"><span>福水e采平台</span></li>
+  		<li><input type="radio" name="source" id="M5101000901" title="https://www.cqiic.com/index/yezptczzn.htm" value="渝e招电子招标采购平台" onclick="showSearch(this,event);"><span>渝e招电子平台</span></li>
+  		<li><input type="radio" name="source" id="C2301005616" title="http://lczt.93.com.cn" value="九三食品采购管理平台" onclick="showSearch(this,event);"><span>SRM九三食品平台</span></li>
+ 		<li><input type="radio" name="source" id="D6401005669" title="http://gylpt.nxgyzb.com:8000/" value="宁夏国有资本运营集团采购及供应链管理平台" onclick="showSearch(this,event);"><span>宁国运采购供应链</span></li>
+  		<li><input type="radio" name="source" id="M4601085658" title="http://www.hnzjztb.com/" value="中坚招投标交易中心平台" onclick="showSearch(this,event);"><span>中坚招投标平台</span></li>
+ 		<li><input type="radio" name="source" id="E3401005668" title="https://zmjc.ccmcgc.com/" value="中煤矿建数智一体化平台招标采购系统" onclick="showSearch(this,event);"><span>中煤矿建招采系统</span></li>
+		<li><input type="radio" name="source" id="M5301005632" check="" title="https://yztc.ynsmartcert.cn" value="壹证通采电子招标采购平台" onclick="showSearch(this,event);"><span>壹证通采</span></li>
+</ul>
+		<!--<div class="hid_list_bottom_button clear">
+			<a href="javascript:void(0);" class="on" onclick="okHearch();">确定</a>
+
+			<a href="javascript:void(0);" onclick="resetHearch();">取消</a>
+		</div>-->
+	</div>
+	<div class="hid_list_box" style=" width:100%;text-align: center;float: none;">
+				<a href="javascript:void(0);" class="on" onclick="okHearch();">查询</a>
+				<a href="javascript:void(0);" onclick="resetHearch();" class="rest">重置</a>
+    </div>
+</div>
+
+
+
+
+
+
+ 
+					
+ 					<div class="tab_list">
+	<div class="tab_tit">
+		<ul class="clear">
+			<li id="bid_92" name="bid"><a href="javascript:bidSearch('92')">资格预审公告</a></li>
+			<li id="bid_88" name="bid"><a href="javascript:bidSearch('88')">招标公告</a></li>
+			<li id="bid_91" name="bid"><a href="javascript:bidSearch('91')">中标候选人公示</a></li>
+			<li id="bid_90" name="bid"><a href="javascript:bidSearch('90')">中标结果公示</a></li>
+			<li id="bid_89" name="bid"><a href="javascript:bidSearch('89')">更正公告公示</a></li>
+		</ul>
+	</div>
+	
+	<div class="tab_bottom">
+		<ul>
+			<li><span id="bidTimeShow">公告发布时间</span>： <!--<span class="red_03">最新</span>--> 
+				<a id="nowday" name="dateStatus" href="javascript:void(0);"  onclick="searchTime(0);" >今天</a>
+				<a id="2day" name="dateStatus" href="javascript:void(0);"  onclick="searchTime(2);" >2天内</a>
+				<a id="3day" name="dateStatus" href="javascript:void(0);"  onclick="searchTime(3);" >3天内</a>
+				<a id="7day" name="dateStatus" href="javascript:void(0);"  onclick="searchTime(7);" >一周内</a>
+				<input id="bulletinBeginTime" class="Wdate" type="text" onclick="WdatePicker({dateFmt:'yyyy-MM-dd',onpicked:searchBeginDate})">
+				<span> 至 </span>
+				<input id="bulletinEndTime" class="Wdate" type="text" onclick="WdatePicker({dateFmt:'yyyy-MM-dd',onpicked:searchEndDate})">
+			</li>
+		</ul>
+		<p class="tab_text">
+			<!--<span>显示：
+				<a id="pageHead" href="">
+				</a>-
+				<a id="pageEnd" href="">					
+				</a>
+			</span>
+			<span>
+				共
+				<a id="pageTotalShow" href="">
+				</a>
+				条
+			</span>-->
+			<!--<span id="signTimeShow" style="padding-right: 0px;">公告发布期效：</span>-->
+			<input type="radio" name="signOk" id="signOk" value="" onClick="searchBysignUp('01');"/> <span id="fsignOk">有效期内</span>
+			<input type="radio" name="signAll" id="signAll" value="" onClick="searchBysignUp('');" /><span id="fsignAll">全部</span>
+			<span style="padding-left: 25px;">来源渠道：<a id="searchShow" href="" target="_blank" rel="noopener noreferrer">全部</a></span>
+		</p>
+	</div>
+</div>
+	
+
+ 
+					<div id="cochainTips">以下公告公示信息均已链上存证</div>
+					<iframe id="iframe" src="https://bulletin.cebpubservice.com/xxfbcmses/search/bulletin.html?dates=300&categoryId=88&page=1&showStatus=1" frameborder="0"  style="width:740px;height:1200px;"></iframe>
+						<!-- 加载状态 -->
+					
+					<!--<iframe id="iframe" src="https://bulletin.cebpubservice.com/VerificationCode/login.html?id=88&url=https://bulletin.cebpubservice.com/xxfbcmses/search/bulletin.html?searchDate=1995-06-24&dates=300&categoryId=88&industryName=&area=&status=&publishMedia=&sourceInfo=&showStatus=&word=" frameborder="0"  style="width:740px;height:1000px;"></iframe>-->			
+				</div>
+			</div>
+		</div>
+		<!--con end-->
+		<!--验证单元 -->
+		
+		<!-- end-->
+		<!--footer begin-->
+		    <iframe src="https://bulletin.cebpubservice.com/footer.html" style="width:100%;overflow:hidden;height:330px;" frameborder="no" scrolling="no"></iframe>
+		<!--footer end-->
+		<!-- 售书飘窗 -->
+		<div class="bookstroeTip">
+		  <div class="bookstore-container">
+			<span class="close"></span>
+			 <a href="http://tpp.ctba.org.cn/shopping/commodityDetails" target="_blank"><img src="https://bulletin.cebpubservice.com//resource/ceb/images/bookstoreImg.png"  width="148px;"></a>
+		  </div>
+		</div>
+		<!-- AI应用工具专区 -->
+		<div class="AIServiceField-fixed">
+				<div class="ai-fixed-card" id="aiCard01">
+				<span class="close"></span>
+				<img src="https://bulletin.cebpubservice.com//resource/ceb/images/ai-card01.png">
+				<div class="ai-card-container" onclick="openDetail(`http://companyfield.cebpubservice.com/ProductField/index.html`)">
+					<div class="ai-title">企业产品专区</div>
+					<div class="ai-tag">
+					<span>生物医疗</span>
+					<span>电子商城</span>
+					</div>
+					<button>立即进入 >></button>
+				</div>
+				</div>
+				<div class="ai-fixed-card" id="aiCard02">
+					<span class="close"></span>
+					<img src="https://bulletin.cebpubservice.com//resource/ceb/images/ai-card02-1.png">
+					<div class="ai-card-container" onclick="openDetail(`http://companyfield.cebpubservice.com/AIServiceField`)">
+						<div class="ai-title">AI应用工具</div>
+						<!--<div class="ai-desc">
+						招标采购专属AI工具
+						</div>-->
+						<div class="ai-tag">
+						<span>标书编制</span>
+						<span>合规审查 》</span>
+						</div>
+						<button>立即进入 >></button>
+					</div>
+				</div>
+		 </div>
+		<script src="https://bulletin.cebpubservice.com//resource/ad/js/picture1.js"></script>
+		<!--<script type="text/javascript" src="http://www.cebpubservice.com/common/js/jquery.soChange-min.js"></script>
+		<script type="text/javascript" src="https://www.cebpubservice.com/common/js/base.js"></script>-->
+		<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ad/js/jquery.soChange-min.js"></script>
+		<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ad/js/base.js"></script>
+		<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/Image_verification/tip.js"></script>
+		<script type="text/javascript">
+			function MyHide(){
+						$("#myDropdown").hide()
+			}
+			detectOS();
+			function topTo(){
+			  document.getElementById("iframe").scrollIntoView();
+			}
+			//console.log("您的系统为"+detectOS());
+			$('#adFlash_02 .core').soChange({
+				thumbObj: '#adFlash_02 .dot li',
+				//导航为数字形式，选择器指向包含数字的span对象 
+				thumbNowClass: 'on',
+				//自定义导航对象当前class为on 
+				changeTime: 4000,
+				//自定义切换时间为4000ms 个
+				botPrev: '#btnL', // 按钮，上一个 
+				botNext: '#btnR' // 按钮，下一个  
+			})
+
+			//加入收藏夹
+			function collectFav(sTitle, sURL) {
+				try {
+					window.external.addFavorite(sURL, sTitle);
+				} catch(e) {
+					try {
+						window.sidebar.addPanel(sTitle, sURL, "");
+					} catch(e) {
+						alert("您的浏览器不支持该收藏夹,请使用Ctrl+D进行添加");
+					}
+				}
+			}
+			var Sys = {};
+        var ua = navigator.userAgent.toLowerCase();
+        var s;
+        (s = ua.match(/msie ([\d.]+)/)) ? Sys.ie = s[1] :
+        (s = ua.match(/firefox\/([\d.]+)/)) ? Sys.firefox = s[1] :
+        (s = ua.match(/chrome\/([\d.]+)/)) ? Sys.chrome = s[1] :
+        (s = ua.match(/opera.([\d.]+)/)) ? Sys.opera = s[1] :
+        (s = ua.match(/version\/([\d.]+).*safari/)) ? Sys.safari = s[1] : 0;
+        function getBrowserInfo(){
+            var Sys = {};
+            var ua = navigator.userAgent.toLowerCase();
+            var re =/(msie|firefox|chrome|opera|version).*?([\d.]+)/;
+            var m = ua.match(re);
+            Sys.browser = m[1].replace(/version/, "'safari");
+            Sys.ver = m[2];
+            return Sys;
+        }
+       //获取当前的浏览器信息
+       var sys = getBrowserInfo();
+       //sys.browser得到浏览器的类型，sys.ver得到浏览器的版本
+			console.log(sys.browser,sys.ver)
+       if (sys.browser == "firefox" && sys.ver=="64.0") {
+         $(".RightContent").css("top","404px");
+       }
+	    $('.bookstore-container .close').click(function(){
+			 $('.bookstroeTip').hide();
+	    })
+		 $('.bookstore-container .close').click(function(){
+				$('.bookstroeTip').hide();
+		})
+			 
+		$('#aiCard01 .close').click(function(){
+				$('#aiCard01').hide();
+		})
+			
+		$('#aiCard02 .close').click(function(){
+				$('#aiCard02').hide();
+		})
+		function openDetail(url) {
+			window.open(url, '_blank')
+		}
+		</script>
+
+		<script>
+	$(document).ready(function(){
+		Hsearch();
+		industryCss();
+		areaCss();
+		timeCss();
+		statusCss();
+		showCss();
+		wordCss();
+		bidCss();
+		iframeHeight();
+		sourceMedia('02');
+	});
+		var IsHttp=true
+		var AjaxUrl=""
+		var protocolStr = document.location.protocol;
+		if(protocolStr == "http:"){
+			 IsHttp = true
+			 AjaxUrl="http://"
+		}else if(protocolStr == "https:"){
+			AjaxUrl="https://"
+			IsHttp=false
+		}
+	function getCookie(cname){
+		  var name = cname + "=";
+		  var ca = document.cookie.split(';');
+		  for(var i=0; i<ca.length; i++) 
+		  {
+			var c = ca[i].trim();
+			if (c.indexOf(name)==0) return c.substring(name.length,c.length);
+		  }
+		  return "";
+	} 
+	//iframe---自适应高度
+	function iframeHeight(){
+		var ifm= document.getElementById("iframe"); 
+		ifm.height=document.documentElement.clientHeight;
+	}
+	//关键词搜索
+	function keySearch(){
+		search();
+	}
+	//关键词搜索
+	function keySearch(){
+		search();
+	}
+	//关键词样式展示
+	function wordCss(){
+		var word = $("#word").val();	
+		$("#wordkey").val(word);       		
+	}
+	
+	function openPage(){
+		//var val = $('#wordkey').val()
+		window.open('http://ctbpsp.com/#/');
+	}
+	//tab切换搜索
+	function bidSearch(status){
+		$("#categoryId").val(status);
+		if(status == '88'){
+			$("#bidTimeShow").text("公告发布时间");
+			//$("#signTimeShow").show();
+			$("#signOk").show();
+			$("#signAll").show();
+			$("#fsignOk").show();
+			$("#fsignAll").show();
+		}else if(status == '89'){
+			$("#bidTimeShow").text("公告公示发布时间");
+			//$("#signTimeShow").hide();
+			$("#signOk").hide();
+			$("#signAll").hide();
+			$("#fsignOk").hide();
+			$("#fsignAll").hide();
+		}else if(status == '90'){
+			$("#bidTimeShow").text("公示发布时间");
+			//$("#signTimeShow").hide();
+			$("#signOk").hide();
+			$("#signAll").hide();
+			$("#fsignOk").hide();
+			$("#fsignAll").hide();
+		}else if(status == '91'){
+			$("#bidTimeShow").text("公示发布时间");
+			//$("#signTimeShow").show();
+			$("#signOk").show();
+			$("#signAll").show();
+			$("#fsignOk").show();
+			$("#fsignAll").show();
+		}else{
+			$("#bidTimeShow").text("公告发布时间");
+			//$("#signTimeShow").show();
+			$("#signOk").show();
+			$("#signAll").show();
+			$("#fsignOk").show();
+			$("#fsignAll").show();
+		}
+		//tab切换样式展示
+		//$(".tab_tit ul li[name='bid']").each(function(index,domEle){
+		//	 var ids = [];
+		//	 ids = $(domEle).attr('id').split("_");
+		//	 if(status == ids[ids.length-1]){
+		//	 	 $(domEle).addClass("on");
+		//	 }else{
+		//	 	$(domEle).removeClass("on");
+		//	 }
+		// });
+		//search();
+		$(".hid_list .hid_list_top #channel li[name='bid']").each(function(index,domEle){
+			 var ids = [];
+			 ids = $(domEle).attr('id').split("_");
+			 if(status == ids[ids.length-1]){
+			 	 $(domEle).addClass("active");
+			 }else{
+			 	$(domEle).removeClass("active");
+			 }
+		 });
+		
+	}
+	function indexSearch(status){
+		if($('#categoryId').val() == "88"){			
+		    var url='https://bulletin.cebpubservice.com/xxfbcmses/search/bulletin.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr();
+		}else if ($('#categoryId').val() == "89"){
+			var url='https://bulletin.cebpubservice.com/xxfbcmses/search/change.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr();
+		}else if ($('#categoryId').val() == "90"){
+			var url='https://bulletin.cebpubservice.com/xxfbcmses/search/result.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr();
+		}else if ($('#categoryId').val() == "91"){
+			var url='https://bulletin.cebpubservice.com/xxfbcmses/search/candidate.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr();
+		}else if ($('#categoryId').val() == "92"){
+			var url='https://bulletin.cebpubservice.com/xxfbcmses/search/qualify.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr();
+		}
+		$('#iframe').attr('src', url);
+	}
+	function bidCss(){	
+		var categoryId = $("#categoryId").val();
+		if(categoryId == '88'){
+			$("#bidTimeShow").text("公告发布时间");
+			$("#signTimeShow").show();
+			$("#signOk").show();
+			$("#signAll").show();
+			$("#fsignOk").show();
+			$("#fsignAll").show();
+		}else if(categoryId == '89'){
+			$("#bidTimeShow").text("公告公示发布时间");
+			$("#signTimeShow").hide();
+			$("#signOk").hide();
+			$("#signAll").hide();
+			$("#fsignOk").hide();
+			$("#fsignAll").hide();
+		}else if(categoryId == '90'){
+			$("#bidTimeShow").text("公示发布时间");
+			$("#signTimeShow").hide();
+			$("#signOk").hide();
+			$("#signAll").hide();
+			$("#fsignOk").hide();
+			$("#fsignAll").hide();
+		}else if(categoryId == '91'){
+			$("#bidTimeShow").text("公示发布时间");
+			$("#signTimeShow").show();
+			$("#signOk").show();
+			$("#signAll").show();
+			$("#fsignOk").show();
+			$("#fsignAll").show();
+		}else{
+			$("#bidTimeShow").text("公告发布时间");
+			$("#signTimeShow").show();
+			$("#signOk").show();
+			$("#signAll").show();
+			$("#fsignOk").show();
+			$("#fsignAll").show();
+		}
+		$(".tab_tit ul li[name='bid']").each(function(index,domEle){
+			var ids = [];
+			ids = $(domEle).attr('id').split("_");
+			if(categoryId == ids[ids.length-1]){
+				$(domEle).addClass("on");
+			}else{
+				$(domEle).removeClass("on");
+			}
+		});
+	}
+	//发布媒介/来源渠道样式展示
+	function showCss(){
+	    if($("#publishMedia").val()!=''&&$("#publishMedia").val()!=null&&$("#publishMedia").val() != undefined){
+		    $("#searchShow").text($("#publishMedia").val());	
+		}
+		if($("#sourceInfo").val()!=''&&$("#sourceInfo").val()!=null&&$("#sourceInfo").val() != undefined){
+		    $("#searchShow").text($("#sourceInfo").val());	
+		}
+	}
+	//行业搜索
+	function industry(i,e){
+		 var industry = '';
+		 var industrys = [];
+		 if($(i).parent().hasClass("list_on")){
+			 $(i).css({"color":"#5888aa"});
+			 $(i).parent().removeClass("list_on");
+		 }else{
+			 $(".list_01 ul li[class='list_on']").each(function(index,domEle){
+			 	 $(domEle).children().css({"color":"#5888aa"});
+				 $(domEle).removeClass("list_on");
+			 });
+			 $(i).css({"color":"#FFF"});
+			 $(i).parent().addClass("list_on");
+		 }
+		 //$(".list_01 ul li[class='list_on']").each(function(index,domEle){
+		 //	 industrys.push($(domEle).children().id);
+		 //});
+		industrys.push(i.id);
+		industry = industrys.toString(); 
+		$("#industryName").val(industry);
+		search();
+	}
+	function resetIndustry(i,e){
+		var industry = '';
+		$("#industryName").val(industry);
+		$(".list_01 ul li[class='list_on']").each(function(index,domEle){
+			 $(domEle).children().css({"color":"#5888aa"});
+			 $(domEle).removeClass("list_on");
+		 });
+		search();
+	}
+	//行业样式展示
+	function industryCss(){
+	     var industry = $("#industryName").val();
+		 if(industry!=''){
+			var industrys= [];
+			industrys=industry.split(","); //字符分割 
+			for (i=0;i<industrys.length ;i++ ) { 
+				//$("#"+industrys[i]).addClass("list_on");
+			    //$("#"+industrys[i]).children().css({"color":"#FFF"});
+				$("#"+industrys[i]).parent().addClass("list_on");
+			    $("#"+industrys[i]).css({"color":"#FFF"});
+			}
+		 }
+	}
+	//省份搜索
+	function area(i,e){
+		var area = '';
+		var areas = [];
+		 if($(i).parent().hasClass("list_on")){
+			 $(i).css({"color":"#5888aa"});
+			 $(i).parent().removeClass("list_on");
+		 }else{
+			 $(".list_02 ul li[class='list_on']").each(function(index,domEle){
+			 	 $(domEle).children().css({"color":"#5888aa"});
+				 $(domEle).removeClass("list_on");
+			 });
+			 $(i).css({"color":"#FFF"});
+			 $(i).parent().addClass("list_on");
+		 }
+		 //$(".list_02 ul li[class='list_on']").each(function(index,domEle){
+		 //	 areas.push($(domEle).children().id);
+		 //});
+		areas.push(i.id);
+		area = areas.toString();
+		$("#area").val(area);
+		search();
+	}
+	function resetArea(i,e){
+		var area = '';
+		$("#area").val(area);
+		$(".list_02 ul li[class='list_on']").each(function(index,domEle){
+			 $(domEle).children().css({"color":"#5888aa"});
+			 $(domEle).removeClass("list_on");
+		 });
+		search();
+	}
+	//省份样式展示
+	function areaCss(){
+	     var area = $("#area").val();
+		 if(area!=''){
+			var areas= [];
+			areas=area.split(","); //字符分割 
+			for (i=0;i<areas.length ;i++ ) { 
+				//$("#"+areas[i]).addClass("list_on");
+			    //$("#"+areas[i]).children().css({"color":"#FFF"});
+				$("#"+areas[i]).parent().addClass("list_on");
+			    $("#"+areas[i]).css({"color":"#FFF"});
+			}
+		 }
+	}
+	//tab--媒介/渠道切换
+	sourceMedia=function(status){
+		$("#publishMedia").val('');
+		if(status=='00'){
+			$('#allEL').addClass("active");
+			$('#allEL').siblings().removeClass("active");
+			$("#showStatus").val('1');
+			$("#searchArea").text("全部：");
+			$("#searchValue").val('全部');
+			$("#searchShow").text('全部');
+			$("#allEL").attr("checked",true);
+			$("#toolEL").attr("checked",false);
+			$("#mediaEL").attr("checked",false);
+			$("#sourceEL").attr("checked",false);
+			$("#sourceWD").attr("checked",false);
+			//$("#checkAll").show();
+			//$("#checkTool").hide();
+			$("#checkMedia").hide();
+			$("#checkSource").hide();
+			$("#pushMedia").val('');
+			$("#sourceInfo").val('');
+			//search();
+			//$(".hid_list").hide();
+		}else if(status=='01'){
+			$('#toolEL').addClass("active");
+			$('#toolEL').siblings().removeClass("active");
+			$("#showStatus").val('1');
+			$("#searchArea").text("来源渠道：");
+			$("#searchValue").val('发布工具');
+			$("#searchShow").text('发布工具');
+			$("#allEL").attr("checked",false);
+			$("#toolEL").attr("checked",true);
+			$("#mediaEL").attr("checked",false);
+			$("#sourceEL").attr("checked",false);
+			$("#sourceWD").attr("checked",false);
+			//$("#checkAll").hide();
+			//$("#checkTool").show();
+			$("#checkMedia").hide();
+			$("#checkSource").hide();
+			$("#pushMedia").val('');
+			$("#sourceInfo").val('A1100000001');
+			//search();
+			//$(".hid_list").hide();
+		}else if(status=='02'){
+			$('#mediaEL').addClass("active");
+			$('#mediaEL').siblings().removeClass("active");
+			$("#showStatus").val('0');
+			$("#searchArea").text("发布媒介：");
+			$("#searchValue").val('');
+			$("#allEL").attr("checked",false);
+			$("#toolEL").attr("checked",false);
+			$("#mediaEL").attr("checked",true);
+			$("#sourceEL").attr("checked",false);
+			$("#sourceWD").attr("checked",false);
+			//$("#checkAll").hide();
+			//$("#checkTool").hide();
+			$("#checkMedia").show();
+			$("#checkSource").hide();
+			$("#checkMediaFbck").hide();
+		}else if(status=='03'){
+			$('#sourceEL').addClass("active");
+			$('#sourceEL').siblings().removeClass("active");
+			$("#showStatus").val('1');
+			$("#searchArea").text("来源渠道：");
+			$("#searchValue").val('');
+			$("#allEL").attr("checked",false);
+			$("#toolEL").attr("checked",false);
+			$("#mediaEL").attr("checked",false);
+			$("#sourceEL").attr("checked",true);
+			$("#sourceWD").attr("checked",false);
+			//$("#checkAll").hide();
+			//$("#checkTool").hide();
+			$("#checkMedia").hide();
+			$("#checkMediaFbck").hide();
+			$("#checkSource").show();
+		}else if(status=='04'){
+			$('#sourceWD').addClass("active");
+			$('#sourceWD').siblings().removeClass("active");
+			$("#showStatus").val('1');
+			$("#searchArea").text("来源渠道：");
+			$("#searchValue").val('');
+			$("#allEL").attr("checked",false);
+			$("#toolEL").attr("checked",false);
+			$("#mediaEL").attr("checked",false);
+			$("#sourceEL").attr("checked",false);
+			$("#sourceWD").attr("checked",true);
+			//$("#checkAll").hide();
+			//$("#checkTool").hide();
+			$("#checkSource").hide();
+			$("#checkMedia").hide();
+			$("#checkMediaFbck").show();
+		}
+	}
+	//tab--媒介/渠道切换---确定
+	function okHearch(){
+	    if($("#mediaEL").attr('checked')){
+			 var medias = [];
+			 var mediaCodes = [];
+			 $("input[name='media']:checked").each(function(index,domEle){
+			     medias.push(domEle.id);
+		     });
+			 $("#publishMedia").val(medias.toString());
+			 $("#sourceInfo").val('');
+		}
+		if($("#sourceEL").attr('checked')){			
+			 var sources = [];
+			 $("input[name='source']:checked").each(function(index,domEle){
+			     sources.push(domEle.id);
+		     });
+			 $("#sourceInfo").val(sources.toString());
+			 $("#publishMedia").val('');			 
+		}
+		//发布窗口
+		if($("#sourceWD").attr('checked')){			
+			 var sources = [];
+			 $("input[name='source']:checked").each(function(index,domEle){
+			     sources.push(domEle.id);
+		     });
+			 $("#sourceInfo").val(sources.toString());
+			 $("#publishMedia").val('');			 
+		}
+		search();
+		$(".hid_list").hide();
+	}
+	//tab--媒介/渠道切换---取消
+	function resetHearch(){		 
+	    if($("#mediaEL").attr('checked')){
+			 $("input[name='media']:checked").each(function(index,domEle){
+			     $(domEle).attr("checked",false);
+		     });
+		}
+		if($("#sourceEL").attr('checked')){			
+			 $("input[name='source']:checked").each(function(index,domEle){
+			     $(domEle).attr("checked",false);
+		     });		 
+		}
+		if($("#sourceWD").attr('checked')){			
+			 $("input[name='source']:checked").each(function(index,domEle){
+			     $(domEle).attr("checked",false);
+		     });		 
+		}
+		//清空搜索日期
+		    var startcheckDate = "";
+		    var endcheckDate = "";
+			$('#dates').val("");
+			$("#bulletinBeginTime").val("");
+			$("#startcheckDate").val("");
+			$("#bulletinEndTime").val("");
+			$("#endcheckDate").val("");
+		    $("#publishMedia").val("");
+		//类型默认全部
+		    $("#categoryId").val("88");//默认招标
+			$("#showStatus").val("1");//默认全部
+			$("#sourceInfo").val('');//平台编码
+			$("#checkMedia").show();
+			$("#checkSource").hide();
+			$("#checkMediaFbck").hide();
+			$('#mediaEL').addClass("active");
+			$('#mediaEL').siblings().removeClass("active");
+			$('#bid_88').addClass("active");
+			$('#bid_88').siblings().removeClass("active");
+		search();
+	}
+	//tab--媒介/渠道切换---展示搜索选项
+	function showSearch(i,e){ 
+		if($("#searchValue").val()=='' || $('#searchValue').val()==null || $('#searchValue').val() == undefined){
+			$("#searchValue").attr("value",$(i).val());
+			$("#searchShow").attr("href",$(i).attr("title"));	
+			$("#searchShow").text($(i).val());			
+			$(i).attr('checked',true);
+		}else if($("#searchValue").val() != '' && $('#searchValue').val() != null && $('#searchValue').val() != undefined){
+			$("#searchValue").attr("value",$(i).val());
+			$("#searchShow").attr("href",$(i).attr("title"));	
+			$("#searchShow").text($(i).val());	
+			$(i).attr('checked',true);
+		}else{
+			$("#searchValue").attr("value",'');
+			$("#searchShow").text('全部');	
+			$(i).attr('checked',true);
+		}	
+	}
+
+	//公布时间搜索---固定时间
+	searchTime=function(dates){
+		$('#dates').val(dates);
+		$(".tab_bottom ul li a[name='dateStatus']").each(function(index,domEle){
+			 if($(domEle).hasClass("red_03")){
+			 	$(domEle).removeClass("red_03");
+			 }
+		});
+		//公布时间样式
+		if(dates == '0'){
+			$("#nowday").addClass("red_03");
+			$("#bulletinBeginTime").val("");
+			$("#startcheckDate").val("");
+			$("#bulletinEndTime").val("");
+			$("#endcheckDate").val("");
+		}else if(dates == '2'){
+			$("#2day").addClass("red_03");
+			$("#bulletinBeginTime").val("");
+			$("#startcheckDate").val("");
+			$("#bulletinEndTime").val("");
+			$("#endcheckDate").val("");
+		}else if(dates == '3'){
+			$("#3day").addClass("red_03");
+			$("#bulletinBeginTime").val("");
+			$("#startcheckDate").val("");
+			$("#bulletinEndTime").val("");
+			$("#endcheckDate").val("");
+		}else if(dates == '7'){
+			$("#7day").addClass("red_03");
+			$("#bulletinBeginTime").val("");
+			$("#startcheckDate").val("");
+			$("#bulletinEndTime").val("");
+			$("#endcheckDate").val("");
+		}
+		//search();
+	} 
+	//公布时间搜索---具体时间开始
+	function searchBeginDate(){
+	    var startcheckDate = "";
+		$('#dates').val("");
+		$('a[name=dateStatus]').removeClass("red_03");
+		$("#startcheckDate").val($("#bulletinBeginTime").val());		
+		//search();
+	}
+	//公布时间搜索---具体时间结束
+	function searchEndDate(){
+	    var endcheckDate = "";
+		$('#dates').val("");
+		$('a[name=dateStatus]').removeClass("red_03");
+		$("#endcheckDate").val($("#bulletinEndTime").val());
+		//search();
+	}
+	//公布时间搜索---具体时间样式展示
+	function timeCss(){
+	     var begin = $("#startcheckDate").val();
+		 $("#bulletinBeginTime").val(begin);
+		 var end = $("#endcheckDate").val();
+		 $("#bulletinEndTime").val(end);
+	}
+	//公告状态判断
+	searchBysignUp=function(status){
+		if(status==''){
+			$("#signAll").attr("checked",true);
+			$("#signOk").attr("checked",false);
+			//当点击全部的话，上面的公示限制也去掉。
+			$('#dates').val("");
+			$('a[name=dateStatus]').removeClass("red_03");
+			$("#bulletinBeginTime").val("");
+			$("#startcheckDate").val("");
+			$("#bulletinEndTime").val("");
+			$("#endcheckDate").val("");
+		}else{
+		    $("#signAll").attr("checked",false);
+			$("#signOk").attr("checked",true);
+		}
+		$('#status').val(status);
+		search();
+	}
+	//公告状态样式展示
+	function statusCss(){
+	     var status = $("#status").val();
+		 if(status=="01"){
+			 $("#signOk").attr("checked",true);
+		 }else{
+		 	$("#signAll").attr("checked",true);
+		 }
+	}		
+	var IsItVerifieds=true
+	//搜索方法
+	function search(){
+		 console.log("翻页请求search，目标页码:");
+		/*var dataToken=getCookie("dataToken");
+		var myajax = $.ajax({
+			type: "POST",
+			url:''+AjaxUrl+'bulletin.cebpubservice.com/captcha/captcha/checkStatus',
+			data:"dataToken="+dataToken,
+			success: function (result) {
+				if (result.data) {
+					 IsItVerifieds=true
+				} else {
+					 IsItVerifieds=false
+				}
+			},
+			error: function (errormsg) {
+				console.log(errormsg)
+			}
+		});*/
+		 //myajax请求完毕时执行
+        //$.when(myajax).done(function () {
+				//发布时间控制
+        	var dates='';
+			if($('#dates').val()==''||$('#dates').val()==null){
+				dates=300;
+			}else{
+				dates=parseInt($('#dates').val());
+			}
+			var time=new Date();
+			if(dates==0||dates==2||dates==3||dates==7){
+				time.minusDays(dates);
+			}else if(dates==30||dates==90){
+				time.minusMonths(parseInt(dates/30));
+			}else if(dates==300){
+				time.minusMonths(dates);
+			}
+			/* if($('#categoryId').val() == "88"){ 
+				if(IsItVerifieds){
+				  var url='https://bulletin.cebpubservice.com/xxfbcmses/search/bulletin.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page)+'&token='+getCookie("dataToken");
+				}else{
+				  var bulletinurl='https://bulletin.cebpubservice.com/xxfbcmses/search/bulletin.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page);
+				  var url='https://bulletin.cebpubservice.com/VerificationCode/login.html?id=88&url='+bulletinurl
+				}
+			  }else if ($('#categoryId').val() == "89"){
+				if(IsItVerifieds){
+				  var url='https://bulletin.cebpubservice.com/xxfbcmses/search/change.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page)+'&token='+getCookie("dataToken");
+				}else{
+				  var changeurl='https://bulletin.cebpubservice.com/xxfbcmses/search/change.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page);
+				  var url='https://bulletin.cebpubservice.com/VerificationCode/login.html?id=89&url='+changeurl
+				}
+			  }else if ($('#categoryId').val() == "90"){
+				if(IsItVerifieds){
+				  var url='https://bulletin.cebpubservice.com/xxfbcmses/search/result.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page)+'&token='+getCookie("dataToken");
+				}else{
+				  var resulturl='https://bulletin.cebpubservice.com/xxfbcmses/search/result.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page);
+					var url='https://bulletin.cebpubservice.com/VerificationCode/login.html?id=90&url='+resulturl
+				}
+			  }else if ($('#categoryId').val() == "91"){
+				if(IsItVerifieds){
+				  var url='https://bulletin.cebpubservice.com/xxfbcmses/search/candidate.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page)+'&token='+getCookie("dataToken");
+				}else{
+				  var candidateurl='https://bulletin.cebpubservice.com/xxfbcmses/search/candidate.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page);
+				  var url='https://bulletin.cebpubservice.com/VerificationCode/login.html?id=91&url='+candidateurl
+				}
+			  }else if ($('#categoryId').val() == "92"){
+				if(IsItVerifieds){
+				  var url='https://bulletin.cebpubservice.com/xxfbcmses/search/qualify.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page)+'&token='+getCookie("dataToken");
+				}else{
+				  var qualifyurl='https://bulletin.cebpubservice.com/xxfbcmses/search/qualify.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page);
+				  var url='https://bulletin.cebpubservice.com/VerificationCode/login.html?id=92&url='+qualifyurl
+				}
+			  }*/
+			if($('#categoryId').val() == "88"){			
+				var url='https://bulletin.cebpubservice.com/xxfbcmses/search/bulletin.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page);
+			}else if ($('#categoryId').val() == "89"){
+				var url='https://bulletin.cebpubservice.com/xxfbcmses/search/change.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page);
+			}else if ($('#categoryId').val() == "90"){
+				var url='https://bulletin.cebpubservice.com/xxfbcmses/search/result.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page);
+			}else if ($('#categoryId').val() == "91"){
+				var url='https://bulletin.cebpubservice.com/xxfbcmses/search/candidate.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page);
+			}else if ($('#categoryId').val() == "92"){
+				var url='https://bulletin.cebpubservice.com/xxfbcmses/search/qualify.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr(page);
+			}
+			//是否处于有效期
+			var time0=new Date();
+			if($('#status').val()=='01'){
+				url=url+'&signDate='+time0.Format("yyyy-MM-dd HH:mm:ss")+',lt';
+			}else if($('#status').val()=='02'){
+				url=url+'&signDate='+time0.Format("yyyy-MM-dd HH:mm:ss")+',gt';
+			}
+			//公布时间---具体时间开始
+			if($("#startcheckDate").val() != '' && $("#startcheckDate").val() != null && $("#startcheckDate").val() != undefined){
+				var time1=new Date($("#startcheckDate").val());	
+				url= url + '&startcheckDate=' + time1.Format("yyyy-MM-dd");
+			}
+			//公布时间---具体时间结束
+			if($("#endcheckDate").val() != '' && $("#endcheckDate").val() != null && $("#startcheckDate").val() != undefined){
+				var time2=new Date($("#endcheckDate").val());
+				//url= url + '&endcheckDate=' + time2.Format("yyyy-MM-dd")+'&token='+getCookie("dataToken");
+				//url= url + '&endcheckDate=' + time2.Format("yyyy-MM-dd")
+				 var datePart = time2.toISOString().split('T')[0]; // 使用ISO格式获取日期部分  
+				 // 拼接完整的日期和时间  
+				 var fullDateTime = datePart + ' 23:59:59';  
+				 // 拼接URL  
+				 var url = url + '&endcheckDate=' + encodeURIComponent(fullDateTime);
+			}		
+			$('#iframe').attr('src', url);
+       // });
+	}
+	
+	//搜索字符串
+	function searchStr(){
+		var str="";
+		str='&categoryId='+$('#categoryId').val()+'&industryName='+$('#industryName').val()+'&area='+$('#area').val()+'&status='+$('#status').val()+'&publishMedia='+$("#publishMedia").val()+'&sourceInfo='+$("#sourceInfo").val()+'&showStatus='+$("#showStatus").val()+'&word='+decodeURIComponent(encodeURIComponent(encodeURIComponent($('#wordkey').val())));
+		return str;  
+	} 
+		
+    function turnPage(page){
+		var dates='';
+		if($('#dates').val()==''||$('#dates').val()==null){
+			dates=300;
+		}else{
+			dates=parseInt($('#dates').val());
+		}
+		var time=new Date();
+		var json='';
+		if(dates==0||dates==2||dates==3||dates==7){
+			time.minusDays(dates);
+		}else if(dates==30||dates==90){
+			time.minusMonths(parseInt(dates/30));
+		}else if(dates==300){
+			time.minusMonths(dates);
+		}
+		if($('#categoryId').val() == "88"){			
+		    var url='https://bulletin.cebpubservice.com/xxfbcmses/search/bulletin.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr();
+		}else if ($('#categoryId').val() == "89"){
+			var url='https://bulletin.cebpubservice.com/xxfbcmses/search/change.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr();
+		}else if ($('#categoryId').val() == "90"){
+			var url='https://bulletin.cebpubservice.com/xxfbcmses/search/result.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr();
+		}else if ($('#categoryId').val() == "91"){
+			var url='https://bulletin.cebpubservice.com/xxfbcmses/search/candidate.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr();
+		}else if ($('#categoryId').val() == "92"){
+			var url='https://bulletin.cebpubservice.com/xxfbcmses/search/qualify.html?searchDate='+time.Format("yyyy-MM-dd")+'&dates='+dates+searchStr();
+		}
+		//是否处于有效期
+		var time0=new Date();
+		if($('#status').val()=='01'){
+			url=url+'&signDate='+time0.Format("yyyy-MM-dd HH:mm:ss")+',lt';
+		}else if($('#status').val()=='02'){
+			url=url+'&signDate='+time0.Format("yyyy-MM-dd HH:mm:ss")+',gt';
+		} 
+		//公布时间---具体时间开始
+		if($("#startcheckDate").val() != '' && $("#startcheckDate").val() != null && $("#startcheckDate").val() != undefined){
+			var time1=new Date($("#startcheckDate").val());	
+			url= url + '&startcheckDate=' + time1.Format("yyyy-MM-dd");
+		}
+		//公布时间---具体时间结束
+		if($("#endcheckDate").val() != '' && $("#endcheckDate").val() != null && $("#startcheckDate").val() != undefined){
+			var time2=new Date($("#endcheckDate").val());
+			//url= url + '&endcheckDate=' + time2.Format("yyyy-MM-dd");
+			 var datePart = time2.toISOString().split('T')[0]; // 使用ISO格式获取日期部分  
+             // 拼接完整的日期和时间  
+             var fullDateTime = datePart + ' 23:59:59';  
+             // 拼接URL  
+		     var url = url + '&endcheckDate=' + encodeURIComponent(fullDateTime);
+		}
+		//url =url+'&page='+page+'&token='+getCookie("dataToken");
+		url =url+'&page='+page
+		$('#iframe').attr('src', url);
+	}
+</script> 
+	</body>
+</html>

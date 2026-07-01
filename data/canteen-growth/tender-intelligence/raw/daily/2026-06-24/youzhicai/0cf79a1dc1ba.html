@@ -1,0 +1,1887 @@
+﻿﻿<!--
+ * @Author: jishaoru
+ * @Date: 2023-04-23 09:57:46
+ * @LastEditors: jishaoru jishaoru@youzhicai.com
+ * @LastEditTime: 2023-04-25 16:18:14
+ * @Description:
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" />
+        <meta name="renderer" content="webkit" />
+        <meta name="viewport" content="width=device-width" />
+        <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+        <!--[if lt IE 9]>
+          <script src="https://cdn.bootcss.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+          <script src="https://cdn.bootcss.com/respond.js/1.4.2/respond.min.js"></script>
+        <![endif]-->
+        <link rel="stylesheet" href="/indexnew/css/custom.css" />
+
+        <link rel="stylesheet" href="/indexnew/css/index.css" />
+        <link rel="stylesheet" href="/indexnew/css/swiper.min.css" />
+        <script src="/indexnew/js/jquery.min.js"></script>
+        <script src="/indexnew/js/tab.js"></script>
+    <input type="hidden" value="1" id="bannercount">
+</head>
+<body>
+        <input type="hidden" value="0" id="suppliernum">
+        <link rel="stylesheet" href="//cdn.youzhicai.com/Css/ui-dialog.css">
+<title>安徽省招标集团股份有限公司-电子招标采购平台</title>
+<style>
+    .theme-border {
+        border: 1px solid rgb(60, 120, 216)!important;
+    }
+    .theme-border-bottom {
+        border-bottom: 1px solid rgb(60, 120, 216)!important;
+    }
+    .focus-theme-border:focus {
+        border: 1px solid rgb(60, 120, 216)!important;
+    }
+    .hover-theme-border:hover {
+        border: 1px solid rgb(60, 120, 216)!important;
+    }
+    .theme-color {
+        color: rgb(60, 120, 216)!important;
+    }
+    .theme-hover-color:hover {
+        color: rgb(60, 120, 216)!important;
+    }
+    .theme-bgc {
+        background-color: rgb(60, 120, 216)!important;
+    color: #fff !important;
+    }
+    .theme-bgc-color {
+        background-color: rgb(60, 120, 216)!important;
+    color: rgb(60, 120, 216)!important;
+    }
+    /* 有透明度的主题背景，参考成员企业 替换主题色时替换前六位 后两位表示透明度 */
+    .theme-bgc-opacity {
+        background-color: rgba(60, 120, 216,.08) !important;
+    }
+    .theme-bgc-opacity-hover:hover {
+        background-color: rgba(60, 120, 216,.08) !important;
+    }
+    .theme-hover-bgc:hover {
+        background-color: rgb(60, 120, 216)!important;
+    color: #fff !important;
+    }
+    .theme-svg svg {
+        fill: rgb(60, 120, 216)!important;
+    }
+    .theme-hover-svg:hover svg {
+        fill: rgb(60, 120, 216)!important;
+    }
+    .swiper-pagination-bullet-active {
+        background-color: rgb(60, 120, 216)!important;
+    }
+
+    .table-tr:hover .table-hover-theme-color {
+        color: rgb(60, 120, 216)!important;
+    }
+    .table-tr:hover .table-hover-theme-bgc {
+        background-color: rgb(60, 120, 216)!important;
+    }
+    .table-tr:hover .table-hover-theme-svg svg {
+        fill: rgb(60, 120, 216)!important;
+    }
+
+    .service-tel:hover svg {
+        fill: rgb(60, 120, 216)!important;
+    }
+    .service-tel:hover .tools-name {
+        color: rgb(60, 120, 216)!important;
+    }
+    .hot-tel:hover svg {
+        fill: rgb(60, 120, 216)!important;
+    }
+    .hot-tel:hover .tools-name {
+        color: rgb(60, 120, 216)!important;
+    }
+    .wechat:hover svg {
+        fill: rgb(60, 120, 216)!important;
+    }
+    .wechat:hover svg path{
+  fill: #0d65b2 !important;
+}
+    .wechat:hover .tools-name {
+        color: rgb(60, 120, 216)!important;
+    }
+
+    /* 时间组件样式覆盖 */
+    .layui-laydate .layui-laydate-main .layui-this {
+        background-color: rgb(60, 120, 216)!important;
+    }
+
+    .layui-laydate-content td:hover,
+    .layui-laydate-list li:hover {
+        background-color: rgba(60, 120, 216,.08) !important;
+    color: #333;
+    }
+    .layui-laydate-footer span[lay-type="date"] {
+        color: rgb(60, 120, 216)!important;
+    }
+    .laydate-day-mark::after {
+        background-color: rgb(60, 120, 216)!important;
+    }
+    .layui-laydate-footer span:hover {
+        color: rgb(60, 120, 216);
+    }
+    .layui-laydate-header span:hover {
+        color: rgb(60, 120, 216);
+    }
+    .layui-laydate-header i:hover {
+        color: rgb(60, 120, 216);
+    }
+
+    /* 分页主题样式 */
+    .pagination .current {
+        background-color: rgb(60, 120, 216)!important;
+    color: #fff !important;
+    }
+    .pagination .zxfPagenum:hover {
+        color: rgb(60, 120, 216)!important;
+    }
+
+
+
+
+    .login-info {
+        display: inline-block;
+        height: calc(100% - 64px);
+        margin: 32px 0;
+        position: relative;
+        cursor: pointer;
+    }
+    .login-info img,
+    .login-info .user-name {
+        position: relative;
+        top: 50%;
+        transform: translateY(-50%);
+        vertical-align: top;
+    }
+    .login-info .more-icon {
+        transform: translateY(-50%);
+    }
+    .login-info .user-name {
+        color: #333;
+        font-size: 18px;
+    }
+    .login-info .login-card {
+        z-index: 999;
+        width: 156px !important;
+        position: absolute;
+        right: 0;
+        top: 50px;
+        display: none;
+    }
+    .login-info .login-card .login-list {
+        background: #ffffff;
+        box-shadow: 0px 0px 32px 0px rgba(70, 70, 70, 0.12);
+        border-radius: 2px;
+        font-size: 14px;
+        color: #333;
+        padding: 5px 17px;
+    }
+    .login-info .login-card .login-list a {
+        color: #666;
+        display: inline-block;
+        font-size: 16px;
+        line-height: 16px;
+        height: 16px;
+        padding: 12px 0;
+    }
+    .login-info .login-card .login-list a svg {
+        vertical-align: top;
+    }
+    .login-info .login-card .login-list a:first-child {
+        border-bottom: 1px solid #ececec;
+    }
+    .login-info .login-card .login-list::after {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 0;
+        border-left: 5px solid transparent;
+        border-top: 6px solid transparent;
+        border-bottom: 6px solid #ffffff;
+        border-right: 5px solid transparent;
+        top: -11px;
+        right: 20px;
+    }
+    .expand .login-card {
+        display: block;
+    }
+    .expand .more-icon {
+        transform: translateY(-50%) rotate(-180deg);
+    }
+
+
+
+
+    .fix-tools .hot-tel:hover .qrcode-con {
+        display: block;
+    }
+    .fix-tools .wechat:hover .qrcode-con {
+        display: block;
+    }
+    .logo-area .login-info .button {
+        padding: 11px 29px;
+        font-size: 16px;
+        line-height: 14px;
+        color: #fff;
+        border-radius: 4px;
+        display: inline-block;
+        height: 16px;
+        margin-left: 12px;
+        margin-top: 6px;
+    }
+</style>
+<script type="text/javascript" src="//cdn.youzhicai.com/Bscene/js/dialog-plus-min.js"></script>
+
+<script type="text/javascript" src="//cdn.youzhicai.com/Bscene/js/dialog-content.js"></script>
+<script src="//cdn.youzhicai.com/Bscene/js/Message.js"></script>
+<div class="fix-top">
+    <div class="logo-area" >
+         <div>
+            <div class="logo fl"  >
+
+                                
+
+                <img height="60" src="https://www.youzhicai.com/FileImg/ShowImg?FileName=~/Files/member//data/uploads/2016/02/20/f93fc9209a283c239a121998e17869b9.jpg" />
+                                          
+
+
+
+
+
+                     <span class="divider"></span>
+                <span class="text">安徽省招标集团股份有限公司</span>
+            </div>
+            
+
+                        <div class="fr login">
+
+                                     <a href="//www.youzhicai.com/homeweb/#/registerCompany?color=rgb(60, 120, 216)&cd=ahzb&companytype=1" class="button theme-border theme-color" >注册</a>
+           
+                                <a href="javascript:void(0)" class="button theme-bgc theme-border" onclick='dialog.OpenDialogUrl("login_dialog", "用户登录", "//www.youzhicai.com/homeweb/#/loginWindowCompany?color=rgb(60, 120, 216)&cd=ahzb", "480px", "540px");'>登录</a>
+
+            </div>
+                                    
+
+            
+
+
+
+
+        </div>
+    </div>
+        <div class="navbar theme-bgc">
+        <div>
+            <ul>
+
+              
+
+
+
+                
+                                                                                   <a href="/"><li  class="active"  >首页</li></a>
+                
+               
+                                                                                 <a href="/homeindex/noticeListNew.html?type=1"><li  >招标信息</li></a>
+                
+               
+                                                                                 <a href="/homeindex/noticeListNew.html?type=2"><li  >非招标信息</li></a>
+                
+               
+                                                                                                                                                                                 <a href="/homeindex/about.html"><li  >关于我们</li></a>
+                
+               
+                                
+                
+                            </ul>
+        </div>
+    </div>
+</div>
+<input type="hidden" id="crossdomain" value="https://www.youzhicai.com">
+
+<script>
+setTimeout('listenmsg()', 2000);
+
+$(function(){
+
+  if (isIE()) {
+      location.replace("//www.youzhicai.com/homeweb/not-support.html")
+    }
+
+});
+
+  function isEdge(){
+      var userAgent = navigator.userAgent;
+      var isEdge = userAgent.indexOf('Edge') > -1; // 判断是否IE的Edge浏览器
+      return isEdge;
+    }
+    function isIE() {
+      var userAgent = navigator.userAgent;
+      var isIE11 = userAgent.indexOf('Trident') > -1 && userAgent.indexOf('rv:11.0') > -1;
+      var isIE = userAgent.indexOf('compatible') > -1 && userAgent.indexOf('MSIE') > -1;
+      return isIE11 || isIE || isEdge();
+    }
+function listenmsg(){
+
+    var messenger = new Messenger('parent');
+      var iframe = document.getElementById('mainFrame');
+      messenger.addTarget(iframe.contentWindow, 'iframe');
+      messenger.listen(function (msg) {
+     if(msg == "login"){
+            login_pdf();
+        }
+
+      });
+}
+      
+    function login_pdf(){
+      
+       dialog.OpenDialogUrl("login_dialog", "用户登录", "//www.youzhicai.com/homeweb/#/loginWindowCompany?color=rgb(60, 120, 216)&cd=ahzb", "480px", "540px");
+
+    }
+
+    function  logoutcorssdomain(){
+
+        var domain = $("#crossdomain").val();
+        $.ajax({
+            url:'/domain/cross-logout',
+            data:{
+                name:""
+                       
+            },
+            type:'post',
+            dataType:'text',
+            success:function(data){
+                
+                var url = domain+"/login-api/router/logout?target="+ window.location.origin;
+                window.location.href =  url;
+
+                    
+
+
+
+            }
+
+
+
+
+
+        });
+    }
+</script>    <div class="fix-tools">
+
+
+               
+                  <a class="service-tel theme-svg" style="border-bottom:none;border-radius: 2px 2px 0 0;">
+        <svg
+          t="1682232494585"
+          class="icon"
+          viewBox="0 0 1024 1024"
+          version="1.1"
+          xmlns="http://www.w3.org/2000/svg"
+          p-id="1275"
+          width="200"
+          height="200"
+        >
+          <path
+            d="M512 169.165a344.883 344.883 0 0 1 339.395 283.77 30.72 30.72 0 0 1-60.498 10.814 283.443 283.443 0 0 0-558.203 2.294 30.72 30.72 0 0 1-60.58-10.322A344.883 344.883 0 0 1 512 169.165z"
+            p-id="1276"
+          ></path>
+          <path
+            d="M197.96 442.532a88.474 88.474 0 0 1 88.228 82.125l0.204 6.348v59.27a88.474 88.474 0 0 1-176.701 6.307l-0.205-6.307v-59.27a88.474 88.474 0 0 1 88.474-88.473z m0 61.44a27.034 27.034 0 0 0-26.747 23.02l-0.287 4.013v59.27a27.034 27.034 0 0 0 53.74 4.014l0.286-4.014v-59.27a27.034 27.034 0 0 0-27.033-27.033z m628.08-61.44a88.474 88.474 0 0 1 88.27 82.125l0.204 6.348v59.27a88.474 88.474 0 0 1-72.458 86.999C799.539 814.12 667.648 905.134 512 905.134a30.72 30.72 0 0 1-30.72-30.72v-49.562l0.287-4.177A30.72 30.72 0 0 1 512 794.092l4.178 0.286a30.72 30.72 0 0 1 26.542 30.434v17.448l13.19-1.515c106.659-14.336 192.634-80.527 225.115-174.367a88.269 88.269 0 0 1-43.213-69.796l-0.204-6.307v-59.27a88.474 88.474 0 0 1 88.473-88.473z m0 61.44a27.034 27.034 0 0 0-26.706 23.02l-0.286 4.013v59.27a27.034 27.034 0 0 0 53.74 4.014l0.286-4.014v-59.27a27.034 27.034 0 0 0-27.034-27.033z"
+            p-id="1277"
+          ></path>
+          <path
+            d="M609.935 638.444a30.72 30.72 0 0 1 44.073 42.844C618.66 717.619 570.655 735.642 512 735.642s-106.66-18.023-142.008-54.354a30.72 30.72 0 0 1 44.073-42.844c23.101 23.756 55.09 35.758 97.935 35.758s74.834-12.002 97.935-35.758z"
+            p-id="1278"
+          ></path>
+        </svg>
+
+         
+
+        <div class="tools-name theme-color">服务热线</div>
+        <div class="qrcode-con" style="visibility: hidden">
+          <div
+            class="qrcode-card theme-color"
+            style="visibility: visible; box-sizing: border-box"
+          >
+              400-0099-555
+        
+          </div>
+        </div>
+      
+      </a>
+
+
+    
+	    
+        )
+        <a class="hot-tel">
+        <svg
+          t="1682232999584"
+          class="icon"
+          viewBox="0 0 1024 1024"
+          version="1.1"
+          xmlns="http://www.w3.org/2000/svg"
+          p-id="1413"
+          width="200"
+          height="200"
+          fill="#888888"
+        >
+          <path
+            d="M969.137482 895.674637l-56.647953 58.439888c-43.078443 44.396396-103.016278 69.848476-164.491056 69.848476-26.258051 0-52.186114-4.533836-76.980219-13.457513C364.121343 899.881485 121.003128 645.68367 20.691752 330.485059c-30.133911-94.716578 1.828934-198.940812 79.540126-259.281632l49.516211-38.47161C177.248096 11.33659 210.160906 0 244.902651 0c59.097865 0 112.63593 33.315796 139.697952 86.926859l83.745974 165.77301c7.935713 15.76143 12.141561 33.388794 12.141562 51.052156 0 28.085985-10.276629 54.928015-28.926955 75.663266l-17.44437 19.309302c-17.334374 19.199306-21.101238 47.61428-9.361662 70.762443 28.597967 56.46496 73.030361 101.702325 128.507357 130.811274 22.344193 11.775575 51.088154 7.789719 69.519488-9.507657l19.016313-17.69936c33.022807-30.975881 84.549945-38.106623 124.448503-17.189379l162.810118 85.208921c52.698096 27.611002 85.463912 82.100033 85.463912 142.294858 0 42.238474-16.090419 82.136032-45.383361 112.269944zM941.380485 768.00925c0-52.624099-219.420072-146.280714-219.420071-146.280715-30.791887-11.263593-73.140357 36.570679-73.140358 36.570679-76.285244 56.500958-130.007302 13.639507-146.280714 0-47.61428-39.825561-112.342941-125.91145-146.280715-182.850393-25.379083-42.678458-14.517475-93.25463 0-109.711036 0 0 49.150224-42.421467 36.570679-73.140357-38.362614-95.19156-98.227451-236.169467-146.280714-219.420072-41.689494 13.749503-216.275185 71.640411-137.321039 283.235766 140.063939 375.062448 431.564406 526.060992 609.001995 594.410522C841.948078 959.929315 951.21813 803.737959 941.381485 768.00925z"
+            p-id="1414"
+          ></path>
+        </svg>
+        <div class="tools-name">供应商热线</div>
+
+          <div class="qrcode-con" style="visibility: hidden">
+          <div
+            class="qrcode-card theme-color"
+            style="visibility: visible; box-sizing: border-box"
+          >
+          0551-62220000
+          </div>
+        </div>
+      </a>
+
+
+
+
+         
+
+  
+
+
+      <img
+        id="return-top"
+        class="return-top"
+        src="/indexnew/assets/image/returnTopBtn.png"
+      />
+    </div>
+    <div class="banner">
+        <div class="swiper-container">
+            <div class="swiper-wrapper" >
+                                                <div class="swiper-slide">
+                                          <a class="banner-img" href="javascript:void(0)" style="background-image: url(https://www.youzhicai.com/FileImg/ShowImg?FileName=~/Files/member//data/uploads/2025/09/12/CB140CE2-E598-AB7D-DD40-5015BBFBF343.jpg)"  ></a>                 </div>
+                                            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+            </div>
+
+    <div class="main">
+        <div class="contanier">
+            <div class="contanier-left">
+                                                    
+                    <div class="notice-card" >
+                        <div class="card-title">
+                            <div class="card-block theme-bgc"></div>
+                            <div class="card-name"> 招标公告 </div>
+
+                            <a class="card-more theme-hover-color" href="/homeindex/noticeListNew.html?type=1"
+                            >更多+</a
+                            >
+                        </div>
+                        <div class="card-main">
+                            <div class="tender-tab-container" >
+                                <div class="tab-list">
+                                    <div class="tab theme-bgc theme-hover-bgc">招标公告</div>
+                                    <div class="tab theme-hover-bgc">变更/澄清公告</div>
+                                    <div class="tab theme-hover-bgc">结果公示</div>
+                                </div>
+                                <div class="content content-current" id="inviteTender1">
+                                                                        <div class="table">
+                                        <!-- 表头 -->
+                                        <div class="table-tr">
+                                            <div
+                                                class="table-th"
+                                                style="text-align: left; width: 550px"
+                                                >
+                                                公告标题
+                                            </div>
+                                            <div class="table-th" style="width: 128px">剩余时间</div>
+                                            <div class="table-th" style="color: #666; width: 80px">
+                                                发布时间
+                                            </div>
+                                        </div>
+                                        <!-- 表格内容 red green的class确定颜色  table-hover-theme-color的class作用是hover时变为主题色-->
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=6359d706-3751-8224-39ec-c0fb89d732dc&amp;cate=1')">
+                                                           中国光大银行股份有限公司合肥分行合肥区域员工行服清洗服务（二次）招标公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>20</font>天<font style='color:red'>5</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    21:17:01.7910187+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=9da16485-3bf7-5d77-08c7-13b50507db11&amp;cate=1')">
+                                                           灵璧县人民医院医用手术刨削器采购招标公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>20</font>天
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    19:57:08.0414034+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=1152b18f-746f-7daf-ec84-93ba795289d6&amp;cate=1')">
+                                                           安徽理工大学第一附属医院消化内镜中心电子肠镜及胃镜采购项目招标公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>7</font>天<font style='color:red'>14</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    19:24:10.1223304+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=9bc528e0-794b-f108-8060-c0817553dfb0&amp;cate=1')">
+                                                           中国科学技术大学附属中学柜式空调机公开招标公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>6</font>天<font style='color:red'>7</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    19:00:39.8059543+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=c14ac0a5-9b33-cc64-fb08-177fb1733ff0&amp;cate=1')">
+                                                           中国科学技术大学合肥先进光源国家重大科技基础设施项目-RIXS光谱仪镜箱机械系统招标公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>6</font>天<font style='color:red'>7</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    18:47:28.3795558+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=40843937-5b8b-b05a-4071-7a1259cc6271&amp;cate=1')">
+                                                           安徽理工大学第一附属医院耳鼻喉科耳科电钻采购项目招标公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>21</font>天<font style='color:red'>7</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    18:47:18.2638879+08:00
+                                            </div>
+                                        </a>
+                                                                            </div>
+                                                                    </div>
+                                <div class="content" id="inviteTender2">
+                                                                        <div class="table">
+                                        <!-- 表头 -->
+                                        <div class="table-tr">
+                                            <div
+                                                class="table-th"
+                                                style="text-align: left; width: 550px"
+                                                >
+                                                公告标题
+                                            </div>
+                                            <div class="table-th" style="width: 128px">剩余时间</div>
+                                            <div class="table-th" style="color: #666; width: 80px">
+                                                发布时间
+                                            </div>
+                                        </div>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=26704564-3bfb-d7c0-0f15-2e55b8668eb4&amp;cate=1')">
+                                                  蚌埠医科大学第一附属医院血液透析滤过机采购项目更正公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                已截止
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    18:32:51+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=6a566630-c88e-ad8b-9b1a-1f42ec1c12f9&amp;cate=1')">
+                                                  蚌埠医科大学第一附属医院血液透析机采购项目更正公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                已截止
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    18:25:09+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=326e65e7-0bb9-f788-9626-955c9ff03246&amp;cate=1')">
+                                                  山西岚县昌恒煤焦有限公司安全预评价报告编制项目招标变更公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>5</font>天<font style='color:red'>7</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    11:02:51+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=f1b358aa-98c7-7c84-901f-a7af060afe3a&amp;cate=1')">
+                                                  山西岚县昌恒煤焦有限公司职业病危害预评价报告编制项目招标变更公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>5</font>天<font style='color:red'>7</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    11:00:52+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=775a6443-2daf-3a7d-6a71-f39cdec0e597&amp;cate=1')">
+                                                  安徽医科大学第二附属医院血清脂蛋白电泳分析试剂盒采购开标时间延期的通知
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                已截止
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    10:57:15+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=992e8cfb-77f9-f820-4f2d-81ac99520a50&amp;cate=1')">
+                                                  安徽医科大学第二附属医院人CDO1/AJAP1/GALR1基因甲基化检测试剂盒采购开标时间延期的通知
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                已截止
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    10:55:54+08:00
+                                            </div>
+                                        </a>
+                                                                            </div>
+                                                                    </div>
+                                <div class="content" id="inviteTender3">
+                                                                        <div class="table">
+                                        <!-- 表头 -->
+                                        <div class="table-tr">
+                                            <div
+                                                class="table-th"
+                                                style="text-align: left; width: 550px"
+                                                >
+                                                公告标题
+                                            </div>
+
+                                            <div class="table-th" style="width: 128px">剩余时间</div>
+
+                                            <div class="table-th" style="color: #666; width: 80px">
+                                                发布时间
+                                            </div>
+                                        </div>
+                                        <!-- 表格内容 red green的class确定颜色  table-hover-theme-color的class作用是hover时变为主题色-->
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=db67e852-af4e-947a-5c1f-606b09605b53&amp;cate=1')">
+                                                   中国农业银行股份有限公司合肥分行大额宣传用品、办公用品等货物采购项目中标结果公示
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    21:48:45.5360086+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=b26ade35-0c65-ebb7-b7d6-e600567db207&amp;cate=1')">
+                                                   中国农业银行股份有限公司安徽省分行滨湖园区物业外包采购项目中标结果公示
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    21:11:21.8253582+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=f25d9dcb-cb11-2397-0644-8e8584cb1f56&amp;cate=1')">
+                                                   中国光大银行股份有限公司合肥分行合肥区域员工行服清洗服务终止公告
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    21:10:29.9918327+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=4d897ae6-1f78-cee0-50e0-513bffe1a9a6&amp;cate=1')">
+                                                   东华公司单身楼内部装修改造项目中标候选人公示
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    20:09:37.9318341+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=9b7999cc-3c68-208f-f283-20a08809198e&amp;cate=1')">
+                                                   上海市第六人民医院安徽医院药剂楼设备采购项目08包中标结果公告
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    19:46:32.4972685+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"
+                                                onclick="window.open('/homeindex/noticeDetail.html?id=0dd39a35-4e02-3472-557f-24062bf0f451&amp;cate=1')">
+                                                   上海市第六人民医院安徽医院药剂楼设备采购项目09包中标结果公告
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    19:34:13.0884636+08:00
+                                            </div>
+                                        </a>
+                                                                            </div>
+                                                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notice-card"  >
+                        <div class="card-title">
+                            <div class="card-block theme-bgc"></div>
+                                                        <div class="card-name"> 采购公告 </div>
+                            
+                                                        <a class="card-more theme-hover-color" href="/homeindex/noticeListNew.html?type=2"
+                            >更多+</a
+                            >
+                                                    </div>
+                        <div class="card-main">
+                            <div class="tender-tab-container" >
+                                <div class="tab-list">
+                                                                        <div class="tab theme-bgc theme-hover-bgc">采购公告</div>
+                                                                        <div class="tab theme-hover-bgc">变更/澄清公告</div>
+                                    <div class="tab theme-hover-bgc">结果公示</div>
+                                </div>
+                                <div class="content content-current" id="bid1">
+                                                                        <div class="table">
+                                        <!-- 表头 -->
+                                        <div class="table-tr">
+                                            <div
+                                                class="table-th"
+                                                style="text-align: left; width: 550px"
+                                                >
+                                                公告标题
+                                            </div>
+                                            <div class="table-th" style="width: 128px">剩余时间</div>
+                                            <div class="table-th" style="color: #666; width: 80px">
+                                                发布时间
+                                            </div>
+                                        </div>
+                                        <!-- 表格内容 red green的class确定颜色  table-hover-theme-color的class作用是hover时变为主题色-->
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=ecb412c3-bbe8-b50d-4c99-59e4f363fe14&amp;cate=1')"
+                                                >
+                                                    一次性使用产包等耗材配送服务比选采购公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>6</font>天<font style='color:red'>7</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-25    08:57:05.0433554+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=9def5bc5-d103-f90f-5e26-409885150e01&amp;cate=1')"
+                                                >
+                                                    2026年安徽师范大学化材学院CO2捕获转化连续流反应小试平台采购项目(二次)竞争性谈判公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>4</font>天<font style='color:red'>8</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    20:17:49.13524+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=9bb18970-9f38-901d-548f-602172f3f78e&amp;cate=1')"
+                                                >
+                                                    中国科大附一院西区（安徽省肿瘤医院）职工专属院外停车场服务项目比选公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>4</font>天<font style='color:red'>14</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    20:01:21.1646479+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=438baf86-369e-5ec5-f2f1-0543228da73c&amp;cate=1')"
+                                                >
+                                                    上海市第六人民医院安徽医院经鼻胃镜采购项目比选公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>4</font>天<font style='color:red'>14</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    19:38:04.5379899+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=8312d9b9-a17c-80da-d0df-15a7afc3dd3b&amp;cate=1')"
+                                                >
+                                                    中国科大附一院西区（安徽省肿瘤医院）远程会诊系统采购比选公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>4</font>天<font style='color:red'>14</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    19:11:59.1629037+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=36d4ac41-deff-c391-dd0d-82cc97217a04&amp;cate=1')"
+                                                >
+                                                    安徽省体育局政务新媒体抖音号、视频号运维服务项目竞争性磋商公告（二次）
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>6</font>天<font style='color:red'>14</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    18:18:00.1583212+08:00
+                                            </div>
+                                        </a>
+                                                                            </div>
+                                                                    </div>
+                                <div class="content" id="bid2">
+                                                                        <div class="table">
+                                        <!-- 表头 -->
+                                        <div class="table-tr">
+                                            <div
+                                                class="table-th"
+                                                style="text-align: left; width: 550px"
+                                                >
+                                                公告标题
+                                            </div>
+                                            <div class="table-th" style="width: 128px">剩余时间</div>
+                                            <div class="table-th" style="color: #666; width: 80px">
+                                                发布时间
+                                            </div>
+                                        </div>
+                                        <!-- 表格内容 red green的class确定颜色  table-hover-theme-color的class作用是hover时变为主题色-->
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=b8aef4ef-6969-d397-ffeb-37b352a63cff&amp;cate=1')"
+                                                >
+                                                       2026年院机关离退休干部生日蛋糕券采购项目更正公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>8</font>天
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    18:41:25+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=b1b0072f-ebc0-cf58-1802-7d811e462fba&amp;cate=1')"
+                                                >
+                                                       华佗养生馆装修改造项目澄清通知
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>1</font>天<font style='color:red'>7</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    16:07:13+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=7d7ac9a3-d848-115b-4b32-4d00215ee1b0&amp;cate=1')"
+                                                >
+                                                       安徽省疾病预防控制中心迁建工程项目（一期）地下室除湿系统澄清公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>1</font>天<font style='color:red'>5</font>小时
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-23    13:17:03+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=0c54ba74-afe9-4b4c-6f08-452655d9038a&amp;cate=1')"
+                                                >
+                                                       安徽省产品质量监督检验研究院食化所一楼实验室及公共区域集中改造（二次）更正公告（一）
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                已截止
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-23    12:06:22+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=69eb8aed-15a4-2add-8db0-9cae28a7b616&amp;cate=1')"
+                                                >
+                                                       皖西学院智慧教学教发管理一体化服务项目更正公告
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                还剩<font style='color:red'>7</font>天
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-22    18:41:08+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=2dc2312e-d2f1-52ec-2ea1-a0b52613bed2&amp;cate=1')"
+                                                >
+                                                       关于&ldquo;安徽省胸科医院制氧机站房设备维保服务项目（二次）&rdquo;的澄清文件
+                                            </div>
+                                            <div class="table-div " style="width: 128px;color:#666">
+                                                已截止
+                                            </div>
+                                            <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-22    17:57:05+08:00
+                                            </div>
+                                        </a>
+                                                                            </div>
+                                                                    </div>
+                                <div class="content" id="bid3">
+                                                                        <div class="table">
+                                        <!-- 表头 -->
+                                        <div class="table-tr">
+                                            <div
+                                                class="table-th"
+                                                style="text-align: left; width: 550px"
+                                                >
+                                                公告标题
+                                            </div>
+                                            <div class="table-th" style="width: 128px">剩余时间</div>
+                                            <div class="table-th" style="color: #666; width: 80px">
+                                                发布时间
+                                            </div>
+                                        </div>
+                                        <!-- 表格内容 red green的class确定颜色  table-hover-theme-color的class作用是hover时变为主题色-->
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=2d722267-fa12-999b-3400-08b92a4021f2&amp;cate=1')"
+                                                >
+                                                    合肥职业技术学院 2026 年后勤用材用具采购终止公告
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-25    09:02:33.6290935+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=92941656-f112-afed-1831-9f95b0637cbc&amp;cate=1')"
+                                                >
+                                                    污水处理站水污染源在线监测系统运行服务（二次）终止公告
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    18:48:00.7069499+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=360d23f2-dfdf-786d-1fa1-23d5b5990dd9&amp;cate=1')"
+                                                >
+                                                    淮北市人民医院消防整改项目（二次）终止公告
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    18:46:09.8391415+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=4aeb7ac5-cd51-c08c-a077-d0448ab57ecd&amp;cate=1')"
+                                                >
+                                                    淮北市人民医院耗材零星采购项目（二次）成交结果公告
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    18:41:51.3568659+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=9b238747-5790-63be-a39e-79b245e15109&amp;cate=1')"
+                                                >
+                                                    安徽省第十六届运动会灵璧赛区赛事咨询服务采购项目（二次）成交公告
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    18:35:22.6752813+08:00
+                                            </div>
+                                        </a>
+                                                                                <a class="table-tr">
+                                            <div class="table-dot table-hover-theme-bgc"></div>
+                                            <div
+                                                class="table-div el table-hover-theme-color"
+                                                style="text-align: left; width: 538px"   onclick="window.open('/homeindex/noticeDetail.html?id=4e5f79d6-7f50-ad0e-34b6-4c67e85b9273&amp;cate=1')"
+                                                >
+                                                    安徽建工技师学院（望湖校区、水湖校区）医务室托管服务项目终止公告
+                                            </div>
+                                                                                        <div class="table-div " style="width: 128px;color:#666">
+
+                                            </div>
+                                                                                        <div
+                                                class="table-div table-hover-theme-color"
+                                                style="color: #666; width: 80px"
+                                                >
+                                                2026-06-24    18:33:02.6912915+08:00
+                                            </div>
+                                        </a>
+                                                                            </div>
+                                                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                                    
+                            </div>
+
+            <div class="contanier-right">
+                                                                                                
+                
+                <div class="info-card" >
+                    <div class="card-title">
+                            <div class="card-block theme-bgc"></div>
+                            <div class="card-name"> 工具下载 </div>
+                            <a class="card-more theme-hover-color" href="https://www.youzhicai.com/HelpCenter/HelpCenterDownload"
+                               >更多+</a
+                            >
+                    </div>
+                     <div class="card-main" style="margin: 0 20px">
+                        <div class="tools-container">
+                            <ul>
+                                                                                                                                <a class="tools-item theme-hover-svg">
+                                                                                                            <img src="/indexnew/assets/image/client.png" alt="" />
+                                                                        <div class="tools-title">投标客户端</div>
+                                    <span class="download">
+                                        <svg
+                                            t="1682317796018"
+                                            class="icon"
+                                            viewBox="0 0 1024 1024"
+                                            version="1.1"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            p-id="1138"
+                                            width="25"
+                                            height="25"
+                                            fill="#acacac"
+                                            >
+                                            <path
+                                                d="M544.256 605.184L788.48 360.96a31.744 31.744 0 0 1 45.056 45.056L538.112 701.44a36.864 36.864 0 0 1-51.2 0L190.464 406.528a31.744 31.744 0 1 1 45.056-45.056l244.224 244.224V111.104a32.256 32.256 0 1 1 64 0zM153.6 902.656a32.256 32.256 0 0 1 0-64h716.8a32.256 32.256 0 0 1 0 64z"
+                                                p-id="1139"
+                                                ></path>
+                                        </svg>
+                                        <span class="download-word theme-color"   onclick="window.open('//toolcdn.youzhicai.com/tools/BidderTools.zip')">下载</span>
+                                    </span>
+                                </a>
+                                                                <a class="tools-item theme-hover-svg">
+                                                                                                            <img src="/indexnew/assets/image/ca.png" alt="" />
+                                                                        <div class="tools-title">CA驱动（签章控件）</div>
+                                    <span class="download">
+                                        <svg
+                                            t="1682317796018"
+                                            class="icon"
+                                            viewBox="0 0 1024 1024"
+                                            version="1.1"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            p-id="1138"
+                                            width="25"
+                                            height="25"
+                                            fill="#acacac"
+                                            >
+                                            <path
+                                                d="M544.256 605.184L788.48 360.96a31.744 31.744 0 0 1 45.056 45.056L538.112 701.44a36.864 36.864 0 0 1-51.2 0L190.464 406.528a31.744 31.744 0 1 1 45.056-45.056l244.224 244.224V111.104a32.256 32.256 0 1 1 64 0zM153.6 902.656a32.256 32.256 0 0 1 0-64h716.8a32.256 32.256 0 0 1 0 64z"
+                                                p-id="1139"
+                                                ></path>
+                                        </svg>
+                                        <span class="download-word theme-color"   onclick="window.open('//toolcdn.youzhicai.com/ca.zip')">下载</span>
+                                    </span>
+                                </a>
+                                                                <a class="tools-item theme-hover-svg">
+                                                                                                            <img src="/indexnew/assets/image/zip.png" alt="" />
+                                                                        <div class="tools-title">法人授权书模板</div>
+                                    <span class="download">
+                                        <svg
+                                            t="1682317796018"
+                                            class="icon"
+                                            viewBox="0 0 1024 1024"
+                                            version="1.1"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            p-id="1138"
+                                            width="25"
+                                            height="25"
+                                            fill="#acacac"
+                                            >
+                                            <path
+                                                d="M544.256 605.184L788.48 360.96a31.744 31.744 0 0 1 45.056 45.056L538.112 701.44a36.864 36.864 0 0 1-51.2 0L190.464 406.528a31.744 31.744 0 1 1 45.056-45.056l244.224 244.224V111.104a32.256 32.256 0 1 1 64 0zM153.6 902.656a32.256 32.256 0 0 1 0-64h716.8a32.256 32.256 0 0 1 0 64z"
+                                                p-id="1139"
+                                                ></path>
+                                        </svg>
+                                        <span class="download-word theme-color"   onclick="window.open('//file.youzhicai.com/Files/法人授权委托书.zip')">下载</span>
+                                    </span>
+                                </a>
+                                                                                                                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                
+                                            <div class="info-card"                  >
+                            <div class="card-title">
+                                <div class="card-block theme-bgc"></div>
+                                <div class="card-name"> 操作指南 </div>
+                            </div>
+                            <div class="card-main">
+                                <div class="operate-container">
+                                                                                                                                                                                                                        <a class="tb-box" href="https://www.youzhicai.com/Files/%E4%BC%98%E8%B4%A8%E9%87%87%E4%BA%91%E9%87%87%E8%B4%AD%E5%B9%B3%E5%8F%B0%E6%B3%A8%E5%86%8C%E6%8C%87%E5%AF%BC230811.pdf" target="_blank">
+                                                    <img src="/indexnew/assets/image/icon-t.png" alt="" />
+                                                    <div class="operate-name"  >投标人操作手册</div>
+                                                </a>
+                                                                                            
+                                            
+                                                                                                                                
+                                                                                                                                            <a class="zb-box" href="/homeindex/helpCenterDetail.html?id=965a0c61-db6a-4246-b2bf-4367fcd9f57f" target="_blank">
+                                                    <img src="/indexnew/assets/image/icon-z.png" alt="" />
+                                                    <div class="operate-name"    >招标人操作手册</div>
+                                                </a>
+                                                                                            
+                                                                                                                                
+                                            
+                                                                                        <a class="ca-box" href="/homeindex/helpCenterDetail.html?id=0d2b8e6d-02a6-4dd0-b828-1aa71a25a7b0" target="_blank" >
+                                            <img src="/indexnew/assets/image/icon-CA.png" alt=""  style="margin-top:-5px"/>
+                                                <div class="operate-name" style="margin-top: -13px;" >CA办理须知</div>
+                                                <div class="operate-name" style="margin-top: -13px;clear: both;display: block;">咨询办理热线：0551-62220091</div>
+                                            </a>
+                                                                                                                        
+                                                                    </div>
+
+                            </div>
+                        </div>
+                                    
+                
+                                <div class="info-card"   style="height:285px"         >
+                        <div class="card-title">
+                        <div class="card-block theme-bgc"></div>
+                        <div class="card-name">联系方式</div>
+                    </div>
+                    <div class="card-main">
+                        <div class="contact-container">
+                            <div class="contact-item">
+                                <div class="theme-svg contact-svg">
+                                    <svg
+                                        t="1682321745142"
+                                        class="icon"
+                                        viewBox="0 0 1024 1024"
+                                        version="1.1"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        p-id="1312"
+                                        width="16"
+                                        height="18"
+                                        >
+                                        <path
+                                            d="M672 528c132.548 0 240 107.452 240 240v80c0 70.692-57.308 128-128 128H192c-70.692 0-128-57.308-128-128v-80c0-132.548 107.452-240 240-240h368z m0-496c17.673 0 32 14.327 32 32v184c0 119.294-96.706 216-216 216h-16c-119.294 0-216-96.706-216-216S352.706 32 472 32h200z m192 384h64c17.673 0 32 14.327 32 32 0 17.673-14.327 32-32 32h-64c-17.673 0-32-14.327-32-32 0-17.673 14.327-32 32-32z m-64-160h128c17.673 0 32 14.327 32 32 0 17.673-14.327 32-32 32H800c-17.673 0-32-14.327-32-32 0-17.673 14.327-32 32-32z"
+                                            p-id="1313"
+                                            ></path>
+                                    </svg>
+                                </div>
+                                <div class="contact-icon theme-bgc"></div>
+                                <span class="contact-name">联系人：</span>
+                                <span class="contact-value contact-address" style="width:176px"  title="黄经理" > 黄经理 </span>
+                            </div>
+                            <div class="contact-item">
+                                <div class="theme-svg contact-svg">
+                                    <svg
+                                        t="1682322821205"
+                                        class="icon"
+                                        viewBox="0 0 1024 1024"
+                                        version="1.1"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        p-id="1452"
+                                        width="16"
+                                        height="18"
+                                        >
+                                        <path
+                                            d="M725.682 902.792c-38.662 0-82.025-7.314-127.478-21.42-109.192-33.96-216.816-105.013-303.02-200.099C166.139 538.645 104.49 396.54 116.506 270.106c3.657-31.347 13.584-71.053 60.604-102.922 36.05-29.257 77.323-45.976 109.714-45.453 33.96 0.522 45.454 12.538 80.458 63.216 53.812 74.188 57.469 110.76 55.38 131.657-3.658 34.482-22.466 49.633-39.707 63.216-4.18 3.135-8.36 6.792-12.016 9.927-20.898 26.645-46.498 63.739 63.216 177.11 93.518 89.861 144.196 100.833 165.616 99.265 16.719-1.044 22.988-9.926 25.6-13.06l0.523-0.523c35.004-49.11 46.498-61.127 79.935-66.351 32.391-5.225 49.11 5.224 118.073 48.588 62.171 39.183 90.906 65.306 84.637 106.58-2.09 44.93-36.572 106.056-75.233 133.746-26.645 18.286-63.739 27.69-107.624 27.69z"
+                                            p-id="1453"
+                                            ></path>
+                                    </svg>
+                                </div>
+                                <div class="contact-icon theme-svg theme-bgc"></div>
+                                <span class="contact-name">联系方式：</span>
+                                <span class="contact-value contact-address" style="width:159px" title="0551-62220000"> 0551-62220000 </span>
+                            </div>
+                            <div class="contact-item">
+                                <div class="theme-svg contact-svg">
+                                    <svg
+                                        t="1682322851414"
+                                        class="icon"
+                                        viewBox="0 0 1024 1024"
+                                        version="1.1"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        p-id="1592"
+                                        width="16"
+                                        height="18"
+                                        >
+                                        <path
+                                            d="M149.6 171.8h691.9c47.2 0 85.9 37.7 86.5 83.9L495.7 493 63.5 256c0.4-46.4 38.8-84.2 86.1-84.2z m-86.1 175l-0.4 419.6c0 46.7 38.9 84.9 86.5 84.9h691.9c47.6 0 86.5-38.2 86.5-84.9V346.6L505.9 572.8c-6.5 3.5-14.3 3.5-20.7 0l-421.7-226z"
+                                            p-id="1593"
+                                            ></path>
+                                    </svg>
+                                </div>
+                                <div class="contact-icon theme-svg theme-bgc"></div>
+                                <span class="contact-name">邮箱：</span>
+                                <span class="contact-value contact-address" style="width:192px" title="">  -  </span>
+                            </div>
+                            <div class="contact-item">
+                                <div class="theme-svg contact-svg">
+                                    <svg
+                                        t="1682322874241"
+                                        class="icon"
+                                        viewBox="0 0 1024 1024"
+                                        version="1.1"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        p-id="1732"
+                                        width="16"
+                                        height="15"
+                                        >
+                                        <path
+                                            d="M923.639 424.83c0-231.858-184.296-419.806-411.644-419.806-227.342 0-411.64 187.948-411.64 419.805 0 7.36 0.711 14.472 1.084 21.676-0.338 3.558-1.083 6.99-1.083 10.642 0 258.386 379.98 551.067 379.98 551.067s31.663 24.215 63.327 0c31.664-24.242 379.98-292.681 379.98-551.067 0-3.652-0.745-7.084-1.083-10.642 0.369-7.204 1.079-14.317 1.079-21.676zM511.995 586.335c-87.448 0-158.32-72.293-158.32-161.507 0-89.15 70.87-161.446 158.32-161.446 87.453 0 158.328 72.296 158.328 161.446 0 89.214-70.875 161.507-158.328 161.507z m0 0"
+                                            p-id="1733"
+                                            ></path>
+                                    </svg>
+                                </div>
+                                <div class="contact-icon theme-svg theme-bgc"></div>
+                                <span class="contact-name">公司地址：</span>
+
+                                                                <span class="contact-value contact-address" style="-webkit-line-clamp:2;height: 53px" title="安徽省合肥市包河区紫云路888号安徽省招标集团总部基地"> 安徽省合肥市包河区紫云路888号安徽省招标集团总部基地  </span>
+
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+                            </div>
+
+                                                <!-- 成员企业 添加hidden类可隐藏 -->
+                                                
+
+            <!-- 招标采购全流程 添加hidden类可隐藏 -->
+                                            <div class="tender-flow">
+                    <div class="card-title">
+                        <div class="card-block theme-bgc"></div>
+                        <div class="card-name"> 招标采购全流程 </div>
+                    </div>
+                    <div class="flow-list">
+                        <div class="flow-item">
+                            <div class="flow-icon theme-bgc">
+                                <img
+                                    src="/indexnew/assets/image/step1.png"
+                                    alt=""
+                                    style="padding-left: 2px"
+                                    />
+                            </div>
+                            <div class="flow-name">注册</div>
+                            <div class="flow-desc1">免费在线注册,</div>
+                            <div class="flow-desc2">完善资料</div>
+                        </div>
+                        <img class="next-step" src="/indexnew/assets//image/next-step.png" alt="" />
+                        <div class="flow-item">
+                            <div class="flow-icon theme-bgc">
+                                <img
+                                    src="/indexnew/assets/image/step2.png"
+                                    alt=""
+                                    style="padding-top: 2px"
+                                    />
+                            </div>
+                            <div class="flow-name">投标申请</div>
+                            <div class="flow-desc1">下载招标文件，</div>
+                                                        <div class="flow-desc2">在线支付文件费，递交投标文件</div>
+                            
+
+                        </div>
+                        <img class="next-step" src="/indexnew/assets//image/next-step.png" alt="" />
+                        <div class="flow-item">
+                            <div class="flow-icon theme-bgc">
+                                <img
+                                    src="/indexnew/assets/image/step3.png"
+                                    alt=""
+                                    style="width: 24px; padding-top: 1px"
+                                    />
+                            </div>
+                            <div class="flow-name">开标</div>
+                            <div class="flow-desc1">远程异地开标</div>
+                            <div class="flow-desc2">在线签到和解密</div>
+                        </div>
+                        <img class="next-step" src="/indexnew/assets//image/next-step.png" alt="" />
+                        <div class="flow-item">
+                            <div class="flow-icon theme-bgc">
+                                <img
+                                    src="/indexnew/assets/image/step4.png"
+                                    alt=""
+                                    style="padding-left: 1px"
+                                    />
+                            </div>
+                            <div class="flow-name">评标</div>
+                                                        <div class="flow-desc1">随机抽取专家,</div>
+                            <div class="flow-desc2">在线询标</div>
+                            
+                        </div>
+                        <img class="next-step" src="/indexnew/assets//image/next-step.png" alt="" />
+                        <div class="flow-item">
+                            <div class="flow-icon theme-bgc">
+                                <img src="/indexnew/assets/image/step5.png" alt="" />
+                            </div>
+                            <div class="flow-name">定标</div>
+
+                            
+                            <div class="flow-desc1">公开候选人和中标结果</div>
+                            <div class="flow-desc2">如有异议可及时反馈</div>
+                                                    </div>
+                    </div>
+                </div>
+                            
+                                                <!-- 合作供应商 添加hidden类可隐藏 -->
+                                                                                            
+            <!-- 新闻动态 添加hidden类可隐藏 -->
+            
+            <!-- 采购规范 添加hidden类可隐藏 -->
+                    </div>
+    </div>
+
+        </body>
+<footer>
+    <div class="footer">
+        <div class="footer-main">
+            <div class="contact">
+                <div class="contact-title">
+                    <img src="/indexnew/assets/svg/contact.svg" width="23" height="23" />
+                    联系信息
+                </div>
+                <ul class="contact-type">
+                                     <li>业务咨询电话：0551-62220000</li>
+
+                                        
+                                        <li>平台服务热线：400-0099-555</li>
+                                                            <li style="line-height: 25px;
+                        margin-top: 10px;">公司地址：安徽省合肥市包河区紫云路888号安徽省招标集团总部基地</li>
+                                     </ul>
+
+            </div>
+            <div class="link">
+                <div class="link-title">
+                    <img src="/indexnew/assets/svg/link.svg" width="24" height="24" />
+                    友情链接
+                </div>
+                <ul class="link-list">
+
+
+                                                            <a href="http://www.ah-inter.com/" target="_blank">
+                        <li>安徽省招标集团股份有限公司</li>
+                    </a>
+                                        
+
+
+                </ul>
+            </div>
+                        <div class="footer-statistic clearfloat" >
+                                <span>您是本站的第</span>
+                <div class="footlf" id="youzcpv">
+                                                            <img border="0" src="//www.youzhicai.com/Images/tj/1.gif" /><img
+                        border="0"
+
+                        />
+
+                                        <img border="0" src="//www.youzhicai.com/Images/tj/0.gif" /><img
+                        border="0"
+
+                        />
+
+                                        <img border="0" src="//www.youzhicai.com/Images/tj/1.gif" /><img
+                        border="0"
+
+                        />
+
+                                        <img border="0" src="//www.youzhicai.com/Images/tj/1.gif" /><img
+                        border="0"
+
+                        />
+
+                                        <img border="0" src="//www.youzhicai.com/Images/tj/8.gif" /><img
+                        border="0"
+
+                        />
+
+                                        <img border="0" src="//www.youzhicai.com/Images/tj/2.gif" /><img
+                        border="0"
+
+                        />
+
+                                        <img border="0" src="//www.youzhicai.com/Images/tj/1.gif" /><img
+                        border="0"
+
+                        />
+
+                                                        </div>
+                <span>位访客</span>
+
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        <div class="beImg" id="seallogo-container"></div>
+        <img src="/indexnew/assets/image/nationalEmblemIcon.png" alt="" />
+
+
+
+                <a href='https://beian.miit.gov.cn/'
+           >备案号：皖ICP备18021510号</a
+        >
+        <span class="first">技术支持：安徽省优质采科技发展有限责任公司</span>
+        
+
+
+    </div>
+    
+    <meta name="csrf-token" content="AMlTsxaGINPAnymo1RkB3iP7MgqayhdINMbxCMMM" />
+</footer>
+
+<script type ="text/javascript">
+
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    $(function(){
+        setTimeout(function(){
+            var script = document.createElement('script');
+            script.src = '//kxlogo.knet.cn/seallogo.dll?sn=e170320110106670225hpg000000&size=1';
+            script.rel = 'nofollow';
+            document.getElementById('seallogo-container').appendChild(script);
+        }, 1000);
+        
+        $.ajax({
+            url:'/?cache=1',
+            type:'get',
+            dataType:'text'
+        
+              
+        });
+
+        window.addEventListener(
+        "click",
+        function(e)  {
+       
+            if ($("#loginInfo").hasClass("expand")) {
+                $("#loginInfo").removeClass("expand");
+            }
+        },
+        true
+    );
+
+        var messenger = new Messenger('parent');
+
+        var iframe = document.getElementById('login_dialog');
+        var ishp = $("#ishp").val();
+
+
+        messenger.listen(function (msg) {
+
+       
+            if (msg.includes("loginSuccess==") && ishp == '1'){
+            
+                msg = msg.replace("loginSuccess==", '')
+                msg = JSON.parse(msg);
+               
+                var url = window.location.href;
+
+                $.ajax({
+                    url:'/domain/cross',
+                    data:{
+                        name:msg.name,
+                        sessionId:msg.sessionId,
+                        redirectUrl:url
+                    },
+                    type:'post',
+                    dataType:'text',
+                    success:function(data){
+                        if(data != ""){
+                        
+                            data = eval('('+data+')');
+                            window.location.href=data.url;
+                        
+                        }
+                    }
+                });
+
+
+
+
+
+            }else{
+                if(msg == 'reload' && ishp != '1'){
+                    var url = "/";
+                    window.location.href=url;
+
+                }
+
+            
+            }
+                       
+        });
+
+
+
+        $('#loginInfo').click(function(e)  {
+            if ($('#loginInfo').hasClass("expand")) {
+                $('#loginInfo').removeClass("expand")
+            } else {
+                $('#loginInfo').addClass("expand")
+            }
+        })
+    });
+
+
+    function logout(){
+        var uid = $("#userid").val();
+        var url = "/manager/logout?c="+uid
+        $.ajax({
+            url:url,
+
+            type:'GET',
+            success:function(data){
+                window.location.reload();
+            }
+
+
+        });
+    }
+
+
+
+   
+</script></html>
+<script src="/indexnew/js/swiper.min.js"></script>
+<script>
+    $(function () {
+        $("#return-top").click(function(e)  {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+            });
+        });
+        var bannercount = $("#bannercount").val();
+        if(bannercount != 1 && bannercount != 0){
+            // 顶部banner轮播, 一张图时不调用即可 s
+            var swiper = new Swiper(".swiper-container", {
+                keyboard: true,
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+            });
+        }
+
+
+        // tab切换
+        $(".tender-tab-container:not(.trade-skip)").tab({
+            tabClass: "tab", // tab标签类名，可自定义
+            tabClassCur: "theme-bgc", // 标签选定时添加的类名，在该类名下添加标签选定状态的样式
+            contentClass: "content", // content标签类名，可自定义
+            contentClassCur: "content-current", // 内容展示时添加的类名，在该类名下添加内容展示时的样式
+            trigger: "click", // 切换触发方式，默认mouseenter，可选click
+            mode: "none", // 切换时的动画效果，可选fade，淡入淡出
+            autoPlay: false, // 是否自动切换，默认true
+            invoke: 1, // 初始默认显示第几个tab
+        });
+
+        // 【14881】交易信息：横tab 独立初始化（激活用 theme-color 主题色，不写死颜色）
+        $(".trade-skip").tab({
+            tabClass: "tab",
+            tabClassCur: "theme-color",
+            contentClass: "content",
+            contentClassCur: "content-current",
+            trigger: "click",
+            mode: "none",
+            autoPlay: false,
+            invoke: 1,
+        });
+
+        // 【14881】交易信息：工程/货物/服务 竖tab 切换
+        $(".trade-vtab").on("click", function () {
+            var t = String($(this).data("ttype"));
+            $(".trade-vtab").removeClass("trade-vtab-active theme-bgc");
+            $(this).addClass("trade-vtab-active theme-bgc");
+            $(".trade-panel").each(function () {
+                $(this).toggleClass("trade-panel-hide", String($(this).data("ttype")) !== t);
+            });
+        });
+
+        var suppliernum = $("#suppliernum").val();
+
+        if(suppliernum >4){
+
+
+            // 供应商轮播
+            var swiper = new Swiper(".suppliers-left", {
+                keyboard: true,
+                loop: true,
+                autoplay: {
+                    delay: 3000,
+                },
+                pagination: {
+                    el: ".suppliers-swiper-pagination",
+                    clickable: true,
+                },
+            });
+
+        }
+        // 数字转换千分位展示
+        //  a = 10000
+        //  a.toLocaleString()
+    });
+</script>

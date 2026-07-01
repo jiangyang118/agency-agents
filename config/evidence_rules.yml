@@ -1,0 +1,28 @@
+A:
+  label: A级
+  meaning: 公开源站、本地公开正文或附件证据，优先用于逐标判断。
+  keywords: [public_source, local_public, attachment, source_public, 本地公开, 公开源站, 附件]
+B:
+  label: B级
+  meaning: 授权导出正文，可用于需求和产品聚类，逐标报价前建议回源核验。
+  keywords: [authorized_export_body, 授权导出正文, B-授权导出正文]
+C:
+  label: C级
+  meaning: 聚合页或候选线索，只能用于发现线索和排队。
+  keywords: [candidate, aggregate, 聚合, 候选]
+D:
+  label: D级
+  meaning: 当前无可验证详情，不能宣称已完整下载。
+  keywords: [no_detail, missing, blocked, 无详情, 被拦截]
+detail_extracted:
+  - detail_extracted
+  - evidence_found
+  - local_public
+no_detail_evidence:
+  - no_detail
+  - missing
+  - blocked
+needs_backtrace:
+  - candidate
+  - aggregate
+  - authorized_export_body

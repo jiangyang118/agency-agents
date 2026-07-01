@@ -1,0 +1,1973 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="renderer" content="webkit">
+    <meta name="description"
+        content="重庆市公共资源交易中心是按照国务院整合建立统一的公共资源交易平台决策部署和《重庆市整合建立统一的公共资源交易平台实施方案》，经重庆市委、市政府批准，依托重庆联合产权交易所集团，剥离市土地和矿业权交易中心、市工程建设招标投标交易中心的交易服务职能，与市国有资产产权交易中心、市政府采购交易中心、市机电设备招投标交易中心业务整合，组建而成的公共资源专业化市场化配置平台。" />
+    <meta name="Keywords"
+        content="重庆市公共资源交易中心,重庆市公共资源交易网,重庆市公共资源,重庆市公共资源交易服务平台，重庆市公共资源服务,重庆市招投标,重庆市政府采购,重庆市土地转让,重庆市矿业权,重庆产权交易,重庆市碳排放,重庆联合产权交易所集团" />
+    <link rel="stylesheet" href="/yuzhongweb/css/common.css">
+    <link rel="stylesheet" href="/yuzhongweb/css/index_yuzhong.css?v=5.0">
+    <link href="/yuzhongweb/css/ADcss.css" rel="stylesheet" media="screen" />
+    <script src="/yuzhongweb/js/jquery.js"></script>
+    <script src="/yuzhongweb/js/webBuilderCommon.js"></script>
+    <script src="/yuzhongweb/js/js.cookie.min.js"></script>
+	<script src="/yuzhongweb/js/Common.min.js"></script>
+	<script src="/yuzhongweb/js/pageView.js"></script>
+    <title>重庆市公共资源交易网_渝中区</title>
+    <style type="text/css">
+        .main-bg {
+            padding: 10px 15px 0px 15px;
+        }
+    </style>
+
+    <link rel="stylesheet" href="/yuzhongweb/css/webBuilderCommonGray.css">
+</head>
+
+<body class="bg">
+    <div class="top">
+    <div class="main-part clearfix">
+        <span class="l">
+          	<a href="javascript:void(0)" onclick="shoucang(document.title,window.location)">收藏</a>&nbsp;重庆市公共资源交易网-
+			
+						渝中区|当前访问人次：
+          	<span id="siteViewCount" class="pageviewdiv" style="color:#FF0000;"></span>
+			<span id="datetime" style="margin-left: 20px;"></span>
+			<script>
+				window.setInterval(function(){
+						fun();
+					},1000);
+
+				//js 获取当前时间
+				function fun(){
+					var timeBox=document.getElementById("datetime");
+					var date=new Date();
+					var year=date.getFullYear();//当前年份
+					var month=date.getMonth();//当前月份
+					var data=date.getDate();//天
+					var hours=date.getHours();//小时
+					var minute=date.getMinutes();//分
+					var second=date.getSeconds();//秒
+					var time=year+"-"+funS((month+1))+"-"+funS(data)+" "+funS(hours)+":"+funS(minute)+":"+funS(second);
+					timeBox.innerHTML=time;
+				}
+				//补位 当某个字段不是两位数时补0
+				function funS(str){
+					var num;
+					str>=10?num=str:num="0"+str;
+					return num;
+				} 
+			</script>
+        </span>
+    </div>
+</div>
+<div class="main-part">
+    <!-- header -->
+    <div class="header">
+		
+					<img src="/yuzhongweb/images/addpic/yuzhong.png" /></div>
+    <!-- nav -->
+    <div class="nav">
+        <ul class="clearfix">
+            <li class="nav-node first"><a href="/yuzhongweb/" class="nav-name" id="n000">首　　页</a></li>
+            <li class="nav-node"><a href="/yuzhongweb/tzgg/transactionInfoty3.html" class="nav-name" id="n001">重要通知</a> </li><li class="nav-node"><a href="/yuzhongweb/jyxx/transactionInfo-jyxx.html" class="nav-name" id="n004">交易信息</a> </li><li class="nav-node"><a href="/yuzhongweb/jyjg/transactionInfo-jyjg.html" class="nav-name" id="n005">交易结果</a> </li><li class="nav-node"><a href="/yuzhongweb/zcfg/transactionInfo-zcfg.html" class="nav-name" id="n006">政策法规</a> </li><li class="nav-node"><a href="/yuzhongweb/bszn/transactionInfoty3.html" class="nav-name" id="n007">服务导航</a> </li><li class="nav-node"><a href="/yuzhongweb/qyzq/ztxx-page.html" class="nav-name" id="n010">主体信息</a> </li><li class="nav-node"><a href="/yuzhongweb/029/second-page-blxw.html" class="nav-name" id="n029">监管信息</a> </li><li class="nav-node">
+						<a href="http://ggzyjyjgj.cq.gov.cn/xyxx/moreinfo_blackList.html" class="nav-name" id="n011">信用信息</a>
+					</li><li class="nav-node" ><a href="/yuzhongweb/023/023002/singlenfo-tree.html" class="nav-name" id="n023">关于我们</a> </li></ul>
+    </div>
+</div>
+
+<script>
+	var lanmu = window.location.href.split('/')[4];
+	if(lanmu){
+		if("tzgg"==lanmu){
+			$("#n001").addClass("current");
+		}
+		else if("jyxx"==lanmu){
+			$("#n004").addClass("current");
+		}
+		else if("jyjg"==lanmu){
+			$("#n005").addClass("current");
+		}
+		else if("zcfg"==lanmu){
+			$("#n006").addClass("current");
+		}
+		else if("bszn"==lanmu){
+			$("#n007").addClass("current");
+		}
+		else if("qyzq"==lanmu){
+			$("#n010").addClass("current");
+		}
+		else if("029"==lanmu){
+			$("#n029").addClass("current");
+		}
+		else if("011"==lanmu){
+			$("#n011").addClass("current");
+		}
+		else if("023"==lanmu){
+			$("#n023").addClass("current");
+		}
+		else{
+			$("#n000").addClass("current");
+		}
+	}else{
+		$("#n000").addClass("current");
+	}
+</script>
+<!-- main -->
+    <div class="main-part" id="viewGuid" value="home">
+        <div class="main-bg clearfix">
+            <!-- 行业频道 -->
+            <div class="picture-link clearfix">
+				<a class="p-link-node link-tt"><img src="/yuzhongweb/images/pic-link1.jpg"></a>
+                
+                       		
+							<a href="https://www.cqggzy.com/yuzhongweb/xxhz/014001/transactionInfo6.html" target="_blank" class="p-link-node"><img src="/yuzhongweb_nas/CommonDataPics/49721380-1b34-4c1d-ba7b-a6c6c9b53e01/49721380-1b34-4c1d-ba7b-a6c6c9b53e01165_45.jpg"></a>
+	                    
+							<a href="https://www.cqggzy.com/yuzhongweb/xxhz/014005/transactionInfo6.html" target="_blank" class="p-link-node"><img src="/yuzhongweb_nas/CommonDataPics/bdcb18a3-f238-4d25-9e07-6929c1b46403/bdcb18a3-f238-4d25-9e07-6929c1b46403165_45.jpg"></a>
+	                    
+							<a href="https://183.230.6.97:83/TPBidder/memberLogin" target="_blank" class="p-link-node"><img src="/yuzhongweb_nas/CommonDataPics/8b1f719e-6f44-499e-b55b-254fc351108e/8b1f719e-6f44-499e-b55b-254fc351108e165_45.jpg"></a>
+	                    
+							<a href="https://www.cqggzy.com/yuzhongweb/xxhz/014007/transactionInfo6.html" target="_blank" class="p-link-node"><img src="/yuzhongweb_nas/CommonDataPics/22f84c3d-6616-4dfb-8d63-7f4ae89b761d/22f84c3d-6616-4dfb-8d63-7f4ae89b761d165_45.jpg"></a>
+	                    
+							<a href="https://zjcs.cqggzy.com/cq-zjcs-pub/home" target="_blank" class="p-link-node"><img src="/yuzhongweb_nas/CommonDataPics/3c374757-21a4-4db0-b9e7-83fb5379a787/3c374757-21a4-4db0-b9e7-83fb5379a787165_45.jpg"></a>
+	                    
+							<a href="http://ggzyjyjgj.cq.gov.cn/" target="_blank" class="p-link-node"><img src="/yuzhongweb_nas/CommonDataPics/be318091-ff3e-443f-ae32-bda09ac0e9e2/be318091-ff3e-443f-ae32-bda09ac0e9e2165_45.jpg"></a>
+	                    </div>
+			<div class="clearfix">     
+                <div class="span565">
+                    <!-- 轮播图 -->
+                    <div class="news-slider">
+                        <div class="wb-slider" id="slider">
+                        	
+				                      	<div class="wb-slider-conbox">
+		                        			
+					                    <div class="wb-slider-ctag">
+				                            <a onclick="openflashpicinfo('/yuzhongweb')" style="cursor: pointer;"><img src="/yuzhongweb_nas/CommonDataPics/ac04949c-3c80-4cc1-bebf-cd05f3a8ddf4/ac04949c-3c80-4cc1-bebf-cd05f3a8ddf4565_379.jpg" alt="" /></a>
+				                            <div class="wb-slider-mask">
+				                                <a class="ellipsis" onclick="openflashpicinfo('/yuzhongweb')" title="渝中区交易中心与岳池县公共资源交易管理服务办公室开展支部共建活动" style="cursor: pointer;">渝中区交易中心与岳池县公共资源交易管理服务办公室开展支部共建活动</a>
+				                            </div>
+				                        </div>
+				                    
+					                    <div class="wb-slider-ctag">
+				                            <a onclick="openflashpicinfo('/yuzhongweb')" style="cursor: pointer;"><img src="/yuzhongweb_nas/CommonDataPics/18efd31f-7421-4572-a813-95f537a0edfe/18efd31f-7421-4572-a813-95f537a0edfe565_379.jpg" alt="" /></a>
+				                            <div class="wb-slider-mask">
+				                                <a class="ellipsis" onclick="openflashpicinfo('/yuzhongweb')" title="渝中区与巴中市公共资源交易平台 签订战略合作框架协议 携手唱好“双城记” 共建双城经济圈" style="cursor: pointer;">渝中区与巴中市公共资源交易平台 签订战略合作框架协议 携手唱好“双城记” 共建双城经济圈</a>
+				                            </div>
+				                        </div>
+				                    
+					                    <div class="wb-slider-ctag">
+				                            <a onclick="openflashpicinfo('/yuzhongweb')" style="cursor: pointer;"><img src="/yuzhongweb_nas/CommonDataPics/2422dda8-06ab-4355-ab3e-f569cd94b210/2422dda8-06ab-4355-ab3e-f569cd94b210565_379.jpg" alt="" /></a>
+				                            <div class="wb-slider-mask">
+				                                <a class="ellipsis" onclick="openflashpicinfo('/yuzhongweb')" title="大渡口区政务服务办、公共资源交易中心赴渝中交易中心交流学习" style="cursor: pointer;">大渡口区政务服务办、公共资源交易中心赴渝中交易中心交流学习</a>
+				                            </div>
+				                        </div>
+				                    
+					                    <div class="wb-slider-ctag">
+				                            <a onclick="openflashpicinfo('/yuzhongweb/xwdt/002001/002001001/20210715/71b041fc-0156-4880-9904-54fa07c147ea.html')" style="cursor: pointer;"><img src="/yuzhongweb_nas/CommonDataPics/db403608-b1ea-4288-9041-01af983ca808/db403608-b1ea-4288-9041-01af983ca808565_379.jpg" alt="" /></a>
+				                            <div class="wb-slider-mask">
+				                                <a class="ellipsis" onclick="openflashpicinfo('/yuzhongweb/xwdt/002001/002001001/20210715/71b041fc-0156-4880-9904-54fa07c147ea.html')" title="渝中区委常委、区委组织部部长王南到中心调研指导工作" style="cursor: pointer;">渝中区委常委、区委组织部部长王南到中心调研指导工作</a>
+				                            </div>
+				                        </div>
+				                    
+					                    <div class="wb-slider-ctag">
+				                            <a onclick="openflashpicinfo('/yuzhongweb')" style="cursor: pointer;"><img src="/yuzhongweb_nas/CommonDataPics/a26c915a-769e-447d-85da-d88a9cf410db/a26c915a-769e-447d-85da-d88a9cf410db565_379.jpg" alt="" /></a>
+				                            <div class="wb-slider-mask">
+				                                <a class="ellipsis" onclick="openflashpicinfo('/yuzhongweb')" title="渝中区公共资源交易中心首次实现跨省远程异地评标" style="cursor: pointer;">渝中区公共资源交易中心首次实现跨省远程异地评标</a>
+				                            </div>
+				                        </div>
+				                    </div>
+					                    <div class="wb-slider-switcher">
+					                        
+										<div class="wb-slider-stag">1</div>
+									
+										<div class="wb-slider-stag">2</div>
+									
+										<div class="wb-slider-stag">3</div>
+									
+										<div class="wb-slider-stag">4</div>
+									
+										<div class="wb-slider-stag">5</div>
+									</div>
+				                    </div>
+                    </div>
+                </div>
+                <div class="span592">
+                    <!-- 中心动态 -->
+                    <div class="news border tab-view" style="height: 206px">
+                        <div class="common-hd clearfix" data-role="head">
+                            
+					                	<a href="/yuzhongweb/xwdt/002001/transactionInfoty3.html" class="common-tt left-tt current" data-role="tab" data-target="tab-a" target="_blank">中心动态</a>
+					                
+							            <a href="/yuzhongweb/xwdt/002002/transactionInfoty3.html" class="common-tt" data-role="tab" data-target="tab-b" target="_blank">行业新闻</a>
+					                
+					                	<a href="/yuzhongweb/xwdt/transactionInfoty3.html" class="more-link" target="_blank">更多&gt;&gt;</a>
+					                </div>
+                        <div data-role="body">
+                            <div class="news-bd" data-role="tab-content" data-id="tab-a">
+                            	
+				                        	<ul>
+				                        		
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="/yuzhongweb/xwdt/002001/002001001/20250324/4380a877-6da9-4a6a-8f13-fcbe80a45b62.html" class="info-list-name" target="_blank" title="广安市公共资源交易中心来渝中调研交流">广安市公共资源交易中心来渝中调研交流</a>
+		                                        <span class="info-list-date">[2025-03-24]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="/yuzhongweb/xwdt/002001/002001001/20241224/09ab836b-d2bf-4692-9577-bd9e5c154b94.html" class="info-list-name" target="_blank" title="公共资源交易情况（12.02-12.06）">公共资源交易情况（12.02-12.06）</a>
+		                                        <span class="info-list-date">[2024-12-06]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="/yuzhongweb/xwdt/002001/002001001/20241224/45390d0b-0f25-4f1d-9bd8-0370ff67316f.html" class="info-list-name" target="_blank" title="公共资源交易情况（11.25-11.29）">公共资源交易情况（11.25-11.29）</a>
+		                                        <span class="info-list-date">[2024-11-29]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="/yuzhongweb/xwdt/002001/002001001/20241118/7e333f5c-be53-4f93-aa57-4bca847d0ac1.html" class="info-list-name" target="_blank" title="公共资源交易情况（11.11-11.15）">公共资源交易情况（11.11-11.15）</a>
+		                                        <span class="info-list-date">[2024-11-18]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="/yuzhongweb/xwdt/002001/002001001/20241111/1825d2a1-c051-4469-87c4-7a3926f2a770.html" class="info-list-name" target="_blank" title="公共资源交易情况（11.04-11.08）">公共资源交易情况（11.04-11.08）</a>
+		                                        <span class="info-list-date">[2024-11-11]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="/yuzhongweb/xwdt/002001/002001001/20241105/7c70e226-62b5-447f-bafa-a992c6339740.html" class="info-list-name" target="_blank" title="公共资源交易情况（10.28-11.1）">公共资源交易情况（10.28-11.1）</a>
+		                                        <span class="info-list-date">[2024-11-05]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="/yuzhongweb/xwdt/002001/002001001/20241026/160bdd8c-9ac9-42d6-8026-a0fd4b43dc59.html" class="info-list-name" target="_blank" title="公共资源交易情况（10.21-10.25）">公共资源交易情况（10.21-10.25）</a>
+		                                        <span class="info-list-date">[2024-10-25]</span>
+		                                    </li>
+				                        </ul>
+				                        </div>
+                            <div class="news-bd hidden" data-role="tab-content" data-id="tab-b">
+                            	
+				                        	<ul>
+				                        		
+					                     	<li class="info-list-node clearfix">
+					                     		<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xwdt/002002/002002009/20260604/ae9dd663-0d33-4958-a5b3-d1c6965275a4.html" class="info-list-name" target="_blank" title="建设银行重庆分行行长周涛一行到集团开展业务交流">建设银行重庆分行行长周涛一行到集团开展业务交流</a>
+		                                        <span class="info-list-date">[2026-06-04]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xwdt/002002/002002009/20260602/b80848ff-3989-4046-be5c-2753f514b208.html" class="info-list-name" target="_blank" title="市政协副主席、民盟市委会主委杜惠平一行到集团调研">市政协副主席、民盟市委会主委杜惠平一行到集团调研</a>
+		                                        <span class="info-list-date">[2026-06-02]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="https://mp.weixin.qq.com/s/HdBFMvSZwT3JN5UGhNOPpA" class="info-list-name" target="_blank" title="【综合】民营经济 “渝”加澎湃｜释放活力 助力民营企业“进得来、长得大”">【综合】民营经济 “渝”加澎湃｜释放活力 助力民营企业“进得来、长得大”</a>
+		                                        <span class="info-list-date">[2026-05-21]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="/yuzhongweb/xwdt/002002/002002009/20260518/cedd591e-3c45-4dad-ba55-87f966c12b8d.html" class="info-list-name" target="_blank" title="重庆联交所集团举办“奋进十五五 建功新时代”主题团日暨青年干部职工交流座谈会">重庆联交所集团举办“奋进十五五 建功新时代”主题团日暨青年干部职工交流座谈会</a>
+		                                        <span class="info-list-date">[2026-05-18]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="/yuzhongweb/xwdt/002002/002002009/20260511/fc7e28f8-397b-46f5-8c55-e0031a0cb2ec.html" class="info-list-name" target="_blank" title="南京市人大常委会调研组一行莅临重庆土交所公司调研">南京市人大常委会调研组一行莅临重庆土交所公司调研</a>
+		                                        <span class="info-list-date">[2026-05-11]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="/yuzhongweb/xwdt/002002/002002009/20260430/29aba861-43e4-4333-a71c-e19285a3dc09.html" class="info-list-name" target="_blank" title="重庆联交所集团举行树立和践行正确政绩观 学习教育读书班暨中心组集体学习研讨">重庆联交所集团举行树立和践行正确政绩观 学习教育读书班暨中心组集体学习研讨</a>
+		                                        <span class="info-list-date">[2026-04-30]</span>
+		                                    </li>
+				                        
+					                     	<li class="info-list-node clearfix">
+					                     		<a href="/yuzhongweb/xwdt/002002/002002009/20260413/01422794-2fb5-4c33-8b38-a9df3542274c.html" class="info-list-name" target="_blank" title="重庆联交所集团荣获“西部金融中心高质量建设工作先进集体”称号">重庆联交所集团荣获“西部金融中心高质量建设工作先进集体”称号</a>
+		                                        <span class="info-list-date">[2026-04-13]</span>
+		                                    </li>
+				                        </ul>
+				                        </div>
+                        </div>
+                    </div>
+                    <!-- 通知公告 -->
+                    <div class="news border tab-view ht168">
+                        <div class="common-hd clearfix" data-role="head">
+                            
+							            <a href="/yuzhongweb/tzgg/transactionInfoty3.html" class="common-tt left-tt current" data-role="tab" data-target="tab-a" target="_blank">重要通知</a>
+                            			
+					                
+					                	<a href="/yuzhongweb/tzgg/transactionInfoty3.html" class="more-link" target="_blank">更多&gt;&gt;</a>
+					                </div>
+						<div data-role="body">
+							<div class="news-bd" data-role="tab-content" data-id="tab-a">
+								
+											<ul>
+												
+											<li class="info-list-node clearfix">
+												<a href="/yuzhongweb/tzgg/001001/20230217/115ba2c6-39db-4c03-89e8-aab909f857a6.html" class="info-list-name" target="_blank" title="重庆市渝中区工程建设项目  招标投标活动投诉处理操作指南">重庆市渝中区工程建设项目  招标投标活动投诉处理操作指南</a>
+												<span class="info-list-date">[2022-12-02]</span>
+											</li>
+										
+											<li class="info-list-node clearfix">
+												<a href="/yuzhongweb/tzgg/001001/20250305/6e32ffb5-46bc-4880-b5f3-7da7436367c8.html" class="info-list-name" target="_blank" title="重庆市渝中区公共资源交易中心关于2025年3月清退渝中区工程建设项目投标保证金的函">重庆市渝中区公共资源交易中心关于2025年3月清退渝中区工程建设项目投标保证金的函</a>
+												<span class="info-list-date">[2025-03-05]</span>
+											</li>
+										
+											<li class="info-list-node clearfix">
+												<a href="/yuzhongweb/tzgg/001001/20250214/edd73254-97f6-4a6b-8d8a-83f354f59cbf.html" class="info-list-name" target="_blank" title="重庆市渝中区公共资源交易中心关于2025年2月清退渝中区工程建设项目投标保证金的函">重庆市渝中区公共资源交易中心关于2025年2月清退渝中区工程建设项目投标保证金的函</a>
+												<span class="info-list-date">[2025-02-14]</span>
+											</li>
+										
+											<li class="info-list-node clearfix">
+												<a href="/yuzhongweb/tzgg/001001/20250108/dc1b0ac8-cfe5-4295-9573-482d6aee5a06.html" class="info-list-name" target="_blank" title="重庆市渝中区公共资源交易中心关于2025年1月清退渝中区工程建设项目投标保证金的函">重庆市渝中区公共资源交易中心关于2025年1月清退渝中区工程建设项目投标保证金的函</a>
+												<span class="info-list-date">[2025-01-08]</span>
+											</li>
+										
+											<li class="info-list-node clearfix">
+												<a href="/yuzhongweb/tzgg/001001/20241220/51aa3ff9-4741-4f6a-a34f-32a331bef4cf.html" class="info-list-name" target="_blank" title="重庆市公共资源交易中心渝中分中心运行公告">重庆市公共资源交易中心渝中分中心运行公告</a>
+												<span class="info-list-date">[2024-12-20]</span>
+											</li>
+										</ul>
+										</div>
+							
+						</div>
+                    </div>
+                </div>
+            </div>
+            <!-- 区县公共资源交易联网 -->
+            <div class="location clearfix">
+                <div class="location-hd" style="cursor: pointer;" onclick="window.open('https://www.cqggzy.com/')">
+                    全市公共资源交易联网
+                </div>
+                <div class="location-bd">
+                    <ul class="clearfix">
+                        
+			                        
+				                   <li class="location-node">
+										<a href="/wanzhouweb/" class="location-name" target="_blank">[<font color="#ff0000">万州区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/fulingweb/" class="location-name" target="_blank">[<font color="#ff0000">涪陵区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/yuzhongweb/" class="location-name" target="_blank">[<font color="#ff0000">渝中区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/dadukouweb/" class="location-name" target="_blank">[<span style="color: rgb(255, 0, 0);">大渡口区</span>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/jiangbeiweb/" class="location-name" target="_blank">[<font color="#ff0000">江北区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/shapingbaweb/" class="location-name" target="_blank">[<font color="#ff0000">沙坪坝区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/jiulongpoweb/" class="location-name" target="_blank">[<font color="#ff0000">九龙坡区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/nananweb/" class="location-name" target="_blank">[<font color="#ff0000">南岸区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/beibeiweb/" class="location-name" target="_blank">[<font color="#ff0000">北碚区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/qijiangweb/" class="location-name" target="_blank">[<font color="#ff0000">綦江区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/dazuweb/" class="location-name" target="_blank">[<font color="#ff0000">大足区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/yubeiweb/" class="location-name" target="_blank">[<font color="#ff0000">渝北区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/qianjiangweb/" class="location-name" target="_blank">[<font color="#ff0000">黔江区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/bananweb/" class="location-name" target="_blank">[<font color="#ff0000">巴南区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/changshouweb/" class="location-name" target="_blank">[<font color="#ff0000">长寿区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/jiangjinweb/" class="location-name" target="_blank">[<span style="color: rgb(255, 0, 0);">江津区</span>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/hechuanweb/" class="location-name" target="_blank">[<font color="#ff0000">合川区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/yongchuanweb/" class="location-name" target="_blank">[<font color="#ff0000">永川区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/nanchuanweb/" class="location-name" target="_blank">[<font color="#ff0000">南川区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/tongliangweb/" class="location-name" target="_blank">[<font color="#ff0000">铜梁区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/bishanweb/" class="location-name" target="_blank">[<font color="#ff0000">璧山区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/tongnanweb/" class="location-name" target="_blank">[<font color="#ff0000">潼南区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/rongchangweb/" class="location-name" target="_blank">[<span style="color: rgb(255, 0, 0);">荣昌区</span>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/kaizhouweb/" class="location-name" target="_blank">[<span style="color: rgb(255, 0, 0);">开州区</span>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/liangpingweb/" class="location-name" target="_blank">[<font color="#ff0000">梁平区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/wulongweb/" class="location-name" target="_blank">[<font color="#ff0000">武隆区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/chengkouweb/" class="location-name" target="_blank">[<font color="#ff0000">城口县</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/fengduweb/" class="location-name" target="_blank">[<font color="#ff0000">丰都县</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/dianjiangweb/" class="location-name" target="_blank">[<font color="#ff0000">垫江县</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/zhongxianweb/" class="location-name" target="_blank">[<font color="#ff0000">忠县</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/yunyangweb/" class="location-name" target="_blank">[<span style="color: rgb(255, 0, 0);">云阳县</span>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/fengjieweb/" class="location-name" target="_blank">[<font color="#ff0000">奉节县</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/wushanweb/" class="location-name" target="_blank">[<font color="#ff0000">巫山县</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/wuxiweb/" class="location-name" target="_blank">[<span style="color: rgb(255, 0, 0);">巫溪县</span>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/shizhuweb/" class="location-name" target="_blank">[<font color="#ff0000">石柱县</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/xiushanweb/" class="location-name" target="_blank">[<font color="#ff0000">秀山县</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/youyangweb/" class="location-name" target="_blank">[<span style="color: rgb(255, 0, 0);">酉阳县</span>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/pengshuiweb/" class="location-name" target="_blank">[<span style="color: rgb(255, 0, 0);">彭水县</span>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/wanshengweb/" class="location-name" target="_blank">[<font color="#ff0000">万盛经开区</font>]</a>
+                                   </li>
+			                    
+				                   <li class="location-node">
+										<a href="/liangjiangweb/" class="location-name" target="_blank">[<font color="#ff0000">两江新区</font>]</a>
+                                   </li>
+			                    </ul>
+                </div>
+            </div>
+            <div class="clearfix">
+                <div class="span299">
+                    <!-- 今日开标 -->
+                    <div class="opening-today border tab-view" style="height: 878px;">
+                        <div class="s-common-hd clearfix">
+
+                            
+							            <a href="/yuzhongweb/jyrc/jrkb.html" class="s-common-tt" target="_blank">交易日程</a>
+                            			<a href="/yuzhongweb/jyrc/jrkb.html" class="s-more-link" target="_blank">更多&gt;&gt;</a>
+					                </div>
+                        <div class="opening-date" data-role="head">
+                            <h3 class="middle-tab current" data-role="tab" data-target="tab-a">今日</h3>
+                            <h3 class="middle-tab" data-role="tab" data-target="tab-b">明日</h3>
+                            <span id="nowDate"></span>
+                        </div>
+                        <div data-role="body">
+                            <div class="opening-form" data-role="tab-content" data-id="tab-a">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th class="opening-wd1">项目</th>
+                                            <th class="opening-wd2">时间</th>
+                                            <th class="opening-wd3">场地</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="todayTrade">
+										</tbody>
+                                </table>
+                            </div>
+                            <div class="opening-form hidden" data-role="tab-content" data-id="tab-b">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th class="opening-wd1">项目</th>
+                                            <th class="opening-wd2">时间</th>
+                                            <th class="opening-wd3">场地</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tomorrowTrade">
+										</tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 网上办事大厅 -->
+                    <div class="service-hall border" style="height: 235px;">
+                        <div class="s-common-hd clearfix">
+
+                            
+							            <a href="/yuzhongweb/bszn/transactionInfoty3.html" class="s-common-tt" target="_blank">服务导航</a>
+                            			<a href="/yuzhongweb/bszn/transactionInfoty3.html" class="s-more-link" target="_blank">更多&gt;&gt;</a>
+					                </div>
+                        <div class="service-bd">
+                            <ul>
+                                <!-- 综合服务 -->
+	                       		 <li class="current">
+			                        <div class="zone-hd mt0">
+			                            <div class="s-zone">
+			                            	
+						                                <a href="/yuzhongweb/bszn/007007/transactionInfoty3.html" class="zone-tt" target="_blank">综合服务</a>
+									                </div>
+			                        </div>
+			                    </li>
+								<!--工程招投标 -->
+			                    <li>
+			                        <div class="zone-hd">
+			                            <div class="s-zone">
+			                            	
+						                                <a href="/yuzhongweb/bszn/007009/transactionInfoty3.html" class="zone-tt" target="_blank">工程招投标</a>
+									                </div>
+			                        </div>
+			                    </li>
+								<!-- 政府采购 -->
+			                    <li>
+			                        <div class="zone-hd">
+			                            <div class="s-zone">
+			                            	
+						                                <a href="/yuzhongweb/bszn/007011/transactionInfoty3.html" class="zone-tt" target="_blank">政府采购</a>
+									                </div>
+			                        </div>
+			                    </li>
+			                    <!-- 其他交易 -->
+			                     <li>
+			                        <div class="zone-hd">
+			                            <div class="s-zone">
+			                            	
+						                                <a href="/yuzhongweb/bszn/007013/transactionInfoty3.html" class="zone-tt" target="_blank">其他交易</a>
+									                </div>
+			                        </div>
+			                    </li>
+
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 交易工具箱 -->
+                    <div class="tool-kit border">
+						<div class="s-common-hd clearfix">
+							            <a href="/yuzhongweb/jybz/transactionInfoty3.html" class="s-common-tt" target="_blank">交易保障</a>
+                            			<a href="/yuzhongweb/jybz/transactionInfoty3.html" class="s-more-link" target="_blank">更多&gt;&gt;</a>
+					                </div><div class="tool-bd">
+                            <ul class="clearfix">
+								<li class="tool-node">
+                                             <a href="/yuzhongweb/jybz/009003/transactionInfoty3.html" class="tool-name tool-icon5" target="_blank">系统帮助</a>
+							                </li><li class="tool-node">
+                                             <a href="/yuzhongweb/jybz/009002/singlenfo-tree.html" class="tool-name tool-icon4" target="_blank">监督电话</a>
+							                </li><li class="tool-node">
+                                             <a href="/yuzhongweb/jybz/009005/transactionInfoty3.html" class="tool-name tool-icon6" target="_blank">业务咨询</a>
+							                </li></ul>
+                        </div>
+                    </div>
+                    <!--  在线互动 -->
+                     <div class="tool-kit interact border">
+                        <div class="s-common-hd clearfix">
+                            <span class="s-common-tt">在线互动</span>
+                        </div>
+                        <div class="tool-bd">
+                        	<ul class="clearfix">
+		                        <li class="tool-node">
+		                        	
+				                                <a href="/yuzhongweb/026/026004/transactionInfoty3.html" class="tool-name tool-icon6" target="_blank">咨询建言</a>
+							                </li>
+							</ul>
+						</div>
+                    </div>
+					<!-- 电子地图 -->
+                    <div class="electronic-map border">
+                        <div class="s-common-hd clearfix">
+                            <span class="s-common-tt" target="_blank">电子地图</span>
+
+                            
+                                             <a href="/yuzhongweb/024/024004/singlenfo-tree.html"  class="s-more-link" target="_blank">查看&gt;&gt;</a>
+							                </div>
+                        <div class="map-bd">
+                            
+										<img src="/yuzhongweb/map/map-yuzhong.png" class="map-pic" style="width: 290px;"/></div>
+                    </div>
+                </div>
+                <div class="span567">
+                    <!-- 全文检索 -->
+                    <!-- <div class="fulltext-retrieval clearfix">
+                        <label class="retrieval-tt">全文检索：</label>
+                        <input type="text" class="retrieval-txt" id="searchkey">
+                        <button type="button" class="retrieval-btn" id="btnsearch"></button>
+                    </div> -->
+                    <!-- 工程招投标 -->
+                    <div class="middle-other border tab-view">
+                        <div class="middle-hd" data-role="head">
+                            <div class="s-middle-hd clearfix">
+                                
+                                             <a href="/yuzhongweb/xxhz/014001/transactionInfo6.html" class="middle-tt ml0" target="_blank">工程招投标</a>
+							                
+                                             <a href="/yuzhongweb/xxhz/014001/014001001/transactionInfo6.html" class="middle-tab middle-tab2 current" data-role="tab" data-target="tab-a" target="_blank">招标公告</a>
+							                
+                                            <a href="/yuzhongweb/xxhz/014001/014001002/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-b" target="_blank">答疑补遗</a>
+							                
+                                            <a href="/yuzhongweb/xxhz/014001/014001003/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-d" style="width: 91px;" target="_blank">中标候选人公示</a>
+							                
+                                             <a href="/yuzhongweb/xxhz/014001/014001004/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-c" target="_blank">中标结果公告</a>
+							                
+											<a href="/yuzhongweb/xxhz/014001/transactionInfo6.html" class="more-link" target="_blank">更多&gt;&gt;</a>
+										</div>
+                        </div>
+                        <div data-role="body">
+                           <div id="jsgc-zbxx" class="middle-bd" data-role="tab-content" data-id="tab-a">
+                                 
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014001/014001001/014001001001/20260605/0ffa997f-6c70-4ec2-b801-830b9dd2a1d2.html" class="info-list-name" target="_blank" title="观音岩菜市场片区老旧小区改造提升项目">观音岩菜市场片区老旧小区改造提升项目</a>
+                                                <span class="info-list-date">[2026-06-05]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014001/014001001/014001001001/20260529/84f97c12-edd9-4dd4-af73-d8883a4167bc.html" class="info-list-name" target="_blank" title="渝中区全民健身中心建设项目（装饰安装工程部分）">渝中区全民健身中心建设项目（装饰安装工程部分）</a>
+                                                <span class="info-list-date">[2026-05-29]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014001/014001001/014001001001/20260528/8d3d92e6-15a3-460b-b4c0-36a2962aaf61.html" class="info-list-name" target="_blank" title="重庆市第二十九中学校红岩村校区校史馆等改造项目">重庆市第二十九中学校红岩村校区校史馆等改造项目</a>
+                                                <span class="info-list-date">[2026-05-28]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014001/014001001/014001001001/20260525/fc051fda-8f97-4901-96a4-5c5beb2ae2fa.html" class="info-list-name" target="_blank" title="邹容支路更新改造工程—房屋拆除工程">邹容支路更新改造工程—房屋拆除工程</a>
+                                                <span class="info-list-date">[2026-05-25]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014001/014001001/014001001002/20260520/0d3873bc-141b-4eb1-a599-72e2e565b7d4.html" class="info-list-name" target="_blank" title="解放碑地下环道AI智能视频巡检项目">解放碑地下环道AI智能视频巡检项目</a>
+                                                <span class="info-list-date">[2026-05-20]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014001/014001001/014001001001/20260518/cf3c3e57-a628-4942-8c93-82f0f3b0374f.html" class="info-list-name" target="_blank" title="渝中区黄花园片区老旧街区改造提升项目（一期）—黄花园现代服务业产业园项目监测">渝中区黄花园片区老旧街区改造提升项目（一期）—黄花园现代服务业产业园项目监测</a>
+                                                <span class="info-list-date">[2026-05-18]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014001/014001001/014001001002/20260515/fead37b3-3679-49e2-8242-a3654546a97a.html" class="info-list-name" target="_blank" title="渝中半岛长江沿线流域雨水通道改造项目">渝中半岛长江沿线流域雨水通道改造项目</a>
+                                                <span class="info-list-date">[2026-05-15]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014001/014001001/014001001001/20260507/0c9772b2-2fab-4260-b300-fc08ddc2f9f9.html" class="info-list-name" target="_blank" title="重庆市第六十六中学校改扩建工程设计（第二次）">重庆市第六十六中学校改扩建工程设计（第二次）</a>
+                                                <span class="info-list-date">[2026-05-07]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014001/014001001/014001001002/20260429/97cdc1ff-d377-4550-ab1a-9557c5d1cfe9.html" class="info-list-name" target="_blank" title="两江四岸核心区朝天门片区治理提升PPP项目运营维护项目">两江四岸核心区朝天门片区治理提升PPP项目运营维护项目</a>
+                                                <span class="info-list-date">[2026-04-29]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014001/014001001/014001001001/20260429/4fdaaf70-6ec2-4e29-9835-055cc1030612.html" class="info-list-name" target="_blank" title="巴蜀中学张家花园校区艺术馆装修改造（重新招标）">巴蜀中学张家花园校区艺术馆装修改造（重新招标）</a>
+                                                <span class="info-list-date">[2026-04-29]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014001/014001001/014001001002/20260428/03e69d07-348c-40e9-bb07-739aad25e5da.html" class="info-list-name" target="_blank" title="红岩村片区老旧小区公共空间改造">红岩村片区老旧小区公共空间改造</a>
+                                                <span class="info-list-date">[2026-04-28]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                            <div id="jsgc-dybg" class="middle-bd hidden" data-role="tab-content" data-id="tab-b">
+                               
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001002/014001002001/20260528/69976d6d-8b8d-4b17-b6f4-44c553c42837.html" class="info-list-name" target="_blank" title="邹容支路更新改造工程—房屋拆除工程答疑补遗文件">邹容支路更新改造工程—房屋拆除工程答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-05-28]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001002/014001002002/20260521/ff33021d-aec0-446f-9b7c-62a346f77d46.html" class="info-list-name" target="_blank" title="红岩村片区老旧小区公共空间改造答疑补遗文件">红岩村片区老旧小区公共空间改造答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-05-21]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001002/014001002002/20260521/ed134c4a-d8d2-4da9-a722-be4905face9a.html" class="info-list-name" target="_blank" title="渝中半岛长江沿线流域雨水通道改造项目答疑补遗文件">渝中半岛长江沿线流域雨水通道改造项目答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-05-21]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001002/014001002002/20260521/a4171c31-2f08-413e-9740-7b40240c97ba.html" class="info-list-name" target="_blank" title="红岩村片区老旧小区公共空间改造答疑补遗文件">红岩村片区老旧小区公共空间改造答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-05-21]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001002/014001002001/20260521/7b0adeaf-dbd7-4317-b130-8785efef7d0e.html" class="info-list-name" target="_blank" title="渝中区黄花园片区老旧街区改造提升项目（一期）—黄花园现代服务业产业园项目监测答疑补遗文件">渝中区黄花园片区老旧街区改造提升项目（一期）—黄花园现代服务业产业园项目监测答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-05-21]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001002/014001002001/20260512/f1251fed-c948-4018-a60d-e30cf0989185.html" class="info-list-name" target="_blank" title="重庆市第六十六中学校改扩建工程设计（第二次）答疑补遗文件">重庆市第六十六中学校改扩建工程设计（第二次）答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-05-12]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001002/014001002001/20260511/7e9d69aa-064c-4752-a543-64a659f57be7.html" class="info-list-name" target="_blank" title="巴蜀中学张家花园校区艺术馆装修改造（重新招标）答疑补遗文件">巴蜀中学张家花园校区艺术馆装修改造（重新招标）答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-05-11]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001002/014001002001/20260509/1c372979-0494-42ae-b1be-f87739d6a16f.html" class="info-list-name" target="_blank" title="渝中彭家花园片区老旧小区配套便民公共服务设施项目（二标段）答疑补遗文件">渝中彭家花园片区老旧小区配套便民公共服务设施项目（二标段）答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-05-09]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001002/014001002002/20260507/f20faf1e-0f1d-4a88-9d44-fcf83d8649f4.html" class="info-list-name" target="_blank" title="红岩村片区老旧小区公共空间改造答疑补遗文件">红岩村片区老旧小区公共空间改造答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-05-07]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001002/014001002001/20260430/b72c495f-4a67-4416-96d6-faf5c2dafa72.html" class="info-list-name" target="_blank" title="十八梯北地块学校800KVA配电工程答疑补遗文件">十八梯北地块学校800KVA配电工程答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-04-30]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001002/014001002001/20260429/16a8cbe3-afd8-43af-8284-f98b5b839475.html" class="info-list-name" target="_blank" title="中山三路片区老旧小区配套基础设施建设工程（一期）监理答疑补遗文件">中山三路片区老旧小区配套基础设施建设工程（一期）监理答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-04-29]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+							<div id="jsgc-zbgs" class="middle-bd hidden" data-role="tab-content" data-id="tab-d">
+                                
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014001/014001003/014001003001/20260604/c7e2a069-ed9d-485c-883d-5d4751a7f101.html" class="info-list-name" target="_blank" title="重庆市第二十九中学校红岩村校区校史馆等改造项目的中标候选人公示">重庆市第二十九中学校红岩村校区校史馆等改造项目的中标候选人公示</a>
+                                                <span class="info-list-date">[2026-06-04]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014001/014001003/014001003002/20260529/4bf085e3-f196-4e30-a6b7-f54d04c77679.html" class="info-list-name" target="_blank" title="解放碑地下环道AI智能视频巡检项目的中标候选人公示">解放碑地下环道AI智能视频巡检项目的中标候选人公示</a>
+                                                <span class="info-list-date">[2026-05-29]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014001/014001003/014001003001/20260529/4f1ad57a-4dc0-44d7-882d-dcea0813a66f.html" class="info-list-name" target="_blank" title="重庆市第六十六中学校改扩建工程设计（第二次）的中标候选人公示">重庆市第六十六中学校改扩建工程设计（第二次）的中标候选人公示</a>
+                                                <span class="info-list-date">[2026-05-29]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001003/014001003001/20260528/e5f8bbc1-0805-420f-b986-2d7eaac4cd2f.html" class="info-list-name" target="_blank" title="巴蜀中学张家花园校区艺术馆装修改造（重新招标）的中标候选人公示">巴蜀中学张家花园校区艺术馆装修改造（重新招标）的中标候选人公示</a>
+                                                <span class="info-list-date">[2026-05-28]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001003/014001003001/20260527/1be6ee42-0e62-4457-8ccb-415c81929719.html" class="info-list-name" target="_blank" title="渝中区黄花园片区老旧街区改造提升项目（一期）—黄花园现代服务业产业园项目监测的中标候选人公示">渝中区黄花园片区老旧街区改造提升项目（一期）—黄花园现代服务业产业园项目监测的中标候选人公示</a>
+                                                <span class="info-list-date">[2026-05-27]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001003/014001003001/20260519/fe9e2968-1453-41ba-9d8b-aea3962e1526.html" class="info-list-name" target="_blank" title="十八梯北地块学校800KVA配电工程的中标候选人公示">十八梯北地块学校800KVA配电工程的中标候选人公示</a>
+                                                <span class="info-list-date">[2026-05-19]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001003/014001003001/20260519/34e7ea7b-175e-4794-8e73-5be38faada88.html" class="info-list-name" target="_blank" title="中山三路片区老旧小区配套基础设施建设工程（一期）监理的中标候选人公示">中山三路片区老旧小区配套基础设施建设工程（一期）监理的中标候选人公示</a>
+                                                <span class="info-list-date">[2026-05-19]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001003/014001003001/20260515/33e8a465-4a18-4250-98ab-e5e1a723a64c.html" class="info-list-name" target="_blank" title="渝中彭家花园片区老旧小区配套便民公共服务设施项目（二标段）的中标候选人公示">渝中彭家花园片区老旧小区配套便民公共服务设施项目（二标段）的中标候选人公示</a>
+                                                <span class="info-list-date">[2026-05-15]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001003/014001003001/20260513/c5feb27b-5d42-42be-9361-702c4b28ddbe.html" class="info-list-name" target="_blank" title="挑花厂3-5层装修改造项目的中标候选人公示">挑花厂3-5层装修改造项目的中标候选人公示</a>
+                                                <span class="info-list-date">[2026-05-13]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001003/014001003002/20260511/52b07e28-7741-4139-967f-94427b30a242.html" class="info-list-name" target="_blank" title="两江四岸核心区朝天门片区治理提升PPP项目运营维护项目的中标候选人公示">两江四岸核心区朝天门片区治理提升PPP项目运营维护项目的中标候选人公示</a>
+                                                <span class="info-list-date">[2026-05-11]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001003/014001003001/20260507/7003a4d1-8f94-4eb7-b872-8a8f909b59eb.html" class="info-list-name" target="_blank" title="七星岗街道老旧楼宇消防隐患应急整治项目的中标候选人公示">七星岗街道老旧楼宇消防隐患应急整治项目的中标候选人公示</a>
+                                                <span class="info-list-date">[2026-05-07]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                            <div id="jsgc-zbgs" class="middle-bd hidden" data-role="tab-content" data-id="tab-c">
+                                
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014001/014001004/014001004001/20260603/3377ac45-3158-421e-9faf-cd7b258dc4a8.html" class="info-list-name" target="_blank" title="渝中区黄花园片区老旧街区改造提升项目（一期）—黄花园现代服务业产业园项目监测的中标结果公示">渝中区黄花园片区老旧街区改造提升项目（一期）—黄花园现代服务业产业园项目监测的中标结果公示</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014001/014001004/014001004002/20260603/0d2d4723-8c2d-4273-8299-28fb29d89c5e.html" class="info-list-name" target="_blank" title="解放碑地下环道AI智能视频巡检项目的中标结果公示">解放碑地下环道AI智能视频巡检项目的中标结果公示</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014001/014001004/014001004001/20260602/d651191f-5a81-47e6-8496-310012526995.html" class="info-list-name" target="_blank" title="重庆市第六十六中学校改扩建工程设计（第二次）的中标结果公示">重庆市第六十六中学校改扩建工程设计（第二次）的中标结果公示</a>
+                                                <span class="info-list-date">[2026-06-02]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014001/014001004/014001004001/20260601/3a59fcac-b66f-4aa6-bfa9-1b67eefa5089.html" class="info-list-name" target="_blank" title="中山三路片区老旧小区配套基础设施建设工程（一期）监理的中标结果公示">中山三路片区老旧小区配套基础设施建设工程（一期）监理的中标结果公示</a>
+                                                <span class="info-list-date">[2026-06-01]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001004/014001004001/20260527/3881b32f-60a3-4eb1-b11c-24b50ad2c0ee.html" class="info-list-name" target="_blank" title="十八梯北地块学校800KVA配电工程的中标结果公示">十八梯北地块学校800KVA配电工程的中标结果公示</a>
+                                                <span class="info-list-date">[2026-05-27]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001004/014001004001/20260525/6f65ea35-922e-46d1-9033-782ec96ee21d.html" class="info-list-name" target="_blank" title="渝中彭家花园片区老旧小区配套便民公共服务设施项目（二标段）的中标结果公示">渝中彭家花园片区老旧小区配套便民公共服务设施项目（二标段）的中标结果公示</a>
+                                                <span class="info-list-date">[2026-05-25]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001004/014001004001/20260520/01bb5750-3ed7-4185-8740-4b24b65e07a2.html" class="info-list-name" target="_blank" title="挑花厂3-5层装修改造项目的中标结果公示">挑花厂3-5层装修改造项目的中标结果公示</a>
+                                                <span class="info-list-date">[2026-05-20]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001004/014001004002/20260520/9cffd645-15d6-4960-95d9-f8ba952c1ae4.html" class="info-list-name" target="_blank" title="两江四岸核心区朝天门片区治理提升PPP项目运营维护项目的中标结果公示">两江四岸核心区朝天门片区治理提升PPP项目运营维护项目的中标结果公示</a>
+                                                <span class="info-list-date">[2026-05-20]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001004/014001004001/20260515/c3301b0d-dd81-479c-bc7e-3383e31803fb.html" class="info-list-name" target="_blank" title="七星岗街道老旧楼宇消防隐患应急整治项目的中标结果公示">七星岗街道老旧楼宇消防隐患应急整治项目的中标结果公示</a>
+                                                <span class="info-list-date">[2026-05-15]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001004/014001004001/20260511/1e1595ef-e0a6-4f52-8a3c-2fe53db626b4.html" class="info-list-name" target="_blank" title="七牌坊片区老旧小区公共空间改造提升项目一期（非智能化部分）的中标结果公示">七牌坊片区老旧小区公共空间改造提升项目一期（非智能化部分）的中标结果公示</a>
+                                                <span class="info-list-date">[2026-05-11]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014001/014001004/014001004001/20260509/201385b0-2936-42aa-8587-92d36e7f958f.html" class="info-list-name" target="_blank" title="蒲草田片区十号线上盖及周边建设项目1-3层改造工程的中标结果公示">蒲草田片区十号线上盖及周边建设项目1-3层改造工程的中标结果公示</a>
+                                                <span class="info-list-date">[2026-05-09]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                        </div>
+                    </div>
+                    <!-- 政府采购 -->
+                    <div class="middle-other ewb-mt10 border tab-view">
+                        <div class="middle-hd" data-role="head">
+                            <div class="s-middle-hd clearfix">
+                                
+                                             <a href="/yuzhongweb/xxhz/014005/transactionInfo6.html" class="middle-tt ml0" target="_blank">政府采购</a>
+							                
+                                             <a href="/yuzhongweb/xxhz/014005/014005001/transactionInfo6.html" class="middle-tab middle-tab2 current" data-role="tab" data-target="tab-a" target="_blank">采购公告</a>
+							                
+                                            <a href="/yuzhongweb/xxhz/014005/014005002/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-b" target="_blank">答疑补遗</a>
+							                
+                                             <a href="/yuzhongweb/xxhz/014005/014005004/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-c" target="_blank">采购结果公告</a>
+							                
+											<a href="/yuzhongweb/xxhz/014005/transactionInfo6.html" class="more-link" target="_blank">更多&gt;&gt;</a>
+										</div>
+                        </div>
+                        <div data-role="body">
+                             <div id="zfcg-zbxx" class="middle-bd" data-role="tab-content" data-id="tab-a">
+                                 
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005001/20260605/1638960148972351488.html" class="info-list-name" target="_blank" title="渝中区“15分钟高品质文化生活圈”全域服务平台建设项目(YZQ26C00105)竞争性磋商采购公告">渝中区“15分钟高品质文化生活圈”全域服务平台建设项目(YZQ26C00105)竞争性磋商采购公告</a>
+                                                <span class="info-list-date">[2026-06-05]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005001/20260603/1638269996235010048.html" class="info-list-name" target="_blank" title="重庆市渝中区精神卫生中心食堂食材配送服务(YZQ26C00101)公开招标公告">重庆市渝中区精神卫生中心食堂食材配送服务(YZQ26C00101)公开招标公告</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005001/20260602/1637826564781813760.html" class="info-list-name" target="_blank" title="巴蜀学科创新中心家具采购(YZQ26A00247)公开招标公告">巴蜀学科创新中心家具采购(YZQ26A00247)公开招标公告</a>
+                                                <span class="info-list-date">[2026-06-02]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005001/20260601/1637436635606200320.html" class="info-list-name" target="_blank" title="重庆市渝中区数字化城市运行和治理中心推进数字重庆建设技术支撑服务(YZQ26C00077)竞争性磋商公告">重庆市渝中区数字化城市运行和治理中心推进数字重庆建设技术支撑服务(YZQ26C00077)竞争性磋商公告</a>
+                                                <span class="info-list-date">[2026-06-01]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005001/20260529/1636468458206310400.html" class="info-list-name" target="_blank" title="2026年渝中区“两江四岸开灯仪式”楼宇灯饰照明维修及后期管护服务项目(YZQ26C00002)公开招标公告">2026年渝中区“两江四岸开灯仪式”楼宇灯饰照明维修及后期管护服务项目(YZQ26C00002)公开招标公告</a>
+                                                <span class="info-list-date">[2026-05-29]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014005/014005001/20260528/1636046930390069248.html" class="info-list-name" target="_blank" title="渝中消落区生态修复治理工程涉河建设方案及洪水影响评价编制工作(YZQ26C00093)竞争性磋商公告">渝中消落区生态修复治理工程涉河建设方案及洪水影响评价编制工作(YZQ26C00093)竞争性磋商公告</a>
+                                                <span class="info-list-date">[2026-05-28]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014005/014005001/20260527/1635730301168955392.html" class="info-list-name" target="_blank" title="渝中区委党校办公家具采购(YZQ26A00114)公开招标公告（重启）">渝中区委党校办公家具采购(YZQ26A00114)公开招标公告（重启）</a>
+                                                <span class="info-list-date">[2026-05-27]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014005/014005001/20260527/1635725538540957696.html" class="info-list-name" target="_blank" title="渝中区委党校教学家具采购(YZQ26A00113)公开招标公告（重启）">渝中区委党校教学家具采购(YZQ26A00113)公开招标公告（重启）</a>
+                                                <span class="info-list-date">[2026-05-27]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014005/014005001/20260526/1635295425269641216.html" class="info-list-name" target="_blank" title="渝中区多语种菜单服务项目（第二次）(YZQ26C00045)竞争性磋商公告">渝中区多语种菜单服务项目（第二次）(YZQ26C00045)竞争性磋商公告</a>
+                                                <span class="info-list-date">[2026-05-26]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014005/014005001/20260521/1633535737666514944.html" class="info-list-name" target="_blank" title="渝中区半岛片区老旧小区配套基础设施建设工程(王家坡片区老旧小区便民服务中心亲民化改造工程)项目(YZQ26B00007)竞争性磋商公告">渝中区半岛片区老旧小区配套基础设施建设工程(王家坡片区老旧小区便民服务中心亲民化改造工程)项目(YZQ26B00007)竞争性磋商公告</a>
+                                                <span class="info-list-date">[2026-05-21]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014005/014005001/20260521/1633488228525060096.html" class="info-list-name" target="_blank" title="红岩小学教学楼维修改造工程(YZQ26B00008)竞争性磋商公告">红岩小学教学楼维修改造工程(YZQ26B00008)竞争性磋商公告</a>
+                                                <span class="info-list-date">[2026-05-21]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                            <div id="zfcg-dybg" class="middle-bd hidden" data-role="tab-content" data-id="tab-b">
+                               
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005002/20260604/1638592679459991552.html" class="info-list-name" target="_blank" title="渝中区中小学学生课桌椅(YZQ26A00155)采购更正公告">渝中区中小学学生课桌椅(YZQ26A00155)采购更正公告</a>
+                                                <span class="info-list-date">[2026-06-04]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005002/20260603/1638211977736400896.html" class="info-list-name" target="_blank" title="巴蜀中学桂花园学校（高中部）改扩建项目音视频舞美系统(YZQ26A00179)采购更正公告">巴蜀中学桂花园学校（高中部）改扩建项目音视频舞美系统(YZQ26A00179)采购更正公告</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005002/20260602/1637917870161965056.html" class="info-list-name" target="_blank" title="渝中区军休干部健康体检(YZQ26C00069)采购更正公告">渝中区军休干部健康体检(YZQ26C00069)采购更正公告</a>
+                                                <span class="info-list-date">[2026-06-02]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005002/20260602/1637913261955657728.html" class="info-list-name" target="_blank" title="巴蜀学科创新中心家具采购(YZQ26A00247)采购更正公告">巴蜀学科创新中心家具采购(YZQ26A00247)采购更正公告</a>
+                                                <span class="info-list-date">[2026-06-02]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005002/20260528/1636084689351782400.html" class="info-list-name" target="_blank" title="金银湾小学新建工程家具(YZQ26A00173)更正公告">金银湾小学新建工程家具(YZQ26A00173)更正公告</a>
+                                                <span class="info-list-date">[2026-05-28]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005002/20260528/1636079138609868800.html" class="info-list-name" target="_blank" title="2026年渝中区城市照明设施维护服务（第二次）(YZQ26C00048)采购更正公告">2026年渝中区城市照明设施维护服务（第二次）(YZQ26C00048)采购更正公告</a>
+                                                <span class="info-list-date">[2026-05-28]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005002/20260528/1636068871775760384.html" class="info-list-name" target="_blank" title="十八梯北地块学校(YZQ26A00174)采购更正公告">十八梯北地块学校(YZQ26A00174)采购更正公告</a>
+                                                <span class="info-list-date">[2026-05-28]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005002/20260527/1635643997622153216.html" class="info-list-name" target="_blank" title="渝中区多语种菜单服务项目（第二次）(YZQ26C00045)采购更正公告一号">渝中区多语种菜单服务项目（第二次）(YZQ26C00045)采购更正公告一号</a>
+                                                <span class="info-list-date">[2026-05-27]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005002/20260526/1635361209585020928.html" class="info-list-name" target="_blank" title="职教中心（A区）女生宿舍改造工程(YZQ26B00006)采购更正公告（二）">职教中心（A区）女生宿舍改造工程(YZQ26B00006)采购更正公告（二）</a>
+                                                <span class="info-list-date">[2026-05-26]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005002/20260526/1635350654484787200.html" class="info-list-name" target="_blank" title="职教中心（A区）女生宿舍改造工程(YZQ26B00006)采购更正公告">职教中心（A区）女生宿舍改造工程(YZQ26B00006)采购更正公告</a>
+                                                <span class="info-list-date">[2026-05-26]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005002/20260526/1635259907009982464.html" class="info-list-name" target="_blank" title="渝中区重点区域居民油烟综合治理(YZQ24A00444)中标（成交）结果恢复公告">渝中区重点区域居民油烟综合治理(YZQ24A00444)中标（成交）结果恢复公告</a>
+                                                <span class="info-list-date">[2026-05-26]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                            <div id="zfcg-zbgs" class="middle-bd hidden" data-role="tab-content" data-id="tab-c">
+                               
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005004/20260605/1638936702490030080_1.html" class="info-list-name" target="_blank" title="重庆市渝中区生态环境局空气质量自动监测站运行技术服务采购(YZQ26C00073)中标（成交）结果公告">重庆市渝中区生态环境局空气质量自动监测站运行技术服务采购(YZQ26C00073)中标（成交）结果公告</a>
+                                                <span class="info-list-date">[2026-06-05]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005004/20260605/1638621052752146432_1.html" class="info-list-name" target="_blank" title="渝中区半岛片区老旧小区配套基础设施建设工程(王家坡片区老旧小区便民服务中心亲民化改造工程)项目(YZQ26B00007)中标（成交）结果公告">渝中区半岛片区老旧小区配套基础设施建设工程(王家坡片区老旧小区便民服务中心亲民化改造工程)项目(YZQ26B00007)中标（成交）结果公告</a>
+                                                <span class="info-list-date">[2026-06-05]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005004/20260603/1638304203288129536_1.html" class="info-list-name" target="_blank" title="重庆市渝中区市政设施维护管理中心2026年劳务服务（第二次）(YZQ26C00065)中标（成交）结果公告">重庆市渝中区市政设施维护管理中心2026年劳务服务（第二次）(YZQ26C00065)中标（成交）结果公告</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005004/20260603/1638165866879430656_1.html" class="info-list-name" target="_blank" title="职教中心（A区）女生宿舍改造工程(YZQ26B00006)中标（成交）结果公告">职教中心（A区）女生宿舍改造工程(YZQ26B00006)中标（成交）结果公告</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005004/20260603/1638176913648562176_1.html" class="info-list-name" target="_blank" title="重庆市巴蜀中学校后勤服务（清扫保洁、水电木维修及宿舍管理）采购(YZQ26C00020)中标（成交）结果公告">重庆市巴蜀中学校后勤服务（清扫保洁、水电木维修及宿舍管理）采购(YZQ26C00020)中标（成交）结果公告</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014005/014005004/20260603/1638164953297104896_1.html" class="info-list-name" target="_blank" title="红岩小学教学楼维修改造工程(YZQ26B00008)成交结果公告">红岩小学教学楼维修改造工程(YZQ26B00008)成交结果公告</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005004/20260527/1635719370393300992_1.html" class="info-list-name" target="_blank" title="2026年渝中区中小学教辅材料单一来源(YZQ26A00116)结果公告">2026年渝中区中小学教辅材料单一来源(YZQ26A00116)结果公告</a>
+                                                <span class="info-list-date">[2026-05-27]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005004/20260526/1635282953791909888_1.html" class="info-list-name" target="_blank" title="街道综合执法协勤力量采购项目(YZQ26C00095)中标（成交）结果公告">街道综合执法协勤力量采购项目(YZQ26C00095)中标（成交）结果公告</a>
+                                                <span class="info-list-date">[2026-05-26]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005004/20260522/1633818946459447296_1.html" class="info-list-name" target="_blank" title="渝中区档案馆新馆物业服务(YZQ26C00036)中标（成交）结果公告">渝中区档案馆新馆物业服务(YZQ26C00036)中标（成交）结果公告</a>
+                                                <span class="info-list-date">[2026-05-22]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005004/20260522/1633846132352528384_1.html" class="info-list-name" target="_blank" title="渝中区环卫中心食堂食材采购及配送服务项目(YZQ26C00090)中标（成交）结果公告">渝中区环卫中心食堂食材采购及配送服务项目(YZQ26C00090)中标（成交）结果公告</a>
+                                                <span class="info-list-date">[2026-05-22]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014005/014005004/20260515/1631369426731577344.html" class="info-list-name" target="_blank" title="大坪医院公交站增设电梯工程(YZQ25A00759)取消公告">大坪医院公交站增设电梯工程(YZQ25A00759)取消公告</a>
+                                                <span class="info-list-date">[2026-05-15]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                        </div>
+                    </div>
+					<div class="middle-other ewb-mt10 border tab-view">
+                        <div class="middle-hd" data-role="head">
+                            <div class="s-middle-hd clearfix">
+                                
+                                             <a href="/yuzhongweb/xxhz/014008/transactionInfo6.html" class="middle-tt ml0" style="
+    width: 115px;
+" target="_blank">货物及服务采购</a>
+							                
+                                             <a href="/yuzhongweb/xxhz/014008/014008001/transactionInfo6.html" class="middle-tab middle-tab2 current" data-role="tab" data-target="tab-a" target="_blank">招标采购公告</a>
+							                
+                                            <a href="/yuzhongweb/xxhz/014008/014008002/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-b" target="_blank">答疑补遗</a>
+							                
+                                             <a href="/yuzhongweb/xxhz/014008/014008003/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-d" target="_blank">中标结果公示</a>
+							                
+											<a href="/yuzhongweb/xxhz/014008/transactionInfo6.html" class="more-link" target="_blank">更多&gt;&gt;</a>
+										</div>
+                        </div>
+                        <div data-role="body">
+                             <div id="zfcg-zbxx" class="middle-bd" data-role="tab-content" data-id="tab-a">
+                                 
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014008/014008001/20260602/c4f86e1c-de97-47fb-a32e-afda33f01ec4.html" class="info-list-name" target="_blank" title="重庆市第二十九中学校学生校服招标">重庆市第二十九中学校学生校服招标</a>
+                                                <span class="info-list-date">[2026-06-02]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014008/014008001/20260413/d6909ecb-2547-4c26-8576-5f56cc6da639.html" class="info-list-name" target="_blank" title="重庆市渝中区解放西路66号项目物业服务">重庆市渝中区解放西路66号项目物业服务</a>
+                                                <span class="info-list-date">[2026-04-13]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014008/014008001/20260320/51f9f95e-e30d-4126-bb69-b95a26230f39.html" class="info-list-name" target="_blank" title="解放小学教学楼建设工程、解放小学附属幼儿园建设工程、电视塔村片区老旧小区基础设施建设工程、渝中区中部片区老旧小区改造提升项目（一期）全过程造价咨询服务">解放小学教学楼建设工程、解放小学附属幼儿园建设工程、电视塔村片区老旧小区基础设施建设工程、渝中区中部片区老旧小区改造提升项目（一期）全过程造价咨询服务</a>
+                                                <span class="info-list-date">[2026-03-20]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014008/014008001/20260305/2b58a435-2528-4dfc-b222-4f0ccdbf429b.html" class="info-list-name" target="_blank" title="经营数据分析平台项目">经营数据分析平台项目</a>
+                                                <span class="info-list-date">[2026-03-05]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014008/014008001/20260225/9adfeac2-4087-47fa-a130-38cc693e2bc5.html" class="info-list-name" target="_blank" title="借记金融IC卡及卡片个人化制作项目（2026年-2028年）（第二次）">借记金融IC卡及卡片个人化制作项目（2026年-2028年）（第二次）</a>
+                                                <span class="info-list-date">[2026-02-25]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014008/014008001/20260225/14d35b65-d58d-4fb1-a5f0-d52821c2d7b5.html" class="info-list-name" target="_blank" title="信息科技基础设施机房搬迁规划及咨询服务">信息科技基础设施机房搬迁规划及咨询服务</a>
+                                                <span class="info-list-date">[2026-02-25]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014008/014008001/20260225/b1cbb151-b009-482f-a278-2cd5e4da7105.html" class="info-list-name" target="_blank" title="常规网络设备2025年采购项目（第二次）">常规网络设备2025年采购项目（第二次）</a>
+                                                <span class="info-list-date">[2026-02-25]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014008/014008001/20260224/f3b6fbeb-f80d-4a54-9053-4f2b10124e1b.html" class="info-list-name" target="_blank" title="重庆银行光学字符识别（OCR）2025年优化改造项目">重庆银行光学字符识别（OCR）2025年优化改造项目</a>
+                                                <span class="info-list-date">[2026-02-24]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014008/014008001/20260212/563bf74c-2cc9-470f-b94a-0f93f519838e.html" class="info-list-name" target="_blank" title="新媒体广告整体投放项目｛微信朋友圈广告｝">新媒体广告整体投放项目｛微信朋友圈广告｝</a>
+                                                <span class="info-list-date">[2026-02-12]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014008/014008001/20260205/3e4e2c69-dc1a-4605-9c62-afe4c7a89603.html" class="info-list-name" target="_blank" title="运营业务测试2025年人力服务项目">运营业务测试2025年人力服务项目</a>
+                                                <span class="info-list-date">[2026-02-05]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014008/014008001/20260129/f43f8199-8e11-4000-b1c8-086144363947.html" class="info-list-name" target="_blank" title="智能柜员机采购（2025-2027年）项目">智能柜员机采购（2025-2027年）项目</a>
+                                                <span class="info-list-date">[2026-01-29]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                            <div id="zfcg-dybg" class="middle-bd hidden" data-role="tab-content" data-id="tab-b">
+                               
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008002/20260323/65428ac1-e317-4e38-8060-b0a49b9f8184.html" class="info-list-name" target="_blank" title="解放小学教学楼建设工程、解放小学附属幼儿园建设工程、电视塔村片区老旧小区基础设施建设工程、渝中区中部片区老旧小区改造提升项目（一期）全过程造价咨询服务答疑补遗文件">解放小学教学楼建设工程、解放小学附属幼儿园建设工程、电视塔村片区老旧小区基础设施建设工程、渝中区中部片区老旧小区改造提升项目（一期）全过程造价咨询服务答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-03-23]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008002/20260312/3e3f7c3c-21c8-4996-a8c0-43ec0bdc86b6.html" class="info-list-name" target="_blank" title="经营数据分析平台项目答疑补遗文件">经营数据分析平台项目答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-03-12]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008002/20260306/c9a03629-c7bd-46c2-afde-f784bcb279bb.html" class="info-list-name" target="_blank" title="常规网络设备2025年采购项目（第二次）答疑补遗文件">常规网络设备2025年采购项目（第二次）答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-03-06]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008002/20260127/bcded8e1-f302-44d0-b430-1b6f10f74c21.html" class="info-list-name" target="_blank" title="2026年不良资产收益权转让项目中介机构选聘（评估机构）答疑补遗文件">2026年不良资产收益权转让项目中介机构选聘（评估机构）答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-01-27]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008002/20260121/9dfebfda-ca2d-48e9-900d-fd10a0c7b620.html" class="info-list-name" target="_blank" title="重庆银行2025-2026年度监控主机及摄像机项目答疑补遗文件">重庆银行2025-2026年度监控主机及摄像机项目答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-01-21]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008002/20260119/b4cac601-70c1-46d5-94b8-238d42c23d46.html" class="info-list-name" target="_blank" title="借记金融IC卡及卡片个人化制作项目（2026年-2028年）答疑补遗文件">借记金融IC卡及卡片个人化制作项目（2026年-2028年）答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-01-19]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008002/20260112/0e517722-57f2-44e3-8894-8f7febcfe2af.html" class="info-list-name" target="_blank" title="2025-2026年社保卡制卡设备项目答疑补遗文件">2025-2026年社保卡制卡设备项目答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-01-12]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008002/20260105/1b8d91d7-aa02-4ab8-b4c2-539054fbfd11.html" class="info-list-name" target="_blank" title="重庆众行教育科技有限责任公司电脑采购（第二次）答疑补遗文件">重庆众行教育科技有限责任公司电脑采购（第二次）答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-01-05]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008002/20260104/46bcb017-4618-4951-97ef-f9aa13f1a657.html" class="info-list-name" target="_blank" title="基础日志管理平台建设项目答疑补遗文件">基础日志管理平台建设项目答疑补遗文件</a>
+                                                <span class="info-list-date">[2026-01-04]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008002/20251231/7c6b77fd-869c-4b87-9587-2f1704dc229a.html" class="info-list-name" target="_blank" title="核心系统信创业务测试项目（2025）答疑补遗文件">核心系统信创业务测试项目（2025）答疑补遗文件</a>
+                                                <span class="info-list-date">[2025-12-31]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008002/20251229/33aba502-b4dd-4170-baf4-ab17de062323.html" class="info-list-name" target="_blank" title="部分物业空调维护保养统一购买服务项目答疑补遗文件">部分物业空调维护保养统一购买服务项目答疑补遗文件</a>
+                                                <span class="info-list-date">[2025-12-29]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+							<div id="zfcg-zbgs" class="middle-bd hidden" data-role="tab-content" data-id="tab-d">
+                               
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008003/20260512/52277e84-8422-46af-a44b-0b162e5ef204.html" class="info-list-name" target="_blank" title="重庆市渝中区解放西路66号项目物业服务的中标结果公示">重庆市渝中区解放西路66号项目物业服务的中标结果公示</a>
+                                                <span class="info-list-date">[2026-05-12]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008003/20260410/a5da590e-32ed-4f85-adac-b97d1f55a5f3.html" class="info-list-name" target="_blank" title="解放小学教学楼建设工程、解放小学附属幼儿园建设工程、电视塔村片区老旧小区基础设施建设工程、渝中区中部片区老旧小区改造提升项目（一期）全过程造价咨询服务的中标结果公示">解放小学教学楼建设工程、解放小学附属幼儿园建设工程、电视塔村片区老旧小区基础设施建设工程、渝中区中部片区老旧小区改造提升项目（一期）全过程造价咨询服务的中标结果公示</a>
+                                                <span class="info-list-date">[2026-04-10]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008003/20260319/6694f2ca-950b-4049-b4d9-55a03cb2e56e.html" class="info-list-name" target="_blank" title="渝中区废弃食用油脂收运单位的中标结果公示">渝中区废弃食用油脂收运单位的中标结果公示</a>
+                                                <span class="info-list-date">[2026-03-19]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008003/20260209/148d2adc-301b-4a27-9cb8-aa4056758833.html" class="info-list-name" target="_blank" title="中山文化产业园物业服务的中标结果公示">中山文化产业园物业服务的中标结果公示</a>
+                                                <span class="info-list-date">[2026-02-09]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008003/20260121/18c40231-3301-44c5-a8bf-7f57e2c4d46a.html" class="info-list-name" target="_blank" title="部分物业空调维护保养统一购买服务项目的中标结果公示">部分物业空调维护保养统一购买服务项目的中标结果公示</a>
+                                                <span class="info-list-date">[2026-01-21]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008003/20260120/7f064a84-d052-4fc6-9aab-42b67995c347.html" class="info-list-name" target="_blank" title="重庆众行教育科技有限责任公司电脑采购（第二次）的中标结果公示">重庆众行教育科技有限责任公司电脑采购（第二次）的中标结果公示</a>
+                                                <span class="info-list-date">[2026-01-20]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008003/20260119/0cd00750-5f06-4d7e-813c-8d9d17e85bbd.html" class="info-list-name" target="_blank" title="“两站一中心”项目正规化建设（机关和化龙桥特勤站厨房设施设备）（第三次）的中标结果公示">“两站一中心”项目正规化建设（机关和化龙桥特勤站厨房设施设备）（第三次）的中标结果公示</a>
+                                                <span class="info-list-date">[2026-01-19]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008003/20260115/b27f2f00-54f6-4f1b-b724-d7c545ccd8b5.html" class="info-list-name" target="_blank" title="重庆市求精中学校、重庆市求精中学大坪学校服装定制采购的中标结果公示">重庆市求精中学校、重庆市求精中学大坪学校服装定制采购的中标结果公示</a>
+                                                <span class="info-list-date">[2026-01-15]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008003/20251128/acb08854-1e28-4f95-9d48-e13616415b8f.html" class="info-list-name" target="_blank" title="重庆站铁路红线内剩余还建成都局集团房屋及相关工程预算审核的中标结果公示">重庆站铁路红线内剩余还建成都局集团房屋及相关工程预算审核的中标结果公示</a>
+                                                <span class="info-list-date">[2025-11-28]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008003/20251022/fdd6ec45-33a5-4383-8be5-7e877ed5194d.html" class="info-list-name" target="_blank" title="虎头岩保障性租赁住房建设项目（装饰装修工程）监理的中标结果公示">虎头岩保障性租赁住房建设项目（装饰装修工程）监理的中标结果公示</a>
+                                                <span class="info-list-date">[2025-10-22]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014008/014008003/20250910/6066d416-1204-472c-b108-d77a576d28fb.html" class="info-list-name" target="_blank" title="解放小学教学楼建设工程、解放小学附属幼儿园建设工程、电视塔村片区老旧小区基础设施建设工程、渝中区中部片区老旧小区改造提升项目（一期）预算编制的中标结果公示">解放小学教学楼建设工程、解放小学附属幼儿园建设工程、电视塔村片区老旧小区基础设施建设工程、渝中区中部片区老旧小区改造提升项目（一期）预算编制的中标结果公示</a>
+                                                <span class="info-list-date">[2025-09-10]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                        </div>
+                    </div>
+					<div class="middle-other ewb-mt10 border tab-view">
+                        <div class="middle-hd" data-role="head">
+                            <div class="s-middle-hd clearfix">
+                                
+                                             <a href="/yuzhongweb/xxhz/014002/transactionInfo6.html" class="middle-tt ml0" target="_blank">产权交易</a>
+							                
+                                             <a href="/yuzhongweb/xxhz/014002/014002001/transactionInfo6.html" class="middle-tab middle-tab2 current" data-role="tab" data-target="tab-a" target="_blank">交易公告</a>
+							                
+                                            <a href="/yuzhongweb/xxhz/014002/014002002/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-b" target="_blank">变更补充公告</a>
+							                
+                                             <a href="/yuzhongweb/xxhz/014002/014002004/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-c" target="_blank">成交结果公告</a>
+							                
+                                             <a href="/yuzhongweb/xxhz/014002/014002013/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-d" target="_blank">预公告</a>
+							                
+											<a href="/yuzhongweb/xxhz/014002/transactionInfo6.html" class="more-link" target="_blank">更多&gt;&gt;</a>
+										</div>
+                        </div>
+                        <div data-role="body">
+                             <div id="zfcg-zbxx" class="middle-bd" data-role="tab-content" data-id="tab-a">
+                                 
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002001/014002001011/20260605/1337156.html" class="info-list-name" target="_blank" title="重庆市九龙坡区谢家湾文化七村50号5号楼第1层房产招租">重庆市九龙坡区谢家湾文化七村50号5号楼第1层房产招租</a>
+                                                <span class="info-list-date">[2026-06-05]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002001/014002001011/20260604/1335775.html" class="info-list-name" target="_blank" title="重庆市渝中区珊瑚公园5号（约152㎡）房产招租">重庆市渝中区珊瑚公园5号（约152㎡）房产招租</a>
+                                                <span class="info-list-date">[2026-06-04]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002001/014002001011/20260604/1335778.html" class="info-list-name" target="_blank" title="重庆市渝中区解放西路67号第一层10#房产招租">重庆市渝中区解放西路67号第一层10#房产招租</a>
+                                                <span class="info-list-date">[2026-06-04]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002001/014002001011/20260604/1335776.html" class="info-list-name" target="_blank" title="重庆市渝中区滨江公园3号第一层（约468㎡）房产招租">重庆市渝中区滨江公园3号第一层（约468㎡）房产招租</a>
+                                                <span class="info-list-date">[2026-06-04]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002001/014002001011/20260604/1335777.html" class="info-list-name" target="_blank" title="重庆市渝中区滨江公园3号第二层（约455㎡）房产招租">重庆市渝中区滨江公园3号第二层（约455㎡）房产招租</a>
+                                                <span class="info-list-date">[2026-06-04]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002001/014002001011/20260604/1335825.html" class="info-list-name" target="_blank" title="重庆市渝中区东水门下巷7号2-3#房产（约74.55㎡）招租">重庆市渝中区东水门下巷7号2-3#房产（约74.55㎡）招租</a>
+                                                <span class="info-list-date">[2026-06-04]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002001/014002001011/20260604/1335827.html" class="info-list-name" target="_blank" title="重庆市渝中区道门口18号旁房产（约20㎡）招租">重庆市渝中区道门口18号旁房产（约20㎡）招租</a>
+                                                <span class="info-list-date">[2026-06-04]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002001/014002001011/20260604/1335826.html" class="info-list-name" target="_blank" title="重庆市渝中区邹容路109号五楼房产（约347㎡）招租">重庆市渝中区邹容路109号五楼房产（约347㎡）招租</a>
+                                                <span class="info-list-date">[2026-06-04]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002001/014002001011/20260603/1335656.html" class="info-list-name" target="_blank" title="重庆市渝中区人民路248号8-2房产招租">重庆市渝中区人民路248号8-2房产招租</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002001/014002001011/20260603/1335657.html" class="info-list-name" target="_blank" title="重庆市渝中区和平路286号附4号5层房产(约129.99㎡)招租">重庆市渝中区和平路286号附4号5层房产(约129.99㎡)招租</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002001/014002001011/20260603/1335658.html" class="info-list-name" target="_blank" title="重庆市渝中区和平路286号附4号7层房产(约129.99㎡)招租">重庆市渝中区和平路286号附4号7层房产(约129.99㎡)招租</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                            <div id="zfcg-dybg" class="middle-bd hidden" data-role="tab-content" data-id="tab-b">
+                               </div>
+                            <div id="zfcg-zbgs" class="middle-bd hidden" data-role="tab-content" data-id="tab-c">
+                               
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002004/20260603/54011.html" class="info-list-name" target="_blank" title="重庆市渝中区民权路 7 号 4、5、7 层房产（约1747.04㎡）整体招租">重庆市渝中区民权路 7 号 4、5、7 层房产（约1747.04㎡）整体招租</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002004/20260603/54008.html" class="info-list-name" target="_blank" title="重庆市渝中区临江路66号4、5、6层房产招租">重庆市渝中区临江路66号4、5、6层房产招租</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002004/20260603/54009.html" class="info-list-name" target="_blank" title="重庆市渝中区枣子岚垭正街132号第三层房产招租">重庆市渝中区枣子岚垭正街132号第三层房产招租</a>
+                                                <span class="info-list-date">[2026-06-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002004/20260602/53958.html" class="info-list-name" target="_blank" title="重庆市渝中区张家花园街82号9-1（约77.97㎡）招租">重庆市渝中区张家花园街82号9-1（约77.97㎡）招租</a>
+                                                <span class="info-list-date">[2026-06-02]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002004/20260602/53947.html" class="info-list-name" target="_blank" title="重庆市渝中区中山一路85号第1层1#部分（约54.82㎡）房产招租">重庆市渝中区中山一路85号第1层1#部分（约54.82㎡）房产招租</a>
+                                                <span class="info-list-date">[2026-06-02]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002004/20260602/53948.html" class="info-list-name" target="_blank" title="重庆市渝中区中山一路85号附1号1-2#（约141㎡）房产招租">重庆市渝中区中山一路85号附1号1-2#（约141㎡）房产招租</a>
+                                                <span class="info-list-date">[2026-06-02]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002004/20260601/53916.html" class="info-list-name" target="_blank" title="重庆市北部新区龙渊街1号附1号1-1房产招租">重庆市北部新区龙渊街1号附1号1-1房产招租</a>
+                                                <span class="info-list-date">[2026-06-01]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<img class="new" src="/yuzhongweb/images/new.jpg"><a href="/yuzhongweb/xxhz/014002/014002004/20260601/53917.html" class="info-list-name" target="_blank" title="宁夏银川滨河黄河大桥服务区九号楼1-3层（5797.2㎡）房产招租">宁夏银川滨河黄河大桥服务区九号楼1-3层（5797.2㎡）房产招租</a>
+                                                <span class="info-list-date">[2026-06-01]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014002/014002004/20260529/53907.html" class="info-list-name" target="_blank" title="重庆市渝中区八一路108号第33层房产招租">重庆市渝中区八一路108号第33层房产招租</a>
+                                                <span class="info-list-date">[2026-05-29]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014002/014002004/20260529/53904.html" class="info-list-name" target="_blank" title="重庆市渝中区解放西路191号房产（约68.9㎡）招租">重庆市渝中区解放西路191号房产（约68.9㎡）招租</a>
+                                                <span class="info-list-date">[2026-05-29]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+							<div id="zfcg-zbgs" class="middle-bd hidden" data-role="tab-content" data-id="tab-d">
+                               </div>
+                        </div>
+                    </div>
+                    <!-- 其他交易 -->
+                    <div class="middle-other ewb-mt10 border tab-view">
+                        <div class="middle-hd" data-role="head">
+                            <div class="s-middle-hd clearfix">
+                                
+                                             <a href="/yuzhongweb/xxhz/014007/transactionInfo6.html" class="middle-tt ml0" target="_blank" style="width: 65px;">其他交易</a>
+							                
+                                             <a href="/yuzhongweb/xxhz/014007/014007001/transactionInfo6.html" class="middle-tab middle-tab2 current" data-role="tab" data-target="tab-a" target="_blank" style="width: 104px;">比选（竞价）公告</a>
+							                
+                                            <a href="/yuzhongweb/xxhz/014007/014007002/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-b" target="_blank">答疑补遗</a>
+							                
+                                            <a href="/yuzhongweb/xxhz/014007/014007003/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-d" target="_blank">中标候选人</a>
+							                
+                                             <a href="/yuzhongweb/xxhz/014007/014007004/transactionInfo6.html" class="middle-tab middle-tab2" data-role="tab" data-target="tab-c" target="_blank"  style="width: 104px;">中选（结果）公告</a>
+							                
+					                	<a href="/yuzhongweb/xxhz/014007/transactionInfo6.html" class="more-link" target="_blank">更多&gt;&gt;</a>
+					                </div>
+                        </div>
+                        <div data-role="body">
+                            <div id="jsgc-zbxx" class="middle-bd" data-role="tab-content" data-id="tab-a">
+                                 
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014007/014007001/20241224/f5cf81f7-13f4-44f0-b043-6d51a761517c.html" class="info-list-name" target="_blank" title="李子坝正街66号附10号（车库二层）1号区域处房屋招租（2025年至2026年）挂牌公告">李子坝正街66号附10号（车库二层）1号区域处房屋招租（2025年至2026年）挂牌公告</a>
+                                                <span class="info-list-date">[2024-12-24]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014007/014007001/20241224/8482a258-8eba-4d59-a1a5-4974ccb70557.html" class="info-list-name" target="_blank" title="重庆市渝中区石灰市82-98号甲2-2处房屋招租 （2025年至2028年）挂牌公告">重庆市渝中区石灰市82-98号甲2-2处房屋招租 （2025年至2028年）挂牌公告</a>
+                                                <span class="info-list-date">[2024-12-24]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014007/014007001/20241224/7679fa3d-aca4-41f9-8907-ca35b66c4dba.html" class="info-list-name" target="_blank" title="渝中区四新路9号13-1、13-2处房屋招租（2025年至2029年）挂牌公告">渝中区四新路9号13-1、13-2处房屋招租（2025年至2029年）挂牌公告</a>
+                                                <span class="info-list-date">[2024-12-24]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014007/014007001/20241224/f2f8d888-cefe-41a9-af60-6044b2a890d8.html" class="info-list-name" target="_blank" title="渝中区中山三路7号附4号处房屋招租（2025年至2026年）挂牌公告">渝中区中山三路7号附4号处房屋招租（2025年至2026年）挂牌公告</a>
+                                                <span class="info-list-date">[2024-12-24]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014007/014007001/20241224/298d7043-72f2-4496-ad81-35853d5d9c06.html" class="info-list-name" target="_blank" title="渝中区菜袁路168号D4-7-5处房屋招租（2025年至2028年）挂牌公告">渝中区菜袁路168号D4-7-5处房屋招租（2025年至2028年）挂牌公告</a>
+                                                <span class="info-list-date">[2024-12-24]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014007/014007001/20241224/e0d4ff49-d0b2-4038-8b3e-11cbf85d4451.html" class="info-list-name" target="_blank" title="渝中区长江二路134-1号处房屋招租（2025年至2029年）挂牌公告">渝中区长江二路134-1号处房屋招租（2025年至2029年）挂牌公告</a>
+                                                <span class="info-list-date">[2024-12-24]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014007/014007001/20241224/3b911081-2fb8-412b-9021-e18d381d144b.html" class="info-list-name" target="_blank" title="渝中区桂花园路29号处房屋招租（2025年至2029年）挂牌公告">渝中区桂花园路29号处房屋招租（2025年至2029年）挂牌公告</a>
+                                                <span class="info-list-date">[2024-12-24]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014007/014007001/20241224/2abd4d94-3c2e-4d50-a2d4-614ba06c9c00.html" class="info-list-name" target="_blank" title="重庆市北部新区龙渊街1号附1号2-1、2-2处房屋招租 （2024年至2027年）挂牌公告（第二次）">重庆市北部新区龙渊街1号附1号2-1、2-2处房屋招租 （2024年至2027年）挂牌公告（第二次）</a>
+                                                <span class="info-list-date">[2024-12-24]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014007/014007001/20241224/18689e71-594b-4606-84ca-1ce6548db812.html" class="info-list-name" target="_blank" title="渝中区长江一路30号3-8-2处房屋招租 （2024年至2027年）挂牌公告（第二次）">渝中区长江一路30号3-8-2处房屋招租 （2024年至2027年）挂牌公告（第二次）</a>
+                                                <span class="info-list-date">[2024-12-24]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014007/014007001/20241224/c9b64467-597e-47b0-9d47-d59414a80926.html" class="info-list-name" target="_blank" title="渝中区大同路19号民生商厦A栋第3层处房屋招租（2024年至2026年）挂牌公告（第三次）">渝中区大同路19号民生商厦A栋第3层处房屋招租（2024年至2026年）挂牌公告（第三次）</a>
+                                                <span class="info-list-date">[2024-12-24]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                                <a href="/yuzhongweb/xxhz/014007/014007001/20241223/5bd88824-967d-4c74-95bc-a3d261eaa9ff.html" class="info-list-name" target="_blank" title="重庆市北部新区龙渊街1号附2号2-5、2-6处房屋招租 （2024年至2027年）挂牌公告（第二次）">重庆市北部新区龙渊街1号附2号2-5、2-6处房屋招租 （2024年至2027年）挂牌公告（第二次）</a>
+                                                <span class="info-list-date">[2024-12-23]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                            <div id="jsgc-dybg" class="middle-bd hidden" data-role="tab-content" data-id="tab-b">
+                               
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007002/20241231/39e9be3e-67d4-45d0-8879-8020a25c231c.html" class="info-list-name" target="_blank" title="渝中区枇杷山公园内二道拐和竹园堡坎指定场地（2025年至2028年）更正公告">渝中区枇杷山公园内二道拐和竹园堡坎指定场地（2025年至2028年）更正公告</a>
+                                                <span class="info-list-date">[2024-12-31]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007002/20241216/09e4b2b6-3d03-44c9-8172-16907c58756b.html" class="info-list-name" target="_blank" title="体育村42号（2024年至2028年）更正公告">体育村42号（2024年至2028年）更正公告</a>
+                                                <span class="info-list-date">[2024-12-16]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007002/20240827/c3bbf3a9-0362-4e53-adeb-b0a0fd8a3d3b.html" class="info-list-name" target="_blank" title="渝中区民权路7号负一层 （2024年至2027年）更正公告">渝中区民权路7号负一层 （2024年至2027年）更正公告</a>
+                                                <span class="info-list-date">[2024-08-27]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007002/20240815/43714cb9-9d87-4c42-aee3-8ae6fe45a994.html" class="info-list-name" target="_blank" title="渝中区罗汉寺9号（2024年至2033年）处房屋招租终止公告">渝中区罗汉寺9号（2024年至2033年）处房屋招租终止公告</a>
+                                                <span class="info-list-date">[2024-08-15]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007002/20240812/a1c9c4b3-8b0c-4543-b63a-648bd770d3f1.html" class="info-list-name" target="_blank" title="重庆市渝中区金汤街16-24号五层房屋招租终止公告">重庆市渝中区金汤街16-24号五层房屋招租终止公告</a>
+                                                <span class="info-list-date">[2024-08-12]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007002/20240802/a6fb1f7a-19b7-4635-baa4-ba205d79a155.html" class="info-list-name" target="_blank" title="渝中区南区路84号2-1、2-2（2024年至2025年）更正公告">渝中区南区路84号2-1、2-2（2024年至2025年）更正公告</a>
+                                                <span class="info-list-date">[2024-08-02]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007002/20240521/8a5c67f2-e916-4d7f-8db2-828a9b89e30e.html" class="info-list-name" target="_blank" title="渝中区和平路162号附3号部分房屋 （2024年至2027年）更正公告">渝中区和平路162号附3号部分房屋 （2024年至2027年）更正公告</a>
+                                                <span class="info-list-date">[2024-05-21]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007002/20240520/6c21ccbe-a601-4052-92fb-5734f7b74508.html" class="info-list-name" target="_blank" title="渝中区石灰市82-98号甲1-1 （2024年至2027年）更正公告">渝中区石灰市82-98号甲1-1 （2024年至2027年）更正公告</a>
+                                                <span class="info-list-date">[2024-05-20]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007002/20240430/95abbbc7-daa3-4773-9a2b-1cc545f8aeec.html" class="info-list-name" target="_blank" title="渝中区白象街3号12-4 （2024年至2027年）更正公告">渝中区白象街3号12-4 （2024年至2027年）更正公告</a>
+                                                <span class="info-list-date">[2024-04-30]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007002/20240430/3018d488-3d85-405c-a667-5398aed97bd1.html" class="info-list-name" target="_blank" title="渝中区九尺坎34号1-1（2024年至2027年）更正公告">渝中区九尺坎34号1-1（2024年至2027年）更正公告</a>
+                                                <span class="info-list-date">[2024-04-30]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007002/20240417/7b21c5ac-ed01-46d1-b0dd-177fff300830.html" class="info-list-name" target="_blank" title="解放东路366号2-24#（2024年至2027年）终止公告">解放东路366号2-24#（2024年至2027年）终止公告</a>
+                                                <span class="info-list-date">[2024-04-17]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+							<div id="jsgc-dybg" class="middle-bd hidden" data-role="tab-content" data-id="tab-d">
+                               
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007003/20220907/865ed7f3-e7a0-4d70-ad34-b97d75bb7524.html" class="info-list-name" target="_blank" title="鹅岭公园低压电缆改造（第二次）中标候选人公示">鹅岭公园低压电缆改造（第二次）中标候选人公示</a>
+                                                <span class="info-list-date">[2022-09-08]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007003/20220831/0de02696-f45a-4559-9db0-a14fcdb54624.html" class="info-list-name" target="_blank" title="鹅岭公园低压电缆改造流标公告">鹅岭公园低压电缆改造流标公告</a>
+                                                <span class="info-list-date">[2022-08-31]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007003/20220826/ee7d4ee0-830a-4419-8135-e1548a17b3c7.html" class="info-list-name" target="_blank" title="2022年渝中区城市日常管理效果委托第三方评估中标候选人公示">2022年渝中区城市日常管理效果委托第三方评估中标候选人公示</a>
+                                                <span class="info-list-date">[2022-08-26]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007003/20220811/e052296a-ce85-4b34-90e7-4208fe047c66.html" class="info-list-name" target="_blank" title="区属文物保养维护工程（6个文物点）（第二次）、区属文物保养维护工程（湖广会馆白蚁防治及保养维护）（第二次）中标候选人公示">区属文物保养维护工程（6个文物点）（第二次）、区属文物保养维护工程（湖广会馆白蚁防治及保养维护）（第二次）中标候选人公示</a>
+                                                <span class="info-list-date">[2022-08-12]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007003/20220804/9911f34f-c17b-4eab-a39c-7e637d460063.html" class="info-list-name" target="_blank" title="关于“区属文物保养维护工程（6个文物点）、区属文物保养维护工程（湖广会馆白蚁防治及保养维护）”比选失败的情况说明">关于“区属文物保养维护工程（6个文物点）、区属文物保养维护工程（湖广会馆白蚁防治及保养维护）”比选失败的情况说明</a>
+                                                <span class="info-list-date">[2022-08-03]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007003/20220711/00c78945-d0b0-4b3d-941c-3379ce136835.html" class="info-list-name" target="_blank" title="区属文物保养维护工程（谢家大院修缮工程）中标候选人公示">区属文物保养维护工程（谢家大院修缮工程）中标候选人公示</a>
+                                                <span class="info-list-date">[2022-07-12]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007003/20220707/8851fa85-aee9-4d79-933a-8ac245bfa642.html" class="info-list-name" target="_blank" title="实验幼儿园外立面改造及功能房建设工程（第二次）中标候选人公示">实验幼儿园外立面改造及功能房建设工程（第二次）中标候选人公示</a>
+                                                <span class="info-list-date">[2022-07-08]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007003/20220630/79fadb34-a19f-47f5-b531-a3e8fa4bdfaa.html" class="info-list-name" target="_blank" title="第四托儿所外立面排危及校舍改造工程中标候选人公示">第四托儿所外立面排危及校舍改造工程中标候选人公示</a>
+                                                <span class="info-list-date">[2022-07-01]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007003/20220629/dabc6702-2487-48ad-92c8-c5f21ae97af3.html" class="info-list-name" target="_blank" title="解放碑地下停车库及连接通道国贸绕行段第三方试验检测中标候选人公示">解放碑地下停车库及连接通道国贸绕行段第三方试验检测中标候选人公示</a>
+                                                <span class="info-list-date">[2022-06-30]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007003/20220617/1ee73cc0-4ecb-4225-913f-52fb4874d71b.html" class="info-list-name" target="_blank" title="重庆解放碑地下环道消防设施维修服务中标候选人公示">重庆解放碑地下环道消防设施维修服务中标候选人公示</a>
+                                                <span class="info-list-date">[2022-06-17]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007003/20220601/ad3a2845-a002-4410-a093-646cda641303.html" class="info-list-name" target="_blank" title="人和街小学教辅用房电梯采购及安装工程中标候选人公示">人和街小学教辅用房电梯采购及安装工程中标候选人公示</a>
+                                                <span class="info-list-date">[2022-06-01]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                            <div id="jsgc-zbgs" class="middle-bd hidden" data-role="tab-content" data-id="tab-c">
+                                
+				                        	<ul>
+				                        		
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007004/20250115/1929194a-8362-4474-98dc-aee380af409e.html" class="info-list-name" target="_blank" title="渝中区枇杷山公园内二道拐和竹园堡坎指定场地（2025年至2028年）成交公示">渝中区枇杷山公园内二道拐和竹园堡坎指定场地（2025年至2028年）成交公示</a>
+                                                <span class="info-list-date">[2025-01-15]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007004/20250108/ee29ea02-76d2-48e5-aea1-bbe535321bb7.html" class="info-list-name" target="_blank" title="渝中区长江一路30号3-8-2（2024年至2027年）成交公示">渝中区长江一路30号3-8-2（2024年至2027年）成交公示</a>
+                                                <span class="info-list-date">[2025-01-08]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007004/20250108/9b5c0e51-9850-4de5-809c-9d56344f6b36.html" class="info-list-name" target="_blank" title="渝中区四新路9号13-1、13-2（2025年至2029年）成交公示">渝中区四新路9号13-1、13-2（2025年至2029年）成交公示</a>
+                                                <span class="info-list-date">[2025-01-08]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007004/20250108/0f34b136-7493-461b-8c81-4aa97218bf1d.html" class="info-list-name" target="_blank" title="渝中区中山三路7号附4号（2025年至2026年）流标公告">渝中区中山三路7号附4号（2025年至2026年）流标公告</a>
+                                                <span class="info-list-date">[2025-01-08]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007004/20250108/2e257944-90c1-4a72-b7e5-aea77b27e9a8.html" class="info-list-name" target="_blank" title="重庆市渝中区石灰市82-98号甲2-2 （2025年至2028年）流标公告">重庆市渝中区石灰市82-98号甲2-2 （2025年至2028年）流标公告</a>
+                                                <span class="info-list-date">[2025-01-08]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007004/20250108/b788b602-bc1f-457d-ae1d-06e24cd9860c.html" class="info-list-name" target="_blank" title="重庆市北部新区龙渊街1号附1号2-1、2-2（2024年至2027年）流标公告">重庆市北部新区龙渊街1号附1号2-1、2-2（2024年至2027年）流标公告</a>
+                                                <span class="info-list-date">[2025-01-08]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007004/20250108/5f7a54dd-345e-4b61-b345-27b46b3dab59.html" class="info-list-name" target="_blank" title="渝中区菜袁路168号D4-7-5（2025年至2028年）成交公示">渝中区菜袁路168号D4-7-5（2025年至2028年）成交公示</a>
+                                                <span class="info-list-date">[2025-01-08]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007004/20250108/d859bd10-fc3f-4ffb-9cef-f1fa3bbbb0de.html" class="info-list-name" target="_blank" title="李子坝正街66号附10号（车库二层）1号区域（2025年至2026年）成交公示">李子坝正街66号附10号（车库二层）1号区域（2025年至2026年）成交公示</a>
+                                                <span class="info-list-date">[2025-01-08]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007004/20250108/5af2c605-2079-48e9-9ec5-6967ed773d33.html" class="info-list-name" target="_blank" title="渝中区长江二路134-1号（2025年至2029年）成交公示">渝中区长江二路134-1号（2025年至2029年）成交公示</a>
+                                                <span class="info-list-date">[2025-01-08]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007004/20250108/b54cba7c-7ef7-4b8f-abfc-2421260c6903.html" class="info-list-name" target="_blank" title="渝中区桂花园路29号（2025年至2029年）成交公示">渝中区桂花园路29号（2025年至2029年）成交公示</a>
+                                                <span class="info-list-date">[2025-01-08]</span>
+                                            </li>
+				                        
+                                            <li class="info-list-node clearfix">
+                                            	<a href="/yuzhongweb/xxhz/014007/014007004/20250108/3a795509-f66b-4b4e-b25a-d730c6ee3efb.html" class="info-list-name" target="_blank" title="渝中区大同路19号民生商厦A栋第3层 （2024年至2026年）成交公示">渝中区大同路19号民生商厦A栋第3层 （2024年至2026年）成交公示</a>
+                                                <span class="info-list-date">[2025-01-08]</span>
+                                            </li>
+				                        </ul>
+				                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="span284">
+                    <!-- 右侧按钮 -->
+					<div class="right-entrance" style="height: 1332px;">
+                        <ul>
+							
+			                       		
+										<li class="entrance-node mt0">
+											<a href="https://www.cqggzy.com/PSPBidder/memberLogin" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/b305bcc3-1258-4c43-b213-9c778627b6bf/b305bcc3-1258-4c43-b213-9c778627b6bf283_59.jpg"/></a>
+			                            </li>
+									
+										<li class="entrance-node">
+											<a href="https://jd.cqggzy.com/035/CAenter.html" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/3d31df4d-3e1c-46eb-8b2e-88ee303dad84/3d31df4d-3e1c-46eb-8b2e-88ee303dad84283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://ztb.cqggzy.com/CQTPBidder/memberLogin" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/53375938-fcbb-49d4-8c7c-ebe3ecde4e23/53375938-fcbb-49d4-8c7c-ebe3ecde4e23283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://jrfw.cqggzy.com/" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/f0aaad0a-a7ce-4945-8779-83895ee7c5b5/f0aaad0a-a7ce-4945-8779-83895ee7c5b5283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://eps.jszx.cqggzy.com/index" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/69ad4145-8946-4a9d-896a-776b3c02d73d/69ad4145-8946-4a9d-896a-776b3c02d73d283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://zjcs.cqggzy.com/cq-zjcs-pub/home" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/c75e8054-9d50-410b-97cb-4a7521251582/c75e8054-9d50-410b-97cb-4a7521251582283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://jd.cqggzy.com/ASPFrame" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/0051aa0b-7015-49ad-8f18-eef320558f8c/0051aa0b-7015-49ad-8f18-eef320558f8c283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="http://ggzyjyjgj.cq.gov.cn/xyxx/moreinfo_blackList.html" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/7d9d89bd-9fe2-4818-a710-259da816b473/7d9d89bd-9fe2-4818-a710-259da816b473283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://www.cqggzy.com/030/second-page.html" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/b1b0b1ad-e9c0-4436-ab43-c2842e20d0bd/b1b0b1ad-e9c0-4436-ab43-c2842e20d0bd283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://www.cqggzy.com/ggzyjydkt/second-page.html" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/21508361-1b35-447b-bdf7-271377a0311b/21508361-1b35-447b-bdf7-271377a0311b283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://jd.cqggzy.com/big_data.html" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/9d908954-2da3-4820-910c-89eedbe4b299/9d908954-2da3-4820-910c-89eedbe4b299283_59.jpg"/></a>
+			                            </li>
+				                    
+			                       		
+										<li class="entrance-node">
+											<a href="https://183.230.6.97:8009/cqyzhy/" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/daa79097-33c2-4f4c-8247-6ef74554d0eb/daa79097-33c2-4f4c-8247-6ef74554d0eb283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://183.230.6.97:83/TPBidder/memberLogin" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/2c50cbe4-bfd9-401c-8323-f1304257311f/2c50cbe4-bfd9-401c-8323-f1304257311f283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://www.cqggzy.com/yuzhongweb/xxhz/014001/014001018/transactionInfo-bzj.html" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/db1a9c87-0bcb-4334-b391-4b7412748449/db1a9c87-0bcb-4334-b391-4b7412748449283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://www.cqggzy.com/yuzhongweb/xxhz/014005/014005015/transactionInfo-bzj.html" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/489397da-4f3f-45f4-8a94-3a35e6934f9c/489397da-4f3f-45f4-8a94-3a35e6934f9c283_59.jpg"/></a>
+			                            </li>
+				                    
+										<li class="entrance-node">
+											<a href="https://www.cqggzy.com/yuzhongweb/xxhz/014007/014007007/transactionInfo-bzj.html" target="_blank" class="entrance-name"><img src="/yuzhongweb_nas/CommonDataPics/bb3fd7c0-9a90-4701-ab69-b79f47081689/bb3fd7c0-9a90-4701-ab69-b79f47081689283_59.jpg"/></a>
+			                            </li>
+				                    </ul>
+                    </div>
+                    
+                    <!-- 手机APP下载 -->
+                    <div class="website-qr-code border">
+                        <div class="s-common-hd short clearfix">
+                            <span class="s-common-tt">手机APP下载</span>
+                        </div>
+                        <div class="code-bd">
+                            <span class="code-img">
+                                <img src="/yuzhongweb/images/addpic/code-img.jpg">
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="moveAd">
+		      	</div>
+			  <div id="floatAd" class="float-img" style="">  <a href="https://www.cqggzy.com/yuzhongweb/tzgg/001001/20241220/51aa3ff9-4741-4f6a-a34f-32a331bef4cf.html" target="_blank"><p><img sheadnews="false" src="/EpointWebBuilder/epointtemp/editor/uploadfile/20251226193949043290.png" title="20251226193949043290.png" alt="400149.png"/></p></a> <span class="close2">x</span></div><!-- footer -->
+            <div class="footer">
+    <div style="height:40px;">
+                <div class="self-span5" style="padding-left:0px;">
+                    <select class="friendlink" onchange="OpenSelect(this)">
+						<option>国家部委网站</option>
+						 </select>
+                </div>
+                <div class="self-span5">
+                    <select class="friendlink" onchange="OpenSelect(this)">
+                        <option>市级部门网站</option>
+							</select>
+                </div>
+                <div class="self-span5">
+                    <select class="friendlink" onchange="OpenSelect(this)">
+                        <option>其他省级公共资源</option>
+							</select>
+                </div>
+                <div class="self-span5">
+                    <select class="friendlink" onchange="OpenSelect(this)">
+                        <option>行业相关网站</option>
+							</select>
+                </div>
+        </div>
+    <div class="footer-hd">
+        <a href="javascript:void(0)" onclick="SetHome(this,window.location)">设为首页</a> | 
+        <a href="javascript:void(0)" onclick="shoucang(document.title,window.location)">加为收藏</a>
+        
+    </div>
+    <div class="footer-bd">
+        <p class="footer-content" style="font-size:12px;">
+            <span style="display:block;">版权所有：重庆联合产权交易所集团 重庆市公共资源交易中心 ©2016-2026　All Rights Reserved  <a href="http://beian.miit.gov.cn" target="_blank">渝ICP备：11003031号-19</a></span>
+    		
+	 		<a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=50010302000681" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+	 			<img src="/yuzhongweb/images/batb.png" style="float:left;"/>
+	 			<span style="float:left;height:20px;line-height:20px;margin: 0px 0px 0px 5px; color:#939393;">渝公网安备 50010302000681号</span>
+	 		</a>
+			<span id="footIcon1"></span>
+			<a href="https://tongji.baidu.com/web/welcome/ico?s=3b83938a8721dadef0b185225769572a" target="_blank" title="百度统计" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+				<span style="float:left;height:20px;line-height:20px;margin: 0px 0px 0px 5px;">百度统计</span>
+			</a>
+			
+	                	<a href="/yuzhongweb/jybz/009002/singlenfo-tree.html" target="_blank" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+	                		<span style="float:left;height:20px;line-height:20px;">联系我们</span>
+	                	</a> 
+	                </p>
+    </div>
+</div>
+<script type="text/javascript"> 
+	// 设置为主页 
+	function SetHome(obj,vrl){ 
+		try{ 
+			obj.style.behavior='url(#default#homepage)';obj.setHomePage(vrl); 
+		} 
+		catch(e){ 
+			if(window.netscape) { 
+				try { 
+					netscape.security.PrivilegeManager.enablePrivilege("UniversalXPConnect"); 
+				} 
+				catch (e) { 
+					alert("此操作被浏览器拒绝！\n请在浏览器地址栏输入“about:config”并回车\n然后将 [signed.applets.codebase_principal_support]的值设置为'true',双击即可。"); 
+				} 
+				var prefs = Components.classes['@mozilla.org/preferences-service;1'].getService(Components.interfaces.nsIPrefBranch); 
+				prefs.setCharPref('browser.startup.homepage',vrl); 
+			}else{ 
+				alert("您的浏览器不支持，请按照下面步骤操作：1.打开浏览器设置。2.点击设置网页。3.输入："+vrl+"点击确定。"); 
+			} 
+		} 
+	} 
+	// 加入收藏 兼容360和IE6 
+	function shoucang(sTitle,sURL) 
+	{ 
+		try 
+		{ 
+			window.external.addFavorite(sURL, sTitle); 
+		} 
+		catch (e) 
+		{ 
+			try 
+			{ 
+				window.sidebar.addPanel(sTitle, sURL, ""); 
+			} 
+			catch (e) 
+			{ 
+				alert("加入收藏失败，请使用Ctrl+D进行添加"); 
+			} 
+		} 
+	}
+	function OpenSelect(item) {
+	    var optionStr = item.options[item.selectedIndex].value;
+	    item.selectedIndex = 0;
+	    if (optionStr != "") {
+	        window.open(optionStr, '_blank')
+	    }
+	}
+</script>
+</div>
+    </div>
+    <script src="/yuzhongweb/js/jquery.placeholder.min.js"></script>
+    <script src="/yuzhongweb/js/imgscroll.js"></script>
+    <script src="/yuzhongweb/js/tabview.js"></script>
+    <script src="/yuzhongweb/js/index_yuzhong.js?v=1.0"></script>
+    <script src="/yuzhongweb/js/common.js"></script>
+    <script src="/yuzhongweb/js/moveAD.js"></script>
+	<script src="/yuzhongweb/js/FloatAD.js"></script>
+    <script src="/yuzhongweb/js/currentMenu.js"></script>
+    <script type="text/javascript">
+        new MoveAd({
+            // 浮动元素dom
+            dom: '.move-list',
+            // 元素宽度
+            width: 100,
+            // 元素高度
+            height: 300,
+            // 初始高度
+            sTop: 300,
+            // 关闭按钮
+            closeDom: '.close2'
+        });
+
+        new FloatAd({
+            // 浮动元素dom
+            dom: '#floatAd',
+            // 元素宽度
+            width: $('#floatAd').width(),
+            //元素高度
+            height: $('#floatAd').height(),
+            // 步长
+            step: 2,
+            // 延时
+            delay: 30
+        });
+    </script>
+    <script>
+        getCurrent();
+        $(function () {
+            var date = new Date();
+            var str = date.getFullYear() + "年" + (date.getMonth() + 1) + "月" + date.getDate() + "日   ";
+            var Week = ['日', '一', '二', '三', '四', '五', '六'];
+            str += ' 星期' + Week[date.getDay()];
+            $("#nowDate").html(str);
+        });
+        $("#btnsearch").click(function () {
+            var text = $("#searchkey").val();
+            text = $.trim(text);
+            if (text == "") {
+                alert("请输入搜索关键字！");
+                return;
+            }
+            text = replaceAuote(text);
+            text = encodeURI(text);
+            var url = "/fullTextSearch.html?keyword=" +
+                text;
+            window.open(url);
+        });
+
+        function replaceAuote(text) {
+            text = text.replace(/\'/g, "");
+            text = text.replace(/\’/g, "");
+            text = text.replace(/\‘/g, "");
+            return text;
+        }
+		
+		function openflashpicinfo(url) {
+            if(siteInfo.vname!=url){
+				window.open(url);
+			}
+        }
+    </script>
+
+</body>
+
+</html>

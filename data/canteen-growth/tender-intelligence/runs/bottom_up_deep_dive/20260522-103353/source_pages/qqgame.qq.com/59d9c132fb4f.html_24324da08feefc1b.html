@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="all">
+    <meta name="author" content="Tencent" />
+    <meta name="Copyright" content="Tencent">
+    <title>QQ游戏_QQ游戏大全_游戏下载_QQ游戏官网</title>
+    <meta name="description" content="QQ游戏大厅官网，下载QQ游戏大厅，玩QQ游戏全游戏；" />
+    <meta name="keywords" content="QQ游戏，Qqgame，页游，棋牌，单机，街机，手游，手游电脑版，小游戏，类型，热门榜单，开服表，我的游戏" />
+
+    <script>
+      function isIE() {
+        var ua = window.navigator.userAgent;
+        var msie = ua.indexOf('MSIE ');
+        var trident = ua.indexOf('Trident/');
+        
+        if (msie > 0) {
+          // IE 10 or older => return version number
+          return parseInt(ua.substring(msie + 5, ua.indexOf('.', msie)), 10);
+        }
+        if (trident > 0) {
+          // IE 11 => return version number
+          var rv = ua.indexOf('rv:');
+          return parseInt(ua.substring(rv + 3, ua.indexOf('.', rv)), 10);
+        }
+        
+        // other browser
+        return false;
+      }
+      var IEVersion = isIE();
+      if(IEVersion && IEVersion <= 10){
+        location.href = "/homepage/"
+      }
+    </script>
+
+    <script>
+      function setFont (size) {
+        document.documentElement.style.fontSize = size+"px";
+      };
+      function doScale () {
+        var minWidth = 1200;
+        var maxScaleWidth = 1914;
+        var windowWidth = window.document.documentElement.clientWidth;
+        var zoomNum = 1;
+        if (windowWidth < maxScaleWidth) {
+          if (windowWidth > minWidth) {
+            zoomNum = windowWidth / maxScaleWidth;
+          } else {
+            zoomNum = minWidth / maxScaleWidth;
+          }
+        } 
+        setFont(zoomNum *16);
+        return zoomNum;
+      };
+      doScale();
+
+    </script>
+    
+    <script src="https://minigame.qq.com/index/data.js" async ></script>
+    <script src="https://static.o2.qq.com/sdk/o2aegis.f.min.js" charset="UTF-8" async ></script>
+    <script type="module" crossorigin src="/homepage_channel/assets/index-1ff4dd1f.js"></script>
+    <link rel="stylesheet" href="/homepage_channel/assets/style-e0e9e767.css">
+    <script type="module">import.meta.url;import("_").catch(()=>1);async function* g(){};if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
+    <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
+  </head>
+  <body>
+    <div id="app" class="wrap" style="min-width: 1220px;"></div>
+
+    <div class="site-footer" style="min-width: 1220px;">
+      <div id="footer"></div>
+    </div>
+
+    
+
+    <!-- <script type="text/javascript" charset="gb2312" src="//qqgame.qq.com/public/footer/footer_pt.js?c=b" id="lib_js_footer"></script> -->
+
+    <script>
+      // JavaScript Document
+(function() {
+    var cssStr = '.footer_wrp{font:12px/1.2 Microsoft Yahei,Tahoma;width:1165px;margin: 0 auto;padding:25px 0;overflow:hidden}.footer_wrp .txgame_logo{width:107px;height:35px;padding-right:10px;float:left;}.footer_wrp .qqgame_logo{width:100px;height:35px;padding-right:13px;float:left;}.footer_wrp a{text-decoration:none}.footer_wrp p{margin:0}.footer_wrp_info{float:left;margin-left:15px;_display:inline}.footer_wrp .f_related_links{margin:0 0 7px 0;}.footer_wrp .copyright{margin-right:10px;}';
+
+    var html = '<div class="footer_wrp"><div class="txgame_logo"></div><div class="qqgame_logo"></div><div class="footer_wrp_info"><p class="f_related_links"><a href="https://www.tencent.com/" target="_blank">关于腾讯</a>&nbsp;|&nbsp;<a href="https://www.tencent.com/index_e.shtml" target="_blank">About Tencent</a>&nbsp;|&nbsp;<a href="http://game.qq.com/contract.shtml" target="_blank">腾讯游戏用户协议</a>&nbsp;|&nbsp;<a href="http://qqgame.qq.com/contract.html" target="_blank">QQ游戏平台用户协议</a>&nbsp;|&nbsp;<a href="http://game.qq.com/privacy_guide.shtml" target="_blank">隐私保护指引</a>&nbsp;&nbsp;</p><p class="f_related_links"><a href="https://game.qq.com/privacy_guide_children.shtml" target="_blank">儿童隐私保护指引</a>&nbsp;|&nbsp;<a href="https://game.qq.com/self-discipline_pact.shtml" target="_blank">网络游戏行业防沉迷自律公约</a>&nbsp;|&nbsp;<a style="display:none" href="http://game.qq.com/contract.shtml" target="_blank" id="fuwutiaokuan">服务条款</a>&nbsp;|&nbsp;<a href="https://e.qq.com/ads/" target="_blank">广告服务</a>&nbsp;|&nbsp;<a href="http://hr.tencent.com/" target="_blank">腾讯招聘</a>&nbsp;&nbsp;</p><p class="f_related_links"><a href="https://www.tencent.com/zh-cn/partnership.html" target="_blank">商务洽谈</a>&nbsp;|&nbsp;<a href="http://kf.qq.com/product/game.html" target="_blank">腾讯客服</a>&nbsp;|&nbsp;<a href="http://qqgame.qq.com/about/guideline.shtml" target="_blank">侵权投诉</a>&nbsp;|&nbsp;<a href="https://open.qqgame.qq.com/" target="_blank">开发者平台</a></p><p class="f_copyright"><a target="_blank" href="https://game.qq.com/culture2.htm">新出网证（粤）字010号</a>&nbsp;|&nbsp;<a target="_blank" href="https://game.qq.com/culture.htm">粤网文[2017]6138-1456号</a></p><p class="f_copyright"><span class="copyright">Copyright &copy; 2003-'+ new Date().getFullYear()
+ +' Tencent. All Rights Reserved.</span><span>腾讯公司 版权所有</span></p></div></div>';
+    if (1) {
+        cssStr += '.footer_wrp{color:#666666;}.footer_wrp .qqgame_logo{border-right:1px solid #ddd;background:url("//qqgame.qq.com/public/footer/qqgame_logo_b.png") no-repeat;/*background:url(//ossweb-img.qq.com/images/qqgame/public/qqgame_logo_b.png) no-repeat;*/_background:none;_filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src="./public/footer/qqgame_logo_b.png",sizingMethod="crop")}.footer_wrp a{color:#235c9b;}.footer_wrp a:hover{color:#3d8ce2;}.footer_wrp .f_related_links{color:#ddd;}.footer_wrp .f_copyright{color:#DDD;}.footer_wrp .f_copyright span{color:#666;}.footer_wrp .txgame_logo{background:url(//ossweb-img.qq.com/images/qqgame/public/txgame_logo_b.png) no-repeat;_background:none;_filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src="//ossweb-img.qq.com/images/qqgame/public/txgame_logo_b.png",sizingMethod="crop")}';
+    } 
+
+    var style = document.createElement('style');
+    style.type = 'text/css';
+    if (style.styleSheet) {
+        style.styleSheet.cssText = cssStr;
+    } else {
+        var cssText = document.createTextNode(cssStr);
+        style.appendChild(cssText);
+    }
+    document.getElementsByTagName('head')[0].insertBefore(style, document.getElementsByTagName('title')[0]);
+    if (document.getElementById('footer')) {
+        var div = document.createElement('div');
+        div.innerHTML = html;
+        document.getElementById('footer').appendChild(div.firstChild);
+    } else {
+        document.write(html);
+    }
+    if (location.host != 'danji.sixjoy.com') {
+        document.getElementById('fuwutiaokuan').style.display = 'inline';
+    }
+}
+)();
+    </script>
+    <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
+    <script nomodule crossorigin id="vite-legacy-polyfill" src="/homepage_channel/assets/polyfills-legacy-89fc92d8.js"></script>
+    <script nomodule crossorigin id="vite-legacy-entry" data-src="/homepage_channel/assets/index-legacy-07bc6e4f.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
+  </body>
+</html>

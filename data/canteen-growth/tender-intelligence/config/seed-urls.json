@@ -1,0 +1,60 @@
+{
+  "version": "2026-05-13",
+  "purpose": "Optional seed URLs for one-off range experiments. Daily automation does not load this file unless --seed-urls is provided.",
+  "urls": [
+    {
+      "id": "seed_20260403_okcis_smart_canteen_build",
+      "enabled": true,
+      "source_id": "okcis",
+      "query_group": "smart_canteen_core",
+      "title": "智慧食堂建设项目招标公告(2026-JKNLYC-W1001)",
+      "url": "https://www.okcis.cn/20260403-n2-20260403112348832721.html",
+      "snippet": "2026年04月03日发布，智慧食堂建设项目招标公告。"
+    },
+    {
+      "id": "seed_20260407_zhiliaobiaoxun_smart_canteen_facility",
+      "enabled": true,
+      "source_id": "zhiliaobiaoxun",
+      "query_group": "smart_canteen_core",
+      "title": "智慧食堂设施设备采购项目招标公告(2026-JHBCGY-W001)",
+      "url": "https://www.zhiliaobiaoxun.com/detail/590950471b1309C38B9l.html",
+      "snippet": "2026年4月7日至2026年4月14日申领招标文件，智慧食堂设施设备采购项目。"
+    },
+    {
+      "id": "seed_20260413_qianlima_smart_canteen_material",
+      "enabled": true,
+      "source_id": "qianlima_wap",
+      "query_group": "smart_canteen_core",
+      "title": "建设智慧食堂物资采购项目招标公告(2026-JWSCYA-W3001)",
+      "url": "https://wap.qianlima.com/zb/detail/20260413_589031463.html",
+      "snippet": "2026年04月13日发布，建设智慧食堂物资采购项目。"
+    },
+    {
+      "id": "seed_20260414_zgdlzb_linyi_power_smart_restaurant",
+      "enabled": true,
+      "source_id": "zgdlzb",
+      "query_group": "smart_canteen_core",
+      "title": "临沂市临沂电厂职工智慧餐厅升级服务招标公告",
+      "url": "http://www.zgdlzb.org.cn/news/202604/14/456671.html",
+      "snippet": "2026年04月14日发布，临沂电厂职工智慧餐厅升级服务公开招标。"
+    },
+    {
+      "id": "seed_20260413_chinabidding_smart_canteen_material",
+      "enabled": true,
+      "source_id": "chinabidding",
+      "query_group": "smart_canteen_core",
+      "title": "建设智慧食堂物资采购项目",
+      "url": "https://www.chinabidding.cn/zbgg/U-vztE2EC.html",
+      "snippet": "2026年04月13日发布，建设智慧食堂物资采购项目。"
+    },
+    {
+      "id": "seed_20260403_chinamae_central_kitchen_smart_restaurant",
+      "enabled": true,
+      "source_id": "chinamae",
+      "query_group": "smart_canteen_core",
+      "title": "中央厨房及智慧餐厅设备、用具材料采购项目招标公告",
+      "url": "https://www.chinamae.com/purchases/29d7c8b56460d15e41cab112a332261b.html",
+      "snippet": "2026年04月03日发布，中央厨房及智慧餐厅设备、用具材料采购项目。"
+    }
+  ]
+}

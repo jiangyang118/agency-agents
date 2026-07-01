@@ -1,0 +1,11 @@
+normal_unit: yuan
+outlier_yuan: 10000000
+low_amount_yuan: 10000
+buckets:
+  - {label: 10万以下, min: 0, max: 100000}
+  - {label: 10-50万, min: 100000, max: 500000}
+  - {label: 50-100万, min: 500000, max: 1000000}
+  - {label: 100-300万, min: 1000000, max: 3000000}
+  - {label: 300-500万, min: 3000000, max: 5000000}
+  - {label: 500-1000万, min: 5000000, max: 10000000}
+  - {label: 1000万以上, min: 10000000, max: null}

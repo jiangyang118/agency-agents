@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
+	<title>部门分厅</title>
+	<!-- css -->
+	<link rel="stylesheet" href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-sdywtb/static/intergratedQuery/style/demo/bmft/images/bmft.css">
+	<link rel="stylesheet" href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-sdywtb/static/intergratedQuery/style/demo/bmft/images/hanweb.css">
+	<link rel="stylesheet" type="text/css" href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-sdywtb/static/intergratedQuery/alert/css/model.css" />
+	<!-- js -->
+	<script type="text/javascript" src="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-sdywtb/static/intergratedQuery/style/demo/bmft/images/jquery.js"></script>
+	<script type="text/javascript" src="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-sdywtb/static/intergratedQuery/style/demo/bmft/images/bmft.js"></script>
+	<script type="text/javascript" src="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-sdywtb/static/intergratedQuery/style/demo/bmft/images/index.js"></script>
+	<script type="text/javascript" src="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-sdywtb/static/intergratedQuery/laypage/laypage.js"></script>
+	<script src="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-sdywtb/static/intergratedQuery/common/common.js" type="text/javascript" charset="utf-8"></script>
+	<script src="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-sdywtb/static/intergratedQuery/style/demo/grbs/images/base64.js" type="text/javascript" charset="utf-8"></script>
+	<script src="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-sdywtb/static/intergratedQuery/alert/js/moudel.js"></script>
+	<style>
+		.search_txt0 {
+			height: 30px;
+			width: 204px;
+			outline: none;
+			border: 1px solid #d2d2d2;
+			line-height: 30px;
+			font-size: 15px;
+			padding-left: 5px;
+			color: #333333;
+		}
+		.zn2 {
+			color: #333333;
+			font-size: 15px;
+			height: 30px;
+			line-height: 30px;
+			width: 61px;
+			margin-left: 16px;
+			clear: both;
+		}
+		.submitcon {
+			color: #fff;
+			outline: none;
+			width: 84px;
+			font-size: 15px;
+			text-align: center;
+			background: #2f67aa;
+			height: 30px;
+			border: none;
+			margin-left: 12px;
+		}
+	</style>
+</head>
+<body id="page_type">
+<div id="barrierfree_container">
+	<style>
+		.fwqdbg{
+			background: url(http://www.shandong.gov.cn/picture/3102/2211081154529877355.png) no-repeat;
+			background-size: 100% 100%;
+		}
+		.top_box3 {
+			padding-bottom: 50px !important;
+		}
+		.box{
+			max-width: 1200px;
+			margin: 0 auto;
+			overflow: hidden;
+			clear: both;
+		}
+		.top_box3 .top_box3_left{
+			float: left;
+		}
+		.top_box3 .top_box3_left p{
+			line-height: 56px;
+			font-weight: 500;
+			font-size: 40px;
+			color: #FFFFFF;
+		}
+		.top_box3 .top_box3_left span{
+			line-height: 22px;
+			font-weight: 400;
+			font-size: 16px;
+			color: #FFFFFF;
+			margin-top: 18px;
+			display: inline-block;
+		}
+		a {
+			text-decoration: none;
+		}
+		.pageold .title,.title .bj {
+			font-size: 36px;
+			line-height: 72px;
+			height: 72px;
+		}
+		.pageold .right_tit1_r2,.pageold .zn2 {
+			font-size: 26px;
+			line-height: 52px;
+		}
+		.pageold .centen_list > a.all {
+			font-size: 26px;
+			background: #f6f7fb url(sheb-more-icon.png) no-repeat 58%;
+		}
+		.pageold .nav_list_item > ul > li,.pageold .submitcon,.pageold .blzs,.pageold .sxmc,.pageold .zgbm,.pageold .xzqh,.pageold .cz,.pageold .r2_bslj a,.pageold .r2 .r2_tit a,.pageold .r1_tit span,.pageold .jgxx ul li,.pageold .title2.pageold .center_right_box2 span,.pageold .nav_list_item2 li i,.pageold .center_right_box3 span,.pageold .nav_list_item3 li i{
+			font-size: 26px;
+		}
+		.pageold .search_txt0 {
+			width: 275px;
+			font-size: 26px;
+		}
+		.pageold .r2 .r2_tit a {
+			height: 40px;
+			white-space: nowrap !important;
+		}
+		.pageold .page .laypageskin_molv a,.pageold .page .laypageskin_molv span {
+			font-size: 26px;
+			height: 52px !important;
+			line-height: 52px;
+		}
+		.pageold .tg {
+			overflow: hidden;
+			height: 50px;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		.pageold .fw_til a ,.pageold .fw_til2 a {
+			font-size: 26px;
+			margin-left: 20px;
+		}
+	</style>
+	<div class="fwqdbg">
+		<script src="http://www.shandong.gov.cn/script/2442/2211170138146461.js"></script>
+		<div ergodic="serve" class="top_box3">
+			<div class="top_box3_left">
+				<p>省人力资源社会保障厅</p>
+			</div>
+			<div style="clear: both;"></div>
+		</div>
+	</div>
+	<div class="clearfix"></div>
+	<div class="content">
+		<div class="center_left">
+			<div class="center_left_box1">
+				<div class="ssqd">
+					<div class="title">
+						实施清单列表
+					</div>
+					<input type="hidden" id="orgCodeh" value="SD370000RS">
+					<input type="hidden" id="itemTypeh">
+					<input type="hidden" id="isonlineh">
+					<!-- 实施清单列表内容区域 -->
+					<div id="con-one-1" class="centen_list" style="display:block;">
+						<div class="nav_list_item" style="height:100px;">
+							<ul id="zt" class="clearfix">
+									<li onclick="themePage('BA','SD370000RS','')" title="行政备案">行政备案(10)</li>
+									<li onclick="themePage('CF','SD370000RS','')" title="行政处罚">行政处罚(3)</li>
+									<li onclick="themePage('GG','SD370000RS','')" title="公共服务">公共服务(104)</li>
+									<li onclick="themePage('JC','SD370000RS','')" title="行政检查">行政检查(4)</li>
+									<li onclick="themePage('JL','SD370000RS','')" title="行政奖励">行政奖励(1)</li>
+									<li onclick="themePage('QR','SD370000RS','')" title="行政确认">行政确认(2)</li>
+									<li onclick="themePage('QT','SD370000RS','')" title="其他权力">其他权力(2)</li>
+									<li onclick="themePage('QZ','SD370000RS','')" title="行政强制">行政强制(3)</li>
+									<li onclick="themePage('XK','SD370000RS','')" title="行政许可">行政许可(32)</li>
+							</ul>
+						</div>
+						<a href="javascript:;" class="all">全部展开</a>
+						<div class="allicon"></div>
+						<div class="sx_list" style="display:block;">
+							<div class="right_tit_main">
+								<div class="right_tit1">
+                                    <span class="right_tit1_r2"><input type="checkbox" id="zxsb">可在线申报的
+                                    </span>
+									<span class="zn2">按名称：</span>
+									<input id="ssqdKeyWord" class="search_txt0  koname2" type="text" maxlength="60" value="请输入您要查找的名称" onclick="if(this.value=='请输入您要查找的名称') {this.value='';this.focus();}" onblur="if(this.value==''){this.value='请输入您要查找的名称'}">
+									<input value="查询" type="button" class="submitcon" onclick="themePage('','','','','','')">
+									<p class="blzs">共<a id="total"></a>个事项<!--  其中<a id="isAbleTotal">111</a>可在线审办--></p>
+								</div>
+							</div>
+							<div class="right_sx2">
+								<span class="sxmc">事项名称</span>
+								<span class="zgbm">主管部门</span>
+								<span class="xzqh">行政区划</span>
+								<span class="cz">操作</span>
+							</div>
+							<div class="s-side">
+								<ul id = "themeItem">
+
+										<input type="hidden" id="totalNumber" value="161">
+										<input type="hidden" id="pageNo" value="1">
+										<input type="hidden" id="pageNum" value="17">
+										<script>
+											$(function() {
+												$(".r1_index").click(
+														function() {
+															$(this).children('.sx-xl-down').toggleClass("sx-xl-up");
+															$(this).children('.r2_bslj2').toggleClass("r2_bslj3");
+														});
+											});
+
+											$(function() {
+												$(".r1_index2").click(
+														function() {
+															$(this).children('.sx-xl-down sx2').toggleClass("sx-xl-up");
+															$(this).children('.sx-xl-down').toggleClass("sx-xl-up");
+															$(this).children('.r2_bslj2').toggleClass("r2_bslj3");
+														});
+											});
+
+
+											$(function() {
+												$('.d-firstNav').click(function(e) {
+													dropSwift($(this), '.d-firstDrop');
+													e.stopPropagation();
+												});
+												$('.d-secondNav').click(function(e) {
+													dropSwift($(this), '.d-secondDrop');
+													e.stopPropagation();
+												});
+
+												/**
+												 * @param dom   点击的当前元素
+												 * @param drop  下一级菜单
+												 */
+												function dropSwift(dom, drop) {
+
+													dom.next().slideToggle();
+
+
+												}
+											})
+
+										</script>
+										<li class="first">
+											<div class="d-firstNav s-firstNav r1 clearfix">
+												<div class="r1_tit">
+													<div class="r1_index">
+														<div class="sx-xl-down"></div>
+														<span title="“山东惠才卡”办理">“山东惠才卡”办理</span>
+
+														<div class="r2_bslj2"></div>
+													</div>
+												</div>
+											</div>
+											<ul class="d-firstDrop s-firstDrop"  style="overflow: hidden; display: block;">
+												<li>
+
+													<div class="d-secondNav s-secondNav">
+														<div class="r1_tit">
+															<div class="r1_index">
+																<div class="sx-xl-down sx2"></div>
+																<span title="“山东惠才卡”办理">“山东惠才卡”办理</span>
+
+																<div class="r2_bslj2"></div>
+															</div>
+														</div>
+													</div>
+													<ul class="d-secondDrop s-secondDrop">
+														<li class="s-thirdItem">
+															<div class="r2 two">
+																<div class="r2_tit iom2">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=a72afe36-16a9-44af-84f7-6eb95e25ea74" title="“山东惠才卡”办理" target="_blank">“山东惠才卡”办理</a>
+																</div>
+																<div class="zgbm" title="山东省人力资源和社会保障厅">山东省人力资源和社会保障厅</div>
+																<div class="xzqh">山东省</div>
+																<div class="r2_bslj">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=a72afe36-16a9-44af-84f7-6eb95e25ea74" target="_blank">办事指南</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/zxts/add_show?orgName=%E5%B1%B1%E4%B8%9C%E7%9C%81%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90%E5%92%8C%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%9A%9C%E5%8E%85&orgCode=SD370000RS', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >咨询</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/redirect/getgrinfo?action=sb&itemCode=1137000000450258552372014945001&itemType=GG&orgcode=SD370000RS&rowguid=89909583-0523-477b-b667-4faf5111b10e&inner_code=a72afe36-16a9-44af-84f7-6eb95e25ea74', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >申报</a>
+																	<a href="javascript:void(0);" onclick="addCon('“山东惠才卡”办理', '1137000000450258552372014945001', 'a72afe36-16a9-44af-84f7-6eb95e25ea74')">收藏</a>
+																</div>
+															</div>
+														</li>
+													</ul>
+
+													<!--修改三级只展示二级标题不展示二级事项的问题 开始-->
+													<!--修改三级只展示二级标题不展示二级事项的问题 结束-->
+												</li>
+											</ul>
+										</li>
+
+										<li class="first">
+											<div class="d-firstNav s-firstNav r1 clearfix">
+												<div class="r1_tit">
+													<div class="r1_index">
+														<div class="sx-xl-down"></div>
+														<span title="《海外高层次留学人才身份证明》办理">《海外高层次留学人才身份证明》办理</span>
+
+														<div class="r2_bslj2"></div>
+													</div>
+												</div>
+											</div>
+											<ul class="d-firstDrop s-firstDrop"  style="overflow: hidden; display: block;">
+												<li>
+
+													<div class="d-secondNav s-secondNav">
+														<div class="r1_tit">
+															<div class="r1_index">
+																<div class="sx-xl-down sx2"></div>
+																<span title="《海外高层次留学人才身份证明》办理">《海外高层次留学人才身份证明》办理</span>
+
+																<div class="r2_bslj2"></div>
+															</div>
+														</div>
+													</div>
+													<ul class="d-secondDrop s-secondDrop">
+														<li class="s-thirdItem">
+															<div class="r2 two">
+																<div class="r2_tit iom2">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=8daabab8-b5ff-4448-a671-ace74b847c15" title="《海外高层次留学人才身份证明》办理" target="_blank">《海外高层次留学人才身份证明》办理</a>
+																</div>
+																<div class="zgbm" title="山东省人力资源和社会保障厅">山东省人力资源和社会保障厅</div>
+																<div class="xzqh">山东省</div>
+																<div class="r2_bslj">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=8daabab8-b5ff-4448-a671-ace74b847c15" target="_blank">办事指南</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/zxts/add_show?orgName=%E5%B1%B1%E4%B8%9C%E7%9C%81%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90%E5%92%8C%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%9A%9C%E5%8E%85&orgCode=SD370000RS', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >咨询</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/redirect/getgrinfo?action=sb&itemCode=1137000000450258552372014948001&itemType=GG&orgcode=SD370000RS&rowguid=0c431b36-ed43-4f11-9b6b-5dbe11742f05&inner_code=8daabab8-b5ff-4448-a671-ace74b847c15', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >申报</a>
+																	<a href="javascript:void(0);" onclick="addCon('《海外高层次留学人才身份证明》办理', '1137000000450258552372014948001', '8daabab8-b5ff-4448-a671-ace74b847c15')">收藏</a>
+																</div>
+															</div>
+														</li>
+													</ul>
+
+													<!--修改三级只展示二级标题不展示二级事项的问题 开始-->
+													<!--修改三级只展示二级标题不展示二级事项的问题 结束-->
+												</li>
+											</ul>
+										</li>
+
+										<li class="first">
+											<div class="d-firstNav s-firstNav r1 clearfix">
+												<div class="r1_tit">
+													<div class="r1_index">
+														<div class="sx-xl-down"></div>
+														<span title="专业技术人员继续教育检查、监督">专业技术人员继续教育检查、监督</span>
+
+														<div class="r2_bslj2"></div>
+													</div>
+												</div>
+											</div>
+											<ul class="d-firstDrop s-firstDrop"  style="overflow: hidden; display: block;">
+												<li>
+
+													<div class="d-secondNav s-secondNav">
+														<div class="r1_tit">
+															<div class="r1_index">
+																<div class="sx-xl-down sx2"></div>
+																<span title="专业技术人员继续教育检查、监督">专业技术人员继续教育检查、监督</span>
+
+																<div class="r2_bslj2"></div>
+															</div>
+														</div>
+													</div>
+													<ul class="d-secondDrop s-secondDrop">
+														<li class="s-thirdItem">
+															<div class="r2 two">
+																<div class="r2_tit iom2">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=264" title="专业技术人员继续教育检查、监督" target="_blank">专业技术人员继续教育检查、监督</a>
+																</div>
+																<div class="zgbm" title="山东省人力资源和社会保障厅">山东省人力资源和社会保障厅</div>
+																<div class="xzqh">山东省</div>
+																<div class="r2_bslj">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=264" target="_blank">办事指南</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/zxts/add_show?orgName=%E5%B1%B1%E4%B8%9C%E7%9C%81%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90%E5%92%8C%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%9A%9C%E5%8E%85&orgCode=SD370000RS', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >咨询</a>
+																	<a  style="text-decoration: none; cursor: default; color:#8a8e91;">申报</a>
+																	<a href="javascript:void(0);" onclick="addCon('专业技术人员继续教育检查、监督', '1137000000450258552370614004000', '264')">收藏</a>
+																</div>
+															</div>
+														</li>
+													</ul>
+
+													<!--修改三级只展示二级标题不展示二级事项的问题 开始-->
+													<!--修改三级只展示二级标题不展示二级事项的问题 结束-->
+												</li>
+											</ul>
+										</li>
+
+										<li class="first">
+											<div class="d-firstNav s-firstNav r1 clearfix">
+												<div class="r1_tit">
+													<div class="r1_index">
+														<div class="sx-xl-down"></div>
+														<span title="专业技术人员资格证书管理服务">专业技术人员资格证书管理服务</span>
+
+														<div class="r2_bslj2"></div>
+													</div>
+												</div>
+											</div>
+											<ul class="d-firstDrop s-firstDrop"  style="overflow: hidden; display: block;">
+												<li>
+
+													<div class="d-secondNav s-secondNav">
+														<div class="r1_tit">
+															<div class="r1_index">
+																<div class="sx-xl-down sx2"></div>
+																<span title="专业技术人员资格证书补发">专业技术人员资格证书补发</span>
+
+																<div class="r2_bslj2"></div>
+															</div>
+														</div>
+													</div>
+													<ul class="d-secondDrop s-secondDrop">
+														<li class="s-thirdItem">
+															<div class="r2 two">
+																<div class="r2_tit iom2">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=dd40a9e0-578c-427f-bb6d-03ee43531500" title="专业技术人员资格证书补发" target="_blank">专业技术人员资格证书补发</a>
+																</div>
+																<div class="zgbm" title="山东省人力资源和社会保障厅">山东省人力资源和社会保障厅</div>
+																<div class="xzqh">山东省</div>
+																<div class="r2_bslj">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=dd40a9e0-578c-427f-bb6d-03ee43531500" target="_blank">办事指南</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/zxts/add_show?orgName=%E5%B1%B1%E4%B8%9C%E7%9C%81%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90%E5%92%8C%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%9A%9C%E5%8E%85&orgCode=SD370000RS', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >咨询</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/redirect/getgrinfo?action=sb&itemCode=1137000000450258552372014944002&itemType=GG&orgcode=SD370000RS&rowguid=4d50cf2c-ab58-4825-bde7-5658178c6a33&inner_code=dd40a9e0-578c-427f-bb6d-03ee43531500', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >申报</a>
+																	<a href="javascript:void(0);" onclick="addCon('专业技术人员资格证书补发', '1137000000450258552372014944002', 'dd40a9e0-578c-427f-bb6d-03ee43531500')">收藏</a>
+																</div>
+															</div>
+														</li>
+													</ul>
+
+													<!--修改三级只展示二级标题不展示二级事项的问题 开始-->
+													<!--修改三级只展示二级标题不展示二级事项的问题 结束-->
+												</li>
+											</ul>
+										</li>
+
+										<li class="first">
+											<div class="d-firstNav s-firstNav r1 clearfix">
+												<div class="r1_tit">
+													<div class="r1_index">
+														<div class="sx-xl-down"></div>
+														<span title="中外、内地与港澳、大陆与台湾合作职业技能培训项目审批">中外、内地与港澳、大陆与台湾合作职业技能培训项目审批</span>
+
+														<div class="r2_bslj2"></div>
+													</div>
+												</div>
+											</div>
+											<ul class="d-firstDrop s-firstDrop"  style="overflow: hidden; display: block;">
+												<li>
+
+													<div class="d-secondNav s-secondNav">
+														<div class="r1_tit">
+															<div class="r1_index">
+																<div class="sx-xl-down sx2"></div>
+																<span title="中外、内地与港澳、大陆与台湾合作职业技能培训项目审批">中外、内地与港澳、大陆与台湾合作职业技能培训项目审批</span>
+
+																<div class="r2_bslj2"></div>
+															</div>
+														</div>
+													</div>
+													<ul class="d-secondDrop s-secondDrop">
+														<li class="s-thirdItem">
+															<div class="r2 two">
+																<div class="r2_tit iom2">
+																	<a style="white-space: break-spaces;margin-top: -10px;" href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=01430337-ca04-4155-8981-9de265e56f6e" title="中外、内地与港澳、大陆与台湾合作职业技能培训项目审批（新设）" target="_blank">中外、内地与港澳、大陆与台湾合作职业技能培训项目审批（新设）</a>
+																</div>
+																<div class="zgbm" title="山东省人力资源和社会保障厅">山东省人力资源和社会保障厅</div>
+																<div class="xzqh">山东省</div>
+																<div class="r2_bslj">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=01430337-ca04-4155-8981-9de265e56f6e" target="_blank">办事指南</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/zxts/add_show?orgName=%E5%B1%B1%E4%B8%9C%E7%9C%81%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90%E5%92%8C%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%9A%9C%E5%8E%85&orgCode=SD370000RS', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >咨询</a>
+																	<a  style="text-decoration: none; cursor: default; color:#8a8e91;">申报</a>
+																	<a href="javascript:void(0);" onclick="addCon('中外、内地与港澳、大陆与台湾合作职业技能培训项目审批（新设）', '1137000000450258552000114105000', '01430337-ca04-4155-8981-9de265e56f6e')">收藏</a>
+																</div>
+															</div>
+														</li>
+														<li class="s-thirdItem">
+															<div class="r2 two">
+																<div class="r2_tit iom2">
+																	<a style="white-space: break-spaces;margin-top: -10px;" href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=f96a3e01-d7b8-49b6-b65c-82db4b746a93" title="中外、内地与港澳、大陆与台湾合作职业技能培训项目审批（终止）" target="_blank">中外、内地与港澳、大陆与台湾合作职业技能培训项目审批（终止）</a>
+																</div>
+																<div class="zgbm" title="山东省人力资源和社会保障厅">山东省人力资源和社会保障厅</div>
+																<div class="xzqh">山东省</div>
+																<div class="r2_bslj">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=f96a3e01-d7b8-49b6-b65c-82db4b746a93" target="_blank">办事指南</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/zxts/add_show?orgName=%E5%B1%B1%E4%B8%9C%E7%9C%81%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90%E5%92%8C%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%9A%9C%E5%8E%85&orgCode=SD370000RS', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >咨询</a>
+																	<a  style="text-decoration: none; cursor: default; color:#8a8e91;">申报</a>
+																	<a href="javascript:void(0);" onclick="addCon('中外、内地与港澳、大陆与台湾合作职业技能培训项目审批（终止）', '1137000000450258552000114105000', 'f96a3e01-d7b8-49b6-b65c-82db4b746a93')">收藏</a>
+																</div>
+															</div>
+														</li>
+													</ul>
+
+													<!--修改三级只展示二级标题不展示二级事项的问题 开始-->
+													<!--修改三级只展示二级标题不展示二级事项的问题 结束-->
+												</li>
+											</ul>
+										</li>
+
+										<li class="first">
+											<div class="d-firstNav s-firstNav r1 clearfix">
+												<div class="r1_tit">
+													<div class="r1_index">
+														<div class="sx-xl-down"></div>
+														<span title="以技能为主的国外职业资格证书及发证机构资格审核和注册">以技能为主的国外职业资格证书及发证机构资格审核和注册</span>
+
+														<div class="r2_bslj2"></div>
+													</div>
+												</div>
+											</div>
+											<ul class="d-firstDrop s-firstDrop"  style="overflow: hidden; display: block;">
+												<li>
+
+													<div class="d-secondNav s-secondNav">
+														<div class="r1_tit">
+															<div class="r1_index">
+																<div class="sx-xl-down sx2"></div>
+																<span title="以技能为主的国外职业资格证书及发证机构资格审核和注册">以技能为主的国外职业资格证书及发证机构资格审核和注册</span>
+
+																<div class="r2_bslj2"></div>
+															</div>
+														</div>
+													</div>
+													<ul class="d-secondDrop s-secondDrop">
+														<li class="s-thirdItem">
+															<div class="r2 two">
+																<div class="r2_tit iom2">
+																	<a style="white-space: break-spaces;margin-top: -10px;" href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=9f6386d1-ade0-4136-a999-a07346642c5f" title="以技能为主的国外职业资格证书及发证机构资格审核和注册" target="_blank">以技能为主的国外职业资格证书及发证机构资格审核和注册</a>
+																</div>
+																<div class="zgbm" title="山东省人力资源和社会保障厅">山东省人力资源和社会保障厅</div>
+																<div class="xzqh">山东省</div>
+																<div class="r2_bslj">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=9f6386d1-ade0-4136-a999-a07346642c5f" target="_blank">办事指南</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/zxts/add_show?orgName=%E5%B1%B1%E4%B8%9C%E7%9C%81%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90%E5%92%8C%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%9A%9C%E5%8E%85&orgCode=SD370000RS', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >咨询</a>
+																	<a  style="text-decoration: none; cursor: default; color:#8a8e91;">申报</a>
+																	<a href="javascript:void(0);" onclick="addCon('以技能为主的国外职业资格证书及发证机构资格审核和注册', '1137000000450258552000114106000', '9f6386d1-ade0-4136-a999-a07346642c5f')">收藏</a>
+																</div>
+															</div>
+														</li>
+													</ul>
+
+													<!--修改三级只展示二级标题不展示二级事项的问题 开始-->
+													<!--修改三级只展示二级标题不展示二级事项的问题 结束-->
+												</li>
+											</ul>
+										</li>
+
+										<li class="first">
+											<div class="d-firstNav s-firstNav r1 clearfix">
+												<div class="r1_tit">
+													<div class="r1_index">
+														<div class="sx-xl-down"></div>
+														<span title="企业实行不定时工作制和综合计算工时工作制审批">企业实行不定时工作制和综合计算工时工作制审批</span>
+
+														<div class="r2_bslj2"></div>
+													</div>
+												</div>
+											</div>
+											<ul class="d-firstDrop s-firstDrop"  style="overflow: hidden; display: block;">
+												<li>
+
+													<div class="d-secondNav s-secondNav">
+														<div class="r1_tit">
+															<div class="r1_index">
+																<div class="sx-xl-down sx2"></div>
+																<span title="企业实行不定时工作制和综合计算工时工作制审批（省级权限）">企业实行不定时工作制和综合计算工时工作制审批（省级权限）</span>
+
+																<div class="r2_bslj2"></div>
+															</div>
+														</div>
+													</div>
+													<ul class="d-secondDrop s-secondDrop">
+														<li class="s-thirdItem">
+															<div class="r2 two">
+																<div class="r2_tit iom2">
+																	<a style="white-space: break-spaces;margin-top: -10px;" href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=0bc5a34a-da89-45ad-853f-145b61b2759f" title="企业实行不定时工作制和综合计算工时工作制审批（省级权限）" target="_blank">企业实行不定时工作制和综合计算工时工作制审批（省级权限）</a>
+																</div>
+																<div class="zgbm" title="山东省人力资源和社会保障厅">山东省人力资源和社会保障厅</div>
+																<div class="xzqh">山东省</div>
+																<div class="r2_bslj">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=0bc5a34a-da89-45ad-853f-145b61b2759f" target="_blank">办事指南</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/zxts/add_show?orgName=%E5%B1%B1%E4%B8%9C%E7%9C%81%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90%E5%92%8C%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%9A%9C%E5%8E%85&orgCode=SD370000RS', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >咨询</a>
+																	<a  style="text-decoration: none; cursor: default; color:#8a8e91;">申报</a>
+																	<a href="javascript:void(0);" onclick="addCon('企业实行不定时工作制和综合计算工时工作制审批（省级权限）', '1137000000450258552000114111002', '0bc5a34a-da89-45ad-853f-145b61b2759f')">收藏</a>
+																</div>
+															</div>
+														</li>
+													</ul>
+
+													<!--修改三级只展示二级标题不展示二级事项的问题 开始-->
+													<!--修改三级只展示二级标题不展示二级事项的问题 结束-->
+												</li>
+											</ul>
+										</li>
+
+										<li class="first">
+											<div class="d-firstNav s-firstNav r1 clearfix">
+												<div class="r1_tit">
+													<div class="r1_index">
+														<div class="sx-xl-down"></div>
+														<span title="企业年金基金管理合同备案">企业年金基金管理合同备案</span>
+
+														<div class="r2_bslj2"></div>
+													</div>
+												</div>
+											</div>
+											<ul class="d-firstDrop s-firstDrop"  style="overflow: hidden; display: block;">
+												<li>
+
+													<div class="d-secondNav s-secondNav">
+														<div class="r1_tit">
+															<div class="r1_index">
+																<div class="sx-xl-down sx2"></div>
+																<span title="企业年金新建单一计划管理合同备案">企业年金新建单一计划管理合同备案</span>
+
+																<div class="r2_bslj2"></div>
+															</div>
+														</div>
+													</div>
+													<ul class="d-secondDrop s-secondDrop">
+														<li class="s-thirdItem">
+															<div class="r2 two">
+																<div class="r2_tit iom2">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=4a10067f-86f2-440e-96f9-f79d5621c64d" title="企业年金新建单一计划管理合同备案" target="_blank">企业年金新建单一计划管理合同备案</a>
+																</div>
+																<div class="zgbm" title="山东省人力资源和社会保障厅">山东省人力资源和社会保障厅</div>
+																<div class="xzqh">山东省</div>
+																<div class="r2_bslj">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=4a10067f-86f2-440e-96f9-f79d5621c64d" target="_blank">办事指南</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/zxts/add_show?orgName=%E5%B1%B1%E4%B8%9C%E7%9C%81%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90%E5%92%8C%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%9A%9C%E5%8E%85&orgCode=SD370000RS', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >咨询</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/redirect/getgrinfo?action=sb&itemCode=1137000000450258552373014001004&itemType=BA&orgcode=SD370000RS&rowguid=2a2f3e3d-8f15-4653-8c13-80886861dfe6&inner_code=4a10067f-86f2-440e-96f9-f79d5621c64d', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >申报</a>
+																	<a href="javascript:void(0);" onclick="addCon('企业年金新建单一计划管理合同备案', '1137000000450258552373014001004', '4a10067f-86f2-440e-96f9-f79d5621c64d')">收藏</a>
+																</div>
+															</div>
+														</li>
+													</ul>
+
+													<div class="d-secondNav s-secondNav">
+														<div class="r1_tit">
+															<div class="r1_index">
+																<div class="sx-xl-down sx2"></div>
+																<span title="企业年金基金管理合同变更备案">企业年金基金管理合同变更备案</span>
+
+																<div class="r2_bslj2"></div>
+															</div>
+														</div>
+													</div>
+													<ul class="d-secondDrop s-secondDrop">
+														<li class="s-thirdItem">
+															<div class="r2 two">
+																<div class="r2_tit iom2">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=14046355-3553-4764-9451-e4b79741cf16" title="企业年金基金管理合同变更备案" target="_blank">企业年金基金管理合同变更备案</a>
+																</div>
+																<div class="zgbm" title="山东省人力资源和社会保障厅">山东省人力资源和社会保障厅</div>
+																<div class="xzqh">山东省</div>
+																<div class="r2_bslj">
+																	<a href="http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/transition/ywTransToDetail?innerCode=14046355-3553-4764-9451-e4b79741cf16" target="_blank">办事指南</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/zxts/add_show?orgName=%E5%B1%B1%E4%B8%9C%E7%9C%81%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90%E5%92%8C%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%9A%9C%E5%8E%85&orgCode=SD370000RS', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >咨询</a>
+																	<a href="javascript:;" onclick="redirect('http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/redirect/getgrinfo?action=sb&itemCode=1137000000450258552373014001002&itemType=BA&orgcode=SD370000RS&rowguid=cca88a8e-81f9-473f-8066-94e679b4d996&inner_code=14046355-3553-4764-9451-e4b79741cf16', 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');" >申报</a>
+																	<a href="javascript:void(0);" onclick="addCon('企业年金基金管理合同变更备案', '1137000000450258552373014001002', '14046355-3553-4764-9451-e4b79741cf16')">收藏</a>
+																</div>
+															</div>
+														</li>
+													</ul>
+
+													<!--修改三级只展示二级标题不展示二级事项的问题 开始-->
+													<!--修改三级只展示二级标题不展示二级事项的问题 结束-->
+												</li>
+											</ul>
+										</li>
+
+
+
+								</ul>
+							</div>
+						</div>
+
+					</div>
+					<!-- 实施清单列表内容区域 -->
+					<div class="page" id="themePage"></div>
+				</div>
+				<div class="clearfix"></div>
+				<div class="jgxx">
+					<div class="bj">办件结果信息（近30天）</div>
+					<div class="title2">
+						<span class="ls">流水号</span>
+						<span class="bl2">办理事项</span>
+						<span class="zt">状态</span>
+						<span class="tg">通过日期</span>
+					</div>
+					<div   id="listthem">
+					</div>
+				</div>
+
+				<div class="page" id="bjjgthemePage"></div>
+			</div>
+		</div>
+		<div class="center_right">
+			<div class="center_right_box1" style="display:none;">
+				<span>服务链接</span>
+				<ul>
+					<li><a href="javascript:;" target="_blank">山东省科技业务管理阳光政务平台</a></li>
+					<li><a href="javascript:;" target="_blank">山东省科技业务管理阳光政务平台</a></li>
+					<li><a href="javascript:;" target="_blank">山东省科技业务管理阳光政务平台</a></li>
+					<li><a href="javascript:;" target="_blank">山东省科技业务管理阳光政务平台</a></li>
+				</ul>
+			</div>
+			<!-- 行政许可办件统计 -->
+			<div class="center_right_box2 kon">
+				<span>行政许可办件统计</span>
+				<div class="conlist_1">
+					<div class="fw_til">
+						<a id="xone1" class="hover">本年度</a>
+						<a id="xone2">本月</a>
+						<a id="xone3">今天</a>
+					</div>
+					<div id="xktj">
+
+							<ul class="nav_list_item2" style="display:block;">
+								<li><span>申报数</span><i>0</i></li>
+								<li><span>受理数</span><i>0</i></li>
+								<li><span>不受理数</span><i>0</i></li>
+								<li><span>办结数</span><i>0</i></li>
+								<li><span>在办数</span><i>0</i></li>
+							</ul>
+					</div>
+				</div>
+			</div>
+			<!-- 公共服务办件统计 -->
+			<div class="center_right_box3 kon">
+				<span>公共服务办件统计</span>
+				<div class="conlist_1">
+					<div class="fw_til2">
+						<a id="gone1" class="hover">本年度</a>
+						<a id="gone2">本月</a>
+						<a id="gone3">今天</a>
+					</div>
+					<div id="ggtj">
+							<ul class="nav_list_item3" style="display:block;">
+								<li><span>申报数</span><i>0</i></li>
+								<li><span>办件数</span><i>2784</i></li>
+							</ul>
+					</div>
+				</div>
+			</div>
+			<!-- 公共服务办件统计 -->
+		</div>
+	</div>
+	<a id="denglu" href="http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/sso/login?referer=http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/item/bmft_index?orgCode=SD370000RS" style="display: none"></a>
+	<div class="clearfix"></div>
+
+	<!--底部-->
+	<script src="http://www.shandong.gov.cn/script/2442/2210281954468873.js"></script>
+</div>
+</body>
+
+<script>
+	var code = $("#orgCode").val();
+	$(document).ready(function (){
+		themePage('',code,'')
+	});
+
+	function  themePage(itemType,orgCode,isonline,keyword) {
+
+		if (itemType !=""){
+			$("#itemTypeh").val(itemType);
+		}
+
+		if(orgCode == ""){
+			orgCode = code;
+		}
+		if (isonline ==""){
+			isonline = $("#isonlineh").val();
+		}
+		var keyword=$('#ssqdKeyWord').val();
+		if(keyword=='请输入您要查找的名称'){
+			keyword='';
+		}
+		var param = {
+			"pageNo": 1,
+			"orgCode": orgCode,
+			"itemType" : itemType,
+			"isonline":isonline,
+			"keyword":keyword
+		};
+		var url = "http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/item/bmftThemeItem";
+		$.get(url, param, function (res) {
+			$("#themeItem").html(res);
+			var totalNumber = $("#totalNumber").val();
+			$("#total").html("<a id=\"total\">"+totalNumber+"</a>");
+			var pageNo = $("#pageNo").val();
+			var pageNum = $("#pageNum").val();
+			if (totalNumber != 0) {
+				var i = 0;
+				laypage({
+					cont: 'themePage',
+					pages: pageNum,
+					curr: pageNo,
+					first: '首页',
+					last: '尾页',
+					prev: '上一页',
+					next: '下一页',
+					skin: '#448AF0',
+					groups: 5,
+					jump: function (e, first) {
+
+						if (!first) {
+							if (i != 0) {
+								param.pageNo = e.curr;
+								pageNo = e.curr;
+								$.get(url, param, function (res) {
+									$("#themeItem").empty();
+									$("#themeItem").html(res);
+								});
+							}
+							i = i + 1;
+						}
+					}
+				});
+			}else {
+				$("#themePage").empty();
+				$("#themeItem").empty();
+				$("#themeItem").html("暂无数据");
+			}
+		});
+	};
+
+	var arr=$(".nav_list_item ul li:not(:hidden)");
+	if(arr.length<9){
+		$(".all").hide();
+		$(".nav_list_item").height("auto");
+		$(".all").css("background", "#f6f7fb url(http://www.shandong.gov.cn/picture/662/2010091512503296506.png) no-repeat 55% center no-repeat");
+	}
+	else{
+		$(".all").show();
+		$(".nav_list_item").height("100px");
+		$(".all").text("全部展开");
+		$(".all").css("background","#f3f3f3 url(http://www.shandong.gov.cn/picture/662/2010091511193301953.png) no-repeat 55% center no-repeat");
+	}
+
+	$("#zxsb").click(function () {
+		var isonline = $(this).is(':checked'); //所有版本:true/false
+		if (isonline == false){
+			$("#isonlineh").val('');
+		}else {
+			$("#isonlineh").val(isonline);
+		}
+		var code = $("#orgCodeh").val();
+		var type = $("#itemTypeh").val();
+		themePage(type,code,isonline);
+	});
+
+</script>
+
+<script>
+	var code = $("#orgCode").val();
+	$(document).ready(function (){
+		bjjgthemePage(code);
+	});
+
+	function  bjjgthemePage(orgCode) {
+
+		var param = {
+			"pageNo": 1,
+			"orgCode": orgCode
+		};
+		var url = "http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/item/bmftlistItem";
+		$.get(url, param, function (res) {
+			$("#listthem").html(res);
+			var totalNumber = $("#jgtotalNumber").val();
+			var pageNo = $("#jgpageNo").val();
+			var pageNum = $("#jgpageNum").val();
+			if (totalNumber != 0) {
+				var i = 0;
+				laypage({
+					cont: 'bjjgthemePage',
+					pages: pageNum,
+					curr: pageNo,
+					first: '首页',
+					last: '尾页',
+					prev: '上一页',
+					next: '下一页',
+					skin: '#448AF0',
+					groups: 5,
+					jump: function (e, first) {
+
+						if (!first) {
+							if (i != 0) {
+								param.pageNo = e.curr;
+								pageNo = e.curr;
+								$.get(url, param, function (res) {
+									console.log(res);
+									$("#listthem").empty();
+									$("#listthem").html(res);
+								});
+							}
+							i = i + 1;
+						}
+					}
+				});
+			}else {
+				$("#bjjgthemePage").empty();
+				$("#listthem").empty();
+				$("#listthem").html("暂无数据");
+			}
+		});
+	};
+
+</script>
+
+
+<script>
+	var code = $("#orgCodeh").val();
+
+	function  bjtjthemePage(itemType,orgCode,tjtype) {
+		if(itemType == ''){
+			itemType='XK'
+		}
+		/*if(orgCode == ''){
+			orgCode='SD370000NY'
+		}*/
+		if(tjtype == ''){
+			tjtype='XKYEAR'
+		}
+		var param = {
+			"itemType": itemType,
+			"orgCode": orgCode,
+			"tjtype": tjtype
+		};
+		var url = "http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/item/bmftbjtjItem";
+		$.get(url, param, function (res) {
+			$("#xktj").html(res);
+		});
+	};
+
+	function  bjggtjthemePage(itemType,orgCode,tjtype) {
+		if(itemType == ''){
+			itemType='GG'
+		}
+		/*if(orgCode == ''){
+			orgCode='SD370000NY'
+		}*/
+		if(tjtype == ''){
+			tjtype='GGYEAR'
+		}
+		var param = {
+			"itemType": itemType,
+			"orgCode": orgCode,
+			"tjtype": tjtype
+		};
+		var url = "http://www.shandong.gov.cn/api-gateway/jpaas-jiq-web-sdywtb/front/item/bmftbjtjItem";
+		$.get(url, param, function (res) {
+			$("#ggtj").html(res);
+		});
+	};
+
+	$("#xone1").click(function () {
+		bjtjthemePage('XK',code,'XKYEAR');
+	});
+	$("#xone2").click(function () {
+		bjtjthemePage('XK',code,'XKMON');
+	});
+	$("#xone3").click(function () {
+		bjtjthemePage('XK',code,'XKDAY');
+	});
+
+	$("#gone1").click(function () {
+		bjggtjthemePage('GG',code,'GGYEAR');
+	});
+	$("#gone2").click(function () {
+		bjggtjthemePage('GG',code,'GGMON');
+	});
+	$("#gone3").click(function () {
+		bjggtjthemePage('GG',code,'GGDAY');
+	});
+
+	/*收藏*/
+	function addCon(titleName, itemCode, innerCode) {
+		if (titleName == '' || titleName == null || titleName == undefined) {
+			openAlert("事项名称为空", 2);
+		}
+		if (itemCode == '' || itemCode == null || itemCode == undefined) {
+			openAlert("事项编码为空", 2);
+		}
+		if (innerCode == '' || innerCode == null || innerCode == undefined) {
+			openAlert("事项内部标识为空", 2);
+		}
+		$.ajax({
+			url:"http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/sso/isLogin",
+			type: "GET",
+			success: function (res) {
+				if (res.success == false)
+						//openAlert("请登录！", 2);
+					$("#denglu")[0].click();
+			}
+		});
+		addCollection(itemCode, titleName, innerCode, 'http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb');
+	}
+
+</script>
+<script type="text/javascript">
+	$(function(){
+		$(".wip_nav .t4").addClass("lan");
+	})
+</script>
+</html>

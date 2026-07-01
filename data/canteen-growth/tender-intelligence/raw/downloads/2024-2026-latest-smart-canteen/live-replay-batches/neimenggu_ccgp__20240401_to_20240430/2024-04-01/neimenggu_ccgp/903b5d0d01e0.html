@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge，chrome=1">
+    <title>内蒙古自治区限额以下采购信息发布专区</title>
+    <link rel="icon" href="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/images/favicon-20191115111706538.ico" type="image/x-icon"/>
+    <link rel="stylesheet" href="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/css/base.css">
+    <link rel="stylesheet" href="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/css/common.css">
+    <link rel="stylesheet" href="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/css/second.css">
+    <link rel="stylesheet" href="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/css/share.css">
+    <link rel="stylesheet" href="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/css/bootstrap-datepicker.standalone.min.css">
+    
+    <script type="text/javascript" src="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/js/jquery-3.3.0.min.js"></script>
+    <script type="text/javascript" src="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/js/bootstrap-datepicker.js"></script>
+    <script type="text/javascript" src="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/js/bootstrap-datepicker.zh-CN.js"></script>
+    <script type="text/javascript" src="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/js/jPages.js"></script>
+    <script type="text/javascript" src="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/js/nav-ajax.js"></script>
+    <script type="text/javascript" src="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/js/clipboard.min.js"></script>
+    <script>
+        function shareOpen(){
+            $("#share-body").css('display','block');
+        }
+        function shareClose(){//关闭分享
+            $("#share-body").hide();
+        }
+		var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?f242a21c68f9a54351e08579d0535902";
+          var s = document.getElementsByTagName("script")[0]; 
+          s.parentNode.insertBefore(hm, s);
+        })();
+    </script>
+</head>
+<body>
+     <input type="hidden" value="https://www.ccgp-neimenggu.gov.cn/limit" id="site_url">
+    <!-- 头部信息 -->
+    <div class="header">
+        <div class="header_top">
+            <div class="header_left">
+                <img src="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/images/logo_2021.png" alt="">
+            </div>
+            <div class="header_right">
+                <div class="search">
+                    <form id="topsearchForm" action="https://www.ccgp-neimenggu.gov.cn/limit/category/search" method="post">
+                        <input class="search_input" type="text" name="keywords" value="" placeholder="请输入关键词">
+                        <input class="search_btn" type="submit" value="搜索">
+                    </form>
+                </div>
+            </div>
+        </div>
+<!--		<div class="header_barcode">-->
+<!--			<img src="--><!--/images/header_barcode.jpg" alt="">-->
+<!--        </div>-->
+    </div>
+    <!-- 导航栏 -->
+    <div class="daohang">
+        <div class="nav dl"><ul id="nav-list" class="menu"><li id="menu-item-101151" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-101151"><a href="https://www.ccgp-neimenggu.gov.cn/limit">首页</a></li>
+<li id="menu-item-101154" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-101154"><a href="https://www.ccgp-neimenggu.gov.cn/limit/category/tzzx">通知资讯</a></li>
+<li id="menu-item-101144" class="menu-item menu-item-type-taxonomy menu-item-object-category current-menu-item menu-item-101144"><a href="https://www.ccgp-neimenggu.gov.cn/limit/category/cggg" aria-current="page">采购信息公开</a></li>
+<li id="menu-item-101218" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-101218"><a href="https://www.ccgp-neimenggu.gov.cn/limit/category/kyyq">高校采购信息</a></li>
+<li id="menu-item-101155" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-101155"><a href="https://www.ccgp-neimenggu.gov.cn/limit/category/zdgf">制度规范</a></li>
+<li id="menu-item-101153" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-101153"><a href="https://www.ccgp-neimenggu.gov.cn/limit/category/lxwm">联系我们</a></li>
+</ul></div>    </div>
+    <!-- 固定右侧 -->
+    <div class="fixedRight">
+        <ul>
+            <li class="fixedItem fi3" onclick="shareOpen()" style="display: none;"><a title="分享"></a></li>
+            <li class="fixedItem fi4 topTo"><a title="返回顶部"></a></li>
+            <li class="fixedItem fi5"><a title="内蒙古政府采购"></a></li>
+        </ul>
+        <img src="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/images/ewmcode.png" id="ewmcode">
+    </div>
+    <div id="share-body">
+        <div class="mark"></div>
+        <div class="share-dialog">
+            <div class="share-close" onclick="shareClose()"></div>
+            <div class="share-dialog-title">分享</div>
+            <div class="share-dialog-cont">
+                <div class="share-copy">
+                    <div class="share-copy-l">分享链接：</div>
+                    <div class="share-copy-c"><input class="copytext" type="text"></div>
+                    <div id="btnCopy" class="share-copy-r"  data-clipboard-target=".copytext">复制链接</div>
+                    <div class="clear"></div>
+                </div>
+                <div class="share-platform">
+                    <div class="share-platform-l">社交平台：</div>
+                    <div class="share-platform-r">
+                        <div class="bdsharebuttonbox">
+                            <a href="#" class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a href="#" class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                            <a href="#" class="bds_sqq" data-cmd="sqq" title="分享到QQ好友"></a>
+                            <a href="#" class="bds_qzone" data-cmd="qzone" title="分享到QQ空间"></a>
+                        </div>
+                        <div class="share-platform-text">
+                            您可以直接复制短链，分享给朋友，也可直接点击社交平台图标，指定分享。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>window._bd_share_config={"common":{"bdSnsKey":{},"bdText":"","bdMini":"1","bdMiniList":["bdxc","tqf","douban","bdhome","sqq","thx","ibaidu","meilishuo","mogujie","diandian","huaban","duitang","hx","fx","youdao","sdo","qingbiji","people","xinhua","mail","isohu","yaolan","wealink","ty","iguba","fbook","twi","linkedin","h163","evernotecn","copy","print"],"bdPic":"","bdStyle":"1","bdSize":"32"},"share":{}};with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?v=89860593.js?cdnversion='+~(-new Date()/36e5)];</script>
+    <script>
+        $('.share-copy-c input').val(window.location.href);
+        //复制功能
+        var clipboard = new ClipboardJS('#btnCopy');
+        clipboard.on('success',
+            function(e) {
+                alert("复制成功");
+            });
+        //回到顶部
+        $(".topTo").click(function(){
+            $('body,html').animate({scrollTop:0},800);
+            return false;
+        });
+
+        $(".fi5 a").hover(function(){
+            $("#ewmcode").toggle();
+        });
+		var  show_spring_festival = false;
+		if(show_spring_festival){ 
+			$("body").css("background-image","url('https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/images/2022body.jpg')");
+			$("div.header_left img").attr("src","https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/images/2022header.png");
+			$("input.search_input").css("border-color","#feeabe");
+			$("input.search_btn").css("background-color","#feeabe");
+			$("input.search_btn").css("border-color","#feeabe");
+			$("input.search_btn").css("color","#e2272f"); 
+			$("div.nav").css("background-color","#feeabe");
+			$("input.search_btn").css("color","#e2272f"); 
+			$("div.daohang").css("margin-top","28px"); 	
+			$("div.nav li a").css("color","#e2272f"); 
+			$("div.nav li.current-menu-item a").css("color","#fff");
+			$("div.nav li a").hover(function(){
+				$(this).css("color","#fff");
+			},function(){
+				$(this).css("color","#e2272f");
+				$("div.nav li.current-menu-item a").css("color","#fff");
+			}); 		
+			$("body").css("background-repeat","no-repeat");
+			$("div.header").css("background-image","url()"); 
+		}		
+    </script>
+
+    <script src="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/js/jquery.jqprint-0.3.js"></script>
+<script src="https://www.ccgp-neimenggu.gov.cn/limit/wp-content/themes/zfcgw_blue/js/articletool.js"></script>
+<div id="article_details">
+    <div class="container">
+        <div id="center">
+            <div id="title-box">
+                <p>满洲里市市场监督管理局明厨亮灶平台搭建项目中标（成交）结果公告</p>
+            </div>
+            <div id="info-box">
+                <span class="feed-time">发布时间：2024年04月11日</span>
+            </div>
+            <div class="content-box-1" id="content-box-1">
+                <div><div class="protect" id="noticeArea">
+<style type="text/css">
+        #noticeArea { line-height:32px; font-size: 16px;text-align: justify;font-family: '宋体';word-break: break-all;}
+        #noticeArea h1, #noticeArea h2, #noticeArea h3, #noticeArea h4, #noticeArea h5, #noticeArea h6{ line-height:2; }
+        #noticeArea  *{padding:0; margin:0;}
+        #noticeArea  .focuscontent{ color:#337ab7;}
+        #noticeArea  strong{ font-weight: bold;}
+        #noticeArea  h2{font-size: 24px; text-align: center; margin-bottom: 20px;text-align: left;}
+        #noticeArea  h3{font-size: 18px;font-weight: normal; text-align: left;}
+        #noticeArea  h4{font-size: 16px;font-weight: normal; line-height: 50px; margin-top: 10px; text-align: left;}
+        #noticeArea  h5{text-indent: 32px;font-size: 16px;font-weight: normal; text-align: left;}
+        #noticeArea  h6{font-size: 16px;font-weight: normal; text-align: left;}
+        #noticeArea  pre{font-size: 16px;background: none;border: none;line-height: 32px;}
+        #noticeArea  p{ text-indent: 32px; font-size: 16px; line-height: 32px;}
+        #noticeArea  table{font-size: 16px;border-collapse: collapse; border-spacing: 0; width:100%;margin:10px auto; word-break: normal; line-height: 24px;}
+        #noticeArea  table tr td{border-collapse: collapse; border:1px solid #333;text-align: center;padding: 5px 8px; word-break: break-all;}
+        #noticeArea  table tr th{ font-weight: bold; text-align: center; border:1px solid #333;padding: 5px 8px; word-break: break-all;}
+        #noticeArea  table tr{height: 32px; word-break: break-all;}
+        #noticeArea .innercontent{padding-left: 32px;}
+        #noticeArea .cleardom{clear: both;height: 0;line-height: 0;overflow: hidden;}
+        #noticeArea .alignright{ text-align: right;word-break: normal;}
+        @media print {
+            #noticeArea { font-family: '宋体'; line-height:1.8; font-size: 18px;text-align: justify;word-break: break-all;}
+            #noticeArea  *{padding:0; margin:0;}
+            #noticeArea h1, #noticeArea h2, #noticeArea h3, #noticeArea h4, #noticeArea h5, #noticeArea h6{ line-height: 2; }
+            #noticeArea  .focuscontent{ color:#337ab7;}
+            #noticeArea  h2{font-size: 34px; text-align: center; margin-bottom: 25px;font-family: SimHei; text-align: left;}
+            #noticeArea  h3{font-size: 24px; font-weight: normal; text-align: left;}
+            #noticeArea  h4{font-size: 21px; font-weight: normal; text-align: left;}
+            #noticeArea  h5{font-size: 18px; text-indent: 36px; font-weight: normal; text-align: left;}
+            #noticeArea  h6{font-size: 16px;font-weight: normal; text-align: left;}
+                  #noticeArea  pre{font-size: 18px;background: none;border: none;line-height: 1.8;}
+            #noticeArea  p{ text-indent: 36px; font-size: 18px; line-height: 32px;}
+            #noticeArea  table{font-size: 16px;border-collapse: collapse; border-spacing: 0; width:100%;margin:15px auto; word-break: normal; line-height: 24px;}
+            #noticeArea  table tr td{border-collapse: collapse; border:1px solid #333;text-align: center;padding: 2px 6px; word-break: break-all;}
+            #noticeArea  table tr th{ font-weight: bold; text-align: center;padding: 2px 6px; word-break: break-all;}
+            #noticeArea  table tr{height: 32px; word-break: break-all;}
+            #noticeArea .innercontent{padding-left: 32px;}
+            #noticeArea .cleardom{clear: both;height: 0;line-height: 0;overflow: hidden;}
+            #noticeArea .alignright{ text-align: right;word-break: normal;}
+            }
+#noticeArea { }
+@media print {
+#noticeArea { }
+}
+</style>
+<meta http-equiv="content-type" content="text/html;charset=utf-8">
+<p data-v-6b13d514=""></p>
+<h4><strong>一、项目编号：NMGBK2024-ZC-8001</strong></h4>
+<h4><strong>二、项目名称：明厨亮灶平台搭建项目</strong></h4>
+<h4><strong>三、中标（成交）信息</strong></h4>
+<div>
+	<p>合同包1(明厨亮灶平台搭建项目 第1包):</p>
+	<div>
+		<p>供应商名称：中国电信股份有限公司呼伦贝分公司</p>
+		<p>供应商地址：海拉尔区满洲里路海拉尔大街交汇处（电信大楼内）</p>
+		<p>中标（成交）金额：430,000.00元</p>
+		
+		
+		
+		
+		
+	</div>
+</div>
+<h4><strong>四、主要标的信息</strong></h4>
+
+	<p class="u-content">合同包1(明厨亮灶平台搭建项目 第1包):</p>
+	
+		
+			
+				<!-- 货物类+总价价款形式 -->
+				
+				<!-- 货物类+报价下浮价款形式 -->
+				
+				<!-- 货物类+报价上浮价款形式 -->
+				
+				<!-- 货物类+数量价款形式 -->
+				
+				<!-- 货物类+单价价款形式 -->
+				
+				<!-- 货物类+价格不作为评审依据价款形式 -->
+				
+				<!-- 货物类+多价款价款形式 -->
+				
+
+				<!-- 工程类+总价价款形式 -->
+				
+				<!-- 工程类+报价下浮价款形式 -->
+				
+				<!-- 工程类+报价上浮价款形式 -->
+				
+				<!-- 工程类+数量价款形式 -->
+				
+				<!-- 工程类+单价价款形式 -->
+				
+				<!-- 工程类+价格不作为评审依据价款形式 -->
+				
+				<!-- 工程类+多价款价款形式 -->
+				
+
+				<!-- 服务类+总价价款形式 -->
+				
+					<p>服务类（中国电信股份有限公司呼伦贝分公司）</p>
+<table width="100%" border="1" cellspacing="0">
+	<thead>
+		<tr style="height:36.4pt">
+			<th style="width:80px;">品目号</th>
+			<th style="width:12%;">品目名称</th>
+			<th style="width:12%;">采购标的</th>
+			<th style="width:18%;">服务范围</th>
+			<th style="width:12%;">服务要求</th>
+			<th style="width:12%;">服务时间</th>
+			<th style="width:12%;">服务标准</th>
+			<th style="width:120px;text-align: right;word-break: normal;">金额(元)</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>
+				1-1
+			</td>
+			<td>其他信息技术服务</td>
+			<td>明厨亮灶平台搭建及配套设施</td>
+			<td>700家餐饮单位视频监控统一安装调试并接入明厨亮灶平台；餐饮单位700路监控视频7天云存储、云回看；管理系统及展示大屏等</td>
+			<td>建设明厨亮灶平台，实现视频统一接入，统一监管调度，服务监管部门、餐饮企业及公众</td>
+			<td>合同签订后60日</td>
+			<td>按国家质量标准或行业标准执行</td>
+			<td class="alignright">430,000.00</td>
+		</tr>
+	</tbody>
+</table>
+				
+				<!-- 服务类+报价下浮价款形式 -->
+				
+				<!-- 服务类+报价上浮价款形式 -->
+				
+				<!-- 服务类+数量价款形式 -->
+				
+				<!-- 服务类+单价价款形式 -->
+				
+				<!-- 服务类+价格不作为评审依据价款形式 -->
+				
+				<!-- 服务类+多价款价款形式 -->
+				
+
+
+			
+		
+	
+
+
+<h4><strong>五、评审专家（单一来源采购人员）名单：</strong></h4>
+
+<p>
+	</p><p>
+		<span>合同包1(明厨亮灶平台搭建项目 第1包):</span>
+		
+		<span>
+			<span>胡宏志</span><span>、</span>
+		</span><span>
+			<span>祝宝慧</span><span>、</span>
+		</span><span>
+			<span>孙国斌</span>
+		</span>
+	</p>
+<p></p>
+<h4><strong>六、代理服务收费标准及金额：</strong></h4>
+<div class="agentCharge-agentCharge _notice_content_agentCharge-agentCharge dynamic-form-editor">
+	<div style="float:left;">
+		<p>代理服务费收费标准：</p>
+	</div>
+	<div style="float:none;margin-left:190px;">
+		<p class="u-content" style="text-indent: 0;">依据内工建协(2022)34号文件“关于印发《内蒙古自治区建设工程招标代理服务收费指导意见》的通知”收费标准计取</p>
+	</div>
+	<div class="cleardom"></div>
+	<p>代理服务费金额：</p>
+	<div>
+		<p>
+			<span>合同包1(明厨亮灶平台搭建项目 第1包)：</span>
+			<span class="u-content">1万元。</span>收取对象：<span class="u-content">采购人。</span>
+		</p>
+	</div>
+</div>
+<h4><strong>七、公告期限</strong></h4>
+<p>自本公告发布之日起<span class="u-content noticeTerm-noticeTerm _notice_content_noticeTerm-noticeTerm dynamic-form-editor" id="_notice_content_noticeTerm-noticeTerm">1</span>个工作日。</p>
+<h4><strong>八、其他补充事宜</strong></h4>
+<p></p><div style="margin-left: 32px;">
+	<p class="u-content" style="text-indent: 0;">无</p>
+</div><p></p>
+<h4><strong>九、凡对本次公告内容提出询问，请按以下方式联系。</strong></h4>
+<div class="innercontent">
+<h6>1.采购人信息</h6>
+<p>名&nbsp;&nbsp;称：<span class="u-content noticePurchase-purchaserOrgName _notice_content_noticePurchase-purchaserOrgName dynamic-form-editor" id="_notice_content_noticePurchase-purchaserOrgName">满洲里市市场监督管理局</span></p>
+<p>地&nbsp;&nbsp;址：<span class="u-content noticePurchase-purchaserOrgAddress _notice_content_noticePurchase-purchaserOrgAddress dynamic-form-editor" id="_notice_content_noticePurchase-purchaserOrgAddress">满洲里市东世纪大道131号</span></p>
+<p>联系方式：<span class="u-content noticePurchase-purchaserLinkTel _notice_content_noticePurchase-purchaserLinkTel dynamic-form-editor" id="_notice_content_noticePurchase-purchaserLinkTel">18604708970</span></p>
+<h6>2.采购代理机构信息</h6>
+<p>名&nbsp;&nbsp;称：<span class="u-content noticeAgency-agencyName _notice_content_noticeAgency-agencyName dynamic-form-editor" id="_notice_content_noticeAgency-agencyName">内蒙古炳坤工程项目管理有限公司</span></p>
+<p>地&nbsp;&nbsp;址：<span class="u-content noticeAgency-agentAddress _notice_content_noticeAgency-agentAddress dynamic-form-editor" id="_notice_content_noticeAgency-agentAddress">满洲里市道北二道街市政小区3号楼3单元</span></p>
+<p>联系方式：<span class="u-content noticeAgency-agentLinkTel _notice_content_noticeAgency-agentLinkTel dynamic-form-editor" id="_notice_content_noticeAgency-agentLinkTel">17647019088</span></p>
+<h6>3.项目联系方式 </h6>
+<p>项目联系人：<span class="u-content projectContact-managerName _notice_content_projectContact-managerName dynamic-form-editor" id="_notice_content_projectContact-managerName">内蒙古炳坤工程项目管理有限公司</span></p>
+<p>电&nbsp;&nbsp;话：<span class="u-content projectContact-managerLinkPhone _notice_content_projectContact-managerLinkPhone dynamic-form-editor" id="_notice_content_projectContact-managerLinkPhone">17647019088</span></p>
+</div>
+<p style="text-align: right; "><span class="u-content noticePurchase-purchaserOrgName _notice_content_noticePurchase-purchaserOrgName dynamic-form-editor" id="_notice_content_noticePurchase-purchaserOrgName">满洲里市市场监督管理局</span></p>
+<p style="text-align: right; "></p><p style="text-align:right;" name="releaseDateSpan">2024年04月11日</p><br><p></p>
+</div><div>
+	<style type="text/css">
+		a {color: #337ab7;text-decoration: none;transition: 0.5 s;background-color: transparent;
+		a:focus,a:hover {text-decoration: none;color: #23527c;}
+		a:focus {outline: 5px auto -webkit-focus-ring-color;outline-offset: -2px;}
+		a:active, a:hover {outline: 0;}
+	</style>
+  <span style="margin-left: 4px;">相关附件：</span> 
+  <br /> 
+  <div style="margin-left: 22px;"> 
+    <a href="https://gcycloud.cn/gpx-bid-file/150781/gpx-bidcore/2024/4/11/8a8081248ea492fc018ecbcd933a35bb.pdf?accessCode=797156360ed9cdeae1c0394abcf34a9f">满洲里市市场监督管理局明厨亮灶平台搭建项目中标（成交）明细.pdf</a> 
+  </div> 
+</div></div>
+            </div>
+        </div>
+        
+        <div id="articleTool">
+            <span class="plus_font" onclick="plus_font()" parm="bigger" alt="字号" title="字号">字号</span>
+            <!-- <span class="collect" alt="收藏" title="收藏" onclick="AddFavorite()">收藏</span> -->
+            <!-- <span class="send share-open" alt="分享" title="分享" onclick="shareOpen()">分享</span>-->
+            <span class="print" onclick="printWork()" alt="打印" title="打印">打印</span>
+        </div>
+    </div>
+</div><!-- 底部信息 -->
+    <div class="footer">
+        <div class="footContent">
+            <ul class="foottext3">
+                <li>落实采购内控</li>
+                <li>规范采购活动</li>
+                <li>加强履约验收</li>
+                <li>强化信息公开</li>
+            </ul>
+        </div>  
+    </div>
+</body>
+<script src="https://cdn.staticfile.org/popper.js/1.15.0/umd/popper.min.js"></script>
+<script>
+    // foot友情链接点击打开
+    $(".friendLink_model>select").bind("change", function(){
+        var option = this.options[this.selectedIndex];
+        if(option.value) {
+            window.open(option.value);
+        }
+    });
+    $(document).click(function(){
+        if($('.friendchooselist').show()) {
+            $('.friendchooselist').hide();
+        }
+    })
+    $(".friendLink_model .friendholder").click(function() {
+        event.stopPropagation();
+        if($(this).next("div").hide()) {
+            $('.friendchooselist').hide();
+            $(this).next("div").show();
+        } else {
+            $(this).next("div").hide();
+        }
+    })
+    $(".friendchooselist li").click(function() {
+        $(".friendchooselist").hide();
+    })
+
+    //控制分享功能只对于详情页面显示
+    if($("#article_details").length>0 || $(".pszjContainer").length>0){
+        $(".fi3").show();
+    }
+    
+</script>
+</html>

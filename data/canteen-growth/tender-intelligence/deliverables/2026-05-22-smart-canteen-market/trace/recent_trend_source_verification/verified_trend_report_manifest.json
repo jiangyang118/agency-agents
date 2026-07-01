@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-05-22T11:38:55",
+  "html": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/final/智慧营养健康餐厅_近半年趋势同比环比分析_来源验证版.html",
+  "summary_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/recent_trend_source_verification/verified_trend_compare_summary.csv",
+  "examples_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/recent_trend_source_verification/verified_trend_examples.csv",
+  "input": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/unified_analysis/unified_tender_raw.csv",
+  "verification": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/recent_trend_source_verification/trend_source_verification_results.csv",
+  "windows": {
+    "current": {
+      "start": "2025-11-22",
+      "end": "2026-05-21"
+    },
+    "previous": {
+      "start": "2025-05-22",
+      "end": "2025-11-21"
+    },
+    "yoy": {
+      "start": "2024-11-22",
+      "end": "2025-05-21"
+    }
+  },
+  "status_counts": {
+    "not_in_verification_scope": 3977,
+    "not_matched": 1024,
+    "already_a_grade_in_local_evidence": 16
+  },
+  "current_smart_status_counts": {
+    "not_matched": 355,
+    "already_a_grade_in_local_evidence": 3
+  }
+}

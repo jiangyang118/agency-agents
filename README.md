@@ -6,6 +6,34 @@
 
 This fork adds a vertical B2B SaaS growth operating system for 食堂信息化 / 智慧食堂 / 团餐数字化 scenarios.
 
+## 智慧食堂招投标数据分析系统
+
+本仓库根目录新增一套可复跑的招投标分析管线，用于把智慧食堂 / 智慧营养健康餐厅 / 校园食安监管 / 团餐数字化相关数据统一成可分析主表，并输出市场、区域、产品、竞品、价格、案例、投标策略、销售机会、图表看板和正式报告。
+
+运行方式：
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 scripts/run_all.py
+pytest -q
+```
+
+关键输出：
+
+- `outputs/data_inventory.md`
+- `outputs/unified_smart_canteen_tender.csv`
+- `outputs/unified_smart_canteen_tender.xlsx`
+- `outputs/智慧食堂招投标市场分析与产品机会报告.md`
+- `outputs/智慧食堂招投标市场分析与产品机会报告.docx`
+- `outputs/dashboard.html`
+- `outputs/data_quality_report.md`
+
+数据来源默认读取：
+
+`data/canteen-growth/tender-intelligence/deliverables/2026-05-22-smart-canteen-market/`
+
+证据边界：招投标记录只作为市场线索、竞品信号、产品需求和投标策略依据，不得冒充我方成交案例；异常大额和 B/C/D 级证据必须回源核验后才能用于逐标判断。
+
 What is included:
 
 - System design: [docs/canteen-growth-agency.md](docs/canteen-growth-agency.md)

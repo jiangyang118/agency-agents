@@ -57,9 +57,9 @@
   },
   {
     "sourceId": "research-source-9",
-    "path": "smart_nutrition_restaurant_chatgpt_research_pack_20260427/07_tender_data/07_smart_canteen_tender_data_2023_2025.xls",
+    "path": "data/canteen-growth/tender-intelligence/imports/historical_exports/yifangbao_smart_canteen_tender_2023_2025.xls",
     "sourceType": "xls",
-    "source_status": "indexed",
-    "extractionNotes": "扩展名为 xls，后续导入需按真实文件格式探测。"
+    "source_status": "copied_into_project_and_imported",
+    "extractionNotes": "从 NotebookLM/ChatGPT intake 外部目录复制入本项目；原始中文包与英文镜像 SHA-256 相同。已导入 runs/master/history/historical_tender_records.csv，并参与 master/by_year 重建。原外部路径见 tender-intelligence/imports/historical_exports/manifest.json。"
   }
 ]

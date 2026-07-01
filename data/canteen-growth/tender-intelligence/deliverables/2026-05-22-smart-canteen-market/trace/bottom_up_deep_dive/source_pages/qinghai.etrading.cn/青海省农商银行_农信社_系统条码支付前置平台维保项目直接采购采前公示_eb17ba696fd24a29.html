@@ -1,0 +1,274 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="renderer" content="webkit">
+	<meta name="description" content="新点电子交易平台,限额,招标采购,招采,自营">
+    <meta name="keywords" content="新点电子交易平台,限额,招标采购,招采,自营">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/subCom.css">
+    <link rel="stylesheet" href="css/noticeDetails.css">
+	<link rel="stylesheet" href="css/subcommon.css">
+	<link rel="stylesheet" href="js/lib/chosen/chosen.css">
+    <script src="js/lib/jquery.min.js"></script>
+    <title>新点电子交易平台-公告详情</title>
+</head>
+
+<body>
+    <div id="header"></div> 
+	
+	<input type="hidden" id="topcatenum" value="002">
+	
+	<div class="subpage-banner">
+	    <div class="subpage-banner-cont container">
+	        <p class="subpage-name">交易信息</p>
+	        <p class="subpage-name-vertical">TRADING INFORMATION</p>
+	    </div>
+	</div>
+	
+	<div class="container">
+	<div class="location">
+	    <a href="/">首页</a> >
+	    <span class="current">交易信息</span>
+	</div>
+	
+	<div class="subview clearfix">
+	 <!-- 侧边按钮 -->
+	<!-- <span id="viewGuid" value="home"></span> -->
+    <div class="ewb-side-link">
+        <ul>
+            <li class="ewb-sl-node">
+                <a href="https://www.etrading.cn/BREpointSSO/login/oauth2login" id="zc_wybm_btn" target="_blank" class="ewb-sl-ico1">
+                    <span>我要报名</span>
+                </a>
+            </li>
+            <li class="ewb-sl-node">
+                <a href="share.html" class="ewb-sl-ico2">
+                    <span>我要分享</span>
+                </a>
+            </li>
+            <li class="ewb-sl-node">
+                <a href="javascript:window.print();" class="ewb-sl-ico3">
+                    <span>我要打印</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <!-- 正文 -->
+    <div class="ewb-container">
+        <!-- 当前位置 -->
+        <!-- <div id="ewb-home">
+            
+        </div> -->
+        <div class="ewb-main">
+            <!-- 内容 -->
+            <h3 class="ewb-notice-tt">      
+            </h3>
+            <div class="ewb-notice-flow">
+                <ul class="clearfix">
+                    <li class="ewb-nl-node" id="zhaobiaogonggao">
+                        <div class="ewb-nl-info">
+                            <span class="ewb-nl-name">招标公告发布</span>
+                            <!-- <span class="ewb-nl-date">2017-05-02</span> -->
+                        </div>
+                        <span class="ewb-nl-number">01</span>
+                    </li>
+                    <li class="ewb-nl-node" id="zhaobiaofile">
+                        <div class="ewb-nl-info">
+                            <span class="ewb-nl-name">招标文件发布</span>
+                            <!-- <span class="ewb-nl-date">2017-05-02</span> -->
+                        </div>
+                        <span class="ewb-nl-number">02</span>
+                    </li>
+                    <li class="ewb-nl-node" id="kaibiaopingbiao">
+                        <div class="ewb-nl-info">
+                            <span class="ewb-nl-name">开标、评标</span>
+                        </div>
+                        <span class="ewb-nl-number">03</span>
+                    </li>
+                    <li class="ewb-nl-node" id="zhongbiaogs">
+                        <div class="ewb-nl-info">
+                            <span class="ewb-nl-name">中标公示</span>
+                        </div>
+                        <span class="ewb-nl-number">04</span>
+                    </li>
+                    <li class="ewb-nl-node  last" id="zhongbiaojieguo">
+                        <div class="ewb-nl-info">
+                            <span class="ewb-nl-name">中标通知书</span>
+                        </div>
+                        <span class="ewb-nl-number">05</span>
+                    </li>
+                </ul>
+            </div>
+			<!--调用时间模块-->
+            <p id="ewb-info-source">
+                
+            </p>
+            <div class="ewb-info-box tab-view">
+                <!-- 注：如果某个栏目下没有信息，就将按钮置灰并不能使用，加上class“not-use”，详见js -->
+                <div class="ewb-info-tab clearfix" data-role="head" id="jsgc" >
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-a" id="tab002001001">非招标方式公告</a>
+					 <a class="ewb-info-tabname" data-role="tab" data-target="tab-f" id="tab002001005">招标方式公告</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-b" id="tab002001002">澄清/变更公告</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-c" id="tab002001003">中标候选人公示</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-d" id="tab002001004">中标/流标公示</a>
+                </div>
+				
+				<div class="ewb-info-tab clearfix" data-role="head" id="zfcg" style="display:none;">
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-a" id="tab002002001">非招标方式公告</a>
+					 <a class="ewb-info-tabname" data-role="tab" data-target="tab-f" id="tab002002006">招标方式公告</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-b" id="tab002002002">澄清/变更公告</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-c" id="tab002002003">中标候选人公示</a>
+					<a class="ewb-info-tabname" data-role="tab" data-target="tab-e" id="tab002002005">中标/流标公示</a>
+                </div>
+				
+				<div class="ewb-info-tab clearfix" data-role="head" id="cqjy" style="display:none;">
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-a" id="tab002003001">非招标方式公告</a>
+					 <a class="ewb-info-tabname" data-role="tab" data-target="tab-f" id="tab002003005">招标方式公告</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-b" id="tab002003002">澄清/变更公告</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-c" id="tab002003003">中标候选人公示</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-d" id="tab002003004">中标/流标公示</a>
+                </div>
+				
+				<div class="ewb-info-tab clearfix" data-role="head" id="tdky" style="display:none;">
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-a" id="tab002004001">非招标方式公告</a>
+					 <a class="ewb-info-tabname" data-role="tab" data-target="tab-f" id="tab002004005">招标方式公告</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-b" id="tab002004002">澄清/变更公告</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-c" id="tab002004003">中标候选人公示</a>
+					<a class="ewb-info-tabname" data-role="tab" data-target="tab-d" id="tab002004004">中标/流标公示</a>
+                </div>
+				
+				<div class="ewb-info-tab clearfix" data-role="head" id="qtjy" style="display:none;">
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-a" id="tab002008001">非招标方式公告</a>
+					 <a class="ewb-info-tabname" data-role="tab" data-target="tab-f" id="tab002008005">招标方式公告</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-b" id="tab002008002">澄清/变更公告</a>
+                    <a class="ewb-info-tabname" data-role="tab" data-target="tab-c" id="tab002008003">中标候选人公示</a>
+					 <a class="ewb-info-tabname" data-role="tab" data-target="tab-d" id="tab002008004">中标/流标公示</a>
+                </div>
+				
+				
+				
+                <div data-role="body">
+                    <div class="ewb-info-bd hidden" data-role="tab-content" data-id="tab-a" id="zbggframe">
+						<div id="zbggframe1"  style="min-height: 500px;"></div>
+					    <!-- <iframe id="zbggframe1" src=""  width="1030" height="700" frameborder="no" border="0"  scroll="y"></iframe> -->
+                    </div>
+					
+					<div class="ewb-info-bd hidden" data-role="tab-content" data-id="tab-f" id="zbfsframe">
+						<div id="zbfsframe1"  style="min-height: 500px;"></div>
+					    <!-- <iframe id="zbggframe1" src=""  width="1030" height="700" frameborder="no" border="0"  scroll="y"></iframe> -->
+                    </div>
+					
+                    <div class="ewb-info-bd hidden" data-role="tab-content" data-id="tab-b" id="bgggframe">
+					    <div id="bgtitle">
+					        <ul class="ewb-notice-item-new bgtitle" id="bgtitlelist">
+					    	
+					        </ul>
+					    </div>
+						<div id="bgggframe1"  style="min-height: 500px;"></div>
+						 <!-- <iframe id="bgggframe1" src=""  width="1030" height="700" frameborder="no" border="0"  scroll="y"></iframe> -->
+                    </div>
+                    <div class="ewb-info-bd hidden" data-role="tab-content" data-id="tab-c" id="hxgsframe">
+						<div id="bgtitle">
+						    <ul class="ewb-notice-item-new bgtitle" id="hxgstitlelist">
+							
+						    </ul>
+						</div>
+						<div id="hxgsframe1" style="min-height: 500px;"></div>
+					   <!-- <iframe id="hxgsframe1" src=""  width="1030" height="700" frameborder="no" border="0"  scroll="y"></iframe> -->
+                    </div>
+                    <div class="ewb-info-bd hidden" data-role="tab-content" data-id="tab-d" id="zbgsframe">
+						<div id="bgtitle">
+						    <ul class="ewb-notice-item-new bgtitle" id="zbgstitlelist">
+							
+						    </ul>
+						</div>
+						<div id="zbgsframe1"  style="min-height: 500px;"></div>
+					   <!-- <iframe id="zbgsframe1" src=""  width="1030" height="700" frameborder="no" border="0" scroll="y"></iframe> -->
+                    </div>
+					<div class="ewb-info-bd hidden" data-role="tab-content" data-id="tab-e" id="htjlyframe">
+						<div id="bgtitle">
+						    <ul class="ewb-notice-item-new bgtitle" id="htjlytitlelist">
+							
+						    </ul>
+						</div>
+						<div id="htjlyframe1"  style="min-height: 500px;"></div>
+					    <!-- <iframe id="htjlyframe1" src=""  width="1030" height="700" frameborder="no" border="0"  scroll="y"></iframe> -->
+                    </div>
+                </div>
+            </div>
+			
+			<div class="ewb-info-links">
+                    <ul>
+                       <!--上一条-->
+                        <li class="ewb-il-node clearfix"  id="up"> 
+                        </li>
+						<!--下一条-->
+                        <li class="ewb-il-node clearfix"  id="down">
+                        </li>
+                    </ul>
+            </div>
+        </div>
+    </div>
+	</div>
+	</div>
+    <!-- footer -->
+    <div id="footer"></div>
+    <!-- 页面脚本 -->
+	
+	<script type="text/template" id="bgtitlelist-tmpl">
+		{{#infodata}}
+		<li class="ewb-notice-list-new bgggcss {{cur}} clearfix">
+				<a style="cursor: pointer;" class="ewb-notice-data l" data-infoid="{{infoid}}" data-categorynum="{{categorynum}}" data-url="{{urlpath}}" title="{{title}}">{{title}}</a>
+				<span class="ewb-notice-date-new r">{{infodate}}</span>
+		</li>
+		{{/infodata}}
+	</script>
+	
+	<script type="text/template" id="hxgstitlelist-tmpl">
+		{{#infodata}}
+		<li class="ewb-notice-list-new hxgscss {{cur}} clearfix">
+				<a style="cursor: pointer;" class="ewb-notice-data l" data-infoid="{{infoid}}" data-categorynum="{{categorynum}}" data-url="{{urlpath}}" title="{{title}}">{{title}}</a>
+				<span class="ewb-notice-date-new r">{{infodate}}</span>
+		</li>
+		{{/infodata}}
+	</script>
+	
+	<script type="text/template" id="zbgstitlelist-tmpl">
+		{{#infodata}}
+		<li class="ewb-notice-list-new zbgscss {{cur}} clearfix">
+				<a style="cursor: pointer;" class="ewb-notice-data l" data-infoid="{{infoid}}" data-categorynum="{{categorynum}}" data-url="{{urlpath}}" title="{{title}}">{{title}}</a>
+				<span class="ewb-notice-date-new r">{{infodate}}</span>
+		</li>
+		{{/infodata}}
+	</script>
+	
+	<script type="text/template" id="htjlytitlelist-tmpl">
+		{{#infodata}}
+		<li class="ewb-notice-list-new htjlycss {{cur}} clearfix">
+				<a style="cursor: pointer;" class="ewb-notice-data l" data-infoid="{{infoid}}" data-categorynum="{{categorynum}}" data-url="{{urlpath}}" title="{{title}}">{{title}}</a>
+				<span class="ewb-notice-date-new r">{{infodate}}</span>
+		</li>
+		{{/infodata}}
+	</script>
+	
+	<script src="js/webBuilderCommon.js"></script>
+	<script src="js/ServiceUtil.js"></script>
+	<script src="js/mustache.js"></script>
+	<script src="js/lib/laydate/laydate.js"></script>
+	<script src="js/lib/chosen/chosen.jquery.min.js"></script>
+	<script src="js/lib/tree.js"></script>
+	<script src="js/lib/util.f9x.js"></script>
+	<script src="js/jquery.cookie.js"></script>
+	<script src="js/lib/jquery.cssforms.js"></script>
+	<script src="js/common.js"></script>
+	<!-- <script src="js/lib/tabview.js"></script> -->
+	<script src="js/noticeDetailsjyxx.js"></script>
+	<!-- <script src="js/pageView.js"></script> -->
+</body>
+
+</html>

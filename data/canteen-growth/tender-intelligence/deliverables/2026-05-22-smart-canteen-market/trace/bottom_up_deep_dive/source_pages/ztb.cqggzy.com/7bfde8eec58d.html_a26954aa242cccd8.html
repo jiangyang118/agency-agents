@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>网上提问</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<script src="../../../fui/js/cssboot.js"></script>
+</head>
+<body>
+	<div class="page-loading"></div>
+	<div class="fui-toolbar">
+		
+
+	</div>
+	<div id="fuiContent" class="fui-content">
+		<div class="mini-fit">
+			<div class="fui-accordions">
+				<div role="accordion" opened="true">
+					<div role="head" title="我要提问"></div>
+					<div role="body">
+						<div class="fui-form">
+							<div role="form">
+								<div role="row">
+									<div role="control" label="投标项目名称">
+										<div bind="fabaoname" id="fabaoname" class="mini-outputtext"></div>
+									</div>
+									<div role="control" label="标段(包)名称">
+										<div bind="showbiaoduanname" id="showbiaoduanname" class="mini-outputtext"></div>
+									</div>
+								</div>
+								<div role="row">
+									<div role="control" label="资审方式">
+										<div bind="ziShenType" id="zishentype" class="mini-outputtext"></div>
+									</div>
+									<div role="control" label="提问类型">
+										<div bind="questionType" id="questiontype" class="mini-outputtext"></div>
+									</div>
+								</div>
+								<div role="row">
+									<div role="control" label="提问内容" starred="true">
+										<textarea bind="dataBean.QuestionContent" id="QuestionContent" class="mini-textarea" vtype="maxLength:2000" required="required" requiredErrorText="提问内容必填!"></textarea>
+									</div>
+								</div>
+								<div role="row">
+									
+									<div role="control" label="请输入验证码">
+										<input type="text" id="txtCode" class="validate" tabindex="3" placeholder="请输入验证码" /> <input id="verifyCode" class="mini-verifycode" bind="ciphertext" style="width: 91px; height: 30px; margin: 0 0 4px 4px" /> <a class="mini-button" id="icon-save" onclick="saveForm" style="width: 91px; height: 30px; margin: 0 0 0 4px">提交</a>
+									</div>
+									<span id="Span_img" runat="server" style="margin-left: 10px"></span>
+								</div>
+								<div role="row">
+									<span style="margin-left:7%;color:red;font-size:18px">提示：不得发表与本项目招标条件无关的内容，严禁发表危害国家安全、荣誉和利益、侵害他人名誉等不当言论，否则将承担相应法律责任。</span>
+									
+								</div>
+							</div>
+
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script src="../../../fui/js/jsboot.js"></script>
+	
+	<script>
+		//<![CDATA[
+		//获取菜单的projectjytype，控制新增按钮的属性           
+		var projectJYType = Util.getUrlParams(ztb.params.ProjectJYType);
+		//初始化页面
+		epoint.initPage('cQOnLineTiWenAction', null, function(data) {
+			ztb.listController(data);
+			$("#txtCode").prev().width('11%');
+			$("#verifyCode").prev().width('11%');
+		});
+
+		function saveForm() {
+			var code = $("#txtCode").val();
+			var verifyCode = mini.get("verifyCode").getValue();
+			if (epoint.validate()) {
+				epoint.execute('btnSave_Click', null, [ code, verifyCode ], function(ret) {
+					if ("保存成功" == ret) {
+						mini.get('QuestionContent').setText("");
+						$("#txtCode").val("");
+						epoint.alert(ret, "提示", function(ret) {
+							epoint.refresh([ 'verifyCode' ]);
+						});
+					} else {
+						$("#txtCode").val("");
+						epoint.alert(ret, "提示", function(ret) {
+							epoint.refresh([ 'verifyCode' ]);
+						});
+					}
+
+				});
+			}
+
+		}
+
+		//]]>
+	</script>
+</body>
+</html>

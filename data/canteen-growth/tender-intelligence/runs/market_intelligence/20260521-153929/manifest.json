@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-05-21T15:39:30+08:00",
+  "authorized_files": [
+    "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/imports/authorized_exports/2026-05-20/商机信息导出20260520.xls",
+    "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/imports/authorized_exports/2026-05-21/招标_商机信息导出20260521.xls"
+  ],
+  "authorized_raw_rows": 1596,
+  "authorized_normalized_rows": 1596,
+  "combined_input_rows": 5452,
+  "deduped_market_records": 4562,
+  "buyer_count": 2921,
+  "competitor_signal_count": 17,
+  "product_signal_count": 9,
+  "workbook_path": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/market_intelligence/20260521-153929/smart_canteen_market_intelligence.xlsx",
+  "csv_outputs": {
+    "authorized_normalized": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/market_intelligence/20260521-153929/authorized_export_normalized.csv",
+    "authorized_yifangbao_fields": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/market_intelligence/20260521-153929/authorized_export_yifangbao_fields.csv",
+    "market_project_dashboard": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/market_intelligence/20260521-153929/market_project_dashboard.csv",
+    "buyer_demand_summary": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/market_intelligence/20260521-153929/buyer_demand_summary.csv",
+    "competitor_signal_summary": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/market_intelligence/20260521-153929/competitor_signal_summary.csv",
+    "product_signal_summary": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/market_intelligence/20260521-153929/product_signal_summary.csv",
+    "quality_and_coverage": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/market_intelligence/20260521-153929/quality_and_coverage.csv"
+  },
+  "caveat": "This workbook is an authorized-export and public-source market dataset, not proof of a complete platform database dump unless every platform stage and quota segment has been exported."
+}

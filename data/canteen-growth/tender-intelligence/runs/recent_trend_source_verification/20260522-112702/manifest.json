@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-05-22T11:31:54",
+  "run_dir": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/recent_trend_source_verification/20260522-112702",
+  "target_meta": {
+    "latest": "2026-05-21",
+    "windows": {
+      "current": {
+        "start": "2025-11-22",
+        "end": "2026-05-21"
+      },
+      "previous": {
+        "start": "2025-05-22",
+        "end": "2025-11-21"
+      },
+      "yoy": {
+        "start": "2024-11-22",
+        "end": "2025-05-21"
+      }
+    },
+    "target_count": 1040
+  },
+  "processed_count": 1040,
+  "status_counts": {
+    "not_matched": 18,
+    "no_candidate_found": 1000,
+    "candidate_needs_manual_review": 3,
+    "verified_trusted_source": 1,
+    "verified_public_source": 2,
+    "already_a_grade_in_local_evidence": 16
+  },
+  "candidate_count": 120,
+  "caveat": "Search is used only for discovery. Verified source statuses require trusted/public page matching or existing A-grade evidence.",
+  "outputs": {
+    "results": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/recent_trend_source_verification/trend_source_verification_results.csv",
+    "candidates": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/recent_trend_source_verification/trend_source_verification_candidates.csv"
+  }
+}

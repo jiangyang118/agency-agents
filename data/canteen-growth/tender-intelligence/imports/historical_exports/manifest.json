@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "purpose": "Track external historical tender datasets copied into the agency-agents tender-intelligence project.",
+  "datasets": [
+    {
+      "id": "yifangbao_smart_canteen_tender_2023_2025",
+      "canonical_project_path": "data/canteen-growth/tender-intelligence/imports/historical_exports/yifangbao_smart_canteen_tender_2023_2025.xls",
+      "sha256": "e62d840dd9357594da4c3858d2b2b126f59bffaad07cfd45e5501536d93c7cdb",
+      "source_paths": [
+        "/Users/jack/code/099-github/notebooklm-mcp/output/chatgpt-intake/智慧营养健康餐厅_ChatGPT调研包_20260427/07_招投标数据/乙方宝智慧食堂2023年-2025年招投标数据.xls",
+        "/Users/jack/code/099-github/notebooklm-mcp/output/chatgpt-intake/smart_nutrition_restaurant_chatgpt_research_pack_20260427/07_tender_data/07_smart_canteen_tender_data_2023_2025.xls"
+      ],
+      "source_type": "authorized_or_user_provided_export",
+      "provider": "乙方宝/千里马历史招投标导出",
+      "detected_rows": 3999,
+      "detected_columns": [
+        "关键词",
+        "项目名称",
+        "信息发布时间",
+        "项目编号",
+        "发布省份",
+        "发布市级",
+        "发布区级",
+        "中标阶段",
+        "中标金额（元）",
+        "招标单位名称",
+        "招标单位联系人",
+        "招标单位联系人电话",
+        "中标单位名称",
+        "中标单位联系人",
+        "中标单位联系人电话",
+        "合同开始时间",
+        "合同结束时间",
+        "合同工期",
+        "官网查看地址",
+        "正文摘要",
+        "公告内容",
+        "包含附件",
+        "html内容"
+      ],
+      "date_range": {
+        "min": "2023-01-28",
+        "max": "2025-11-10"
+      },
+      "year_counts_before_dedupe": {
+        "2023": 1050,
+        "2024": 1694,
+        "2025": 1255
+      },
+      "import_command": "python3 data/canteen-growth/tender-intelligence/scripts/collect_daily_tenders.py --import-historical-tender-file data/canteen-growth/tender-intelligence/imports/historical_exports/yifangbao_smart_canteen_tender_2023_2025.xls",
+      "notes": "The two original source paths have the same SHA-256; this project-local file is the canonical copy for future rebuilds."
+    }
+  ]
+}

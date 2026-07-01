@@ -1,0 +1,10 @@
+{
+  "week": "2026-23",
+  "start": "2026-06-01",
+  "end": "2026-06-05",
+  "collected_at": "2026-06-05T17:05:00+08:00",
+  "project_count": 12,
+  "deep_dive_project_count": 6,
+  "known_budget_yuan": 3330000.0,
+  "rules": "L0-L7 separate workbooks; L3 product list and software detailed parameters split by sheet; no bypassed restricted access."
+}

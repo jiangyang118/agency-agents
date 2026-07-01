@@ -1,0 +1,14 @@
+﻿metric,value,note
+authorized_export_file_count,5,放入 imports/authorized_exports 的授权导出文件数
+authorized_export_raw_rows,2393,授权导出原始数据行，不含表头
+authorized_export_normalized_rows,2393,转换成项目规范字段后的授权导出行
+combined_input_rows,6249,现有 master + 授权导出规范行，去重前
+deduped_market_records,5017,按项目编号/源 URL/名称需求方时间窗口去重后的分析行
+buyer_count,3182,去重后的需求方数量
+competitor_signal_count,17,命中竞品配置别名的公司数量；未命中不代表不是竞品
+product_signal_count,9,按标题/关键词归类出的产品方向数量
+authorized_export_date_min,2025-05-22,授权导出发布日期最早值
+authorized_export_date_max,2026-05-21,授权导出发布日期最晚值
+market_date_min,2023-01-28,合并市场表发布日期最早值
+market_date_max,2026-05-21,合并市场表发布日期最晚值
+fullness_caveat,not_platform_full_dump,当前仅代表授权导出、历史导入、公开采集的合并结果；是否等于平台全量取决于站内阶段/账号额度是否全部导出。

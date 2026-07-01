@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>市场资讯周报_康比特咨询信息图版</title>
+<style>
+@page { size: 1600px 900px; margin: 0; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #F3F4F6;
+  color: #111827;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif;
+}
+.slide {
+  width: 1600px;
+  height: 900px;
+  padding: 54px 72px 42px;
+  position: relative;
+  page-break-after: always;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.slide::before {
+  content: "";
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 118px;
+  height: 1px;
+  background: #E5E7EB;
+}
+header, .title-row, .content-grid, .judgement, footer, .cover-layout, .toc-layout, .divider-layout, .thanks-layout {
+  position: relative;
+  z-index: 2;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  color: #6B7280;
+  font-size: 18px;
+}
+.page {
+  font-weight: 700;
+  color: #FF5011;
+  letter-spacing: 0;
+}
+.section {
+  padding: 8px 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  color: #111827;
+  background: #FFFFFF;
+}
+.title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.title-row::after {
+  content: "";
+  align-self: end;
+  height: 6px;
+  border-radius: 999px;
+  background: #FF5011;
+}
+h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.16;
+  font-weight: 780;
+  letter-spacing: 0;
+}
+.key-strip {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 22px;
+  align-items: center;
+  min-height: 88px;
+  padding: 14px 24px;
+  margin-bottom: 14px;
+  background: #F3F4F6;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.05);
+}
+.content-grid {
+  height: 390px;
+}
+.key-strip, .card, .toc-card, .mini-card, .cover-panel, .divider-layout, .thanks-layout {
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.06);
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  color: #6B7280;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+.orange { color: #FF5011; }
+.metric {
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 820;
+  color: #FF5011;
+  margin-bottom: 0;
+  word-break: break-all;
+}
+.caption {
+  color: #6B7280;
+  font-size: 20px;
+  line-height: 1.38;
+}
+.cards-grid {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+  height: 100%;
+}
+.card {
+  background: #FFFFFF;
+  padding: 16px 24px;
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+.card-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: #FF5011;
+  margin-bottom: 0;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+li {
+  font-size: 17px;
+  line-height: 1.24;
+  color: #111827;
+  padding-left: 22px;
+  position: relative;
+}
+li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF5011;
+}
+.judgement {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 84px;
+  min-height: 58px;
+  padding: 16px 22px;
+  border-left: 6px solid #FF5011;
+  background: #F3F4F6;
+  border-radius: 0 16px 16px 0;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 760;
+}
+footer {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 36px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: #6B7280;
+  font-size: 15px;
+}
+footer span:first-child {
+  max-width: 1120px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cover-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 32px;
+  height: 548px;
+  align-items: center;
+}
+.cover-layout h1 {
+  font-size: 76px;
+  max-width: 860px;
+  margin-bottom: 24px;
+}
+.cover-layout p {
+  max-width: 760px;
+  color: #6B7280;
+  font-size: 28px;
+  line-height: 1.42;
+  margin: 0;
+}
+.cover-panel {
+  background: #F3F4F6;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+.mini-card {
+  background: #FFFFFF;
+  padding: 24px;
+}
+.mini-card strong {
+  display: block;
+  font-size: 28px;
+  color: #111827;
+  margin-bottom: 8px;
+}
+.mini-card span {
+  font-size: 21px;
+  color: #6B7280;
+}
+.toc-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  height: 548px;
+}
+.toc-card {
+  padding: 34px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.toc-card span {
+  font-size: 76px;
+  font-weight: 840;
+  color: #FF5011;
+}
+.toc-card strong {
+  font-size: 40px;
+}
+.toc-card p {
+  margin: 0;
+  font-size: 24px;
+  color: #6B7280;
+}
+.divider-layout {
+  height: 548px;
+  background: #F3F4F6;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.divider-number {
+  font-size: 118px;
+  line-height: 1;
+  font-weight: 860;
+  color: #FF5011;
+}
+.divider-layout h2 {
+  font-size: 58px;
+  margin: 0 0 28px;
+}
+.thanks-layout {
+  height: 548px;
+  background: #F3F4F6;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.thanks-layout h1 {
+  font-size: 112px;
+  color: #111827;
+}
+.thanks-layout p {
+  color: #6B7280;
+  font-size: 26px;
+}
+</style>
+</head>
+<body>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 01</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>2026年5月第4周市场资讯简报</h1>
+      </div>
+      
+    <div class="cover-layout">
+      <div>
+        <div class="eyebrow orange">CPT MARKET INTELLIGENCE</div>
+        <h1>2026年5月第4周市场资讯简报</h1>
+        <p>汇报部门：市场中心覆盖周期：2026-05-19至2026-05-25说明：本期以2026-05-19至2026-05-25发布信息为主；行业动态在周内信息不足处向前补充至2026-05-12，并在来源清单中标注事实日期</p>
+      </div>
+      <div class="cover-panel">
+        
+          <div class="mini-card">
+            <strong>运动营养</strong>
+            <span>蛋白 / 电解质</span>
+          </div>
+          <div class="mini-card">
+            <strong>功能食品</strong>
+            <span>合规 / 功效</span>
+          </div>
+          <div class="mini-card">
+            <strong>消费洞察</strong>
+            <span>人群 / 复购</span>
+          </div>
+      </div>
+    </div>
+    <div class="judgement">这不是素材汇总，而是每周市场判断的输入面板。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 02</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>目录</h1>
+      </div>
+      
+    <div class="toc-layout">
+      
+        <div class="toc-card">
+          <span>01</span>
+          <strong>宏观要闻</strong>
+          <p>政策与监管信号</p>
+        </div>
+        <div class="toc-card">
+          <span>02</span>
+          <strong>行业趋势</strong>
+          <p>新品与竞品动作</p>
+        </div>
+        <div class="toc-card">
+          <span>03</span>
+          <strong>消费洞察</strong>
+          <p>数据与人群变化</p>
+        </div>
+    </div>
+    <div class="judgement">目录服务于管理层快速定位，而不是展示信息量。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 03</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 01 宏观要闻</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">03</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>宏观要闻</h2>
+        <ul><li>国家宏观政策本周政策与宏观数据主要集中在网络食品销售合规、线上食品消费安全、社零结构、有机产品认证和学生营养</li><li>对运动营养、功能食品和健康化食品饮料企业而言，政策侧信号不是单点事件，而是渠道责任、消费分层、营养教育和产品信任共同抬高经营门槛</li><li>信息需持续跟踪</li><li>信息需持续跟踪</li></ul>
+      </div>
+    </div>
+    <div class="judgement">政策信号决定赛道边界。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 04</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>网络食品销售新规落地，平台责任继续前移</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P04</div>
+      </div>
+      <div class="caption">平台食品销售资质审核流程图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>5月20日，正式实施</li><li>市场监管总局5月22日转载央视新闻报道，明确网络食品销售经营者包括第三方平台提供者和通过平台、自建网站、小程序等渠道销售食品的生产经营者</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>重点在于平台、入网销售者和监管部门三方责任进一步清晰</li><li>平台需要加强主体责任、资质审核、风险识别和违规处置</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>该政策释放出食品电商从流量竞争转向合规运营的趋势</li><li>运动营养品牌在直播、货架电商和私域渠道中，需要把宣传边界、检验依据、标签一致性和售后投诉处理纳入市场动作前置条件</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>国家市场监督管理总局，2026-05-22，https://www.samr.gov.cn/xw/mtjj/art/2026/art_5b83f7c1c2ab4922b56bf62808e23730.html</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 05</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>社零数据分化，食品饮料仍保持正增长</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">164941亿元</div>
+      </div>
+      <div class="caption">食品饮料与线上零售数据卡片</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>国家统计局5月18日发布数据，2026年1至4月份社会消费品零售总额164941亿元，同比增长1.9%</li><li>4月份社会消费品零售总额37247亿元，同比增长0.2%</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>数据重点在于消费结构存在分化</li><li>食品、饮料等高频刚需类仍保持增长，体育娱乐用品承压，说明运动生活方式相关消费并不一定同步外溢到装备类，但健康饮食和即饮补给仍具备更强日常购买基础</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>该数据体现健康食品企业的机会与压力并存</li><li>产品若能进入食品饮料日常补充场景，抗周期能力高于低频装备类</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>国家统计局，2026-05-18，https://www.stats.gov.cn/sj/zxfbhjd/202605/t20260518_1963727.html</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 06</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>有机认证抽查通报，健康标签进入强监管</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P06</div>
+      </div>
+      <div class="caption">有机产品认证标识与抽检文件截图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>市场监管总局5月18日发布、食品伙伴网5月20日转载</li><li>通报显示，市场监管总局对有机产品认证领域38家认证机构涉及的138批次产品实施认证有效性抽查，抽查发现2批次产品不符合认证要求</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>该事件重点不在于单次抽查数量，而在于健康化标签的公信力正在被持续监管</li><li>绿色、有机、天然、清洁标签是功能食品和健康饮品常用的品质表达，但标签价值依赖认证有效性、供应链记录和销售端信息一致</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>该通报释放出健康食品从概念包装转向证据经营的趋势</li><li>对品牌竞争而言，原料来源、认证证书、批次检测和页面表达需要形成可追溯体系，不能只停留在包装端的关键词</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>食品伙伴网转载国家市场监督管理总局，2026-05-20，https://fsc.foodmate.net/show.php?itemid=743714</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 07</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>中国学生营养日聚焦校园餐，优质蛋白教育前移</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P07</div>
+      </div>
+      <div class="caption">校园营养餐与牛奶、鸡蛋、蔬果组合图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>5月20日迎来第37个“5·20中国学生营养日”，多地疾控与卫健系统围绕“校园营养餐健康助成长”开展宣传</li><li>云南省疾控局科普文章指出，学生阶段处于生长发育关键期，对能量、蛋白质、维生素和矿物质等营养素需求高于成年人</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>这一主题把营养教育从成人健康管理前移到校园场景</li><li>对蛋白营养、乳制品、健康零食和低糖饮品而言，青少年营养不是简单做儿童化包装，而是需要回应早餐规律、运动消耗、课间补充和家长信任等具体问题</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>该动态体现国家对学生营养和健康食品环境的持续重视</li><li>品牌如果面向青少年运动和日常营养场景，需要更严格区分普通食品、保健食品和特殊膳食食品边界</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>云南省疾控局，2026-05-20，https://ynsjkj.yn.gov.cn/html/2026/jikongkepu_0520/1941.html</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 08</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 02 行业趋势</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">08</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>行业趋势</h2>
+        <ul><li>行业动态与竞品信息本周行业动态显示，蛋白正在从专业运动营养进入日常零食、早餐、咖啡和家庭补水场景</li><li>电解质饮料也从运动后补水扩展到儿童、旅行、轻病后恢复和家庭健康管理</li><li>渠道侧，Target、Walmart、Amazon、TikTokShop等平台继续成为新品快速放大的关键入口</li><li>信息需持续跟踪</li></ul>
+      </div>
+    </div>
+    <div class="judgement">新品密度正在抬高货架竞争门槛。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 09</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>PopCorners进入蛋白零食，休闲食品加速功能化</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">73%</div>
+      </div>
+      <div class="caption">PopCorners Protein包装与蛋白数字卡片</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>百事公司5月21日发布消息，PopCorners推出PopCornersProtein</li><li>新品延续品牌“popped、neverfried”的膨化非油炸定位，每1盎司含9克蛋白、140卡路里，采用豌豆蛋白分离物、米蛋白分离物和米粉，推出HickoryBBQ、ZestyCheddar、CinnamonDelight三种口味，计划5月底进入部分零售市场并于7月扩大至全国</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>值得关注的是，百事在官方信息中引用消费者趋势：73%的美国人每天有意识摄入蛋白，超过一半消费者借助零食满足这一目标</li><li>PopCorners不是传统运动营养产品，而是把蛋白补充嵌入轻食、办公和路上零食场景，降低了消费者对蛋白产品的专业门槛</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这意味着功能化正在从饮料和粉剂进入主流休闲食品</li><li>对运动营养品牌而言，竞争不只来自蛋白粉和蛋白棒，也来自大食品集团在高频零食货架上对“日常蛋白”的重新定义</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>PepsiCo，2026-05-21，https://www.pepsico.com/newsroom/stories/2026/popcorners-expands-into-protein-offerings-with-a-new-take-on-its-signature-crunch</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 10</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>Dr. Brown's推出电解质饮料，家庭补水场景被细分</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P10</div>
+      </div>
+      <div class="caption">儿童家庭场景中的电解质饮料</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>Dr.Brown's5月20日宣布推出Dr.Brown'sElectrolyteSolution</li><li>该产品为即饮型电解质补水饮料，面向1岁及以上儿童，同时适合全家使用</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>该动作值得关注，因为电解质饮料正在从运动饮料货架进入家庭健康管理</li><li>品牌强调疾病、热暴露、旅行等脱水风险场景，而不是高强度训练</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这说明补水赛道正在细分为运动补给、日常补水和家庭恢复三个层次</li><li>对国内品牌而言，电解质水后续竞争不仅看含量，还要看人群安全感、家庭使用理由和渠道可信度</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>PR Newswire / Dr. Brown's，2026-05-20，https://www.prnewswire.com/news-releases/dr-browns-launches-electrolyte-solution-302777987.html</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 11</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>MOSH高蛋白棒进驻Target，脑健康与蛋白合流</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P11</div>
+      </div>
+      <div class="caption">Target货架中的高蛋白棒陈列</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>MOSH5月18日宣布，MOSHHighProtein进入美国超过2000家Target门店，这是品牌迄今最大规模零售铺货</li><li>该Target专属四包装每条含20克蛋白，并添加肌酸和MOSHSignatureBrainBlend，提供花生酱杯、海盐巧克力和燕麦巧克力片三种口味</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>事件重点在于，高蛋白不再只服务增肌和代餐，也开始与脑健康、女性健康和日常能量管理绑定</li><li>MOSH由MariaShriver和PatrickSchwarzenegger共同创立，品牌沟通把“脑与身体”合并表达，强化家庭和大众渠道的可理解性</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对品牌竞争意味着，单一蛋白克数正在变成基础门槛</li><li>未来高蛋白产品需要叠加更明确的场景利益，例如认知、饱腹、情绪、女性健康或运动恢复，但每个功能都必须有可说明的成分依据</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>PR Newswire / MOSH，2026-05-18，https://www.prnewswire.com/news-releases/mosh-high-protein-hits-2-000-target-stores-nationwide-taking-brain-health-mainstream-302774006.html</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 12</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>MUSH上新蛋白燕麦，早餐场景继续高蛋白化</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P12</div>
+      </div>
+      <div class="caption">即食燕麦杯与咖啡早餐场景</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>MUSH5月18日宣布，与BethennyFrankel合作推出限定新品MochaLatteProteinOvernightOats，并在美国多数Target门店独家销售</li><li>新品把咖啡馆风味与即食燕麦、蛋白营养结合，主打更简洁、聪明、方便的早餐选择</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>该产品的价值不在于单一新品，而在于高蛋白正在进入早餐即食化、冷藏化和风味咖啡化场景</li><li>隔夜燕麦原本承接便捷早餐和膳食纤维需求，加入蛋白与摩卡拿铁风味后，更容易覆盖通勤、健身后早餐和办公室代餐人群</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这说明运动营养品牌需要关注“餐时”而不仅是“训练前后”</li><li>如果蛋白补充被早餐、咖啡和零食品牌日常化，专业品牌要么强化科学剂量和恢复效率，要么进入更高频的餐饮化使用场景</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>PR Newswire / MUSH，2026-05-18，https://www.prnewswire.com/news-releases/bethenny-frankel-teams-up-with-mush-to-launch-mocha-latte-protein-overnight-oats-exclusively-at-target-302773864.html</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 13</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>IM8营收指引上调，运动明星模型强化健康品牌资产</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P13</div>
+      </div>
+      <div class="caption">足球训练基地营养中心场景</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>Prenetics5月14日发布2026年一季度初步业绩，旗下高端健康与长寿品牌IM8收入同比接近6倍增长，并将2026全年IM8收入指引上调至1.90亿至2.10亿美元</li><li>公司还披露IM8与InterMiamiCF达成多年战略合作，包括俱乐部持有Prenetics股权、部分球员肖像权益，以及在训练基地设立IM8NutritionCenter</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>该动作说明，运动营养和大健康品牌正在从代言投放走向更深的权益绑定</li><li>与传统明星广告相比，俱乐部权益、训练中心和球员使用场景能更直接连接“专业运动表现”和“大众健康管理”两类叙事，提高品牌资产沉淀</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>对功能食品企业而言，运动IP不应只用于曝光，还应服务产品教育、场景试用和专业信任</li><li>国内品牌如果布局赛事和运动社群，也需要把产品利益点与运动后恢复、日常营养和长期健康目标绑定</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>Nasdaq / Prenetics，2026-05-14，https://www.nasdaq.com/press-release/prenetics-announces-preliminary-record-q1-2026-results-im8-revenue-growing-nearly-6x</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 14</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>Herbalife联手C罗，精英运动营养继续大众化</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P14</div>
+      </div>
+      <div class="caption">C罗运动训练与营养补给场景</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>Herbalife5月13日宣布启动“FuelLikeRonaldo”全球活动，将精英运动员营养和表现策略转化为日常健康人群可理解的实践建议</li><li>公司强调其与C罗自2013年以来的合作，并提到Formula1蛋白奶昔和Herbalife24CR7Drive水合饮料等产品经验</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>这类活动的关键不在于单个代言人，而在于把专业运动补给拆解成大众可执行的能量、恢复和日常规律</li><li>C罗提供的是高认知体育资产，Herbalife提供的是蛋白、补水和体重管理产品矩阵，二者共同把“像运动员一样管理身体”转成消费语言</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对品牌竞争的启示是，运动营养大众化需要降低认知门槛</li><li>品牌不能只强调成分和克数，还要把使用时点、搭配方式、训练强度和生活场景讲清楚，才能从专业圈层扩展到泛健康人群</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>PR Newswire / Herbalife，2026-05-13，https://www.prnewswire.com/apac/news-releases/herbalife-and-cristiano-ronaldo-bring-performance-nutrition-to-everyday-routines-with-fuel-like-ronaldo-campaign-302769312.html</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 15</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>Ready蛋白棒进入Target，运动零食渠道继续扩张</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P15</div>
+      </div>
+      <div class="caption">Ready蛋白棒盒装与Target货架</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>Ready5月12日宣布，其蛋白棒产品进入美国Target全国门店和Target.com，采用5条装盒装规格，包含ChocolatePeanutButter、ChocolateChip、DarkChocolateCoconutAlmond和DarkChocolateSeaSalt等口味</li><li>公司同时披露，Ready产品已覆盖超过47000个零售点，包括Target、Walmart、Costco、Sam'sClub、BJ's、TheVitaminShoppe、WholeFoods等渠道</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>Ready的扩张说明运动零食品牌正在从健身房和专业营养渠道进入大众零售网络</li><li>盒装规格提高家庭囤货和办公室分享的可能性，多口味组合则降低首次尝试门槛</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对国内品牌的启示是，渠道宽度会放大品类教育速度</li><li>蛋白棒如果要从小众训练补剂变成日常健康零食，需要在价格带、口味接受度、包装规格和复购场景上接近主流零食</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>PR Newswire / Ready，2026-05-12，https://www.prnewswire.com/news-releases/ready-launches-its-highly-successful-protein-bars-nationwide-at-target-302769487.html</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 16</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>安琪酵母展示酵母蛋白，透明高蛋白饮料原料受关注</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">80%</div>
+      </div>
+      <div class="caption">透明高蛋白功能水实验室场景</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>安琪酵母5月8日宣布，其在VitafoodsEurope2026展示AngeoPro酵母蛋白</li><li>该原料定位为高纯度酵母蛋白解决方案，AngeoProS80-A蛋白含量不低于80%，具备100%溶解和透明特性，可用于透明高蛋白功能水和即饮饮料，避免传统蛋白在饮料中的浑浊和沉淀问题</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>这项原料动作值得关注，因为当前蛋白水、透明蛋白饮料和低负担即饮产品正在成为新品高频方向</li><li>乳清蛋白虽然成熟，但在透明度、口感、稳定性和乳源限制上仍有技术挑战</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>对品牌竞争而言，透明蛋白水的壁垒不只是概念，而是原料溶解度、稳定性、口感和供应链</li><li>上游原料创新会直接影响下游饮料品牌的上市速度和差异化表达</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>PR Newswire / Angel Yeast，2026-05-08，https://www.prnewswire.com/news-releases/angel-yeast-at-vitafoods-europe-2026-pioneering-global-nutrition-and-health-trends-with-angeopro-yeast-protein-302766639.html</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 17</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>Propel推出Clear Protein，水合、蛋白和纤维合并表达</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P17</div>
+      </div>
+      <div class="caption">Clear Protein条包与水杯冲调场景</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>Propel5月6日宣布推出PropelClearProtein</li><li>新品为即冲粉形式，每份含20克乳清蛋白、3克纤维和电解质，零糖、90卡路里，不含人工香精、甜味剂和添加色素，提供PeachGinger、ApplePear、Watermelon三种口味，并已在Walmart.com、Amazon、Gatorade.com和TikTokShop销售</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>虽然发布时间早于本周，但该产品对本期判断具有补充价值</li><li>Propel把蛋白、纤维和水合放在同一饮用方案中，并明确提及GLP-1使用者的营养需求，说明海外功能饮料正在围绕体重管理、肌肉维持、消化健康和补水进行复合设计</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这意味着蛋白水不一定只以瓶装即饮出现</li><li>粉剂、条包和即饮饮料可能共同构成货架，品牌需要根据成本、口感、教育难度和渠道场景选择剂型</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>PR Newswire / Propel，2026-05-06，https://www.prnewswire.com/news-releases/propel-launches-clear-protein-a-refreshing-new-take-on-functional-hydration-with-20g-protein-fiber-and-electrolytes-302763738.html</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 18</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 03 消费洞察</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">18</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>行业趋势</h2>
+        <ul><li>消费者调研报告本周可核验洞察集中在三个方向：健康饮食成为食品生态重构主线，蛋白从专业运动成分变成大众日常消费语言，植物基与发酵蛋白继续寻找更可信的应用场景</li><li>对康比特市场中心而言，核心问题是把“成分热度”转化为明确人群、明确场景和明确证据的产品判断</li><li>信息需持续跟踪</li><li>信息需持续跟踪</li></ul>
+      </div>
+    </div>
+    <div class="judgement">消费洞察要转化为可执行产品判断。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 19</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>食品未来报告强调健康饮食与即时体验</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P19</div>
+      </div>
+      <div class="caption">全球食品生态链路图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">主线</div>
+        <ul><li>Strategy&amp;/PwC在2026年5月发布</li><li>报告将未来十年重塑食品生态的结构性趋势归纳为健康饮食、即时体验消费与气候环境变化，并识别贯穿食品生态全链路的九大增长领域</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">证据</div>
+        <ul><li>这一判断与运动营养和功能食品高度相关</li><li>消费者并不只为“健康”买单，还需要可感知的口味、便利性、即时满足和明确场景</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>行业启示是，市场中心需要同时追踪上游原料、渠道场景和人群表达</li><li>未来食品竞争会从“有什么成分”推进到“在什么场景解决什么问题”</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">Strategy&amp;/PwC在2026年5月发布。报告将未来十年重塑食品生态的结构性趋势归纳为健康饮食、即时体验消费与气候环境变化，并识别贯穿食品生态全链路的九大增长领域。报告关注的不只是单个品类，而是消费者端“功能+体验”的双轮升级和生产端资源约束共同作用下的产业变化。这一判断与运动营养和功能食品高度相关。消费者并不只为“健康”买单，还需要可感知的口味、便利性、即时满足和明确场景。蛋白水、电解质水、功能零食和药食同源产品如果只强调成分概念，容易陷入同质化；如果能把功能利益与早餐、运动后、通勤、办公室和银发营养等场景连接，才更容易形成复购。行业启示是，市场中心需要同时追踪上游原料、渠道场景和人群表达。未来食品竞争会从“有什么成分”推进到“在什么场景解决什么问题”。</div>
+      <footer>
+        <span>Strategy&amp; / PwC，2026-05，https://www.strategyand.pwc.com/cn/zh/reports-and-studies/2026/future-of-food-may2026.html</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 20</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>蛋白需求日常化，零食成为补充入口</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">73%</div>
+      </div>
+      <div class="caption">蛋白需求从健身房到办公室的路径图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">结论</div>
+        <ul><li>百事公司5月21日发布PopCornersProtein时同步披露消费者信息：73%的美国人每天有意识摄入蛋白，超过一半消费者借助零食帮助完成蛋白目标</li><li>虽然该数据来自品牌发布语境，但它与近期全球食品饮料趋势一致，说明蛋白正在从健身房营养补剂进入日常饮食管理</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">数据</div>
+        <ul><li>关键变化在于，消费者对蛋白的理解正在变宽</li><li>蛋白不只对应增肌，也被用于饱腹、体重管理、早餐替代、健康零食和轻运动恢复</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">启示</div>
+        <ul><li>对品牌启示是，蛋白产品需要区分两类路线：专业路线强调剂量、吸收、运动恢复和第三方检测</li><li>日常路线强调口味、轻负担、便利和复购频率</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">增长机会取决于人群、场景与成分的精确匹配。</div>
+      <footer>
+        <span>PepsiCo，2026-05-21，https://www.pepsico.com/newsroom/stories/2026/popcorners-expands-into-protein-offerings-with-a-new-take-on-its-signature-crunch</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 21</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>植物基报告发布，替代蛋白进入证据竞争</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P21</div>
+      </div>
+      <div class="caption">植物基蛋白原料与食品饮料应用图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">结论</div>
+        <ul><li>GFI在2026年5月发布报告，内容覆盖商业格局、投资、消费者洞察、科学技术、政府与监管等板块</li><li>报告把植物基肉、海鲜、蛋、乳制品和配料放在同一产业图谱中观察，说明替代蛋白竞争已经从单一产品扩展到原料、工艺、成本和消费者接受度的系统竞争</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">数据</div>
+        <ul><li>对运动营养和功能食品而言，植物基蛋白的机会不只在素食人群</li><li>更重要的是，它可用于低乳糖、低过敏风险、可持续叙事和复合蛋白配方</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">启示</div>
+        <ul><li>行业启示是，替代蛋白需要回到营养价值和使用场景</li><li>若面向蛋白饮料、蛋白棒或银发营养，应清楚说明蛋白来源、含量、口感解决方案和适用人群，避免把植物基当作泛化卖点</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">增长机会取决于人群、场景与成分的精确匹配。</div>
+      <footer>
+        <span>Good Food Institute，2026-05，https://gfi.org/wp-content/uploads/2026/05/GFI_2026_State-of-the-Industry-Plant-based-meat-seafood-eggs-dairy-and-ingredients.pdf</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 22</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>THANKS</h1>
+      </div>
+      
+    <div class="thanks-layout">
+      <div class="eyebrow orange">CPT MARKET INTELLIGENCE</div>
+      <h1>THANKS</h1>
+      <p>市场中心 · 周度信息图版</p>
+    </div>
+    <div class="judgement">下一步不是增加页数，而是把信号转成产品与渠道动作。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.05.19-2026.05.25</span>
+      </footer>
+    </section>
+</body>
+</html>

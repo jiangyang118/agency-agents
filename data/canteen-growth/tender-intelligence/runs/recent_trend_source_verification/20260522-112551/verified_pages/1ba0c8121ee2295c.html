@@ -1,0 +1,441 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html ">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" />
+	<meta name="Keywords" Content="银联 ,UnionPay,中国银联,中国银联采购,中国银联供应商门户,中国银联采购平台" />
+    <title>中国银联</title>
+    <link type="image" rel="icon" href="/jcepp-esp/resources/imgs/favicon.png"/>
+    <link type="text/css" rel="stylesheet" href="/jcepp-esp/resources/plugins/webuploader/webuploader.css?v=" />
+    <link href="/jcepp-esp/resources/css/reset.css?v=" rel="stylesheet" />
+    <link href="/jcepp-esp/resources/css/popup.css?v=" rel="stylesheet" /> 
+    <link href="/jcepp-esp/resources/css/style.css?v=" rel="stylesheet" />
+    <link href="/jcepp-esp/resources/css/individuation.css?v=" rel="stylesheet" />
+    <script type="text/javascript" src="/jcepp-esp/resources/js/jquery1.10.2.js?v="></script>
+    <script type="text/javascript" src="/jcepp-esp/resources/plugins/webuploader/webuploader.js?v="></script>
+    <script type="text/javascript" src="/jcepp-esp/resources/plugins/validate/jquery.validate.js?v1="></script>
+	<script type="text/javascript" src="/jcepp-esp/resources/plugins/validate/jquery.validate.messages_zh.js?v1="></script>
+    <script type="text/javascript" src="/jcepp-esp/resources/plugins/layer/layer.js?v="></script>
+	<script type="text/javascript" src="/jcepp-esp/resources/plugins/layer/layui.js?v="></script>
+	<script type="text/javascript" src="/jcepp-esp/resources/plugins/datepicker/WdatePicker.js?v="></script>
+	<script type="text/javascript" src="/jcepp-esp/resources/plugins/tmpl/jquery.tmpl.js?v="></script>
+	<script type="text/javascript" src="/jcepp-esp/resources/plugins/md5/md5.js?v="></script>
+	<script type="text/javascript" src="/jcepp-esp/resources/plugins/wordEdit/js/index.js?v="></script>
+	<script type="text/javascript" src="/jcepp-esp/resources/plugins/base64/base64.js?v="></script>
+    <script src="/jcepp-esp/resources/js/fingerprintjs2_2.1.5.min.js"></script>
+
+    <script type="text/javascript">
+    	var webRoot="/jcepp-esp/";
+    	var fingerId="";
+        var options = {};
+        if (window.requestIdleCallback) {
+            requestIdleCallback(function () {
+                //必须在v2.0语法提供options参数
+                Fingerprint2.getV18(options, function (result, components) {
+                    console.log(result);//结果是哈希指纹
+                    fingerId=result;
+                    console.log("step2"+fingerId);
+                })
+                console.log(fingerId);
+            })
+        } else {
+            setTimeout(function () {
+                Fingerprint2.getV18(options, function (result, components) {
+                    console.log("fingerId:"+result);
+                    fingerId=result;
+                })
+            }, 5000)
+        }
+    </script>
+    <script type="text/javascript" src="/jcepp-esp/resources/js/main.js?v="></script>
+    
+    <script charset='UTF-8' src="/jcepp-esp/resources/plugins/saSdk/sensorsdata.min.js">
+        // sensorsdata.min.js请下载后自行部署,src改为自行部署的地址
+    </script>
+    <script charset="UTF-8">
+        var cUrl = location.href;
+        var serverUrl;
+        if(cUrl.indexOf("172.18.248.11")>-1 || cUrl.indexOf("localhost")>-1){
+            serverUrl = "http://172.18.248.11/analytics/sa?project=updefault";
+        }else{
+            serverUrl = "https://analytics.95516.com/sa?project=updefault";
+        }
+        console.log(cUrl);
+        console.log(serverUrl);
+        //初始化sdk
+        var sensors = window['sensorsDataAnalytic201505'];
+        sensors.init({
+            server_url: serverUrl,
+            heatmap:{scroll_notice_map:'not_collect'},
+            is_track_single_page:true,
+            use_client_time:true,
+            send_type:'beacon'
+        });
+        sensors.quick('autoTrack',{userid:""});
+    </script>
+
+</head>
+<body>
+		<style>
+		.top-line{border-bottom: 1px solid #858585;width: 90%;margin: 0 auto;}
+		.setmenu li a{text-decoration: none; }
+		.setmenu li a:hover{color: #82afff;}
+		.nav-ipv6{float: left;margin-left: 156px;margin-top: 27px;margin-right: 15px;}
+		.ul-tips a{cursor: default; font-size: 15px}
+	</style>
+ <!-- <div id="topFrame" class="topFrame">
+		<div id="top" class="top">
+			<div class="cgy">采购云</div>
+			<ul class="userinfo">
+									<li>
+        			<a href="/jcepp-esp/login/index">登录</a>  
+        			</li>
+    							
+			</ul>
+			<ul class="setmenu">
+				<span class="triangleup"></span>
+								<li><a href="/jcepp-esp/config/toPassword">修改密码</a></li>
+			</ul>
+		</div>
+</div> -->
+	
+	<div id="headerFrame" class="headerFrame">
+		<input type="hidden" class="roleCode" value=""/>
+		<input type="hidden" class="sourceType" value=""/>
+
+		<div id="header" class="header">
+			<div class="logo">
+				<span class="indexIcon logoIcon">&nbsp;</span>
+			</div>
+			<div class="nav-ipv6">
+				<img alt="" src="/jcepp-esp/resources/imgs/ipv6.png" width="34" height="26" />
+			</div>
+			<div class="vertical_line"></div>
+			<div class="cgpt">
+				<a href="/jcepp-esp" style="color: #FFF;">供应商门户</a>
+			</div>
+			
+							<ul class="ul-tips">
+				</ul>
+					</div>
+	</div>
+    
+<style>
+    .loading-div{position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100000000; overflow: hidden; border-radius: 8px; width: 150px; height: 150px; margin: auto; background: rgba(0,0,0,0.5); padding: 25px 45px;box-sizing: border-box;}
+    .loading-font{font-size: 18px; color: #fff; text-align: center; margin-bottom: 15px;}
+    .loading-icon{position: absolute; z-index: 1100; width: 60px; height: 60px; display: inline-block;}
+
+</style>
+<div class="loading-div hide" id="loading-div">
+	<div class="loading-font">加载中</div>
+	<div class="loading-icon"></div>
+</div><script>
+/*头部顶端*/
+$(".settin").on("click",function(){
+	$(".setmenu").toggle();
+})
+function logoutLi(){
+    $.post(webRoot+"config/logout",{}).done(
+        function(da,sta,xhr){
+            location.reload();
+        }
+    );
+}
+
+</script>	<style>
+	.mainContent .indexContent {width: 1215px;min-width: 1215px;margin: 0 auto;height: auto;padding: 20px 0px;}
+	.mainContent .noticeList {background-color: #fff;box-shadow: 0 2px 6px 0 rgba(0,0,0,0.20);min-height: 760px;}
+	.noticeList .head {height: 40px;line-height: 40px;border-bottom: 1px solid #EBEDF3;}
+	.noticeList .head span {color: #666666;font-size: 16px;margin-left: 12px;height: 40px;display: inline-block;}
+	.noticeList .back {margin-right: 20px;float: right;}
+	.noticeList .triangle{height: 0;width: 0;display: inline-block;position: relative;top: 27px;left: -43px;border-left: 5px solid transparent;border-right: 5px solid transparent;border-bottom: 0px solid transparent;}
+	.contentBox {padding: 0 30px; overflow-y: auto; min-height: 700px;position:relative;}
+	.contentBox>div {text-align: center;}
+	.contentBox .title {margin-top: 30px;color: #333333; font-size: 22px; font-weight: 700;}
+	.contentBox .type {margin-top: 10px;color: #666666;}
+	.contentBox .date {margin-top: 30px;color: #666666; font-size: 13px;}
+	.contentBox .content {margin-top: 40px;color: #333333;text-indent: 2em;text-align: left;}
+	/*.contentBox .fileTb{width:90%;position:absolute;bottom:30px;}*/
+	.contentBox .fileTb{width:90%;bottom:30px;}
+	body a{color:black;}
+</style>
+<div class="mainContent">
+	<div class="indexContent">
+		<div class="noticeList">
+			<div class="head">
+				<span>公告详情</span>
+				<a href="javascript:window.close();" class="back">返回</a>
+				<i class="triangle"></i>
+			</div>
+			<div class="contentBox">
+				<div class="title">中国银联2026年信息总中心北京中心餐饮服务采购项目采购公告</div>
+				<div class="type">[采购公告]</div>
+				<div class="date">2026-05-08</div>
+				<div class="content"><div class="Section0" style="layout-grid:15.6000pt;"><p class="p" style="line-height:150%;"><span style="mso-spacerun:&#39;yes&#39;;font-family:微软雅黑;font-size:12.0000pt;mso-font-kerning:0.0000pt;"><span style="font-family:微软雅黑"></span></span></p><p style=";text-indent:28px;line-height:150%"><span style=";font-family:宋体;font-size:14px"><span style="font-family:宋体">中国银联（以下简称</span><span style="font-family:宋体">“采购人”）根据工作需要，拟对下述项目以竞争性磋商方式进行采购。现邀请资质合格的供应商参加</span></span><span style=";font-family:宋体;font-size:14px">磋商</span><span style=";font-family:宋体;font-size:14px">。</span></p><h2 style="margin-top: 0;margin-bottom: 0;text-indent: 0;line-height: 150%"><a></a><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px">一、项目基本情况</span></strong><strong></strong></h2><p style="text-indent: 28px;line-height: 150%"><span style=";font-family:宋体;font-size:14px">1．采购项目名称：</span><span style=";font-family:宋体;font-size:14px"><span style="font-family:宋体">中国银联</span><span style="font-family:宋体">2026年信息总中心北京中心餐饮服务采购项目</span></span></p><p style="text-indent: 28px;line-height: 150%"><span style=";font-family:宋体;font-size:14px">2. 采购方式：竞争性磋商</span></p><p style="text-indent: 28px;line-height: 150%"><span style=";font-family:宋体;font-size:14px">3</span><span style=";font-family:宋体;font-size:14px">．采购</span><span style=";font-family:宋体;font-size:14px">需求概要</span><span style=";font-family:宋体;font-size:14px"><span style="font-family:宋体">：拟采购</span><span style="font-family:宋体">1家供应商，为采购人</span></span><span style=";font-family:宋体;font-size:14px">北京中心提供餐饮服务</span><span style=";font-family:宋体;font-size:14px">，</span><span style=";font-family:宋体;font-size:14px"><span style="font-family:宋体">具体详见本文件</span><a></a><a><span style="font-family:宋体">第四章</span><span style="font-family:宋体">“采购需求说明”</span></a><span style="font-family:宋体">。</span></span></p><p style="margin-left: 0;text-indent: 28px;line-height: 150%"><span style=";font-family:宋体;font-size:14px">&nbsp;</span></p><p style=";text-indent:0;line-height:150%"><a></a><strong><span style="font-family: 黑体;font-size: 14px">二</span></strong><strong><span style="font-family: 黑体;font-size: 14px">、</span></strong><strong><span style="font-family: 黑体;font-size: 14px">合格供应商</span></strong><strong><span style="font-family: 黑体;font-size: 14px">的资格要求</span></strong><strong></strong></p><p style="margin-left: 0;text-indent: 28px;line-height: 150%"><a></a><span style=";font-family:宋体;font-size:14px"><a></a><a></a><a><span style="font-family:宋体">1.供应商须提供法人或者其他组织的营业执照等证明文件。</span></a></span></p><p style="margin-left: 0;text-indent: 28px;line-height: 150%"><span style=";font-family:宋体;font-size:14px">2.</span><span style="font-family: 宋体;font-size: 14px"><span style="font-family:宋体">必须为未被列入信用中国网站</span><span style="font-family:宋体">(www.creditchina.gov.cn)、中国政府采购网(www.ccgp.gov.cn)渠道信用记录失信被执行人、重大税收违法</span></span><span style="font-family: 宋体;font-size: 14px">失信主体</span><span style="font-family: 宋体;font-size: 14px">名单、政府采购严重违法失信行为记录名单的供应商，否则其响应将被拒绝。供应商在递交响应文件时，应提交</span><span style="font-family: 宋体;font-size: 14px">以上</span><span style="font-family: 宋体;font-size: 14px">查询截图并盖章，最终认定以采购人或采购代理机构查询结果为准。</span></p><p style="text-indent: 28px;line-height: 150%"><span style=";font-family:宋体;font-size:14px">3.</span><span style="font-family: 宋体;font-size: 14px">参加</span><span style="font-family: 宋体;font-size: 14px">本项目</span><span style="font-family: 宋体;font-size: 14px">采购</span><span style="font-family: 宋体;font-size: 14px">评审</span><span style="font-family: 宋体;font-size: 14px"><span style="font-family:宋体">前</span><span style="font-family:宋体">3年内在经营活动中没有重大违法记录，供应商</span></span><span style="font-family: 宋体;font-size: 14px">在递交响应文件时，应提交书面承诺。</span></p><p style="text-indent: 28px;line-height: 150%"><span style=";font-family:宋体;font-size:14px">&nbsp;</span></p><p style="line-height: 150%"><strong><span style="font-family: 黑体;font-size: 14px">三、获取采购文件</span></strong><strong></strong></p><p style="margin-left:28px;text-indent:0;line-height:150%"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">1.时间：</span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">从即日起至</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">2026</span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">年</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;<span style="font-family:宋体">5 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">月</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;<span style="font-family:宋体">14 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">日</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">18 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">点（北京时间）。</span></span></p><p style="margin-left:28px;text-indent:0;line-height:150%"><span style="font-family: 宋体;font-size: 14px">2.地点：</span><span style="font-family: 宋体;font-size: 14px">中国</span><span style="font-family: 宋体;font-size: 14px">银联采购门户在线发售，磋商文件不收取费用。</span></p><p style="margin-left: 0;text-indent: 28px;line-height: 150%"><span style="font-family: 宋体;font-size: 14px">3.方式：</span><span style="font-family: 宋体;font-size: 14px">供应商通过中国银联采购门户</span><a href="http://supplier.unionpay.com/"><span style=";font-family:宋体;color:rgb(0,0,0)">http://supplier.unionpay.com</span></a><span style="font-family: 宋体;font-size: 14px">领取</span><span style="font-family: 宋体;font-size: 14px">文件。未注册过的供应商须在中国银联采购门户注册成功后方可领取采购文件。</span></p><p><span style=";font-family:&#39;MS Gothic&#39;;font-size:14px">&nbsp;</span></p><p style="margin-left:0;text-indent:0;text-autospace:ideograph-numeric;line-height:150%"><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px">四、需求沟通会</span></strong><strong></strong></p><p style=";text-indent:28px;line-height:150%"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">1. </span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">时间：</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">2026</span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">年</span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;</span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">5</span></span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;</span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">月</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">15 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">日</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">10 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">点</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;<span style="font-family:宋体">00 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">分（北京时间）</span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">。</span></span><span style="text-decoration:underline;"></span></p><p style=";text-indent:28px;line-height:150%"><span style="font-family: 宋体;font-size: 14px">2. 沟通会</span><span style=";font-family:宋体;font-size:14px">地点：</span><span style=";font-family:宋体;font-size:14px">供应商远程参与，无需到现场。</span></p><p style="text-indent:28px;line-height:150%"><span style=";font-family:宋体;font-size:14px">主要目的：</span><span style=";font-family:宋体;font-size:14px">需求答疑、采购</span><span style=";font-family:宋体;font-size:14px">流程</span><span style=";font-family:宋体;font-size:14px">介绍</span><span style=";font-family:宋体;font-size:14px">，采购</span><span style=";font-family:宋体;font-size:14px">人会后</span><span style=";font-family:宋体;font-size:14px">不</span><span style=";font-family:宋体;font-size:14px">再组织</span><span style=";font-family:宋体;font-size:14px">相关</span><span style=";font-family:宋体;font-size:14px">答疑。供应商</span><span style=";font-family:宋体;font-size:14px">自主</span><span style=";font-family:宋体;font-size:14px">决定是否参会。</span></p><p style="margin-left:0;text-indent:0;text-autospace:ideograph-numeric;line-height:150%"><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px">&nbsp;</span></strong></p><h2 style="margin-top: 0;margin-bottom: 0;line-height: 150%"><a></a><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px">五</span></strong><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px"><span style="font-family:黑体">、</span><a></a></span></strong><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px">响应文件提交</span></strong><strong></strong></h2><p style="margin-left:0;text-indent:28px;line-height:150%"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">1. </span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">截止时间：</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">2026 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">年</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;<span style="font-family:宋体">5 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">月</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;<span style="font-family:宋体">21 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">日</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;<span style="font-family:宋体">9 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">点</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;<span style="font-family:宋体">30 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">分</span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">（北京时间）</span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">。</span></span><strong></strong></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">2. 纸质版文件递交地点：</span><span style=";font-family:华文中宋;font-size:14px"><span style="font-family:华文中宋">北京市海淀区东北旺西路</span><span style="font-family:华文中宋">8号中关村软件园22号楼中国银联信息总中心北京中心一层第八会议室</span></span><span style="font-family: 宋体;font-size: 14px">。</span><span style="font-family: 宋体;font-size: 14px">&nbsp;</span><span style="font-family: 宋体;font-size: 14px">&nbsp;</span></p><p style=";text-indent:28px;line-height:150%"><strong><span style="font-family: 宋体;font-size: 14px">3. </span></strong><strong><span style="font-family: 宋体;font-size: 14px">本项目为电子评审采购项目，请供应商认真阅读并遵守以下注意事项：</span></strong></p><p style=";text-indent:28px;line-height:150%"><span style="font-family: 宋体;font-size: 14px">（</span><span style="font-family: 宋体;font-size: 14px">1</span><span style="font-family: 宋体;font-size: 14px">）供应商应在评审开始时间前，在中国银联供应商门户提交电子版响应文件</span><span style="font-family: 宋体;font-size: 14px">，</span><span style="font-family: 宋体;font-size: 14px">并在规定时间前至指定地点递交密封好的纸质响应文件（仅须正本一份）。未按时递交磋商响应文件电子版或纸质版的，采购人有权拒绝其参加磋商。</span><span style="font-family: 宋体;font-size: 14px">&nbsp;</span></p><p style=";text-indent:28px;line-height:150%"><span style="font-family: 宋体;font-size: 14px">（</span><span style="font-family: 宋体;font-size: 14px">2</span><span style="font-family: 宋体;font-size: 14px">）采购人以供应商提交的响应文件电子版作为评审依据。供应商递交的纸质响应文件</span><span style="font-family: 宋体;font-size: 14px">应与电子版保持一致，如有不一致采购人有权拒绝其磋商响应</span><span style="font-family: 宋体;font-size: 14px">，推荐使用胶印装订，不可使用金属钉、金属环、曲别针等金属材质装订。</span></p><p style=";text-indent:28px;line-height:150%"><span style="font-family: 宋体;font-size: 14px">（</span><span style="font-family: 宋体;font-size: 14px">3</span><span style="font-family: 宋体;font-size: 14px"><span style="font-family:宋体">）具体操作手册可自行登录中国银联供应商门户，在</span><span style="font-family:宋体">“</span></span><span style="font-family: 宋体;font-size: 14px">操作手册</span><span style="font-family: 宋体;font-size: 14px">”处下载。</span></p><p style=";text-indent:28px;line-height:150%"><span style="font-family: 宋体;font-size: 14px">（</span><span style="font-family: 宋体;font-size: 14px">4</span><span style="font-family: 宋体;font-size: 14px">）如有问题请随时与下方银联采购办联系人沟通解决。</span></p><p style=";line-height:150%"><span style="font-family: 宋体;line-height: 150%;font-size: 14px">&nbsp;</span></p><h2 style="margin-top:0;margin-bottom:0;text-autospace:ideograph-numeric;line-height:150%"><a></a><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px">六</span></strong><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px">、开启</span></strong><strong><span style="font-family: Arial;line-height: 150%;font-size: 14px"><span style="font-family:黑体">及磋商开始时间</span></span></strong><strong></strong></h2><p style="text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><a></a><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><a></a><a></a><a></a><a><span style="font-family:宋体">1. </span></a></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">时间：</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">2026 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">年</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;<span style="font-family:宋体">5 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">月</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;<span style="font-family:宋体">21 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">日</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;<span style="font-family:宋体">9 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">点</span></span><span style="text-decoration:underline;"><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)">&nbsp;<span style="font-family:宋体">30 </span></span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">分</span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">（北京时间）</span></span><span style="font-family: 宋体;font-size: 14px;background: rgb(255, 255, 0)"><span style="font-family:宋体">。</span></span><span style="text-decoration:underline;"></span></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">2. 磋商地点：</span><span style=";font-family:华文中宋;font-size:14px"><span style="font-family:华文中宋">北京市海淀区东北旺西路</span><span style="font-family:华文中宋">8号中关村软件园22号楼中国银联信息总中心北京中心一层第八会议室</span></span><span style="font-family: 宋体;font-size: 14px">。如有变</span><span style="font-family: 宋体;font-size: 14px">更，另行通知。</span></p><p style="margin-left:0;text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><strong><span style="font-family: 宋体;font-size: 14px">3. </span></strong><strong><span style="font-family: 宋体;font-size: 14px">现场评审注意事项：</span></strong><span style="font-family: 宋体;font-size: 14px">组织</span><span style="font-family: 宋体;font-size: 14px">磋商</span><span style="font-family: 宋体;font-size: 14px">当日，供应商必须派授权代表和相关商务、技术人员按时到现场，按采购人的要求依次进行</span><span style="font-family: 宋体;font-size: 14px">磋商</span><span style="font-family: 宋体;font-size: 14px">。</span></p><h2 style="margin-top: 0;margin-bottom: 0;line-height: 150%"><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px">&nbsp;</span></strong></h2><h2 style="margin-top: 0;margin-bottom: 0;line-height: 150%"><a></a><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px">七</span></strong><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px">、公告期限</span></strong><strong></strong></h2><p style=";text-indent:28px;line-height:150%"><span style="font-family: 宋体;font-size: 14px">自本公告发布之日起</span><span style="font-family: 宋体;font-size: 14px">5</span><span style="font-family: 宋体;font-size: 14px">个工作日。</span></p><p style="margin-left:0;text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">&nbsp;</span></p><h2 style="margin-top: 0;margin-bottom: 0;line-height: 150%"><a></a><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px"><a></a><a></a><a><span style="font-family:黑体">八</span></a></span></strong><strong><span style="font-family: 黑体;line-height: 150%;font-size: 14px">、其他补充事宜</span></strong><strong></strong></h2><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">1. </span><span style="font-family: 宋体;font-size: 14px">单位负责人为同一人或者存在</span><span style="font-family: 宋体;font-size: 14px">直接</span><span style="font-family: 宋体;font-size: 14px">控股、管理关系的不同单位，不得参加同一</span><span style="font-family: 宋体;font-size: 14px">包件</span><span style="font-family: 宋体;font-size: 14px">投标或者未划分</span><span style="font-family: 宋体;font-size: 14px">包件</span><span style="font-family: 宋体;font-size: 14px">的同一</span><span style="font-family: 宋体;font-size: 14px">采购</span><span style="font-family: 宋体;font-size: 14px">项目投标。</span><span style="font-family: 宋体;font-size: 14px">如</span><span style="font-family: 宋体;font-size: 14px">采购人</span><span style="font-family: 宋体;font-size: 14px">发现存在上述情况，</span><span style="font-family: 宋体;font-size: 14px">有权取消</span><span style="font-family: 宋体;font-size: 14px">相关</span><span style="font-family: 宋体;font-size: 14px">供应商参与该项目的资格</span><span style="font-family: 宋体;font-size: 14px">或重新组织磋商</span><span style="font-family: 宋体;font-size: 14px">。</span></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">2. 为本项目提供整体设计、规范编制或者项目管理、监理、检测等服务的供应商，以及与上述供应商单位负责人为同一人、或者存在直接控股关系或管理关系的相关方，均不得参加本次采购活动。</span></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">3. 报名</span><span style="font-family: 宋体;font-size: 14px">供应商</span><span style="font-family: 宋体;font-size: 14px">可按以下联系方式</span><span style="font-family: 宋体;font-size: 14px">对</span><span style="font-family: 宋体;font-size: 14px">公告内容或采购文件进行询问。如提出质疑</span><span style="font-family: 宋体;font-size: 14px">，</span><span style="font-family: 宋体;font-size: 14px"><span style="font-family:宋体">须在提交响应文件截止日的</span><span style="font-family:宋体">2个工作日前提出</span></span><span style="font-family: 宋体;font-size: 14px">，</span><span style="font-family: 宋体;font-size: 14px">按银联</span><span style="font-family: 宋体;font-size: 14px">供应商注册网</span><span style="font-family: 宋体;font-size: 14px">站发布的《中国银联</span><span style="font-family: 宋体;font-size: 14px">采购质疑</span><span style="font-family: 宋体;font-size: 14px">处理说明》相关要求，按以下联系方式发出书面质疑函。对于未按前述要求提出的质疑，采购人有权不予答复。</span></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">项目经理：</span><span style="font-family: 宋体;font-size: 14px">修女士</span></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">联系电话：</span><span style="font-family: 宋体;font-size: 14px">021-20632383</span></p><p style=";text-indent:28px;line-height:150%"><span style="font-family: 宋体;font-size: 14px"><span style="font-family:宋体">电子邮箱：</span><span style="font-family:宋体">xiuxiaobei@unionpay.com</span></span></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px"><span style="font-family:宋体">地址：上海浦东新区国展路</span><span style="font-family:宋体">1899号银联中心24F集中采购管理办公室 </span></span></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">4.如发现采购人员有违规违纪行为，请向公司相关部门举报。</span></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">举报受理方式：直接送达或邮寄</span></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">联系部门：中国银联纪检办公室</span></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px"><span style="font-family:宋体">联系电话：（</span><span style="font-family:宋体">021）50362350</span></span></p><p style=";text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px"><span style="font-family:宋体">通讯地址：上海市浦东新区锦绣路</span><span style="font-family:宋体">998号纪检办公室</span></span></p><p style=";text-indent:0;text-autospace:ideograph-numeric;line-height:150%"><strong><span style="font-family: 黑体;font-size: 14px">&nbsp;</span></strong></p><p style=";text-indent:0;text-autospace:ideograph-numeric;line-height:150%"><strong><span style="font-family: 黑体;font-size: 14px">九、</span></strong><strong><span style="font-family: 黑体;font-size: 14px">采购人信息</span></strong><strong></strong></p><p style="margin-left:28px;text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">采购人：中国银联股份有限公司</span></p><p style="margin-left:28px;text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px"><span style="font-family:宋体">地址：上海市浦东新区国展路</span><span style="font-family:宋体">1899号中国银联中心</span></span><span style="font-family: 宋体;font-size: 14px">24楼</span></p><p style=";text-indent:56px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">项目经理：</span><span style="font-family: 宋体;font-size: 14px">修女士</span></p><p style=";text-indent:56px;text-autospace:ideograph-numeric;line-height:150%"><span style="font-family: 宋体;font-size: 14px">联系电话：</span><span style="font-family: 宋体;font-size: 14px">021-20632383</span></p><p style="margin-left:28px;text-indent:28px;line-height:150%"><span style="font-family: 宋体;font-size: 14px"><span style="font-family:宋体">电子邮箱：</span><span style="font-family:宋体">xiuxiaobei@unionpay.com</span></span></p><p style="margin-left:28px;text-indent:28px;text-autospace:ideograph-numeric;line-height:150%"><strong><span style="font-family: 宋体;font-size: 14px"><span style="font-family:宋体">中国银联供应商注册网址：</span><span style="font-family:宋体">http://supplier.unionpay.com</span></span></strong></p><p class="p" style="line-height:150%;"><span style="mso-spacerun:&#39;yes&#39;;font-family:微软雅黑;font-size:12.0000pt;mso-font-kerning:0.0000pt;font-weight: bold;"></span><br/></p><p class="p" style="text-align:right;line-height:150%;"><span style="mso-spacerun:&#39;yes&#39;;font-family:微软雅黑;font-size:12.0000pt;mso-font-kerning:0.0000pt;"><span style="font-family:微软雅黑">中国银联股份有限公司</span></span><span style="mso-spacerun:&#39;yes&#39;;font-family:微软雅黑;font-size:12.0000pt;mso-font-kerning:0.0000pt;"></span></p><p class="p" style="text-align:right;line-height:150%;"><span style="mso-spacerun:&#39;yes&#39;;font-family:微软雅黑;font-size:12.0000pt;mso-font-kerning:0.0000pt;">&nbsp;&nbsp;2026年5月8日</span><span style="mso-spacerun:&#39;yes&#39;;font-family:微软雅黑;font-size:12.0000pt;mso-font-kerning:0.0000pt;"></span></p><p class="MsoNormal"><span style="mso-spacerun:&#39;yes&#39;;font-family:Calibri;font-size:10.5000pt;mso-font-kerning:1.0000pt;"></span></p></div><!--EndFragment--></div>
+				
+							</div>
+			<input type="hidden" id="newsType" value="02"/>
+			<input type="hidden" id="projectId" value="5804553d9c344144b84428bdf6e869a1"/>
+			
+	</div>
+</div>
+	<style>
+    .table-4-form .label {
+        width: 30%;
+    }
+
+    modal .table-4-list td {
+        height: 40px;
+    }
+    .table-4-form .textContent {
+        width: 70%;
+    }
+
+    .errorTip {
+        top: -5px;
+        right: 8px;
+        left: auto;
+    }
+    .btn-register-mobile, .btn-register-mobile-disabled {
+        background-color: #4780EA;
+        width: 112px;
+        min-width: 58px;
+        height: 32px;
+        line-height: 28px;
+        line-height: 30px;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        padding: 0 15px;
+        margin-right: 0px;
+        border: 0px;
+        text-align: center;
+    }
+
+    .btn-register-mobile:hover {
+        background-color: #3258AA;
+    }
+
+    .btn-register-mobile-disabled {
+        background-color: #B1B1B1;
+        cursor: not-allowed;
+        color: #E9E9E9;
+    }
+</style>
+<div id="supplierInfo" class="hide popContent" style="line-height: 30px">
+    <form name="supplierInfoContentForm" id="supplierInfoContentForm" method="post">
+        <table class="table-4-form table-4-list supplierInfoTable" style="width: 90%;margin-top: 20px;">
+            <input type="hidden" id="newsId" value="16e15e6a70b845b285e48e41f4ec595e"/>
+            <tr style="height: 40px;">
+            <td class="label"><span class="alarm">*</span>公司名称</td>
+            <td class="textContent" colspan="2">
+                <input type="text" required="true" id="companyName" name="companyName"/>
+            </td>
+        </tr>
+            <tr style="height: 40px;">
+            <td class="label"><span class="alarm">*</span>统一社会信用代码</td>
+            <td class="textContent" colspan="2">
+                <input type="text" required="true" id="creditCode" name="creditCode" organizeCode="true"
+                       maxlength="18"/>
+            </td>
+        </tr>
+            <tr style="height: 40px;">
+            <td class="label"><span class="alarm">*</span>验证码</td>
+            <td class="textContent">
+                
+                <input id="mobileRegisterCode" name="smsRandCode" required="true" type="text"
+                       placeholder="请填写验证码"/>
+            </td>
+            <td style="width:26%;">
+                <div style="text-align: left;">
+                    <a href="javascript:loadImg();"><img src="" title="看不清换一张" class="randImg"
+                                                         id="mRandImg" width="112px" height="32px"
+                                                         border="1"></a>
+                </div>
+            </td>
+        </tr>
+            <tr style="height: 40px;">
+            <td class="label"><span class="alarm">*</span>姓名</td>
+            <td class="textContent" colspan="2">
+                <input type="text" required="true" id="userName" name="userName"/>
+            </td>
+        </tr>
+            <tr style="height: 40px;">
+            <td class="label"><span class="alarm">*</span>手机号码</td>
+            <td class="textContent" colspan="2">
+                <input type="number" required="true" id="mobileNo" name="mobileNo"
+                       onkeypress="if (this.value.length==11) return false; "/>
+            </td>
+        </tr>
+            <tr style="height: 40px;">
+            <td class="label"><span class="alarm">*</span>手机验证码</td>
+            <td class="textContent">
+              
+                <input name="phoneCode" id="phoneCode" type="text" required="true"
+                       placeholder="请输入手机动态验证码"/>
+            </td>
+            <td style="width:30%;">
+                <div style="text-align: left;">
+                    <input type="button" class="btn-register-mobile" id="getMobileCode" value="获取验证码"/>
+                </div>
+            </td>
+        </tr>
+                                                            </table>
+    </form>
+    <div class="btn-div">
+        <input type="button" class="btn-normal" value="返回首页" id="submitnews" onclick="backIndex()">
+        <input type="button" class="btn-normal" value="下一步" id="addnews" onclick="nextBtn()">
+    </div>
+</div>
+<script type="text/javascript" src="/jcepp-esp/resources/custom/loginRegist/login.js?v=">
+</script>
+<script>
+
+    //点击查看详情弹出页面
+    function purchaseFile() {
+        layer.open({
+            skin: "open-modal",
+            title: "填写公司信息",
+            type: "1",
+            area: ["600px", "400px"],
+            shadeClose: true,
+            content: $('#supplierInfo'),
+            scrollbar: false,
+        });
+    }
+
+    function backIndex() {
+        window.location.href = webRoot;
+    }
+
+    function nextBtn() {
+        if (!$("#supplierInfoContentForm").valid()) {
+            UTILS.msg("表单数据格式有误！");
+            return false;
+        }
+        //3）已报名的供应商不能重复报名；
+
+        $.ajax({
+            url: webRoot + 'notice/checkSupplier',
+            data: {
+                creditCode: $("#creditCode").val(),
+                projectId: $("#projectId").val(),
+                newsId: $("#newsId").val(),
+                companyName: $("#companyName").val(),
+                phoneCode: $("#phoneCode").val(),
+                mobileNo: $("#mobileNo").val(),
+                userName: $("#userName").val()
+            },
+            type: "post",
+            dataType: "json",
+            async: false,
+            success: function (data) {
+                var creditCode = $("#creditCode").val();
+                setCookie("companyNo",creditCode);
+                setCookie("companyName",$("#companyName").val());
+                var companyNo2 = getCookie("companyNo");
+                if ("000000" == data.statusCode) {
+                } else if ("320007" == data.statusCode) {
+                    //集采供应商提示请先登录系统并跳转至登录页面；
+                    UTILS.msg(data.msg);
+                    window.location.href = webRoot;
+                } else if ("320016" == data.statusCode) {
+                    //分散供应商直接进入登录
+                    // window.location.href = webRoot;
+                    window.location.href = webRoot + "notice/fsIndex?mobileNo=" + $("#mobileNo").val();
+                    // window.location.href = webRoot + "login/smsLogin?mobileNo=" + $("#mobileNo").val()+"&phoneCode="+ $("#phoneCode").val();
+                } else if ("100056" == data.statusCode) {
+                    setCookie("companyNo",$("#creditCode").val());
+                    setCookie("companyName",$("#companyName").val());
+                    //如果都不是进入填写分散基本信息页面并自动带入已填写的联系人信息；
+                    window.location.href = webRoot + "register/toRgtBaseInfo?supplierId=" + data.data.supplierId+"&newsId="+$("#newsId").val();
+                }else if ("100055" == data.statusCode) {
+                    //如果供应商正在审核中跳转页面；
+                    window.location.href = webRoot + "notice/fsRegisterSuccess?supplierId=" + data.data.supplierId;
+                } else {
+                    UTILS.msg(data.msg);
+                    return;
+                }
+            }
+        });
+    }
+    function setCookie(name,value) {
+        if (value&&name){
+            document.cookie = name +'='+value;
+        }
+    };
+
+    function getCookie(name) {
+        var arr,reg = new RegExp("(^| )"+name +"=([^;]*)(;|$)");	//匹配字段
+        if (arr = document.cookie.match(reg)) {
+            return unescape(arr[2]);
+        }else {
+            return null;
+        }
+    }
+</script></div>
+
+	<!-- south -->
+<div class="footer-frame f_l">
+	<div class="footer">
+		<!--   农商专用   -->
+		<div class="relation" style="height: auto">
+			<span>业务支持：021-20632359</span>
+			<span>技术支持：021-20632393</span>
+			<span>工作时间: 工作日9:00-12:00 13:30-17:30 如有网站使用相关问题请登录后在"我的问题"提交问题，我们将在一个工作日内回复，感谢支持！  </span>
+		</div>
+		<div><span>联系邮箱：suppliergl@unionpay.com</span></div>
+		<div class="copyright">Copyright&nbsp;中国银联&nbsp;版权所有&nbsp;中国银联股份有限公司&nbsp;技术支持</div>
+
+		<!--   华夏专用
+		<div style="overflow: hidden;padding: 20px;width: 80%;margin: 0 auto;">
+			<div style="float: left;">
+				<p style="color: #cccccc;margin-bottom: 20px;">联系我们</p>
+				<div style="display: inline-block;">
+					<span style="line-height: 30px;">联系人:系统管理员</span>
+					<br>
+					<span style="line-height: 30px;">系统支持电话:010-xxxxxxxx</span>
+				</div>
+				<div style="display: inline-block;margin-left: 56px;">
+					<span style="line-height: 30px;">服务时间:周一至周五，8:30-17:00</span>
+					<br>
+					<span style="line-height: 30px;">联系邮箱:xxxxxxxx@unionpay.com.cn</span>
+				</div>
+			</div>
+			<div style="display: inline-block;margin-left: 18px;float: right;">
+				<span class="indexIcon wechart-icon">&nbsp;</span>
+			</div>
+			<div style="float:right;">
+				<p style="color: #cccccc;margin-bottom: 25px;">扫码关注</p>
+				<div style="display: inline-block;">
+					<span>中国银联</span>
+					<br>
+					<span>官方微信</span>
+				</div>
+			</div>
+			<div style="margin-top: 116px;text-align: center;clear:both;">Copyright&nbsp;中国银联&nbsp;版权所有&nbsp;中国银联股份有限公司&nbsp;技术支持</div>-->
+		</div>
+		
+	</div>
+</div>    <style>
+    .robot {
+        position: fixed;
+        right: 20px;
+        bottom: 5%;
+        transform: translate(0,-50%);
+        border-radius: 10px;
+        background: white;
+        padding: 3px;
+        border: 1px solid #5294F7;
+        cursor:pointer;
+    }
+    .robot > img {
+        width: 48px;
+        height: 48px;
+        border-radius: 10%;
+    }
+    .open-modal .layui-layer-content {padding: 0px;}
+    #robotIframe {border: 0px;}
+</style>
+</body>
+</html>

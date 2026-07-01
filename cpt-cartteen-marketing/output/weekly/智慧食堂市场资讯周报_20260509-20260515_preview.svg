@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#f8fafc"/>
+  <rect x="54" y="52" width="1172" height="616" rx="8" fill="#ffffff" stroke="#dfe5ee"/>
+  <text x="88" y="112" font-family="Arial, sans-serif" font-size="22" fill="#667085">CPT MARKET INTELLIGENCE</text>
+  <text x="88" y="190" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#101828">2026年05月第2周</text>
+  <text x="88" y="256" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#101828">智慧食堂市场资讯简报</text>
+  <text x="88" y="326" font-family="Arial, sans-serif" font-size="26" fill="#344054">覆盖周期：2026-05-09 至 2026-05-15</text>
+  <rect x="88" y="390" width="320" height="126" rx="8" fill="#eef3f8" stroke="#dce4ee"/>
+  <rect x="438" y="390" width="320" height="126" rx="8" fill="#f1f5f2" stroke="#dce4ee"/>
+  <rect x="788" y="390" width="320" height="126" rx="8" fill="#f7f2ea" stroke="#dce4ee"/>
+  <text x="116" y="442" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1c2430">宏观要闻</text>
+  <text x="116" y="482" font-family="Arial, sans-serif" font-size="20" fill="#667085">政策监管与行业标准</text>
+  <text x="466" y="442" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1c2430">行业趋势</text>
+  <text x="466" y="482" font-family="Arial, sans-serif" font-size="20" fill="#667085">项目动态与竞品信息</text>
+  <text x="816" y="442" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1c2430">消费洞察</text>
+  <text x="816" y="482" font-family="Arial, sans-serif" font-size="20" fill="#667085">用户需求与运营趋势</text>
+  <text x="88" y="594" font-family="Arial, sans-serif" font-size="22" fill="#344054">28页 · 22条入选信息 · 21个来源入口 · 8类剔除/无法核验信息</text>
+</svg>

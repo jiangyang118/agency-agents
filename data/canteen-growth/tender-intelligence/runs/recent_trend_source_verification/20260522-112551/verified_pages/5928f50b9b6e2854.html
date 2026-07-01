@@ -1,0 +1,377 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="/sgj/xhtml/jgswglj/css/style.css" rel="stylesheet" type="text/css" />
+  <script type="text/javascript" src="/sgj/xhtml/jgswglj/js/jquery.min.js"></script>
+<script src="/sgj/xhtml/jgswglj/js/jquery.SuperSlide.2.1.1.js" type="text/javascript" charset="utf-8"></script>
+<script src="/sgj/xhtml/jgswglj/js/jq_scroll.js" type="text/javascript"></script>
+      <script type="text/javascript" src="/sgj/xhtml/./js/util.js"></script>
+
+
+<meta name="SiteName" content="新疆维吾尔自治区机关事务管理局"/>
+<meta name="SiteDomain" content="http://sgj.xinjiang.gov.cn"/>
+<meta name="SiteIDCode" content="6500000018"/>
+<meta name="ColumnName" content="新闻资讯" />
+<meta name="ColumnDescription" content="转载最新新闻及动态"/>
+<meta name="ColumnKeywords" content="时事新闻"/>
+<meta name="ColumnType" content="新闻资讯"/>
+
+<meta name="others" content="页面生成时间 ttmp:1779359019480" />
+<title>新闻资讯_新疆维吾尔自治区机关事务管理局</title>
+
+</head>
+
+<body>
+
+
+<!--通用头开始-->
+<div class="header">
+  <div class="index_block top">
+    <div class="topl"> 
+                              <p>
+                                  <script>
+                                      var   CalendarData=new   Array(20);
+                                      var   madd=new Array(12);
+                                      var   TheDate=new Date();
+                                      var   tgString="甲乙丙丁戊己庚辛壬癸";
+                                      var   dzString="子丑寅卯辰巳午未申酉戌亥";
+                                      var   numString="一二三四五六七八九十";
+                                      var   monString="正二三四五六七八九十冬腊";
+                                      var   weekString="日一二三四五六";
+                                      var   sx="鼠牛虎兔龙蛇马羊猴鸡狗猪";
+                                      var   cYear;
+                                      var   cMonth;
+                                      var   cDay;
+                                      var   cHour;
+                                      var   cDateString;
+                                      var   DateString;
+                                      var   Browser=navigator.appName;
+                                  
+                                      function   init()
+                                      {
+                                          CalendarData[0]=0x41A95;
+                                          CalendarData[1]=0xD4A;
+                                          CalendarData[2]=0xDA5;
+                                          CalendarData[3]=0x20B55;
+                                          CalendarData[4]=0x56A;
+                                          CalendarData[5]=0x7155B;
+                                          CalendarData[6]=0x25D;
+                                          CalendarData[7]=0x92D;
+                                          CalendarData[8]=0x5192B;
+                                          CalendarData[9]=0xA95;
+                                          CalendarData[10]=0xB4A;
+                                          CalendarData[11]=0x416AA;
+                                          CalendarData[12]=0xAD5;
+                                          CalendarData[13]=0x90AB5;
+                                          CalendarData[14]=0x4BA;
+                                          CalendarData[15]=0xA5B;
+                                          CalendarData[16]=0x60A57;
+                                          CalendarData[17]=0x52B;
+                                          CalendarData[18]=0xA93;
+                                          CalendarData[19]=0x40E95;
+                                          madd[0]=0;
+                                          madd[1]=31;
+                                          madd[2]=59;
+                                          madd[3]=90;
+                                          madd[4]=120;
+                                          madd[5]=151;
+                                          madd[6]=181;
+                                          madd[7]=212;
+                                          madd[8]=243;
+                                          madd[9]=273;
+                                          madd[10]=304;
+                                          madd[11]=334;
+                                      }
+                                  
+                                      function   GetBit(m,n)
+                                      {
+                                          return   (m>>n)&1;
+                                      }
+                                  
+                                      function   e2c()
+                                      {
+                                          var   totalmnk;
+                                          var   isEnd=false;
+                                          var   tmp=TheDate.getYear();
+                                          if   (tmp<1900)     tmp+=1900;
+                                          total=(tmp-2001)*365
+                                                  +Math.floor((tmp-2001)/4)
+                                                  +madd[TheDate.getMonth()]
+                                                  +TheDate.getDate()
+                                                  -23;
+                                          if   (TheDate.getYear()%4==0&&TheDate.getMonth()>1)
+                                              total++;
+                                          for(m=0;;m++)
+                                          {
+                                              k=(CalendarData[m]<0xfff)?11:12;
+                                              for(n=k;n>=0;n--)
+                                              {
+                                                  if(total<=29+GetBit(CalendarData[m],n))
+                                                  {
+                                                      isEnd=true;
+                                                      break;
+                                                  }
+                                                  total=total-29-GetBit(CalendarData[m],n);
+                                              }
+                                              if(isEnd)break;
+                                          }
+                                          cYear=2001   +   m;
+                                          cMonth=k-n+1;
+                                          cDay=total;
+                                          if(k==12)
+                                          {
+                                              if(cMonth==Math.floor(CalendarData[m]/0x10000)+1)
+                                                  cMonth=1-cMonth;
+                                              if(cMonth>Math.floor(CalendarData[m]/0x10000)+1)
+                                                  cMonth--;
+                                          }
+                                          cHour=Math.floor((TheDate.getHours()+3)/2);
+                                      }
+                                  
+                                      function   GetcDateString()
+                                      {   var   tmp="";
+                                          tmp+=tgString.charAt((cYear-4)%10);       //年干
+                                          tmp+=dzString.charAt((cYear-4)%12);       //年支
+                                          tmp+="年(";
+                                          tmp+=sx.charAt((cYear-4)%12);
+                                          tmp+=")   ";
+                                          if(cMonth<1)
+                                          {
+                                              tmp+="闰";
+                                              tmp+=monString.charAt(-cMonth-1);
+                                          }
+                                          else
+                                              tmp+=monString.charAt(cMonth-1);
+                                          tmp+="月";
+                                          tmp+=(cDay<11)?"初":((cDay<20)?"十":((cDay<30)?"廿":"卅"));
+                                          if(cDay%10!=0||cDay==10)
+                                              tmp+=numString.charAt((cDay-1)%10);
+                                          tmp+="    ";
+                                          if(cHour==13)tmp+="夜";
+                                          tmp+=dzString.charAt((cHour-1)%12);
+                                          tmp+="时";
+                                          cDateString=tmp;
+                                          return   tmp;
+                                      }
+                                  
+                                      function   GetDateString()
+                                      {
+                                          var   tmp="";
+                                          var   t1=TheDate.getYear();
+                                          if   (t1<1900)t1+=1900;
+                                          tmp+=t1
+                                                  +"年"
+                                                  +(TheDate.getMonth()+1)+"月"
+                                                  +TheDate.getDate()+"日   "
+                                                  +TheDate.getHours()+":"
+                                                  +((TheDate.getMinutes()<10)?"0":"")
+                                                  +TheDate.getMinutes()
+                                                  +" 星期"+weekString.charAt(TheDate.getDay());
+                                          DateString=tmp;
+                                          return   tmp;
+                                      }
+                                  
+                                      init();
+                                      e2c();
+                                      GetDateString();
+                                      GetcDateString();
+                                      document.write(DateString+" 农历"+cDateString);
+                                  </script>
+                              </p>
+                          </div>
+      <div class="topr">网站支持ipv6</div>
+  </div>
+  <div class="headerbox">
+    <div class="logo"></div>
+      <div class="search">
+                      <form action="/guestweb5/html/searchResult.html" method="post" name="form01" target="_blank" id="form01" onsubmit="return false;">                               
+                        <input name="searchWord1" type="text" id="searchWord1" size="41" class="input_text"  placeholder="请输入关键字" />      
+                        <input name="uc" type="hidden" id="uc" value="1">
+                              <input name="siteCode" type="hidden" id="siteCode" size="50" value="6500000018">
+                              <input name="column" type="hidden" id="siteCode" size="50" value="全部">
+
+        <input type="submit"  class="input_but"  value=""  name="button" id="searchindex" class="searchindex" />                 
+                        
+                              </form>
+        
+
+
+    </div>
+
+  </div>
+      
+  </div>
+  
+  <div class="nav"> 
+                      <ul>
+                        <li><a href="/sgj/index.shtml">首页</a></li>
+                        <li><a href="/sgj/xwzx/list1.shtml"  target="_blank" >新闻资讯</a></li>
+                        <li><a href="/sgj/zwgk/jump.shtml"   target="_blank">政务公开</a></li>                       
+                        <li><a href="/sgj/fwbz/new_list_nl.shtml"    >服务保障</a></li> 
+                        <li><a href="/sgj/szpt/new_list_nl.shtml"   >数字平台</a></li>  
+                        <li><a href="/sgj/hdjl/jump.shtml"   target="_blank">互动交流</a></li>
+                    </ul>
+              
+              <div class="clear"></div>
+    </div>
+
+<script>
+
+                 $(function(){
+             $("form[name=form1]").attr("action","/guestweb5/html/searchResult.html");
+                                    $('.header_logsearchbtn').click(function(){
+                      $('#form1').attr('onsubmit','return false;');
+                      var searchWord = $('input[name="searchWord"]')[0].value;
+                  searchWord = searchWord.trim();
+                  if(searchWord == ''){
+                    alert("请输入搜索内容！")
+                  }else{
+                    var url="/guestweb5/html/searchResult.html?column="+encodeURIComponent(encodeURIComponent("全部"))+"&uc=1&searchWord="+encodeURIComponent(encodeURIComponent(searchWord))+"&siteCode=6500000018";
+                    window.open(url);
+                  }
+                  })
+                 })
+                 
+                 $('#searchindex').click(function(){
+                      $('#form01').attr('onsubmit','return false;');
+                      var searchWord = $('input[name="searchWord1"]')[0].value;
+                  searchWord = searchWord.trim();
+                  if(searchWord == ''){
+                    alert("请输入搜索内容！")
+                  }else{
+                   
+                    var url="/guestweb5/html/searchResult.html?column="+encodeURIComponent(encodeURIComponent("全部"))+"&uc=1&searchWord="+encodeURIComponent(encodeURIComponent(searchWord))+"&siteCode=6500000018";
+                    window.open(url);
+                  }
+                  })
+                 
+
+                 
+</script>  
+<!--通用头结束-->
+    
+<div class="clear"></div>
+
+ 
+ 	<div class="listbox">
+    <div class="list_l">
+    	
+        <ul>
+        	<li class="ltitle">新闻资讯</li>  
+<li><a href="/sgj/zsyw/list.shtml">时政要闻</a></li>
+<li><a href="/sgj/tzgg/list.shtml">通知公告</a></li>
+<li><a href="/sgj/gzdt/list.shtml">工作动态</a></li>
+<li><a href="/sgj/xtdt/list1.shtml">系统动态</a></li>
+          
+          
+        </ul>
+    </div>
+    
+    <div class="list_r">
+    
+    <div class="listbox1">
+    <div class="listtitle">新闻资讯</div>
+    <div class="path"><span>当前所在位置：<a href="/sgj/index.shtml" class="a c-desc">首页</a> &gt; <a href="" class="a c-desc"></a> &gt; <a class="a c-desc">新闻资讯</a></span></div>
+</div>
+
+<div class="clear"></div>
+  	<ul class="p15">
+
+<li><a href="/sgj/gzdt/202408/f3144017f0b6421ebf1ce3694ac43fc6.shtml" target="_blank" title='国资中心党委组织观看公开庭审 扎实开展党纪学习教育'  >国资中心党委组织观看公开庭审 扎实开展党纪学习教育</a>
+<span class="date">[2024-08-02]</span>
+</li>
+
+<li><a href="/sgj/dzjg/202408/9492d517ac5b4e389fb9c9b1f474fe2e.shtml" target="_blank" title='昌吉州机关事务管理局：多措并举 规范管理县处级干部周转住房'  >昌吉州机关事务管理局：多措并举 规范管理县处级干部周转住房</a>
+<span class="date">[2024-08-02]</span>
+</li>
+
+<li><a href="/sgj/dzjg/202408/ec2c79c667f64f7b93ad5115fceefb9e.shtml" target="_blank" title='昌吉州机关事务管理局：昌吉州充电桩建设持续发力，为新能源汽车推广创造良好环境'  >昌吉州机关事务管理局：昌吉州充电桩建设持续发力，为新能源汽车推广创造良好环境</a>
+<span class="date">[2024-08-02]</span>
+</li>
+
+<li><a href="/sgj/dzjg/202408/e6d1f7e8e3904d6f9ffe5fe2f52bc164.shtml" target="_blank" title='阿克苏地区机关事务管理局：坚持先学一步 深入贯彻落实党的二十届三中全会精神'  >阿克苏地区机关事务管理局：坚持先学一步 深入贯彻落实党的二十届三中全会精神</a>
+<span class="date">[2024-08-02]</span>
+</li>
+
+<li><a href="/sgj/gzdt/202407/785b927397564c008baedb00d5272210.shtml" target="_blank" title='自治区机关事务管理局开展“勇往直前 快乐健行”健步走活动'  >自治区机关事务管理局开展“勇往直前 快乐健行”健步走活动</a>
+<span class="date">[2024-07-30]</span>
+</li>
+
+<li><a href="/sgj/gzdt/202407/6918edbf6c1c4c93996d98637749a76c.shtml" target="_blank" title='新疆迎宾馆召开第八届中国——亚欧博览会接待任务总结大会'  >新疆迎宾馆召开第八届中国——亚欧博览会接待任务总结大会</a>
+<span class="date">[2024-07-30]</span>
+</li>
+
+<li><a href="/sgj/dzjg/202407/b9be7ab95b3a40c78a43d9218553848f.shtml" target="_blank" title='伊犁州机关事务管理局：深入开展机关事务管理专项抽检工作'  >伊犁州机关事务管理局：深入开展机关事务管理专项抽检工作</a>
+<span class="date">[2024-07-30]</span>
+</li>
+
+<li><a href="/sgj/zsyw/202407/cf11885dff214005b062b15c2f529aea.shtml" target="_blank" title='自治区党委常委会召开会议'  >自治区党委常委会召开会议</a>
+<span class="date">[2024-07-26]</span>
+</li>
+
+<li><a href="/sgj/zsyw/202407/947eee10bc4d49d8b07e95df01fb1486.shtml" target="_blank" title='中共中央政治局常务委员会召开会议 研究部署防汛抗洪救灾工作 中共中央总书记习近平主持会议'  >中共中央政治局常务委员会召开会议 研究部署防汛抗洪救灾工作 中共中央总书记习近平主持会议</a>
+<span class="date">[2024-07-26]</span>
+</li>
+
+<li><a href="/sgj/zsyw/202407/162a713888ab4d23bf908180d424c6b0.shtml" target="_blank" title='国管局党组传达学习党的二十届三中全会精神'  >国管局党组传达学习党的二十届三中全会精神</a>
+<span class="date">[2024-07-26]</span>
+</li>
+
+<li><a href="/sgj/gzdt/202407/6a08479d6c7d496ca27a70f9716823a6.shtml" target="_blank" title='坚守“五心” 坚定信念  恪守党纪 ——新疆迎宾馆组织开展党纪学习教育专题党课'  >坚守“五心” 坚定信念  恪守党纪 ——新疆迎宾馆组织开展党纪学习教育专题党课</a>
+<span class="date">[2024-07-24]</span>
+</li>
+
+<li><a href="/sgj/dzjg/202407/1a45cb03918344629a9737d57a79a4d1.shtml" target="_blank" title='吐鲁番市开展行政事业单位办公用房与资产管理业务培训'  >吐鲁番市开展行政事业单位办公用房与资产管理业务培训</a>
+<span class="date">[2024-07-24]</span>
+</li>
+
+<li><a href="/sgj/dzjg/202407/f2e41d39d62547f58cee7ebb18afb225.shtml" target="_blank" title='巴州：三项措施从严做好国有资产处置管理'  >巴州：三项措施从严做好国有资产处置管理</a>
+<span class="date">[2024-07-24]</span>
+</li>
+
+<li><a href="/sgj/dzjg/202407/bbfbbc7afdc94eed97d327ab58a51eff.shtml" target="_blank" title='巴州：“一升两降”优化巴州公务用车保障结构'  >巴州：“一升两降”优化巴州公务用车保障结构</a>
+<span class="date">[2024-07-24]</span>
+</li>
+<script type="text/javascript" src="/sgj/xhtml/js/page.js"></script><script>window.onload=function() {createPageHTML('page_div',36, 33,'list1','shtml',500);}</script>
+    </ul>
+        <div class="page" id="page_div">
+      </div>
+    </div>
+
+    </div>
+    <div class="clear"></div>
+  </div>
+  <div class="clear"></div>
+
+
+<!--通用尾开始-->
+<div class="copyright">
+    
+    	<div class="copyright_text">
+版权所有:新疆维吾尔自治区机关事务管理局&nbsp;&nbsp;&nbsp;&nbsp;电话:0991-2391002<br />
+地址:新疆乌鲁木齐市和平北路12号新疆维吾尔自治区机关事务管理局<br />
+网站标识码:6500000018&nbsp;&nbsp;&nbsp;&nbsp;新ICP备10001092号&nbsp;&nbsp;&nbsp;&nbsp;新公网安备65010202000051号<br>
+  COPYRIGHT (2001-2039)XJSGJ ALL RIGHTS RESERVED.
+<div class="dzjg"><a href="//bszs.conac.cn/sitename?method=show&amp;id=555DF739E6A015B7E053012819ACE9BC" target="_blank"></a></div>
+<div class="jyh"><a href="#"></a></div>
+<div class="zc"><a href="https://zfwzgl.www.gov.cn/exposure/jiucuo.html?site_code=6500000018&url=https%3A%2F%2Fsgj.xinjiang.gov.cn%2Fsgj%2Fhyxx%2Flist.shtml" target="_blank"></a></div>
+      </div>
+</div>
+<!-- PHPStat Start -->
+<script language="JavaScript" id="phpstat_js_id_10000001">
+var _trackDataType = 'web';
+var _trackData = _trackData || [];
+(function() {
+var phpstat_js = document.createElement('script'); phpstat_js.type = 'text/javascript'; 
+phpstat_js.charset = 'utf-8'; phpstat_js.id = 'phpstat_async_js_id_10000001'; phpstat_js.async = true;
+phpstat_js.src = '//www.xinjiang.gov.cn/phpstat/count/10000001/10000001.js';
+var phpstat_cjs = document.getElementsByTagName('script')[0]; phpstat_cjs.parentNode.insertBefore(phpstat_js, phpstat_cjs);
+})();
+</script>
+<!--/PHPStat End -->  
+<!--通用尾开始-->
+    </div>
+
+</body>
+</html>

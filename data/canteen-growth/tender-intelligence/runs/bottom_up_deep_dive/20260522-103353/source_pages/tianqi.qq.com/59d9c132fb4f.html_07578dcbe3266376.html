@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>腾讯天气</title>
+  <meta http-equiv=X-UA-Compatible content="IE=Edge,chrome=1">
+  <!--[if lte IE 7]><meta http-equiv="refresh" content="0; url=http://sports.qq.com/kbsweb/upgrade.htm"><![endif]-->
+  <meta name="description" content="腾讯天气">
+  <meta name="keywords" content="天气 腾讯天气 天气预报 空气质量">
+  <link rel="shortcut icon" href="//mat1.gtimg.com/www/icon/favicon2.ico" />
+  <link rel="stylesheet" href="https://mat1.gtimg.com/rain/apub2019/820a05b640db.main_20251024.css">
+</head>
+
+<body dt-pgid="pg_weather" dt-parmas="dt_pg_path=['pg_weather']">
+  <div data-beacon-expo="qn_elementid=pv&qn_event_type=show">
+    <input id="i-ie-bug" style="position: absolute;height: 1px;border-width: 0px;z-index: 0;width: 1px;" />
+    <div id="ct-header">
+      <div class="container">
+        <img src="//inews.gtimg.com/newsapp_bt/0/0602123626855_3731/0" alt="logo" id="logo">
+        <div id="ct-location">
+          <a href="//www.qq.com" style="color: #fff;margin-right: 20px;">腾讯网首页</a>
+          <a href="javascript:void(0)" onclick="window.aria.start()" style="color: #fff;margin-right: 20px;">无障碍浏览</a>
+          <div id="ct-show">
+            <p id="txt-cur-location"></p>
+            <div id="ct-attention">
+              <h3 id="titl">关注的城市</h3>
+              <ol id="ls-attention"></ol>
+            </div>
+          </div>
+          <a href="javascript:;" id="btn-attention"></a>
+          <p id="tips-attention-size">最多只能添加5个城市</p>
+          <div id="ct-search">
+            <input type="input" id="i-location" placeholder="搜索市、区、县等">
+            <ul id="ls-match"></ul>
+            <div id="ct-hot-city">
+              <p class="tit" id="tit-cur" style="margin-bottom: 12px;">当前定位</p>
+              <p id="cur-location" class="match"></p>
+              <div id="ct-history">
+                <p class="tit">历史记录</p>
+                <a id="btn-clean">清除</a>
+                <ul class="ls-city" id="ls-history"></ul>
+              </div>
+              <p class="tit">热门城市</p>
+              <ul id="ls-hot-city" class="ls-city"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="ct-current">
+      <div class="container">
+        <p id="txt-pub-time"></p>
+        <div id="ct-main">
+          <p id="txt-temperature"></p>
+          <p id="txt-name"></p>
+          <div id="ct-aqi"></div>
+          <ul id="ls-warning"></ul>
+        </div>
+        <div id="ct-other">
+          <p class="item">
+            <i class="icon" id="icon-wind"></i>
+            <span class="txt" id="txt-wind"></span>
+          </p>
+          <p class="item">
+            <i class="icon" id="icon-humidity"></i>
+            <span class="txt" id="txt-humidity"></span>
+          </p>
+          <p class="item">
+            <i class="icon" id="icon-kPa"></i>
+            <span class="txt" id="txt-kPa"></span>
+          </p>
+          <p class="item" id="info-limit">
+            <i class="icon" id="icon-limit"></i>
+            <span class="txt" id="txt-limit"></span>
+          </p>
+        </div>
+        <div id="ct-tips">
+          <p id="txt-tips"></p>
+          <a href="javascript:;" id="btn-tip-switch"></a>
+        </div>
+        <div id="ct-current-weather"></div>
+      </div>
+    </div>
+    <div class="container" id="ct-hours">
+      <h2 id="title">逐小时预报</h2>
+      <a id="txt-source" href="http://www.weather.com.cn/" target="_blank">数据来源于中国天气网</a>
+      <div class="ct-page-ctrl">
+        <a href="javascript:;" id="btn-prev" class="btn"></a>
+        <a href="javascript:;" id="btn-next" class="btn"></a>
+      </div>
+      <div id="ct-weather">
+        <ol id="ls-weather-hour" class="ls-weather"></ol>
+      </div>
+    </div>
+    <div class="container" style="margin-bottom: 35px;">
+      <div id="ct-7-days">
+        <a id="link-15" href="http://www.weather.com.cn/weather1d/101010100.shtml" data-boss="swryb" target="_blank">15日天气预报</a>
+        <h2 id="title">7日天气预报</h2>
+        <div id="ct-weather" class="box-content">
+          <ol id="ls-weather-day" class="ls-weather"></ol>
+          <div id="chart-days"></div>
+        </div>
+      </div>
+      <div id="ct-living-index">
+        <div class="ct-page-ctrl">
+          <a href="javascript:;" id="btn-prev" class="btn"></a>
+          <a href="javascript:;" id="btn-next" class="btn"></a>
+        </div>
+        <h2 id="title">生活指数</h2>
+        <div id="ct-pages">
+          <div id="ct-content">
+            <ul id="ls-living1" class="page"></ul>
+            <ul id="ls-living2" class="page"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="ct-footer">
+      <div id="ct-sponsors">
+        <a href="http://www.cma.gov.cn/ " target="_blank"><img src="https://mat1.gtimg.com/qqcdn/tupload/1630660727718.png"></a>
+        <a href="http://www.nmc.cn/" target="_blank"><img src="https://mat1.gtimg.com/qqcdn/tupload/1630660727966.png"></a>
+        <a href="http://www.weather.com.cn/" target="_blank"><img src="//mat1.gtimg.com/pingjs/ext2020/test2017/sponsor-zgtq.png"></a>
+      </div>
+      <script>
+        var NavNoticeSiteName = ["sports", "tech", "games", "cul", "edu", "fashion", "house", "auto", "finance", "ent"];
+      </script>
+      <script src="//mat1.gtimg.com/www/chrometips/notification2017_v0118.js"></script>
+      <!--[if !IE]>|xGv00|160405494288ecc3516e240c185c4fd7<![endif]-->
+      <style>
+        .tcopyright {
+          width: 960px;
+          margin: 0 auto;
+          padding: 8px 0;
+          font-size: 12px;
+          line-height: 28px;
+          color: #333;
+          text-align: center;
+          overflow: hidden;
+          clear: both;
+        }
+
+        .tcopyright .en {
+          font-family: Arial;
+        }
+
+        .tcopyright a {
+          color: #333;
+          text-decoration: none;
+        }
+
+        .tcopyright a:hover {
+          color: #bd0a01;
+          text-decoration: underline;
+        }
+      </style>
+      <div id="tcopyright" class="tcopyright" bossZone="footer" role="contentinfo">
+        <div><a href="http://www.tencent.com/" target="_blank" rel="nofollow">关于腾讯</a> | <a href="http://www.tencent.com/index_e.shtml" target="_blank" rel="nofollow">About Tencent</a> | <a href="http://new.qq.com/static/contract.shtml" target="_blank" rel="nofollow">服务协议</a> | <a href="https://privacy.qq.com/mb/policy/tencent-privacypolicy" target="_blank" rel="nofollow">隐私政策</a> | <a href="http://open.qq.com/" target="_blank" rel="nofollow">开放平台</a> | <a href="http://www.tencentmind.com/" target="_blank" rel="nofollow">广告服务</a> | <a href="http://hr.tencent.com/" target="_blank" rel="nofollow">腾讯招聘</a> | <a href="http://gongyi.qq.com/" target="_blank" rel="nofollow">腾讯公益</a></div>
+        <div class="en">Copyright &copy; 1998 - 2026 Tencent. All Rights Reserved</div>
+        <div><a href="http://www.tencent.com/" target="_blank" rel="nofollow">腾讯公司</a> <a href="http://www.tencent.com/zh-cn/le/copyrightstatement.shtml" target="_blank" rel="nofollow">版权所有</a></div>
+      </div>
+      <!--[if !IE]>|xGv00|b6614ae390f3ba6a8cbcc269055b42da<![endif]-->
+    </div>
+  </div>
+  <!-- 引入pac_uid -->
+  <iframe style="display: none;" src="https://i.news.qq.com/web_backend/getWebPacUid"></iframe>
+  <script src="https://mat1.gtimg.com/pingjs/ext2020/test2017/echarts.js"></script>
+  <script src="https://staticfile.qq.com/datong/universalReportH5/v3.5.9/universal-report.min.js"></script>
+  <script src="https://mat1.gtimg.com/qqcdn/tupload/1630652079740.js"></script>
+  <script charset="utf-8" src="//mat1.gtimg.com/sports/js/lib/require.min.js"></script>
+  <!-- 此js为业务入口文件 -->
+  <script charset="utf-8" src="https://mat1.gtimg.com/rain/apub2019/6a22569a9f0d.main_20251024.js"></script>
+  <script charset="gbk" src="//pingjs.qq.com/ping_video.js"></script>
+  <script type="text/javascript">
+    if (typeof(pgvMain) == 'function') pgvMain({
+      virtualDomain: "tianqi.qq.com"
+    });
+    // 获取cookie
+    function getCookie(cname) {
+      const name = `${cname}=`;
+      const ca = document.cookie.split(';');
+      for (let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) === ' ') c = c.substring(1);
+        if (c.indexOf(name) !== -1) return c.substring(name.length, c.length);
+      }
+      return "";
+    }
+
+    const reporter = window.UniversalReport ? new window.UniversalReport({
+      beacon: '0WEB0V0Y9T4HC7F8',
+      publicParams: {
+        domain_name: 'tianqi.qq.com',
+        pac_uid: getCookie('pac_uid')
+      }
+    }) : null;
+
+    reporter?.setPage({
+      pgid: 'pg_weather',
+    }, document.body).observe('pg_weather');
+  </script>
+  <script defer async type="text/javascript" src="https://mat1.gtimg.com/qqcdn/qqindex2021/libs/barrier/aria.js?appid=9327b8b06379d9d1728bbfbe2025ef9c" charset="utf-8"></script>
+</body>
+
+</html>

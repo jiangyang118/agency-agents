@@ -1,0 +1,506 @@
+<!DOCTYPE html><html data-n-head-ssr><head>
+<title>2026年智慧餐饮场景应用开发建设项目采购公告-乙方宝官网</title><meta charset="utf-8"><meta name="applicable-device" content="mobile"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no"><meta name="description" content="本项目为2026年智慧餐饮场景应用开发建设项目，采购人为点击登录查看。项目已具备采购条件，现进行公开"><link data-n-head="ssr" rel="icon" type="image/x-icon" href="/favicon.ico"><script data-n-head="ssr" src="/js/flexible.js" type="text/javascript" charset="utf-8"></script><script data-n-head="ssr" src="/js/seo.js" type="text/javascript" charset="utf-8"></script><link rel="preload" href="/_nuxt/runtime.ba4db88.js" as="script"><link rel="preload" href="/_nuxt/commons/app.76e2157.js" as="script"><link rel="preload" href="/_nuxt/vendors/app.de58449.js" as="script"><link rel="preload" href="/_nuxt/app.ec72d9d.js" as="script"><link rel="preload" href="/_nuxt/pages/inviteBid/detail/_id.ecc42d2.js" as="script"><style data-vue-ssr-id="7e56e4e3:0 4e8213bc:0 1e88539c:0 2562e6bb:0 fa33c012:0 7e2ee45e:0 059b0f67:0">.nuxt-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.02rem;
+  width: 0%;
+  opacity: 1;
+  transition: width 0.1s, opacity 0.4s;
+  background-color: black;
+  z-index: 999999;
+}
+.nuxt-progress.nuxt-progress-notransition {
+  transition: none;
+}
+.nuxt-progress-failed {
+  background-color: red;
+}
+* {
+  margin: 0;
+  padding: 0;
+}
+body,
+html {
+  background: #f6f6f6;
+  overflow-x: hidden;
+}
+body::-webkit-scrollbar,
+html::-webkit-scrollbar {
+  display: none;
+}
+.detail-wrapper[data-v-7cb3345f] {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.detail-wrapper .detail-nav[data-v-7cb3345f] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 99;
+}
+.detail-wrapper .detail-head[data-v-7cb3345f] {
+  width: 100%;
+  height: 1.17rem;
+  line-height: 1.17rem;
+  background: #fff;
+  box-shadow: 0rem 0rem 0rem 0rem rgba(0,0,0,.1);
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.detail-wrapper .detail-head .go-back-arrow[data-v-7cb3345f] {
+  width: .4rem;
+  height: 100%;
+  background: url(/_nuxt/img/go-back-arrow.cbf087b.png) no-repeat center center;
+  background-size: .24rem .43rem;
+  cursor: pointer;
+  box-sizing: border-box;
+  padding: .37rem .4rem;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.detail-wrapper .detail-head span[data-v-7cb3345f] {
+  font-size: .48rem;
+  font-weight: bold;
+  color: #333;
+  line-height: .3rem;
+  text-align: center;
+  flex: 1;
+}
+.detail-wrapper .detail-content[data-v-7cb3345f] {
+  margin-top: 2.3433rem;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+}
+.detail-wrapper .detail-content .detail-content-title[data-v-7cb3345f] {
+  padding: .23rem .39rem .24rem .39rem;
+  box-sizing: border-box;
+  background: #fff;
+  border-top: .02rem solid #e8e8e8;
+  margin-bottom: .17rem;
+}
+.detail-wrapper .detail-content .detail-content-title p[data-v-7cb3345f]:nth-child(1) {
+  font-size: .4rem;
+  font-family: Alibaba PuHuiTi;
+  font-weight: bold;
+  color: #333;
+  line-height: .6rem;
+  margin-bottom: .11rem;
+}
+.detail-wrapper .detail-content .detail-content-title p[data-v-7cb3345f]:nth-child(2) {
+  font-size: 0;
+  font-weight: 400;
+  color: #999;
+  line-height: 1.5;
+}
+.detail-wrapper .detail-content .detail-content-title p:nth-child(2) span[data-v-7cb3345f] {
+  display: inline-block;
+  vertical-align: middle;
+  padding-left: .37rem;
+  margin-right: .67rem;
+  font-size: .32rem;
+}
+.detail-wrapper .detail-content .detail-content-title p:nth-child(2) span.bg01[data-v-7cb3345f] {
+  background: url(/_nuxt/img/bid-img@2x.420452b.png) no-repeat left center;
+  background-size: .29rem .29rem;
+}
+.detail-wrapper .detail-content .detail-content-title p:nth-child(2) span.bg02[data-v-7cb3345f] {
+  background: url(/_nuxt/img/dingwei-img@2x.1c249bb.png) no-repeat left center;
+  background-size: .29rem .29rem;
+}
+.detail-wrapper .detail-content .detail-content-title p:nth-child(2) span.bg03[data-v-7cb3345f] {
+  background: url(/_nuxt/img/shijain-img@2x.375ac02.png) no-repeat left center;
+  background-size: .29rem .29rem;
+}
+.detail-wrapper .detail-content .detail-content-info[data-v-7cb3345f] {
+  width: 100%;
+  background: #fff;
+  margin-bottom: .17rem;
+}
+.detail-wrapper .detail-content .detail-content-info .info-title[data-v-7cb3345f] {
+  width: 7.5rem;
+  height: 1.07rem;
+  line-height: 1.07rem;
+  padding-left: .4rem;
+  box-sizing: border-box;
+  background: #fff;
+  font-size: .37rem;
+  font-family: Source Han Sans CN;
+  font-weight: bold;
+  color: #333;
+  display: flex;
+}
+.detail-wrapper .detail-content .detail-content-info .info-title .left-border[data-v-7cb3345f] {
+  display: inline-block;
+  vertical-align: middle;
+  width: .08rem;
+  height: .35rem;
+  background: #2684ff;
+  margin-right: .15rem;
+  margin-top: .35rem;
+}
+.detail-wrapper .detail-content .detail-content-info .info-info[data-v-7cb3345f] {
+  font-size: .37rem;
+  font-family: Source Han Sans CN;
+  font-weight: 400;
+  color: #666;
+  line-height: .56rem;
+  padding: .3rem 0 .5rem 0;
+  margin: 0 .4rem;
+  box-sizing: border-box;
+  border-top: .01rem solid #e8e8e8;
+}
+.detail-wrapper .detail-content .detail-content-info .info-fujian[data-v-7cb3345f] {
+  display: flex;
+  padding: .4rem;
+}
+.detail-wrapper .detail-content .detail-content-info .info-fujian span[data-v-7cb3345f] {
+  display: inline-block;
+  width: 1.5rem;
+  font-size: .28rem;
+  font-family: Alibaba PuHuiTi;
+  font-weight: bold;
+  color: #333;
+  line-height: .45rem;
+  padding-left: .5rem;
+  background: url(/_nuxt/img/fujian@2x.fde574c.png) no-repeat left .08rem;
+  background-size: .29rem auto;
+}
+.detail-wrapper .detail-content .detail-content-info .info-fujian .fujian-list[data-v-7cb3345f] {
+  flex: 1;
+}
+.detail-wrapper .detail-content .detail-content-info .info-fujian .fujian-list a[data-v-7cb3345f] {
+  display: block;
+  font-size: .28rem;
+  font-family: Alibaba PuHuiTi;
+  font-weight: 400;
+  text-decoration: underline;
+  color: #2684ff;
+  line-height: .45rem;
+}
+.detail-wrapper .detail-content .detail-content-info .foot-link[data-v-7cb3345f] {
+  display: inline-block;
+  font-size: .3733rem;
+  font-family: Source Han Sans CN;
+  font-weight: 500;
+  color: #666;
+  height: 1.1467rem;
+  line-height: 1.1467rem;
+  text-align: center;
+  cursor: pointer;
+  width: 100%;
+  margin: 0 auto;
+  border-top: 0.01rem solid #e8e8e8;
+}
+.detail-wrapper .detail-content .detail-content-recommend[data-v-7cb3345f] {
+  width: 100%;
+  background: #fff;
+}
+.detail-wrapper .detail-content .detail-content-recommend .info-title[data-v-7cb3345f] {
+  width: 10rem;
+  height: 1.07rem;
+  padding-left: .4rem;
+  box-sizing: border-box;
+  background: #fff;
+  font-size: .37rem;
+  font-family: Source Han Sans CN;
+  font-weight: bold;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+.detail-wrapper .detail-content .detail-content-recommend .info-title .left-border[data-v-7cb3345f] {
+  display: inline-block;
+  width: .08rem;
+  height: .35rem;
+  background: #2684ff;
+  margin-right: .12rem;
+}
+.detail-wrapper .detail-content .detail-content-recommend ul[data-v-7cb3345f] {
+  width: 100%;
+}
+.detail-wrapper .detail-content .detail-content-recommend ul li.recommend-list[data-v-7cb3345f] {
+  width: 100%;
+  position: relative;
+}
+.detail-wrapper .detail-content .detail-content-recommend ul li.recommend-list[data-v-7cb3345f]:after {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  content: "";
+  width: 9.2rem;
+  height: .01rem;
+  background: #e8e8e8;
+}
+.detail-wrapper .detail-content .detail-content-recommend ul li.recommend-list[data-v-7cb3345f]:active {
+  background: #f3f3f3;
+}
+.detail-wrapper .detail-content .detail-content-recommend ul li.recommend-list a[data-v-7cb3345f] {
+  width: 100%;
+  padding: .3rem .39rem .33rem .39rem;
+  display: inline-block;
+  box-sizing: border-box;
+}
+.detail-wrapper .detail-content .detail-content-recommend ul li.recommend-list a p[data-v-7cb3345f]:nth-child(1) {
+  font-size: .4rem;
+  font-family: Alibaba PuHuiTi;
+  font-weight: bold;
+  color: #333;
+  line-height: .6rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: .22rem;
+}
+.detail-wrapper .detail-content .detail-content-recommend ul li.recommend-list a p[data-v-7cb3345f]:nth-child(2) {
+  font-size: 0;
+  font-weight: 400;
+  color: #999;
+}
+.detail-wrapper .detail-content .detail-content-recommend ul li.recommend-list a p:nth-child(2) span[data-v-7cb3345f] {
+  display: inline-block;
+  vertical-align: middle;
+  padding-left: .37rem;
+  margin-right: .93rem;
+  font-size: .32rem;
+  line-height: 1.5;
+}
+.detail-wrapper .detail-content .detail-content-recommend ul li.recommend-list a p:nth-child(2) span.bg01[data-v-7cb3345f] {
+  background: url(/_nuxt/img/bid-img@2x.420452b.png) no-repeat left center;
+  background-size: .29rem .29rem;
+}
+.detail-wrapper .detail-content .detail-content-recommend ul li.recommend-list a p:nth-child(2) span.bg02[data-v-7cb3345f] {
+  background: url(/_nuxt/img/dingwei-img@2x.1c249bb.png) no-repeat left center;
+  background-size: .29rem .29rem;
+}
+.detail-wrapper .detail-content .detail-content-recommend ul li.recommend-list a p:nth-child(2) span.bg03[data-v-7cb3345f] {
+  background: url(/_nuxt/img/shijain-img@2x.375ac02.png) no-repeat left center;
+  background-size: .29rem .29rem;
+}
+.detail-wrapper .detail-content .detail-content-recommend .hot-tab-item[data-v-7cb3345f] {
+  width: 100%;
+  background: #fff;
+  height: auto;
+  border-top: .17rem solid #f6f6f6;
+}
+.detail-wrapper .detail-content .detail-content-recommend .hot-tab-item .hot-tab-item-top[data-v-7cb3345f] {
+  list-style: none;
+  width: 100%;
+  height: 1.3333rem;
+  display: flex;
+  align-items: center;
+  border-bottom: .0133rem solid #e8e8e8;
+}
+.detail-wrapper .detail-content .detail-content-recommend .hot-tab-item .hot-tab-item-top li[data-v-7cb3345f] {
+  width: 33.33%;
+  text-align: center;
+  font-size: .4rem;
+  height: 1.3333rem;
+  line-height: 1.3333rem;
+  color: #333;
+  font-weight: 400;
+  position: relative;
+  margin-bottom: 0;
+}
+.detail-wrapper .detail-content .detail-content-recommend .hot-tab-item .hot-tab-item-top .liactive[data-v-7cb3345f] {
+  font-weight: bold;
+}
+.detail-wrapper .detail-content .detail-content-recommend .hot-tab-item .hot-tab-item-top .liactive[data-v-7cb3345f]::after {
+  content: "";
+  width: .5333rem;
+  height: .08rem;
+  background: #2684ff;
+  border-radius: .04rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -0.01rem;
+}
+.detail-wrapper .detail-content .detail-content-recommend .hot-tab-item dl[data-v-7cb3345f] {
+  width: 100%;
+  padding-bottom: .5333rem;
+}
+.detail-wrapper .detail-content .detail-content-recommend .hot-tab-item dl .hot-box[data-v-7cb3345f] {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.detail-wrapper .detail-content .detail-content-recommend .hot-tab-item dl dd[data-v-7cb3345f] {
+  width: 33.33%;
+  margin-top: .3867rem;
+  font-size: .3733rem;
+  font-weight: 400;
+  color: #333;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.detail-wrapper .detail-content .detail-content-recommend .hot-tab-item dl dd[data-v-7cb3345f]:nth-child(1) {
+  margin-top: .44rem;
+}
+.detail-wrapper .detail-content .detail-content-recommend .hot-tab-item dl dd[data-v-7cb3345f]:nth-child(2) {
+  margin-top: .44rem;
+}
+.detail-wrapper .detail-content .detail-content-recommend .hot-tab-item dl dd[data-v-7cb3345f]:nth-child(3) {
+  margin-top: .44rem;
+}
+.top-logo[data-v-83439460] {
+  height: 1.1733rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 .3867rem 0 .4133rem;
+  box-sizing: border-box;
+  border-bottom: solid #e8e8e8 .01rem;
+  background: #fff;
+}
+.top-logo img[data-v-83439460] {
+  width: .4rem;
+  height: .4rem;
+}
+.top-logo .imgcenter[data-v-83439460] {
+  width: 1.8667rem;
+  height: .6667rem;
+}
+.head-bounced[data-v-83439460] {
+  position: fixed;
+  top: 1.1733rem;
+  width: 100%;
+  z-index: 70;
+  height: 100%;
+  background: rgba(0,0,0,.5);
+}
+.infinite-scroll span {
+  font-size: .28rem;
+  font-family: Source Han Sans CN;
+  font-weight: 400;
+  color: #999;
+  margin-left: -0.05rem;
+}
+.main-center {
+  justify-content: center;
+  align-items: center;
+}
+.row {
+  display: flex;
+  flex-flow: row nowrap;
+}
+.row {
+  display: flex;
+  flex-flow: row nowrap;
+}
+.main-center {
+  justify-content: center;
+  align-items: center;
+}
+.bor-col {
+  border: .06rem solid #fff !important;
+  border-top: .06rem solid #2684ff !important;
+  height: 1.44rem !important;
+  width: 1.44rem !important;
+  border-radius: 50% !important;
+  -webkit-animation: spin .8s linear infinite !important;
+  animation: spin .8s linear infinite !important;
+  flex-shrink: 0;
+  position: absolute;
+  top: .06rem;
+}
+.spinner-new-circle {
+  height: .76rem;
+  width: .76rem;
+  border: .06rem solid #ccc;
+  border-top: .06rem solid #2684ff;
+  border-radius: 50%;
+  -webkit-animation: spin 1s linear infinite;
+  animation: spin 1s linear infinite;
+}
+@-webkit-keyframes spin {
+0% {
+    -webkit-transform: scale(0.5) rotate(0deg);
+}
+100% {
+    -webkit-transform: scale(0.5) rotate(360deg);
+}
+}
+@keyframes spin {
+0% {
+    transform: scale(0.5) rotate(0deg);
+}
+100% {
+    transform: scale(0.5) rotate(360deg);
+}
+}
+* {
+  margin: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+}
+body,
+html {
+  background: #f6f6f6;
+  overflow-x: hidden;
+}
+body::-webkit-scrollbar,
+html::-webkit-scrollbar {
+  display: none;
+}
+.linkA {
+  color: #fff;
+  text-decoration: none;
+  font-size: .32rem;
+  line-height: 1.5;
+  height: .45rem;
+}
+.linkA:nth-child(1) {
+  margin-right: .4rem;
+}
+.linkA:nth-child(2) {
+  padding: 0 .4rem;
+  border-left: .01rem solid #20529f;
+  border-right: .01rem solid #20529f;
+}
+.linkA:nth-child(3) {
+  margin-left: .4rem;
+}
+footer {
+  width: 100%;
+  overflow: hidden;
+  height: 2rem;
+  background: #01317a;
+}
+footer .yfb {
+  font-size: .29rem;
+  color: #5477ac;
+  display: flex;
+  justify-content: center;
+  margin-bottom: .46rem;
+  margin-top: -0.146rem;
+  line-height: 1.5;
+}
+footer .top {
+  margin-top: .44rem;
+  margin-bottom: .44rem;
+  display: flex;
+  justify-content: center;
+}</style>
+</head>
+<body>
+<div data-server-rendered="true" id="__nuxt"><div id="__layout"><div><div><div class="detail-wrapper" data-v-7cb3345f><div class="detail-nav" data-v-7cb3345f><div data-v-83439460 data-v-7cb3345f><div class="top-logo" data-v-83439460><a href="/" class="nuxt-link-active" data-v-83439460><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAADL0lEQVR42u2bv2sUURDHn2IaFRURFLH2Fyg2FtoJIqIg2tgYCdl5M5fbmTVICisJWAoqCFb5ByyCnQpqYaOIjST+QLBRSZ14RkRFo3xBRMLlfrxL9m733sDAsm/fm+9n3+7s7Ltbl5d5n+3wote92Dsv9huObexDmyuLjY+Pr/Gil4j1KyDrOdpwDI4tNCxz9SCJvQBUiz6FPoUDTdN0PbHdINZfAGnH0Qd9MUYhYBOxkyT6AeI7craPGKtnQYkubPWstyF2OR1jDqXptl5iXeUrRsQ2C4Er4zqHGIjVVVLvdSeJPoaoPByxkpHRXbmDisgAiV0m1m8QkqcjJmJDQ05JSQ+R2KswwfqF2G4mnJ6HYxv7Au/t18zZ4RUDPZdlG0j0lhdbCLsc7U69igr70BY44wvQBG3L/ag5TWwzoY8XZj3lmhiOwbEhMQjavJ7pHDTR7R2c/Z+ok1FAtFmwXEPf0KsImkPq39VedMSz1gIDP/c+PeACDX0xRmCe+EySVsHgWrHhSraXRJ8EB2OzOsGCTjrGwpghWsAAloaPGi96xYt+D5zVyaaXU/htNRmo6QeYwLYYdqNnexp4r77Po+alSnoCsUI0gg2M/0pDEr0XkpSI9aqIrHU5GWIhJmIHQN8Hq0M6D7hUnhFV97suGWJDQ7u6wepA3gboJ2ZLkVBclw0akI2hqa1ZxqOnqK9pMGiCthYLlHnXAmgNCcP1uEFjK7PdFBhFviuIQWvHwCKypSjA0Nox8NDQ6KaiAENrBI7AETgCR+BQGxwcW0diY57tLl5YsI19pQQmuriZxKbrVHIv0VY2YMSZaBBnooTAOtfoLaxswE3jYMWyr4ARJwJH4AgcgSNwBI7AETgXYBEZKBvwVINaerp8tbRPzy4VA22lA4Z50RFim///pw+StFrqJR68FSWSHYFjO65pdRuY2Y4WBRhaOwYmthmS9DjWnXAGe9GhLZHsGLQGAJfbHbHN9gssYe3Msz3oH2B96Eh0uF+AE86Sv5/Z2JvSA7O+BauDidhuz1orMWxNRPct/u/THsx0GWd2yf+UYcp9xcizPUL2LnI2RoIiUb/4a7c/XHrO8SUg2NUAAAAASUVORK5CYII=" alt style="margin-top:4px;" data-v-83439460></a> <img src="/_nuxt/img/logocenter.a0db8aa.png" alt class="imgcenter" data-v-83439460> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8BAMAAADI0sRBAAAAHlBMVEVHcExnZ25kZWtkZWtkZmxiaG9kZmtjZWxmZmxkZmvcj3H9AAAACnRSTlMAJa3x/yfv8yjy6NLlEQAAAEFJREFUeAFjGEjAqOyCExgJMIS54AGpDCr4pJ0YTPBJuxOQJmR4Gz7pDAZWTdyykwJoEZSjYDSljqbUUTCaUukPAAWPvfR3SlOuAAAAAElFTkSuQmCC" alt data-v-83439460></div> </div> <div class="detail-head" data-v-7cb3345f><div class="go-back-arrow" data-v-7cb3345f></div> <span data-v-7cb3345f>信息详情</span></div></div> <div class="detail-content" data-v-7cb3345f><div class="detail-content-title" data-v-7cb3345f><h1 data-v-7cb3345f><p data-v-7cb3345f>2026年智慧餐饮场景应用开发建设项目采购公告</p></h1> <p data-v-7cb3345f><span class="bg01" data-v-7cb3345f>全部类型</span><span class="bg02" data-v-7cb3345f>福建福州</span><span class="bg03" data-v-7cb3345f>2026年04月03日</span></p></div> <div class="detail-content-info" data-v-7cb3345f><div class="info-title" data-v-7cb3345f><span class="left-border" data-v-7cb3345f></span>公告详情</div> <div class="info-info" data-v-7cb3345f><p>本项目为2026年智慧餐饮场景应用开发建设项目，采购人为<a href="https://m.yfbzb.com/wap/jump/applet" style="color:red; font-weight:bold ">点击登录查看</a>。项目已具备采购条件，现进行公开比选，具有供货能力的供应商均可前来报名。</p><p>一、采购服务的主要内容</p><p>1.1 项目编号：****</p><p>1.2 项目名称：2026年智慧餐饮场景应用开发建设项目</p><p>1.3 资金来源：资金已落实。</p><p>1.4 项目规模：预算金额7.98万元。</p><p>1.5 采购内容：协助甲方完成智慧食堂场景H5手机端及PC后台端的功能研发。</p><p>1.6 售后服务：提供软件免费维保服务3年、硬件免费质保服务1年。</p><p>1.7 服务地点：福建省</p><p>1.8质量要求：满足比选文件和行业标准的相关要求。</p><p>二、资格审查方式和要求</p><p>资格审查采用合格制的资格后审。由评审委员会按照比选文件规定的供应商资格要求对供应商的资格进行审查。对通过资格审查的供应商，参与后续评审工作，未通过资格审查的供应商将不参与后续评审工作。本次采购中，供应商必须具备以下资质条件，不满足任一条件，视为资格审查不通过。</p><p>2.1在中华人民共和国境内依法注册的法人或其他组织【①如为法人，提供合法有效的营业执照或法人证书；②如为其他组织，提供合法有效的营业执照或由有关行政机关颁发的其他组织有效凭证。】<br> 2.2企业业绩：具备****至本项目公告发布日前中国境内同类项目业绩（业绩关键内容包含：餐饮平台、智能餐饮、智慧餐饮、食堂数字化管理、餐饮行业平台、智慧餐食等任一类业绩），累计业绩含税金额达到50万元人民币。</p><p>2.3应答人参加本项目采购活动(应答截止时间)前三年内未被列入失信被执行人名单。以应答人于项目报名截止时间后至应答截止时间内在“信用中国”网站（www.creditchina.gov.cn）查询结果为准，并提供信用信息报告。（如相关失信记录已失效，应答人需提供相关证明资料）</p><p>2.4参加采购活动前三年内在经营活动中没有重大违法记录的声明。</p><p>2.5本项目不接受联合体应答，不允许任何形式的分包或转包；不处于被责令停业、财产被接管、冻结、破产状态；单位法定代表人/负责人为同一人或者存在控股、管理关系的不同单位，不得参加同一采购包应答或者未划分采购包的同一项目应答。</p><p>2.6对合同关键性条款进行应答。</p><p>2.7对技术关键性条款进行应答。</p><p>2.8应答人不存在串通投标行为、提供的应答材料不存在弄虚作假，认定规则包括但不限于采购文件及法律法规相关规定。</p><p>三、获取比选文件</p><p>3.1 本次实行电子版采购文件。凡有意参加者请于****至****17时（北京时间，下同）内登录福诺采购管理系统供应商门户（https:****:48802/#/web/list）报名（已在该系统注册过的供应商请登录系统报名并获取询价文件，未在该系统注册的供应商请先进行系统注册后报名）。</p><p>3.2 报名通过后可在福诺采购管理系统的待办事项“供应商应答邀约”中获取采购文件，逾期报名为无效。</p><p>四、应答文件的递交</p><p>4.1应答文件（纸质版正本一份，纸质版副本一份，电子版一份）递交的截止时间为：****17时00分；电子版要求上传至福诺采购管理系统，纸质版提交地点：福建省福州市****</p><p>4.2 因福诺采购管理系统供应商门户系统时间可能与北京时间存在误差，建议供应商在应答截止时间前30分钟完成电子应答文件的提交。如因系统时间不准确造成电子应答文件无法提交、逾期未提交电子应答文件、逾期送达/未送达指定地点的纸质应答文件，均为无效应答，采购人不予受理。</p><p>五、唱价</p><p>5.1本项目将实施远程线上唱价。届时，参与本项目的供应商可通过福诺采购平台（https:****:48802/#/web/list）登录供应商账号，在本项目下查看唱价相关内容。如对唱价过程有异议，请于应答截止时间（公开唱价时间）后2个小时内通过福诺采购管理系统异议渠道进行反馈，超出截止时间未提出异议的视为无异议。</p><p>5.2特别说明：</p><p>若由于福诺采购平台原因导致无法进行线上唱价相关操作，则供应商需提供系统异常截图并及时联系工作人员。</p><p>异议提出截止时间之后供应商将不能通过线上方式查看其他供应商报价信息。</p><p>六、发布公告的媒介</p><p>本次比选公告仅在福诺采购平台上发布，比选公告将明确对供应商的资格要求、获取比选文件的日期和地点、应答、开启应答等事宜。</p><p>七、联系方式</p><p>采购部联系人：马静</p><p>联系电话：****</p><p>电子邮件：****@funo.com.cn</p><p>通信地址：福建省福州市****</p><p>（请在工作时段进行联系：每个工作日的8:30-12:00 或 14:30-18:00）</p><p>八、异议渠道</p><p>1. 采购项目业务咨询或疑问，请联系上述采购部联系人</p><p>2. 潜在应答人或其他利害关系人认为公开唱价或采购文件存在影响采购公平性、公正性问题的异议，可通过采购管理系统中对应采购项目的“异议申诉”电子渠道进行反馈。</p><p>九、免责声明</p><p>我公司发布本次项目采购信息的官方媒介包括：福诺采购平台（https:****:48802/#/web/list）。除上述外，我公司不在其他任何网站、论坛等媒介上发布任何采购信息，其他任何媒介上转载的、以我公司为采购主体的采购信息均为非法转载，均为无效。</p><a href="http://www.qianlima.com/downloads/agent.jsp?req=KICNOMLNBBKNPFDPPNAPLIJAKKAKKBNNMDAKLDNEEJCHNBPAOFFAODPFHPLINMDBIDEBEEBGELNJFEPHAAEOLJNPMNGKILACAOCANANMBOFFIELNHOOFLODFFPAHLLFLDIFKDCJKEHBHOGNADJBLLDAPNAJMCIJK"></a></div> <div class="foot-link" data-v-7cb3345f>关注<span style="color: #F93B3B;" data-v-7cb3345f>乙方宝服务号</span>，实时查看招标信息>> </div></div> <div class="detail-content-recommend" data-v-7cb3345f><div class="info-title" data-v-7cb3345f><span class="left-border" data-v-7cb3345f></span>相关招标信息推荐</div> <ul data-v-7cb3345f><li class="recommend-list" data-v-7cb3345f><a href="/inviteBid/detail/20260522_599450254.html" data-v-7cb3345f><p data-v-7cb3345f>南昌局集团公司福州机务段SS4型机车整流柜升级改造项目招标公告</p> <p data-v-7cb3345f><span class="bg01" data-v-7cb3345f>招标公告</span><span class="bg02" data-v-7cb3345f>福州</span><span class="bg03" data-v-7cb3345f>20260522</span></p></a></li><li class="recommend-list" data-v-7cb3345f><a href="/inviteBid/detail/20260522_599433761.html" data-v-7cb3345f><p data-v-7cb3345f>福建省司法厅2026年05月至2026年06月政府采购意向</p> <p data-v-7cb3345f><span class="bg01" data-v-7cb3345f>招标预告</span><span class="bg02" data-v-7cb3345f>福州</span><span class="bg03" data-v-7cb3345f>20260522</span></p></a></li><li class="recommend-list" data-v-7cb3345f><a href="/inviteBid/detail/20260522_599447691.html" data-v-7cb3345f><p data-v-7cb3345f>配电房设备维保服务询价公告</p> <p data-v-7cb3345f><span class="bg01" data-v-7cb3345f>招标公告</span><span class="bg02" data-v-7cb3345f>福州</span><span class="bg03" data-v-7cb3345f>20260522</span></p></a></li><li class="recommend-list" data-v-7cb3345f><a href="/inviteBid/detail/20260522_599442691.html" data-v-7cb3345f><p data-v-7cb3345f>国家税务总局福建省税务局2026年6月政府采购意向公告</p> <p data-v-7cb3345f><span class="bg01" data-v-7cb3345f>招标预告</span><span class="bg02" data-v-7cb3345f>福州</span><span class="bg03" data-v-7cb3345f>20260522</span></p></a></li><li class="recommend-list" data-v-7cb3345f><a href="/inviteBid/detail/20260522_599442690.html" data-v-7cb3345f><p data-v-7cb3345f>国家税务总局福建省税务局2026-2028年机关食堂食材配送项目</p> <p data-v-7cb3345f><span class="bg01" data-v-7cb3345f>招标预告</span><span class="bg02" data-v-7cb3345f>福州</span><span class="bg03" data-v-7cb3345f>20260522</span></p></a></li><li class="recommend-list" data-v-7cb3345f><a href="/inviteBid/detail/20260522_599442255.html" data-v-7cb3345f><p data-v-7cb3345f>关于医用冰箱询价公告</p> <p data-v-7cb3345f><span class="bg01" data-v-7cb3345f>招标公告</span><span class="bg02" data-v-7cb3345f>福州</span><span class="bg03" data-v-7cb3345f>20260522</span></p></a></li><li class="recommend-list" data-v-7cb3345f><a href="/inviteBid/detail/20260522_599423210.html" data-v-7cb3345f><p data-v-7cb3345f>福建省司法厅公务车辆定点维修保养服务招标预告(原标题: 公务车辆定点维修保养服务（合同2）)</p> <p data-v-7cb3345f><span class="bg01" data-v-7cb3345f>招标预告</span><span class="bg02" data-v-7cb3345f>福州</span><span class="bg03" data-v-7cb3345f>20260522</span></p></a></li><li class="recommend-list" data-v-7cb3345f><a href="/inviteBid/detail/20260522_599423223.html" data-v-7cb3345f><p data-v-7cb3345f>福建省司法厅2026年05月至2026年06月政府采购意向</p> <p data-v-7cb3345f><span class="bg01" data-v-7cb3345f>招标预告</span><span class="bg02" data-v-7cb3345f>福州</span><span class="bg03" data-v-7cb3345f>20260522</span></p></a></li><li class="recommend-list" data-v-7cb3345f><a href="/inviteBid/detail/20260522_599445254.html" data-v-7cb3345f><p data-v-7cb3345f>活动执行及原创视频制作相关服务第三次询价采购公告</p> <p data-v-7cb3345f><span class="bg01" data-v-7cb3345f>招标公告</span><span class="bg02" data-v-7cb3345f>福州</span><span class="bg03" data-v-7cb3345f>20260522</span></p></a></li><li class="recommend-list" data-v-7cb3345f><a href="/inviteBid/detail/20260522_599423663.html" data-v-7cb3345f><p data-v-7cb3345f>电缆采购项目</p> <p data-v-7cb3345f><span class="bg01" data-v-7cb3345f>招标公告</span><span class="bg02" data-v-7cb3345f>福州</span><span class="bg03" data-v-7cb3345f>20260522</span></p></a></li></ul> <div slot="infiniteScroll" class="infinite-scroll row main-center" data-v-7cb3345f><div class="spinner-new-circle row main-center" style="display:none;"></div> <span style="display:none;">加载中</span></div> <div class="hot-tab-item" data-v-7cb3345f><ul class="hot-tab-item-top" data-v-7cb3345f><li data-id="0" class="liactive" style="display:;" data-v-7cb3345f>福建招标网</li> <li data-id="1" data-v-7cb3345f>福建招标推荐</li> <li data-id="2" data-v-7cb3345f>福州招标推荐</li></ul> <dl style="display:block;" data-v-7cb3345f><div class="hot-box" data-v-7cb3345f><dd data-v-7cb3345f><a href="/fujian/130/" data-v-7cb3345f></a>福州招标网</dd><dd data-v-7cb3345f><a href="/fujian/131/" data-v-7cb3345f></a>龙岩招标网</dd><dd data-v-7cb3345f><a href="/fujian/132/" data-v-7cb3345f></a>南平招标网</dd><dd data-v-7cb3345f><a href="/fujian/133/" data-v-7cb3345f></a>宁德招标网</dd><dd data-v-7cb3345f><a href="/fujian/134/" data-v-7cb3345f></a>莆田招标网</dd><dd data-v-7cb3345f><a href="/fujian/135/" data-v-7cb3345f></a>泉州招标网</dd><dd data-v-7cb3345f><a href="/fujian/136/" data-v-7cb3345f></a>三明招标网</dd><dd data-v-7cb3345f><a href="/fujian/137/" data-v-7cb3345f></a>厦门招标网</dd><dd data-v-7cb3345f><a href="/fujian/138/" data-v-7cb3345f></a>漳州招标网</dd></div></dl> <dl style="display:none;" data-v-7cb3345f><div class="hot-box" data-v-7cb3345f><dd data-v-7cb3345f><a href="/zbzt/87/3/" data-v-7cb3345f></a>福建医疗设备</dd><dd data-v-7cb3345f><a href="/zbzt/84/3/" data-v-7cb3345f></a>福建电信招标</dd><dd data-v-7cb3345f><a href="/zbzt/31/3/" data-v-7cb3345f></a>福建电力招标网</dd><dd data-v-7cb3345f><a href="/zbzt/40/3/" data-v-7cb3345f></a>福建移动招标</dd><dd data-v-7cb3345f><a href="/zbzt/54/3/" data-v-7cb3345f></a>福建物流招标</dd><dd data-v-7cb3345f><a href="/zbzt/128/3/" data-v-7cb3345f></a>福建军队采购网</dd><dd data-v-7cb3345f><a href="/zbzt/160/3/" data-v-7cb3345f></a>福建市政招标</dd><dd data-v-7cb3345f><a href="/zbzt/41/3/" data-v-7cb3345f></a>福建公共资源交易中心</dd><dd data-v-7cb3345f><a href="/zbzt/76/3/" data-v-7cb3345f></a>福建学校</dd><dd data-v-7cb3345f><a href="/zbzt/130/3/" data-v-7cb3345f></a>福建中石化招标</dd><dd data-v-7cb3345f><a href="/zbzt/44/3/" data-v-7cb3345f></a>福建水利工程</dd><dd data-v-7cb3345f><a href="/zbzt/38/3/" data-v-7cb3345f></a>福建道路招标</dd><dd data-v-7cb3345f><a href="/zbzt/62/3/" data-v-7cb3345f></a>福建联通</dd><dd data-v-7cb3345f><a href="/zbzt/32/3/" data-v-7cb3345f></a>福建政府采购</dd><dd data-v-7cb3345f><a href="/zbzt/64/3/" data-v-7cb3345f></a>福建消防招标</dd><dd data-v-7cb3345f><a href="/zbzt/332/3/" data-v-7cb3345f></a>福建绿化招标</dd><dd data-v-7cb3345f><a href="/zbzt/122/3/" data-v-7cb3345f></a>福建医药</dd></div></dl> <dl style="display:none;" data-v-7cb3345f><div class="hot-box" data-v-7cb3345f><dd data-v-7cb3345f><a href="/zbzt/87/130/" data-v-7cb3345f></a>福州医疗设备</dd><dd data-v-7cb3345f><a href="/zbzt/84/130/" data-v-7cb3345f></a>福州电信招标</dd><dd data-v-7cb3345f><a href="/zbzt/31/130/" data-v-7cb3345f></a>福州电力招标网</dd><dd data-v-7cb3345f><a href="/zbzt/40/130/" data-v-7cb3345f></a>福州移动招标</dd><dd data-v-7cb3345f><a href="/zbzt/54/130/" data-v-7cb3345f></a>福州物流招标</dd><dd data-v-7cb3345f><a href="/zbzt/128/130/" data-v-7cb3345f></a>福州军队采购网</dd><dd data-v-7cb3345f><a href="/zbzt/160/130/" data-v-7cb3345f></a>福州市政招标</dd><dd data-v-7cb3345f><a href="/zbzt/41/130/" data-v-7cb3345f></a>福州公共资源交易中心</dd><dd data-v-7cb3345f><a href="/zbzt/76/130/" data-v-7cb3345f></a>福州学校</dd><dd data-v-7cb3345f><a href="/zbzt/130/130/" data-v-7cb3345f></a>福州中石化招标</dd><dd data-v-7cb3345f><a href="/zbzt/44/130/" data-v-7cb3345f></a>福州水利工程</dd><dd data-v-7cb3345f><a href="/zbzt/38/130/" data-v-7cb3345f></a>福州道路招标</dd><dd data-v-7cb3345f><a href="/zbzt/62/130/" data-v-7cb3345f></a>福州联通</dd><dd data-v-7cb3345f><a href="/zbzt/32/130/" data-v-7cb3345f></a>福州政府采购</dd><dd data-v-7cb3345f><a href="/zbzt/64/130/" data-v-7cb3345f></a>福州消防招标</dd><dd data-v-7cb3345f><a href="/zbzt/332/130/" data-v-7cb3345f></a>福州绿化招标</dd><dd data-v-7cb3345f><a href="/zbzt/122/130/" data-v-7cb3345f></a>福州医药</dd></div></dl></div> <footer data-v-7cb3345f><div class="top"><a href="/aboutUs" class="linkA">
+关于我们
+</a> <a href="/linkUs" class="linkA">
+联系我们
+</a> <a href="/webMap" class="linkA">
+网站地图
+</a></div> <div class="yfb"><p>版权所有-乙方宝</p></div></footer></div></div></div></div></div></div></div><script>window.__NUXT__=(function(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,_,$,aa,ab,ac){return {layout:"default",data:[{dataJson:{isLogin:j,loginName:g,headPic:g,userLevel:g,contentId:"586883695",title:"2026年智慧餐饮场景应用开发建设项目采购公告",areaId:"2703",areaName:"福建福州",updateDate:"2026-04-03",updateTime:"2026年04月03日",invitedBidType:"全部类型",content:"\u003Cp\u003E本项目为2026年智慧餐饮场景应用开发建设项目，采购人为\u003Ca href=\"https:\u002F\u002Fm.yfbzb.com\u002Fwap\u002Fjump\u002Fapplet\" style=\"color:red; font-weight:bold \"\u003E点击登录查看\u003C\u002Fa\u003E。项目已具备采购条件，现进行公开比选，具有供货能力的供应商均可前来报名。\u003C\u002Fp\u003E\u003Cp\u003E一、采购服务的主要内容\u003C\u002Fp\u003E\u003Cp\u003E1.1 项目编号：****\u003C\u002Fp\u003E\u003Cp\u003E1.2 项目名称：2026年智慧餐饮场景应用开发建设项目\u003C\u002Fp\u003E\u003Cp\u003E1.3 资金来源：资金已落实。\u003C\u002Fp\u003E\u003Cp\u003E1.4 项目规模：预算金额7.98万元。\u003C\u002Fp\u003E\u003Cp\u003E1.5 采购内容：协助甲方完成智慧食堂场景H5手机端及PC后台端的功能研发。\u003C\u002Fp\u003E\u003Cp\u003E1.6 售后服务：提供软件免费维保服务3年、硬件免费质保服务1年。\u003C\u002Fp\u003E\u003Cp\u003E1.7 服务地点：福建省\u003C\u002Fp\u003E\u003Cp\u003E1.8质量要求：满足比选文件和行业标准的相关要求。\u003C\u002Fp\u003E\u003Cp\u003E二、资格审查方式和要求\u003C\u002Fp\u003E\u003Cp\u003E资格审查采用合格制的资格后审。由评审委员会按照比选文件规定的供应商资格要求对供应商的资格进行审查。对通过资格审查的供应商，参与后续评审工作，未通过资格审查的供应商将不参与后续评审工作。本次采购中，供应商必须具备以下资质条件，不满足任一条件，视为资格审查不通过。\u003C\u002Fp\u003E\u003Cp\u003E2.1在中华人民共和国境内依法注册的法人或其他组织【①如为法人，提供合法有效的营业执照或法人证书；②如为其他组织，提供合法有效的营业执照或由有关行政机关颁发的其他组织有效凭证。】\u003Cbr\u003E  2.2企业业绩：具备****至本项目公告发布日前中国境内同类项目业绩（业绩关键内容包含：餐饮平台、智能餐饮、智慧餐饮、食堂数字化管理、餐饮行业平台、智慧餐食等任一类业绩），累计业绩含税金额达到50万元人民币。\u003C\u002Fp\u003E\u003Cp\u003E2.3应答人参加本项目采购活动(应答截止时间)前三年内未被列入失信被执行人名单。以应答人于项目报名截止时间后至应答截止时间内在“信用中国”网站（www.creditchina.gov.cn）查询结果为准，并提供信用信息报告。（如相关失信记录已失效，应答人需提供相关证明资料）\u003C\u002Fp\u003E\u003Cp\u003E2.4参加采购活动前三年内在经营活动中没有重大违法记录的声明。\u003C\u002Fp\u003E\u003Cp\u003E2.5本项目不接受联合体应答，不允许任何形式的分包或转包；不处于被责令停业、财产被接管、冻结、破产状态；单位法定代表人\u002F负责人为同一人或者存在控股、管理关系的不同单位，不得参加同一采购包应答或者未划分采购包的同一项目应答。\u003C\u002Fp\u003E\u003Cp\u003E2.6对合同关键性条款进行应答。\u003C\u002Fp\u003E\u003Cp\u003E2.7对技术关键性条款进行应答。\u003C\u002Fp\u003E\u003Cp\u003E2.8应答人不存在串通投标行为、提供的应答材料不存在弄虚作假，认定规则包括但不限于采购文件及法律法规相关规定。\u003C\u002Fp\u003E\u003Cp\u003E三、获取比选文件\u003C\u002Fp\u003E\u003Cp\u003E3.1 本次实行电子版采购文件。凡有意参加者请于****至****17时（北京时间，下同）内登录福诺采购管理系统供应商门户（https:****:48802\u002F#\u002Fweb\u002Flist）报名（已在该系统注册过的供应商请登录系统报名并获取询价文件，未在该系统注册的供应商请先进行系统注册后报名）。\u003C\u002Fp\u003E\u003Cp\u003E3.2 报名通过后可在福诺采购管理系统的待办事项“供应商应答邀约”中获取采购文件，逾期报名为无效。\u003C\u002Fp\u003E\u003Cp\u003E四、应答文件的递交\u003C\u002Fp\u003E\u003Cp\u003E4.1应答文件（纸质版正本一份，纸质版副本一份，电子版一份）递交的截止时间为：****17时00分；电子版要求上传至福诺采购管理系统，纸质版提交地点：福建省福州市****\u003C\u002Fp\u003E\u003Cp\u003E4.2 因福诺采购管理系统供应商门户系统时间可能与北京时间存在误差，建议供应商在应答截止时间前30分钟完成电子应答文件的提交。如因系统时间不准确造成电子应答文件无法提交、逾期未提交电子应答文件、逾期送达\u002F未送达指定地点的纸质应答文件，均为无效应答，采购人不予受理。\u003C\u002Fp\u003E\u003Cp\u003E五、唱价\u003C\u002Fp\u003E\u003Cp\u003E5.1本项目将实施远程线上唱价。届时，参与本项目的供应商可通过福诺采购平台（https:****:48802\u002F#\u002Fweb\u002Flist）登录供应商账号，在本项目下查看唱价相关内容。如对唱价过程有异议，请于应答截止时间（公开唱价时间）后2个小时内通过福诺采购管理系统异议渠道进行反馈，超出截止时间未提出异议的视为无异议。\u003C\u002Fp\u003E\u003Cp\u003E5.2特别说明：\u003C\u002Fp\u003E\u003Cp\u003E若由于福诺采购平台原因导致无法进行线上唱价相关操作，则供应商需提供系统异常截图并及时联系工作人员。\u003C\u002Fp\u003E\u003Cp\u003E异议提出截止时间之后供应商将不能通过线上方式查看其他供应商报价信息。\u003C\u002Fp\u003E\u003Cp\u003E六、发布公告的媒介\u003C\u002Fp\u003E\u003Cp\u003E本次比选公告仅在福诺采购平台上发布，比选公告将明确对供应商的资格要求、获取比选文件的日期和地点、应答、开启应答等事宜。\u003C\u002Fp\u003E\u003Cp\u003E七、联系方式\u003C\u002Fp\u003E\u003Cp\u003E采购部联系人：马静\u003C\u002Fp\u003E\u003Cp\u003E联系电话：****\u003C\u002Fp\u003E\u003Cp\u003E电子邮件：****@funo.com.cn\u003C\u002Fp\u003E\u003Cp\u003E通信地址：福建省福州市****\u003C\u002Fp\u003E\u003Cp\u003E（请在工作时段进行联系：每个工作日的8:30-12:00 或 14:30-18:00）\u003C\u002Fp\u003E\u003Cp\u003E八、异议渠道\u003C\u002Fp\u003E\u003Cp\u003E1. 采购项目业务咨询或疑问，请联系上述采购部联系人\u003C\u002Fp\u003E\u003Cp\u003E2. 潜在应答人或其他利害关系人认为公开唱价或采购文件存在影响采购公平性、公正性问题的异议，可通过采购管理系统中对应采购项目的“异议申诉”电子渠道进行反馈。\u003C\u002Fp\u003E\u003Cp\u003E九、免责声明\u003C\u002Fp\u003E\u003Cp\u003E我公司发布本次项目采购信息的官方媒介包括：福诺采购平台（https:****:48802\u002F#\u002Fweb\u002Flist）。除上述外，我公司不在其他任何网站、论坛等媒介上发布任何采购信息，其他任何媒介上转载的、以我公司为采购主体的采购信息均为非法转载，均为无效。\u003C\u002Fp\u003E\u003Ca href=\"http:\u002F\u002Fwww.qianlima.com\u002Fdownloads\u002Fagent.jsp?req=KICNOMLNBBKNPFDPPNAPLIJAKKAKKBNNMDAKLDNEEJCHNBPAOFFAODPFHPLINMDBIDEBEEBGELNJFEPHAAEOLJNPMNGKILACAOCANANMBOFFIELNHOOFLODFFPAHLLFLDIFKDCJKEHBHOGNADJBLLDAPNAJMCIJK\"\u003E\u003C\u002Fa\u003E",isSameProvince:j,description:"本项目为2026年智慧餐饮场景应用开发建设项目，采购人为点击登录查看。项目已具备采购条件，现进行公开比选，具有供货能力的供应商均可前来报名。一、采购服务的主要内容1.1项目编号：****1.2项目名称：2026年智慧餐饮场景应用开发建设项目1.3资金来源：资金已落实。1.4项目规模：预算金额7.98万元。1.5采购内容：协助甲方完成智慧食堂场景H5手机端及PC后台端的功能研发。1.6售后服务：提供软件免费维保服务3年、硬件免费质保服务1年。1.7服务地点：福建省1.8质量要求：满足比选文件和行业标准的相关要求。二、资格审查方式和要求资格审查采用合格制的资格后审。由评审委员会按照比选文件规定的供应商资格要求对供应商的资格进行审查。对通过资格审查的供应商，参与后续评审工作，未通过资格审查的供应商将不参与后续评审工作。本次采购中，供应商必须具备以下资质条件，不满足任一条件，视为资格审查不通过。2.1在中华人民共和国境内依法注册的法人或其他组织【①如为法人，提供合法有效的营业执照或法人证书；②如为其他组织，提供合法有效的营业执照或由有关行政机关颁发的其他组织有效凭证。】2.2企业业绩：具备****至本项目公告发布日前中国境内同类项目业绩（业绩关键内容包含：餐饮平台、智能餐饮、智慧餐饮、食堂数字化管理、餐饮行业平台、智慧餐食等任一类业绩），累计业绩含税金额达到50万元人民币。2.3应答人参加本项目采购活动(应答截止时间)前三年内未被列入失信被执行人名单。以应答人于项目报名截止时间后至应答截止时间内在“信用中国”网站（www.creditchina.gov.cn）查询结果为准，并提供信用信息报告。（如相关失信记录已失效，应答人需提供相关证明资料）2.4参加采购活动前三年内在经营活动中没有重大违法记录的声明。2.5本项目不接受联合体应答，不允许任何形式的分包或转包；不处于被责令停业、财产被接管、冻结、破产状态；单位法定代表人\u002F负责人为同一人或者存在控股、管理关系的不同单位，不得参加同一采购包应答或者未划分采购包的同一项目应答。2.6对合同关键性条款进行应答。2.7对技术关键性条款进行应答。2.8应答人不存在串通投标行为、提供的应答材料不存在弄虚作假，认定规则包括但不限于采购文件及法律法规相关规定。三、获取比选文件3.1本次实行电子版采购文件。凡有意参加者请于****至****17时（北京时间，下同）内登录福诺采购管理系统供应商门户（https:****:48802\u002F#\u002Fweb\u002Flist）报名（已在该系统注册过的供应商请登录系统报名并获取询价文件，未在该系统注册的供应商请先进行系统注册后报名）。3.2报名通过后可在福诺采购管理系统的待办事项“供应商应答邀约”中获取采购文件，逾期报名为无效。四、应答文件的递交4.1应答文件（纸质版正本一份，纸质版副本一份，电子版一份）递交的截止时间为：****17时00分；电子版要求上传至福诺采购管理系统，纸质版提交地点：福建省福州市****4.2因福诺采购管理系统供应商门户系统时间可能与北京时间存在误差，建议供应商在应答截止时间前30分钟完成电子应答文件的提交。如因系统时间不准确造成电子应答文件无法提交、逾期未提交电子应答文件、逾期送达\u002F未送达指定地点的纸质应答文件，均为无效应答，采购人不予受理。五、唱价5.1本项目将实施远程线上唱价。届时，参与本项目的供应商可通过福诺采购平台（https:****:48802\u002F#\u002Fweb\u002Flist）登录供应商账号，在本项目下查看唱价相关内容。如对唱价过程有异议，请于应答截止时间（公开唱价时间）后2个小时内通过福诺采购管理系统异议渠道进行反馈，超出截止时间未提出异议的视为无异议。5.2特别说明：若由于福诺采购平台原因导致无法进行线上唱价相关操作，则供应商需提供系统异常截图并及时联系工作人员。异议提出截止时间之后供应商将不能通过线上方式查看其他供应商报价信息。六、发布公告的媒介本次比选公告仅在福诺采购平台上发布，比选公告将明确对供应商的资格要求、获取比选文件的日期和地点、应答、开启应答等事宜。七、联系方式采购部联系人：马静联系电话：****电子邮件：****@funo.com.cn通信地址：福建省福州市****（请在工作时段进行联系：每个工作日的8:30-12:00或14:30-18:00）八、异议渠道1.采购项目业务咨询或疑问，请联系上述采购部联系人2.潜在应答人或其他利害关系人认为公开唱价或采购文件存在影响采购公平性、公正性问题的异议，可通过采购管理系统中对应采购项目的“异议申诉”电子渠道进行反馈。九、免责声明我公司发布本次项目采购信息的官方媒介包括：福诺采购平台（https:****:48802\u002F#\u002Fweb\u002Flist）。除上述外，我公司不在其他任何网站、论坛等媒介上发布任何采购信息，其他任何媒介上转载的、以我公司为采购主体的采购信息均为非法转载，均为无效。",provinceRecommendList:[{content:"福建医疗设备",wordId:k,areaId:d,titleAreaName:b},{content:"福建电信招标",wordId:l,areaId:d,titleAreaName:b},{content:"福建电力招标网",wordId:m,areaId:d,titleAreaName:b},{content:"福建移动招标",wordId:n,areaId:d,titleAreaName:b},{content:"福建物流招标",wordId:o,areaId:d,titleAreaName:b},{content:"福建军队采购网",wordId:p,areaId:d,titleAreaName:b},{content:"福建市政招标",wordId:q,areaId:d,titleAreaName:b},{content:"福建公共资源交易中心",wordId:r,areaId:d,titleAreaName:b},{content:"福建学校",wordId:s,areaId:d,titleAreaName:b},{content:"福建中石化招标",wordId:c,areaId:d,titleAreaName:b},{content:"福建水利工程",wordId:t,areaId:d,titleAreaName:b},{content:"福建道路招标",wordId:u,areaId:d,titleAreaName:b},{content:"福建联通",wordId:v,areaId:d,titleAreaName:b},{content:"福建政府采购",wordId:w,areaId:d,titleAreaName:b},{content:"福建消防招标",wordId:x,areaId:d,titleAreaName:b},{content:"福建绿化招标",wordId:y,areaId:d,titleAreaName:b},{content:"福建医药",wordId:z,areaId:d,titleAreaName:b}],cityRecommendList:[{content:"福州医疗设备",wordId:k,areaId:c,titleAreaName:a},{content:"福州电信招标",wordId:l,areaId:c,titleAreaName:a},{content:"福州电力招标网",wordId:m,areaId:c,titleAreaName:a},{content:"福州移动招标",wordId:n,areaId:c,titleAreaName:a},{content:"福州物流招标",wordId:o,areaId:c,titleAreaName:a},{content:"福州军队采购网",wordId:p,areaId:c,titleAreaName:a},{content:"福州市政招标",wordId:q,areaId:c,titleAreaName:a},{content:"福州公共资源交易中心",wordId:r,areaId:c,titleAreaName:a},{content:"福州学校",wordId:s,areaId:c,titleAreaName:a},{content:"福州中石化招标",wordId:c,areaId:c,titleAreaName:a},{content:"福州水利工程",wordId:t,areaId:c,titleAreaName:a},{content:"福州道路招标",wordId:u,areaId:c,titleAreaName:a},{content:"福州联通",wordId:v,areaId:c,titleAreaName:a},{content:"福州政府采购",wordId:w,areaId:c,titleAreaName:a},{content:"福州消防招标",wordId:x,areaId:c,titleAreaName:a},{content:"福州绿化招标",wordId:y,areaId:c,titleAreaName:a},{content:"福州医药",wordId:z,areaId:c,titleAreaName:a}],relevantCityList:[{title:"南昌局集团公司福州机务段SS4型机车整流柜升级改造项目招标公告",contentId:"599450254",infoType:h,areaName:a,infoTime:e},{title:A,contentId:"599433761",infoType:i,areaName:a,infoTime:e},{title:"配电房设备维保服务询价公告",contentId:"599447691",infoType:h,areaName:a,infoTime:e},{title:"国家税务总局福建省税务局2026年6月政府采购意向公告",contentId:"599442691",infoType:i,areaName:a,infoTime:e},{title:"国家税务总局福建省税务局2026-2028年机关食堂食材配送项目",contentId:"599442690",infoType:i,areaName:a,infoTime:e},{title:"关于医用冰箱询价公告",contentId:"599442255",infoType:h,areaName:a,infoTime:e},{title:"福建省司法厅公务车辆定点维修保养服务招标预告(原标题: 公务车辆定点维修保养服务（合同2）)",contentId:"599423210",infoType:i,areaName:a,infoTime:e},{title:A,contentId:"599423223",infoType:i,areaName:a,infoTime:e},{title:"活动执行及原创视频制作相关服务第三次询价采购公告",contentId:"599445254",infoType:h,areaName:a,infoTime:e},{title:"电缆采购项目",contentId:"599423663",infoType:h,areaName:a,infoTime:e}],cityUrlList:[{provinceName:b,provincePinyin:f,cityName:a,cityId:B,urlName:"福州招标网"},{provinceName:b,provincePinyin:f,cityName:C,cityId:D,urlName:"龙岩招标网"},{provinceName:b,provincePinyin:f,cityName:E,cityId:F,urlName:"南平招标网"},{provinceName:b,provincePinyin:f,cityName:G,cityId:H,urlName:"宁德招标网"},{provinceName:b,provincePinyin:f,cityName:I,cityId:J,urlName:"莆田招标网"},{provinceName:b,provincePinyin:f,cityName:K,cityId:L,urlName:"泉州招标网"},{provinceName:b,provincePinyin:f,cityName:M,cityId:N,urlName:"三明招标网"},{provinceName:b,provincePinyin:f,cityName:O,cityId:P,urlName:"厦门招标网"},{provinceName:b,provincePinyin:f,cityName:Q,cityId:R,urlName:"漳州招标网"}]}}],fetch:[],error:null,state:{counter:g,cityNamelist:{},id:g,cityarea:[{id:S,name:T,hasCity:[{id:S,name:T}]},{hasCity:[{id:126,name:U}],id:2,name:U},{hasCity:[{id:2262,name:V}],id:26,name:V},{hasCity:[{id:653,name:"石家庄"},{id:646,name:"保定"},{id:647,name:"沧州"},{id:648,name:"承德"},{id:649,name:"邯郸"},{id:650,name:"衡水"},{id:651,name:"廊坊"},{id:652,name:"秦皇岛"},{id:654,name:"唐山"},{id:655,name:"邢台"},{id:656,name:"张家口"}],id:9,name:"河北"},{hasCity:[{id:1866,name:"太原"},{id:1859,name:"长治"},{id:1860,name:"大同"},{id:1861,name:"晋城"},{id:1862,name:"晋中"},{id:1863,name:"临汾"},{id:1864,name:"吕梁"},{id:1865,name:"朔州"},{id:1867,name:"忻州"},{id:1868,name:"阳泉"},{id:1869,name:"运城"}],id:22,name:"山西"},{hasCity:[{id:1566,name:"呼和浩特"},{id:1561,name:"阿拉善盟"},{id:1562,name:"巴彦淖尔市"},{id:1563,name:"包头"},{id:1564,name:"赤峰"},{id:1565,name:"鄂尔多斯"},{id:1567,name:"呼伦贝尔"},{id:1568,name:"通辽"},{id:1569,name:"乌海"},{id:1570,name:"乌兰察布"},{id:1571,name:"锡林郭勒盟"},{id:1572,name:"兴安盟"}],id:18,name:"内蒙古"},{hasCity:[{id:1500,name:"沈阳"},{id:1489,name:"鞍山"},{id:1490,name:"本溪"},{id:1491,name:"朝阳"},{id:1492,name:"大连"},{id:1493,name:"丹东"},{id:1494,name:"抚顺"},{id:1495,name:"阜新"},{id:1496,name:"葫芦岛"},{id:1497,name:"锦州"},{id:1498,name:"辽阳"},{id:1499,name:"盘锦"},{id:1501,name:"铁岭"},{id:1502,name:"营口"}],id:17,name:"辽宁"},{hasCity:[{id:1251,name:"长春"},{id:1249,name:"白城"},{id:1250,name:"白山"},{id:1252,name:W},{id:1253,name:"辽源"},{id:1254,name:"四平"},{id:1255,name:"松原"},{id:1256,name:"通化"},{id:1257,name:"延边朝鲜族自治州"}],id:14,name:W},{hasCity:[{id:952,name:"哈尔滨"},{id:950,name:"大庆"},{id:951,name:"大兴安岭"},{id:953,name:"鹤岗"},{id:954,name:"黑河"},{id:955,name:"鸡西"},{id:956,name:"佳木斯"},{id:957,name:"牡丹江"},{id:958,name:"七台河"},{id:959,name:"齐齐哈尔"},{id:960,name:"双鸭山"},{id:961,name:"绥化"},{id:962,name:"伊春"}],id:11,name:"黑龙江"},{hasCity:[{id:2081,name:X}],id:24,name:X},{hasCity:[{id:1310,name:"南京"},{id:1307,name:"常州"},{id:1308,name:"淮安"},{id:1309,name:"连云港"},{id:1311,name:"南通"},{id:1312,name:"苏州"},{id:1313,name:"宿迁"},{id:1314,name:"泰州"},{id:1315,name:"无锡"},{id:1316,name:"徐州"},{id:1317,name:"盐城"},{id:1318,name:"扬州"},{id:1319,name:"镇江"}],id:15,name:"江苏"},{hasCity:[{id:2595,name:"杭州"},{id:2596,name:"湖州"},{id:2597,name:"嘉兴"},{id:2598,name:"金华"},{id:2599,name:"丽水"},{id:2600,name:"宁波"},{id:2601,name:"绍兴"},{id:2602,name:"台州"},{id:2603,name:"温州"},{id:2604,name:"舟山"},{id:2605,name:"衢州"}],id:30,name:"浙江"},{id:1,name:"安徽",hasCity:[{id:38,name:"合肥"},{id:32,name:"安庆"},{id:33,name:"蚌埠"},{id:35,name:"池州"},{id:36,name:"滁州"},{id:37,name:"阜阳"},{id:39,name:"淮北"},{id:40,name:"淮南"},{id:41,name:"黄山"},{id:42,name:"六安"},{id:43,name:"马鞍山"},{id:44,name:"宿州"},{id:45,name:"铜陵"},{id:46,name:"芜湖"},{id:47,name:"宣城"},{id:48,name:"亳州"}]},{hasCity:[{id:B,name:a},{id:D,name:C},{id:F,name:E},{id:H,name:G},{id:J,name:I},{id:L,name:K},{id:N,name:M},{id:P,name:O},{id:R,name:Q}],id:3,name:b},{hasCity:[{id:1392,name:"南昌"},{id:1387,name:"抚州"},{id:1388,name:"赣州"},{id:1389,name:"吉安"},{id:1390,name:"景德镇"},{id:1391,name:"九江"},{id:1393,name:"萍乡"},{id:1394,name:"上饶"},{id:1395,name:"新余"},{id:1396,name:"宜春"},{id:1397,name:"鹰潭"}],id:16,name:"江西"},{hasCity:[{id:1738,name:"济南"},{id:1734,name:"滨州"},{id:1735,name:"德州"},{id:1736,name:"东营"},{id:1737,name:"菏泽"},{id:1739,name:"济宁"},{id:1740,name:"莱芜"},{id:1741,name:"聊城"},{id:1742,name:"临沂"},{id:1743,name:"青岛"},{id:1744,name:"日照"},{id:1745,name:"泰安"},{id:1746,name:"威海"},{id:1747,name:"潍坊"},{id:1748,name:"烟台"},{id:1749,name:"枣庄"},{id:1750,name:"淄博"}],id:21,name:"山东"},{hasCity:[{id:817,name:"郑州"},{id:804,name:"安阳"},{id:805,name:"鹤壁"},{id:806,name:"济源"},{id:807,name:"焦作"},{id:808,name:"开封"},{id:809,name:"洛阳"},{id:810,name:"南阳"},{id:811,name:"平顶山"},{id:812,name:"三门峡"},{id:813,name:"商丘"},{id:814,name:"新乡"},{id:815,name:"信阳"},{id:816,name:"许昌"},{id:818,name:"周口"},{id:819,name:"驻马店"},{id:820,name:"漯河"},{id:821,name:"濮阳"}],id:10,name:"河南"},{hasCity:[{id:1052,name:"武汉"},{id:1041,name:"鄂州"},{id:1042,name:"恩施土家族苗族自治州"},{id:1043,name:"黄冈"},{id:1044,name:"黄石"},{id:1045,name:"荆门"},{id:1046,name:"荆州"},{id:1047,name:"潜江"},{id:1048,name:"神农架林区"},{id:1049,name:"十堰"},{id:1050,name:"随州"},{id:1051,name:"天门"},{id:1053,name:"仙桃"},{id:1054,name:"咸宁"},{id:1055,name:"襄阳"},{id:1056,name:"孝感"},{id:1057,name:"宜昌"}],id:12,name:"湖北"},{hasCity:[{id:1135,name:"长沙"},{id:1134,name:"常德"},{id:1136,name:"郴州"},{id:1137,name:"衡阳"},{id:1138,name:"怀化"},{id:1139,name:"娄底"},{id:1140,name:"邵阳"},{id:1141,name:"湘潭"},{id:1142,name:"湘西土家族苗族自治州"},{id:1143,name:"益阳"},{id:1144,name:"永州"},{id:1145,name:"岳阳"},{id:1146,name:"张家界"},{id:1147,name:"株洲"}],id:13,name:"湖南"},{hasCity:[{id:305,name:"广州"},{id:302,name:"潮州"},{id:303,name:"东莞"},{id:304,name:"佛山"},{id:306,name:"河源"},{id:307,name:"惠州"},{id:308,name:"江门"},{id:309,name:"揭阳"},{id:310,name:"茂名"},{id:311,name:"梅州"},{id:312,name:"清远"},{id:313,name:"汕头"},{id:314,name:"汕尾"},{id:315,name:"韶关"},{id:316,name:"深圳"},{id:317,name:"阳江"},{id:318,name:"云浮"},{id:319,name:"湛江"},{id:320,name:"肇庆"},{id:321,name:"中山"},{id:322,name:"珠海"}],id:5,name:"广东"},{hasCity:[{id:425,name:"南宁"},{id:415,name:"百色"},{id:416,name:"北海"},{id:417,name:"崇左"},{id:418,name:"防城港"},{id:419,name:"桂林"},{id:420,name:"贵港"},{id:421,name:"河池"},{id:422,name:"贺州"},{id:423,name:"来宾"},{id:424,name:"柳州"},{id:426,name:"钦州"},{id:427,name:"梧州"},{id:428,name:"玉林"}],id:6,name:"广西"},{hasCity:[{id:616,name:"海口"},{id:610,name:"白沙黎族自治县"},{id:611,name:"保亭黎族苗族自治县"},{id:612,name:"昌江黎族自治县"},{id:613,name:"澄迈县"},{id:614,name:"定安县"},{id:615,name:"东方"},{id:617,name:"乐东黎族自治县"},{id:618,name:"临高县"},{id:619,name:"陵水黎族自治县"},{id:620,name:"琼海"},{id:621,name:"琼中黎族苗族自治县"},{id:622,name:"三亚"},{id:623,name:"屯昌县"},{id:624,name:"万宁"},{id:625,name:"文昌"},{id:626,name:"五指山"},{id:627,name:"儋州"},{id:3272,name:"三沙市"}],id:8,name:"海南"},{hasCity:[{id:2675,name:Y}],id:31,name:Y},{hasCity:[{id:2087,name:"成都"},{id:2085,name:"阿坝藏族羌族自治州"},{id:2086,name:"巴中"},{id:2088,name:"达州"},{id:2089,name:"德阳"},{id:2090,name:"甘孜藏族自治州"},{id:2091,name:"广安"},{id:2092,name:"广元"},{id:2093,name:"乐山"},{id:2094,name:"凉山彝族自治州"},{id:2095,name:"眉山"},{id:2096,name:"绵阳"},{id:2097,name:"南充"},{id:2098,name:"内江"},{id:2099,name:"攀枝花"},{id:2100,name:"遂宁"},{id:2101,name:"雅安"},{id:2102,name:"宜宾"},{id:2103,name:"资阳"},{id:2104,name:"自贡"},{id:2105,name:"泸州"}],id:25,name:"四川"},{hasCity:[{id:521,name:"贵阳"},{id:519,name:"安顺"},{id:520,name:"毕节"},{id:522,name:"六盘水"},{id:523,name:"黔东南苗族侗族自治州"},{id:524,name:"黔南布依族苗族自治州"},{id:525,name:"黔西南布依族苗族自治州"},{id:526,name:"铜仁"},{id:527,name:"遵义"}],id:7,name:"贵州"},{hasCity:[{id:2460,name:"昆明"},{id:2454,name:"保山"},{id:2455,name:"楚雄彝族自治州"},{id:2456,name:"大理白族自治州"},{id:2457,name:"德宏傣族景颇族自治州"},{id:2458,name:"迪庆藏族自治州"},{id:2459,name:"红河哈尼族彝族自治州"},{id:2461,name:"丽江"},{id:2462,name:"临沧"},{id:2463,name:"怒江傈僳族自治州"},{id:2464,name:"曲靖"},{id:2465,name:"普洱市"},{id:2466,name:"文山壮族苗族自治州"},{id:2467,name:"西双版纳傣族自治州"},{id:2468,name:"玉溪"},{id:2469,name:"昭通"}],id:29,name:"云南"},{hasCity:[{id:2270,name:"拉萨"},{id:2268,name:"阿里"},{id:2269,name:"昌都"},{id:2271,name:"林芝"},{id:2272,name:"那曲"},{id:2273,name:"日喀则"},{id:2274,name:"山南"}],id:27,name:"西藏"},{hasCity:[{id:1983,name:"西安"},{id:1977,name:"安康"},{id:1978,name:"宝鸡"},{id:1979,name:"汉中"},{id:1980,name:"商洛"},{id:1981,name:"铜川"},{id:1982,name:"渭南"},{id:1984,name:"咸阳"},{id:1985,name:"延安"},{id:1986,name:"榆林"}],id:23,name:"陕西"},{hasCity:[{id:213,name:"兰州"},{id:207,name:"白银"},{id:208,name:"定西"},{id:209,name:"甘南藏族自治州"},{id:210,name:"嘉峪关"},{id:211,name:"金昌"},{id:212,name:"酒泉"},{id:214,name:"临夏回族自治州"},{id:215,name:"陇南"},{id:216,name:"平凉"},{id:217,name:"庆阳"},{id:218,name:"天水"},{id:219,name:"武威"},{id:220,name:"张掖"}],id:4,name:"甘肃"},{hasCity:[{id:1692,name:"西宁"},{id:1686,name:"果洛藏族自治州"},{id:1687,name:"海北藏族自治州"},{id:1688,name:"海东"},{id:1689,name:"海南藏族自治州"},{id:1690,name:"海西蒙古族藏族自治州"},{id:1691,name:"黄南藏族自治州"},{id:1693,name:"玉树藏族自治州"}],id:20,name:"青海"},{hasCity:[{id:1665,name:"银川"},{id:1662,name:"固原"},{id:1663,name:"石嘴山"},{id:1664,name:"吴忠"},{id:1681,name:"中卫"}],id:19,name:"宁夏"},{hasCity:[{id:2361,name:"乌鲁木齐"},{id:2348,name:"阿克苏"},{id:2349,name:"阿拉尔"},{id:2350,name:"巴音郭楞蒙古自治州"},{id:2351,name:"博尔塔拉蒙古自治州"},{id:2352,name:"昌吉回族自治州"},{id:2353,name:"哈密"},{id:2354,name:"和田"},{id:2355,name:"喀什"},{id:2356,name:"克拉玛依"},{id:2357,name:"克孜勒苏柯尔克孜自治州"},{id:2358,name:"石河子"},{id:2359,name:"图木舒克"},{id:2360,name:"吐鲁番"},{id:2362,name:"五家渠"},{id:2363,name:"伊犁哈萨克自治州"},{id:3547,name:"塔城地区"},{id:3550,name:"阿勒泰地区"},{id:3135,name:"可克达拉市"},{id:3136,name:"昆玉市"},{id:3548,name:"铁门关市"},{id:3549,name:"双河市"},{id:3551,name:"北屯市"}],id:28,name:"新疆"},{hasCity:[{id:Z,name:_}],id:Z,name:_},{hasCity:[{id:$,name:aa}],id:$,name:aa},{hasCity:[{id:ab,name:ac}],id:ab,name:ac}],AREA:{}},serverRendered:true,routePath:"\u002FinviteBid\u002Fdetail\u002F20260403_586883695.html",config:{}}}("福州","福建","130","3","20260522","fujian","","招标公告","招标预告",false,"87","84","31","40","54","128","160","41","76","44","38","62","32","64","332","122","福建省司法厅2026年05月至2026年06月政府采购意向",130,"龙岩",131,"南平",132,"宁德",133,"莆田",134,"泉州",135,"三明",136,"厦门",137,"漳州",138,2703,"全国","北京","天津","吉林","上海","重庆",3557,"香港",3558,"澳门",3559,"台湾"));</script><script src="/_nuxt/runtime.ba4db88.js" defer></script><script src="/_nuxt/pages/inviteBid/detail/_id.ecc42d2.js" defer></script><script src="/_nuxt/commons/app.76e2157.js" defer></script><script src="/_nuxt/vendors/app.de58449.js" defer></script><script src="/_nuxt/app.ec72d9d.js" defer></script>
+</body></html>

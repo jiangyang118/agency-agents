@@ -1,0 +1,7 @@
+﻿opportunity_category,opportunity_line,signal,evidence_pointer,reliability,next_validation_action,reusable_asset_candidate,gap_risk
+现金流业务机会,智慧食堂现金流业务线,公共食堂运营服务项目持续出现，但本周高相关信息化项目不足,runs/2026-25/00_weekly_portfolio.xlsx; date=2026-06-19; count=6 projects,B,逐条补官方原文、联系人、预算、是否包含系统/数据验收要求,Watch线索池、销售核验表、运营商联合投标材料包,当前多为餐饮/食堂服务入口，不能直接认定为软件商机
+能力杠杆机会,内部经营复盘/经营分析 demo,用餐人数结算、食材项目、机关食堂服务共同指向经营分析看板,天津市政府采购网 2026-06-17; 医保基金监督检查所人数66人按实际结算; Part A pages 13/20,B,用假数据做一页经营分析 demo，再找真实客户数据替换,食堂经营分析模板、QBR模板、管理层复盘HTML,缺真实客户月度用餐、成本、满意度、浪费、食安事件数据
+能力杠杆机会,存量客户增长/QBR/续约增购 demo,机关、学校、医院食堂项目更适合从服务复盘和续约增购切入,Part A trend sources 5-13; W25 L0 6 projects,B,选择1个存量客户生成QBR样稿，验证销售是否愿意使用,QBR页面、续约增购话术、食安整改闭环卡片,缺存量客户授权经营数据和客户反馈证据
+能力杠杆机会,需求挖掘自动化线,customer-demand-mining pipeline 可运行并输出需求池/backlog/建议，但当前仍是 mock,customer-demand-mining outputs; date=2026-06-19; projects=3 messages=14 signals=10 requirements=6,C,替换为真实授权 inbox，保留原文证据并重跑,需求池Excel、产品backlog、竞品/验收阻塞识别规则,mock-only，不能证明真实客户需求或成交影响
+长期期权机会,资金增值实验线,本周智慧食堂业务包未形成可执行资金增值信号,Part A-D均为经营/销售/交付资料，无市场/研报/回测/模拟盘证据,D,不进入资金实验；如后续要做，需另走策略假设->回测->风控->模拟盘,无,不得自动连接券商、下单或操作真实资金
+停止/忽略,停止/忽略,仅含食堂关键词但属于家具、操作系统、身份证材料等非餐饮/后勤项目的信息剔除,Part A sources.md excluded classes=6,D,保留剔除规则，不进入销售动作,剔除规则清单、关键词质量门禁,关键词噪声会放大虚假商机

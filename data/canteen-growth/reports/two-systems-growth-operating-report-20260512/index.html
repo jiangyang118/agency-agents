@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>智慧食堂增长分析系统：市场、销售过程、产品研发三条主线</title>
+  <title>为何干：智慧食堂增长分析系统</title>
   <style>
     :root {
       --bg: #f7f8fa;
@@ -17,12 +17,10 @@
       --blue: #1f6feb;
       --green: #168253;
       --green-soft: #e8f6ee;
-      --amber-soft: #fff7df;
       --purple-soft: #f2ecff;
+      --amber-soft: #fff7df;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
@@ -30,52 +28,14 @@
       background: var(--bg);
       line-height: 1.58;
     }
-
     a { color: var(--blue); text-decoration: none; }
     a:hover { text-decoration: underline; }
-
-    .page {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 32px 22px 60px;
-    }
-
-    header {
-      padding: 34px 0 30px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--accent);
-      font-weight: 750;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 34px;
-      line-height: 1.18;
-      letter-spacing: 0;
-    }
-
-    .subtitle {
-      max-width: 980px;
-      color: var(--muted);
-      font-size: 17px;
-      margin: 16px 0 0;
-    }
-
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
+    .page { max-width: 1200px; margin: 0 auto; padding: 32px 22px 60px; }
+    header { padding: 34px 0 30px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--accent); font-weight: 750; font-size: 13px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 34px; line-height: 1.18; letter-spacing: 0; }
+    .subtitle { max-width: 980px; color: var(--muted); font-size: 17px; margin: 16px 0 0; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .pill {
       border: 1px solid var(--line);
       background: var(--panel);
@@ -84,29 +44,11 @@
       font-size: 13px;
       color: #334155;
     }
-
     section { margin-top: 30px; }
-
-    h2 {
-      font-size: 22px;
-      margin: 0 0 14px;
-      letter-spacing: 0;
-    }
-
-    h3 {
-      font-size: 17px;
-      margin: 0 0 10px;
-      letter-spacing: 0;
-    }
-
+    h2 { font-size: 22px; margin: 0 0 14px; letter-spacing: 0; }
+    h3 { font-size: 17px; margin: 0 0 10px; letter-spacing: 0; }
     p { margin: 0 0 10px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 14px;
-    }
-
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
     .card {
       background: var(--panel);
       border: 1px solid var(--line);
@@ -114,15 +56,12 @@
       padding: 18px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
-
-    .span-3 { grid-column: span 3; }
     .span-4 { grid-column: span 4; }
     .span-5 { grid-column: span 5; }
     .span-6 { grid-column: span 6; }
     .span-7 { grid-column: span 7; }
     .span-8 { grid-column: span 8; }
     .span-12 { grid-column: span 12; }
-
     .formula {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       background: var(--dark);
@@ -134,7 +73,6 @@
       margin: 10px 0;
       white-space: pre-wrap;
     }
-
     .callout {
       border-left: 4px solid var(--accent);
       background: var(--accent-soft);
@@ -142,12 +80,7 @@
       border-radius: 8px;
       margin: 14px 0;
     }
-
-    .callout.green {
-      border-left-color: var(--green);
-      background: var(--green-soft);
-    }
-
+    .callout.green { border-left-color: var(--green); background: var(--green-soft); }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -156,7 +89,6 @@
       border-radius: 8px;
       overflow: hidden;
     }
-
     th, td {
       border-bottom: 1px solid var(--line);
       padding: 11px 12px;
@@ -164,16 +96,8 @@
       vertical-align: top;
       font-size: 14px;
     }
-
-    th {
-      background: #eef2f6;
-      color: #263445;
-      font-weight: 750;
-      white-space: nowrap;
-    }
-
+    th { background: #eef2f6; color: #263445; font-weight: 750; white-space: nowrap; }
     tr:last-child td { border-bottom: 0; }
-
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
@@ -182,7 +106,6 @@
       border-radius: 5px;
       padding: 1px 5px;
     }
-
     .tag {
       display: inline-block;
       border-radius: 6px;
@@ -193,63 +116,38 @@
       color: #153447;
       background: #eaf6ff;
     }
-
     .tag.orange { background: var(--accent-soft); color: #9a3412; }
     .tag.green { background: var(--green-soft); color: #0f5132; }
     .tag.purple { background: var(--purple-soft); color: #4c1d95; }
     .tag.amber { background: var(--amber-soft); color: #7c4a03; }
-
-    .flow {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-
+    .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 10px; }
     .step {
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 13px;
-      min-height: 116px;
+      min-height: 112px;
     }
-
-    .step strong {
-      display: block;
-      margin-bottom: 5px;
-      color: #102033;
-    }
-
-    .step span {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
+    .step strong { display: block; margin-bottom: 5px; color: #102033; }
+    .step span { color: var(--muted); font-size: 13px; }
     .muted { color: var(--muted); }
-
-    .metric {
-      font-size: 27px;
-      line-height: 1;
-      font-weight: 850;
-      margin-bottom: 8px;
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
     }
-
-    .small {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .archive {
-      background: #f8fafc;
-      border: 1px dashed #b8c4d2;
+    .button {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #fff;
       border-radius: 8px;
-      padding: 12px 14px;
-      color: #475569;
-      font-size: 13px;
+      padding: 10px 13px;
+      font-weight: 750;
     }
-
     @media (max-width: 980px) {
-      .span-3, .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
+      .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
       .flow { grid-template-columns: 1fr; }
       h1 { font-size: 28px; }
       th, td { font-size: 13px; }
@@ -259,27 +157,31 @@
 <body>
   <main class="page">
     <header>
-      <div class="eyebrow">新版结构 · 总-分-合 · 2026-05-13</div>
-      <h1>智慧食堂增长分析系统：市场、销售过程、产品研发三条主线</h1>
+      <div class="eyebrow">团队版 1/2 · 为何干 · 2026-05-13</div>
+      <h1>智慧食堂增长分析系统：为什么必须把市场、销售过程、产品研发放到一张账里</h1>
       <p class="subtitle">
-        这不是两个孤立的数据项目，而是一套公式化增长判断系统：通过外部招投标数据识别市场机会、区域热度、客户类型、竞品格局和产品需求；通过内部建联、项目、会议、交付和回款文件计算目标账户覆盖率、有效建联率、需求确认率、方案/投标转化率、成交率、模块渗透率和收入质量；通过产品和研发把市场证据、客户证据转化为可销售、可投标、可交付、可复用、可增购的增长资产。
+        这套系统不是为了多做几个报表，而是为了让团队能用同一套公式判断增长：市场机会在哪里，我们覆盖了多少，转化到什么阶段，产品能力是否能放大转化和模块渗透，最后是否形成可验收、可回款、可持续的收入。
       </p>
       <div class="meta">
-        <span class="pill">核心目标：市场在哪里、覆盖多少、转化多少、产品凭什么放大</span>
-        <span class="pill">增长公式：市场机会 × 覆盖率 × 转化率 × 客单价 × 收入质量</span>
-        <span class="pill">第三主线：产品/研发 ROI = 增收 + 降本 + 风险减少</span>
-        <span class="pill">经营目标：月销 300 万可推导、可度量、可复盘</span>
+        <span class="pill">外部招投标看市场</span>
+        <span class="pill">内部建联文件看转化</span>
+        <span class="pill">产品/研发看增长资产</span>
+        <span class="pill">目标：月销 300 万可推导、可度量、可复盘</span>
+      </div>
+      <div class="nav">
+        <a class="button" href="how-ai-agent-execution.html">进入：如何干（AI Agent 执行版）</a>
+        <a class="button" href="README.md">查看汇报包说明</a>
       </div>
     </header>
 
     <section>
-      <h2>一、总逻辑：用公式反推增长结果</h2>
+      <h2>一、总逻辑：经营结果必须公式化</h2>
       <div class="grid">
         <div class="card span-7">
-          <h3>经营结果不是靠感觉判断，而是由五个变量相乘</h3>
+          <h3>增长结果由五个变量相乘</h3>
           <div class="formula">经营结果 = 市场机会 × 覆盖率 × 转化率 × 客单价 × 收入质量</div>
           <p>
-            外部市场信号决定“机会池有多大”；内部建联证据决定“我们覆盖了多少、推进到了哪一层”；销售漏斗决定“机会能否变成订单”；产品和研发决定“我们凭什么覆盖更多客户、转化更多项目、渗透更多模块、赚到更高毛利”；验收、回款、毛利决定“收入质量”。
+            只看线索数量会误判，只有把市场机会、目标账户覆盖、销售转化、产品模块渗透、验收回款放在同一张账上，才能判断增长缺口来自哪里。
           </p>
         </div>
         <div class="card span-5">
@@ -296,21 +198,17 @@
         </div>
       </div>
       <div class="callout">
-        <strong>一句话总结：</strong>
-        用招投标数据建立市场洞察和目标账户池，用内部建联文件计算覆盖率和转化率，用产品/研发把高频需求、硬件参数、证明材料和交付卡点沉淀成增长资产，再用公式反推月销目标所需的客户数、商机金额、销售动作和产品短板。
-      </div>
-      <div class="archive">
-        旧版“两个系统做了什么功能”的阶段汇报已归档：
-        <code>data/canteen-growth/reports/archive/20260513-legacy-two-systems-stage-report/</code>
+        <strong>团队共识：</strong>
+        招投标数据回答“市场在哪里、谁在买、买什么、谁在中标”；建联文件回答“我们覆盖了谁、联系到什么深度、转化到什么阶段”；产品研发回答“我们凭什么覆盖更多客户、转化更多项目、渗透更多模块、赚到更高毛利”。
       </div>
     </section>
 
     <section>
-      <h2>二、分：三条主线</h2>
+      <h2>二、三条主线</h2>
       <div class="grid">
         <div class="card span-4">
           <h3>A. 外部数据线：招投标看市场</h3>
-          <p>招投标系统不只是爬公告，它把公开市场信号转换成市场规模、区域热度、客户清单、竞品格局、产品需求频次和项目优先级。</p>
+          <p>把公开招投标信号转成市场规模、区域热度、客户类型、竞品格局、产品需求频次和目标账户池。</p>
           <span class="tag orange">市场机会</span>
           <span class="tag orange">区域热度</span>
           <span class="tag orange">目标账户池</span>
@@ -325,23 +223,22 @@
         </div>
         <div class="card span-4">
           <h3>B. 内部数据线：建联文件看覆盖和转化</h3>
-          <p>内部建联文件不是简单整理聊天记录，而是把销售过程转换成触达、有效建联、需求确认、方案、投标、成交、验收和回款。</p>
+          <p>把项目台账、销售周报、会议纪要、售前采集、方案、交付和回款文件转成漏斗指标。</p>
           <span class="tag green">建联覆盖</span>
           <span class="tag green">关键人覆盖</span>
           <span class="tag green">销售漏斗</span>
           <span class="tag green">收入质量</span>
           <div class="formula">内部建联文件
-→ 是否触达
-→ 是否有效建联
-→ 是否确认需求
-→ 是否进入方案
-→ 是否报价/投标
-→ 是否成交
-→ 是否验收回款</div>
+→ 触达
+→ 有效建联
+→ 需求确认
+→ 方案/投标
+→ 成交
+→ 验收/回款</div>
         </div>
         <div class="card span-4">
           <h3>C. 产品研发线：产品能力看增长资产</h3>
-          <p>产品和研发不单独汇报功能数量，而是把招投标、建联、交付、验收和售后证据转化为软件功能、硬件参数、标准方案和投标资产。</p>
+          <p>吸收线程 <code>019e2077-87eb-7163-9485-a82378ec388f</code> 的思路：产品不是功能清单，而是增长资产。</p>
           <span class="tag purple">产品 ROI</span>
           <span class="tag purple">模块渗透</span>
           <span class="tag purple">硬件合规</span>
@@ -358,45 +255,39 @@
     </section>
 
     <section>
-      <h2>三、外部市场洞察：用招投标数据推导</h2>
+      <h2>三、外部市场洞察：不能写观点，要用公式推导</h2>
       <table>
         <thead>
           <tr>
             <th>问题</th>
             <th>公式口径</th>
-            <th>输出判断</th>
-            <th>已可装载数据</th>
+            <th>管理判断</th>
+            <th>当前可用数据</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>市场有多大</strong></td>
             <td><code>市场机会 = 高相关项目数 × 平均项目金额</code><br><code>市场规模 = Σ 项目预算/中标金额</code></td>
-            <td>智慧食堂项目总规模、价格带、中位数、平均金额、预算分布。</td>
-            <td>乙方宝 2025-202511 历史数据；日跑招投标结果。</td>
+            <td>判断智慧食堂市场总规模、项目价格带、预算中位数和平均金额。</td>
+            <td>乙方宝历史数据、日跑招投标结果。</td>
           </tr>
           <tr>
             <td><strong>机会在哪些区域</strong></td>
-            <td><code>区域机会占比 = 区域项目金额 / 全国项目总金额</code><br><code>区域项目密度 = 区域高相关项目数 / 区域目标客户数</code></td>
-            <td>优先区域 = 机会金额高 + 项目密度高 + 我方建联覆盖低。</td>
+            <td><code>区域机会占比 = 区域项目金额 / 全国项目总金额</code><br><code>区域优先级 = 区域机会金额 × 项目密度 × 1 / 当前建联覆盖率</code></td>
+            <td>优先打机会大、项目多、但我方覆盖不足的区域。</td>
             <td>发布省、市、区、项目金额、招标单位。</td>
-          </tr>
-          <tr>
-            <td><strong>哪些客户类型活跃</strong></td>
-            <td><code>客户类型机会占比 = 某客户类型项目数 / 总项目数</code></td>
-            <td>教育局、学校、团餐集团、医院、机关、园区、渠道谁更值得投入。</td>
-            <td>招标单位、项目名称、建设范围、行业标签。</td>
           </tr>
           <tr>
             <td><strong>客户正在买什么</strong></td>
             <td><code>产品需求频次 = 出现某产品/能力的项目数 / 高相关项目总数</code></td>
-            <td>高频能力是市场标准需求；高频但我方弱的是产品短板；高频且我方强的是销售主打卖点。</td>
+            <td>高频且我方强的是卖点；高频但我方弱的是产品短板。</td>
             <td>海淀产品清单、软件端参数、教委项目产品映射、建设指引。</td>
           </tr>
           <tr>
-            <td><strong>竞品是谁、怎么赢</strong></td>
+            <td><strong>竞品在哪里强</strong></td>
             <td><code>竞品出现率 = 出现某竞品的项目数 / 高相关项目总数</code><br><code>竞品中标率 = 某竞品中标项目数 / 某竞品参与项目数</code></td>
-            <td>高频竞品、区域强势竞品、客户类型强势竞品、竞品价格带和证明材料缺口。</td>
+            <td>判断竞品区域强弱、客户类型强弱、价格带和证明材料差距。</td>
             <td>中标单位、投标公司、中标金额、企业池。</td>
           </tr>
         </tbody>
@@ -404,31 +295,7 @@
     </section>
 
     <section>
-      <h2>四、招投标项目优先级公式</h2>
-      <div class="grid">
-        <div class="card span-7">
-          <div class="formula">项目优先级得分
-= 预算金额得分
-+ ICP匹配得分
-+ 客户类型得分
-+ 时间紧迫度得分
-+ 产品匹配得分
-+ 竞品压力得分
-+ 建联可达性得分
-- 交付风险得分</div>
-        </div>
-        <div class="card span-5">
-          <h3>最终回答四件事</h3>
-          <p>谁值得找？</p>
-          <p>为什么现在找？</p>
-          <p>用什么业务切口找？</p>
-          <p>找了之后进入哪个销售动作？</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>五、覆盖率：看我们有没有覆盖市场</h2>
+      <h2>四、覆盖率：看我们有没有覆盖市场</h2>
       <p class="muted">覆盖率解决前半段问题：目标客户池里，我们认识了多少、联系了多少、关键人覆盖了多少。</p>
       <table>
         <thead>
@@ -436,7 +303,6 @@
             <th>指标</th>
             <th>公式</th>
             <th>解释</th>
-            <th>需要的数据</th>
           </tr>
         </thead>
         <tbody>
@@ -444,44 +310,28 @@
             <td><strong>目标账户覆盖率</strong></td>
             <td><code>已建档目标账户数 / 目标账户总数</code></td>
             <td>市场上应该服务的客户，是否已经纳入账户池。</td>
-            <td>目标账户总表、招投标客户去重表。</td>
-          </tr>
-          <tr>
-            <td><strong>触达率</strong></td>
-            <td><code>已触达账户数 / 目标账户总数</code></td>
-            <td>发过消息、电话、拜访邀约的账户比例。</td>
-            <td>CRM、销售周报、联系人记录。</td>
           </tr>
           <tr>
             <td><strong>有效建联率</strong></td>
             <td><code>有效回应账户数 / 已触达账户数</code></td>
             <td>客户有回应、有交流，不把单向发送当成建联。</td>
-            <td>企业微信/微信项目片段、会议纪要、销售记录。</td>
           </tr>
           <tr>
             <td><strong>深度建联率</strong></td>
             <td><code>进入需求/会议账户数 / 有效回应账户数</code></td>
             <td>是否进入真实需求、会议、方案或投标动作。</td>
-            <td>会议纪要、售前采集表、方案文件。</td>
-          </tr>
-          <tr>
-            <td><strong>关键人覆盖率</strong></td>
-            <td><code>已识别关键角色账户数 / 已建联账户数</code></td>
-            <td>是否覆盖使用、信息化、采购、财务、分管领导、后勤负责人和渠道。</td>
-            <td>客户画像、联系人表、拜访纪要。</td>
           </tr>
           <tr>
             <td><strong>多线程覆盖率</strong></td>
             <td><code>覆盖2个及以上关键角色的账户数 / 已建联账户数</code></td>
             <td>是否摆脱单点联系人依赖，能否推动复杂采购。</td>
-            <td>客户组织地图、联系人角色字段。</td>
           </tr>
         </tbody>
       </table>
     </section>
 
     <section>
-      <h2>六、渗透率/转化率：看建联之后有没有变成业务结果</h2>
+      <h2>五、转化率和渗透率：看建联之后有没有变成业务结果</h2>
       <div class="flow">
         <div class="step"><strong>目标账户</strong><span>外部机会和 ICP 目标池。</span></div>
         <div class="step"><strong>触达</strong><span>消息、电话、拜访邀约。</span></div>
@@ -490,72 +340,43 @@
         <div class="step"><strong>方案/投标</strong><span>进入方案、POC、报价或投标。</span></div>
         <div class="step"><strong>成交回款</strong><span>签约、中标、验收、收入确认、回款。</span></div>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>类别</th>
-            <th>指标</th>
-            <th>公式</th>
-            <th>管理问题</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td rowspan="6"><strong>销售漏斗渗透</strong></td>
-            <td>需求确认率</td>
-            <td><code>确认需求账户数 / 有效建联账户数</code></td>
-            <td>建联后是否聊出了明确需求。</td>
-          </tr>
-          <tr>
-            <td>方案转化率</td>
-            <td><code>进入方案或POC账户数 / 确认需求账户数</code></td>
-            <td>需求是否能被包装成方案。</td>
-          </tr>
-          <tr>
-            <td>投标/报价转化率</td>
-            <td><code>报价或投标项目数 / 方案项目数</code></td>
-            <td>方案是否进入真实采购路径。</td>
-          </tr>
-          <tr>
-            <td>成交率</td>
-            <td><code>成交或中标项目数 / 报价或投标项目数</code></td>
-            <td>价格、能力、关系和证明材料是否能赢。</td>
-          </tr>
-          <tr>
-            <td>验收转收入率</td>
-            <td><code>已验收确认收入金额 / 已签约金额</code></td>
-            <td>订单是否变成上市公司意义上的收入。</td>
-          </tr>
-          <tr>
-            <td>回款率</td>
-            <td><code>已回款金额 / 合同应回款金额</code></td>
-            <td>收入质量和现金流是否健康。</td>
-          </tr>
-          <tr>
-            <td><strong>账户内部渗透</strong></td>
-            <td>点位/业务单元渗透率</td>
-            <td><code>已覆盖点位数 / 可覆盖点位总数</code></td>
-            <td>客户是一次性项目，还是可持续扩容账户。</td>
-          </tr>
-          <tr>
-            <td><strong>产品模块渗透</strong></td>
-            <td>软硬件模块渗透率</td>
-            <td><code>已购买或已启用模块数 / 可售模块总数</code></td>
-            <td>客户买的是单点产品，还是进入平台化扩容。</td>
-          </tr>
-        </tbody>
-      </table>
       <div class="formula">总成交转化率
 = 有效建联率
 × 需求确认率
 × 方案转化率
 × 投标/报价转化率
 × 成交率</div>
+      <table>
+        <thead>
+          <tr>
+            <th>渗透类型</th>
+            <th>公式</th>
+            <th>回答的问题</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>账户内部渗透</strong></td>
+            <td><code>已覆盖点位数 / 可覆盖点位总数</code></td>
+            <td>一个客户是一单结束，还是教育局、集团、园区内可持续扩容。</td>
+          </tr>
+          <tr>
+            <td><strong>产品模块渗透</strong></td>
+            <td><code>已购买或已启用模块数 / 可售模块总数</code></td>
+            <td>客户买的是单点产品，还是进入平台化扩容。</td>
+          </tr>
+          <tr>
+            <td><strong>收入质量渗透</strong></td>
+            <td><code>已验收确认收入金额 / 已签约金额</code><br><code>已回款金额 / 合同应回款金额</code></td>
+            <td>订单是否变成收入和现金流。</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
     <section>
-      <h2>七、产品与研发 ROI：用产品能力提升覆盖率和渗透率</h2>
-      <p class="muted">产品不是功能清单，而是增长资产。软件功能、硬件设备参数和标准方案都要进入同一张“投入-产出-经营结果”账。</p>
+      <h2>六、产品与研发 ROI：第三主线为什么必须加入</h2>
+      <p class="muted">这部分来自线程 <code>019e2077-87eb-7163-9485-a82378ec388f</code> 的产品研发主线：产品/研发不是单独汇报“上线了多少功能”，而是回答“凭什么提升覆盖率、转化率、模块渗透和毛利”。</p>
       <div class="grid">
         <div class="card span-7">
           <h3>产品经营价值公式</h3>
@@ -569,80 +390,7 @@
 / 产品研发投入</div>
         </div>
         <div class="card span-5">
-          <h3>产品研发投入</h3>
-          <div class="formula">产品研发投入
-= Σ（角色投入人天 × 角色人天成本）
-+ 外采/硬件打样成本
-+ 测试认证成本
-+ 云资源和工具成本
-+ 方案资料制作成本
-+ 后续维护成本</div>
-          <p class="small">角色至少拆到产品、后端、前端、移动端、硬件、固件、测试、UI、售前、交付、运维、项目经理。</p>
-        </div>
-      </div>
-
-      <div class="callout">
-        <strong>管理口径：</strong>
-        招投标看市场，建联文件看销售过程，产品/研发看“我们凭什么覆盖更多客户、转化更多项目、渗透更多模块、赚到更高毛利”。
-      </div>
-
-      <table>
-        <thead>
-          <tr>
-            <th>产品资产</th>
-            <th>核心指标</th>
-            <th>公式口径</th>
-            <th>管理问题</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>软件功能</strong></td>
-            <td>需求频次、参数匹配率、功能转化贡献、模块附着率、标准功能覆盖率、缺陷率、验收通过率</td>
-            <td><code>功能转化贡献 = 使用该功能方案后的成交率 - 未使用时成交率</code><br><code>软件功能 ROI =（新增成交毛利 + 模块增购毛利 + 减少定制开发成本 + 减少交付成本 - 研发投入）/ 研发投入</code></td>
-            <td>这个功能是否提高客户价值、方案转化、模块渗透和验收效率。</td>
-          </tr>
-          <tr>
-            <td><strong>硬件设备参数</strong></td>
-            <td>硬件参数满足率、硬件评分贡献、硬件毛利率、设备故障率、单点安装效率、单设备运维成本、硬件带动软件率</td>
-            <td><code>硬件 ROI =（硬件销售毛利 + 带动软件毛利 + 降低售后成本 + 提高中标收益 - 硬件投入）/ 硬件投入</code><br><code>硬件带动软件率 = 购买硬件后启用软件模块客户数 / 硬件客户数</code></td>
-            <td>这个参数是否满足招标门槛、提高中标概率、降低交付和售后成本，并带动软件。</td>
-          </tr>
-          <tr>
-            <td><strong>标准方案资产</strong></td>
-            <td>方案建联有效率、方案复用率、方案到报价转化率、证明材料覆盖率、方案制作人天下降、方案成交贡献</td>
-            <td><code>方案 ROI =（转化率提升带来的新增毛利 + 售前人天节省 + 投标材料复用收益 - 方案建设成本）/ 方案建设成本</code><br><code>方案建联有效率 = 使用方案后有效对话账户数 / 使用方案触达账户数</code></td>
-            <td>这个方案是否提高建联效率、投标效率和销售复制效率。</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="grid" style="margin-top:14px">
-        <div class="card span-6">
-          <h3>产品连接覆盖率</h3>
-          <p>产品和方案让销售有更多“能找客户的理由”，例如教育局智慧食堂监管方案、校园食安标准方案、团餐营养结算方案、明厨亮灶 + AI 识别方案、食材验收 + 供应商管理方案。</p>
-          <div class="formula">产品覆盖贡献
-= 使用该产品/方案完成有效建联的账户数 / 已建联账户总数</div>
-          <div class="formula">方案建联有效率
-= 使用该方案后产生有效对话的账户数 / 使用该方案触达账户数</div>
-        </div>
-        <div class="card span-6">
-          <h3>产品连接渗透率</h3>
-          <p>产品要推动客户从“买一个点”变成“买一套系统”：智能结算、订餐、营养分析、食材验收、监管驾驶舱、供应商管理、运维服务。</p>
-          <div class="formula">模块渗透率
-= 已启用模块数 / 可售模块数</div>
-          <div class="formula">模块增购率
-= 购买新增模块的客户数 / 已成交客户数</div>
-        </div>
-      </div>
-
-      <div class="grid" style="margin-top:14px">
-        <div class="card span-4">
-          <h3>产品投资卡</h3>
-          <p class="small">每个研发项必须登记：产品项、需求来源、影响阶段、影响指标、当前基准、目标值、投入人员、投入成本、预期收益、ROI、30/60/90 天复盘周期。</p>
-        </div>
-        <div class="card span-4">
-          <h3>优先级公式</h3>
+          <h3>产品优先级公式</h3>
           <div class="formula">产品优先级
 = 市场需求频次
 × 适用商机金额
@@ -655,22 +403,37 @@
 - 维护成本
 - 技术风险</div>
         </div>
-        <div class="card span-4">
-          <h3>30/60/90 天复盘</h3>
-          <p class="small"><strong>30 天看采用：</strong>销售采用率、商机采用率、客户启用率。</p>
-          <p class="small"><strong>60 天看转化：</strong>方案转化提升、投标转化提升、需求确认提升。</p>
-          <p class="small"><strong>90 天看收入和毛利：</strong>产品贡献收入、贡献毛利、净收益和 ROI。</p>
-        </div>
       </div>
-
-      <div class="callout green">
-        <strong>防止误归因：</strong>
-        产品贡献只算增量，不把用了某功能的项目全部收入都归给产品。优先用 <code>产品增量贡献 = 适用商机金额 ×（上线后转化率 - 上线前转化率）× 毛利率</code>，并按客户类型、区域、销售团队、客单价和项目阶段分层对比。
-      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>产品资产</th>
+            <th>看什么</th>
+            <th>为什么影响增长</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>软件功能</strong></td>
+            <td>需求频次、参数匹配率、功能转化贡献、模块附着率、验收通过率。</td>
+            <td>提高方案转化、模块渗透、验收效率，减少定制开发。</td>
+          </tr>
+          <tr>
+            <td><strong>硬件设备参数</strong></td>
+            <td>硬件参数满足率、评分贡献、硬件毛利率、故障率、硬件带动软件率。</td>
+            <td>满足招标门槛，提高中标概率，降低交付和售后成本。</td>
+          </tr>
+          <tr>
+            <td><strong>标准方案资产</strong></td>
+            <td>方案复用率、方案到报价转化率、证明材料覆盖率、售前人天下降。</td>
+            <td>让销售有更强建联理由，让投标和方案复制更快。</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
     <section>
-      <h2>八、合：从市场到经营结果</h2>
+      <h2>七、合：从市场到经营结果</h2>
       <div class="grid">
         <div class="card span-6">
           <h3>增长缺口</h3>
@@ -685,228 +448,39 @@
         </div>
       </div>
       <div class="callout green">
-        <strong>关键反推：</strong>
-        所需目标账户数 = 月度销售目标 / 单账户平均合同额 / 全链路转化率。后续每周的所有动作都要回答：是市场机会不足、账户覆盖不足、建联深度不足、转化率不足、客单价不足，还是验收回款不足。
+        <strong>最终判断：</strong>
+        每次复盘都要回答缺口来自哪里：市场机会不足、账户覆盖不足、建联深度不足、转化率不足、产品渗透不足、客单价不足、验收回款不足，还是毛利质量不足。
       </div>
     </section>
 
     <section>
-      <h2>九、周度和月度度量</h2>
+      <h2>八、为何必须用 AI Agent 来干</h2>
       <table>
         <thead>
           <tr>
-            <th>周期</th>
-            <th>看板</th>
-            <th>核心指标</th>
-            <th>会议输出</th>
+            <th>传统人工方式的问题</th>
+            <th>AI Agent 的作用</th>
+            <th>团队收益</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>每周</strong></td>
-            <td>市场信号 + 建联推进 + 产品证据</td>
-            <td>
-              新增高相关项目数、项目金额、区域热度、目标账户新增数、触达率、有效建联率、深度建联率、需求确认数、产品需求频次、参数缺口、方案复用次数、下周 Top 10 建联账户。
-            </td>
-            <td>下周优先建联客户清单、高价值项目机会清单、竞品和参数洞察、产品投资卡候选项、销售动作 owner。</td>
+            <td>招投标、项目、建联、产品、交付和回款资料分散。</td>
+            <td>自动扫描、归类、抽取、去重、打标签和建立 ID 关联。</td>
+            <td>减少资料丢失，形成统一经营事实。</td>
           </tr>
           <tr>
-            <td><strong>每月</strong></td>
-            <td>经营结果 + 缺口反推 + 产品 ROI</td>
-            <td>
-              合格商机金额、pipeline coverage、全链路转化率、平均客单价、成交/中标率、验收转收入率、回款率、模块渗透率、毛利结构、产品投入人天、产品增量毛利、交付/售前/售后降本、30/60/90 天产品复盘。
-            </td>
-            <td>300 万目标缺口、区域/客户类型投入调整、产品短板优先级、研发资源投向、渠道打法、回款和验收专项。</td>
+            <td>销售、产品、交付各说各话，难以判断问题在哪。</td>
+            <td>用同一套公式和指标把市场、覆盖、转化、产品 ROI 串起来。</td>
+            <td>每周知道该找谁、补什么能力、解决哪个阻塞。</td>
+          </tr>
+          <tr>
+            <td>产品需求容易变成功能愿望清单。</td>
+            <td>要求每个需求绑定市场频次、客户证据、影响指标、投入成本和 30/60/90 复盘。</td>
+            <td>研发资源投向能服务成交、毛利、验收和复购。</td>
           </tr>
         </tbody>
       </table>
-    </section>
-
-    <section>
-      <h2>十、本机数据如何装入新版体系</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>数据</th>
-            <th>装入位置</th>
-            <th>生成指标</th>
-            <th>当前文件</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>乙方宝智慧食堂历史数据</td>
-            <td>外部市场线</td>
-            <td>市场规模、区域机会、客户类型、竞品出现率、价格带。</td>
-            <td><code>/Users/jack/Documents/yifangbao1/dealed/</code></td>
-          </tr>
-          <tr>
-            <td>海淀区校园食安项目</td>
-            <td>外部市场线 + 产品参数库</td>
-            <td>产品需求频次、软件参数、评分标准、竞品/中标方、我方差异。</td>
-            <td><a href="excel/tender-dimension-workbooks/2025-haidian-campus-food-safety-reference.xlsx">海淀参考样表</a></td>
-          </tr>
-          <tr>
-            <td>售前信息采集表、会议纪要、方案文件</td>
-            <td>内部建联线</td>
-            <td>有效建联率、需求确认率、方案转化率、客户痛点和采购角色。</td>
-            <td>Downloads 中的智慧食堂售前、三全、洛阳、首都机场等文件。</td>
-          </tr>
-          <tr>
-            <td>交付进度、上线任务、验收大纲</td>
-            <td>内部建联线 + 收入质量</td>
-            <td>验收阻塞、交付周期、交付高成本需求、验收转收入率。</td>
-            <td>Downloads 和 Desktop 的交付/验收资料。</td>
-          </tr>
-          <tr>
-            <td>收入与支出情况汇总表</td>
-            <td>收入质量线</td>
-            <td>客户名称、项目名称、销售金额、业务类别、供货周期、毛利/成本线索。</td>
-            <td><a href="excel/source-finance/2025-2026年项目收入与支出情况汇总表-团餐（无成本）.xlsx">收入与支出源表</a></td>
-          </tr>
-          <tr>
-            <td>客户需求池、产品 backlog、产品周报</td>
-            <td>产品研发线</td>
-            <td>需求来源、需求频次、影响阶段、产品优先级、投资卡候选项、上线后采用/转化/收入复盘。</td>
-            <td><a href="excel/customer-demand/requirement_pool.xlsx">requirement_pool.xlsx</a>、<a href="excel/customer-demand/product_backlog.csv">product_backlog.csv</a>、<a href="index/weekly_product_report.md">weekly_product_report.md</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>十一、最终输出物</h2>
-      <div class="grid">
-        <div class="card span-4">
-          <div class="metric">1</div>
-          <h3>市场/区域/客户类型洞察</h3>
-          <p class="small">回答市场在哪里、预算在哪里、哪些客户类型值得优先投入。</p>
-        </div>
-        <div class="card span-4">
-          <div class="metric">2</div>
-          <h3>下周优先建联客户清单</h3>
-          <p class="small">从招投标目标池和内部覆盖缺口中反推 Top 10 账户。</p>
-        </div>
-        <div class="card span-4">
-          <div class="metric">3</div>
-          <h3>覆盖率/转化率/渗透率看板</h3>
-          <p class="small">把触达、有效建联、需求、方案、投标、成交、验收、回款放在同一漏斗。</p>
-        </div>
-        <div class="card span-4">
-          <div class="metric">4</div>
-          <h3>竞品和产品能力缺口</h3>
-          <p class="small">用竞品出现率、参数频次和我方差异判断销售主打和研发短板。</p>
-        </div>
-        <div class="card span-4">
-          <div class="metric">5</div>
-          <h3>月销 300 万商机缺口</h3>
-          <p class="small">用成交率和验收确认率反推所需合格商机金额与目标账户数。</p>
-        </div>
-        <div class="card span-4">
-          <div class="metric">6</div>
-          <h3>销售动作和产品动作</h3>
-          <p class="small">每个缺口必须落到 owner、客户、动作、时间和验收口径。</p>
-        </div>
-        <div class="card span-4">
-          <div class="metric">7</div>
-          <h3>产品研发 ROI 看板</h3>
-          <p class="small">把软件功能、硬件参数和标准方案放入投资卡，跟踪投入人天、增量毛利、降本收益和风险减少收益。</p>
-        </div>
-        <div class="card span-4">
-          <div class="metric">8</div>
-          <h3>30/60/90 天复盘</h3>
-          <p class="small">30 天看采用，60 天看转化，90 天看收入、毛利和 ROI，不再只汇报上线了多少功能。</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>十二、下一步执行顺序</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>顺序</th>
-            <th>动作</th>
-            <th>验收标准</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td>把乙方宝历史数据合并去重，生成目标账户池。</td>
-            <td>有项目数、去重客户数、区域分布、金额分布、客户类型初判。</td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>导入最近 10 个真实项目的建联、方案、交付和验收资料。</td>
-            <td>每个项目能计算至少一个漏斗阶段和一个阻塞/成交原因。</td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td>建立统一 ID：account_id、project_id、opportunity_id、contact_id、requirement_id。</td>
-            <td>外部公告、内部建联、需求、方案、合同和回款能关联。</td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td>为高频软件功能、硬件参数和标准方案建立产品投资卡。</td>
-            <td>每张卡都有需求来源、影响指标、投入人天、预期收益、ROI 和 30/60/90 天复盘口径。</td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td>每周五输出市场洞察 + 建联覆盖 + 转化推进看板。</td>
-            <td>能直接产生下周 Top 10 客户动作清单和产品/方案补强动作。</td>
-          </tr>
-          <tr>
-            <td>6</td>
-            <td>每月按 300 万目标反推商机缺口、账户缺口、转化缺口和产品 ROI 缺口。</td>
-            <td>能判断缺口来自市场、覆盖、转化、产品渗透、客单价、验收、毛利还是回款。</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>十三、汇报包文件</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>文件</th>
-            <th>用途</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><a href="excel/tender-runs/smart_canteen_tender_daily_2026-05-12.xlsx">smart_canteen_tender_daily_2026-05-12.xlsx</a></td>
-            <td>招投标日跑结果，可作为外部市场线样例。</td>
-          </tr>
-          <tr>
-            <td><a href="excel/tender-runs/smart-canteen-7day-validation-targets.csv">smart-canteen-7day-validation-targets.csv</a></td>
-            <td>7 天目标客户验证清单，可作为建联动作起点。</td>
-          </tr>
-          <tr>
-            <td><a href="excel/customer-demand/requirement_pool.xlsx">requirement_pool.xlsx</a></td>
-            <td>客户需求池样例，可作为内部需求证据线。</td>
-          </tr>
-          <tr>
-            <td><a href="excel/customer-demand/product_backlog.csv">product_backlog.csv</a></td>
-            <td>产品 backlog，用于把客户需求转成产品动作。</td>
-          </tr>
-          <tr>
-            <td><a href="excel/tender-dimension-workbooks/03_procurement_technical_response.xlsx">03_procurement_technical_response.xlsx</a></td>
-            <td>采购标的与技术响应，包含产品清单和软件端详细参数。</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>十四、参考来源</h2>
-      <div class="card span-12">
-        <p><a href="https://www.gartner.com/en/sales/topics/sales-pipeline">Gartner: Sales Pipeline</a>：用于参考 pipeline 阶段、跨职能管道质量、账户增长和多角色购买组管理。</p>
-        <p><a href="https://www.gartner.com/en/sales/topics/revenue-operations">Gartner: Revenue Operations</a>：用于参考 RevOps 将收入过程、数据和工作流统一为可预测经营系统。</p>
-        <p><a href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/what-the-future-science-of-b2b-sales-growth-looks-like">McKinsey: The future science of B2B sales growth</a>：用于参考账户画像、外部数据、线索评分和转化率提升方法。</p>
-        <p><a href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/insights-to-impact-creating-and-sustaining-data-driven-commercial-growth">McKinsey: Insights to impact</a>：用于参考数据驱动商业增长、机会优先级、前线执行和持续学习。</p>
-      </div>
     </section>
   </main>
 </body>

@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <meta name="format-detection" content="telephone=no"/>
+    <title>交易信息</title>
+    <script type="text/javascript" src="/hbiddingWeb/js/my_includes.js"></script>
+    <style>
+        html, body {
+            width: 100%;
+            min-width: auto;
+            background: #fff;
+        }
+        .liehh{ margin-top: 20px;}
+        .layui-layer-iframe{ bottom: 100px !important; top: auto !important;}
+        .fileArea {
+            width: 798px;
+            margin: 10px auto;
+            border-radius: 4px;
+            background-color: #ffe9de;
+            border: 2px solid #e9c59d;
+            padding-bottom: 6px;
+        }
+        .fileArea .title {
+            font-size: 18px;
+            text-align: center;
+            font-weight: 700;
+            color: #000;
+            margin: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fileArea .title::before {
+            width: 20px;
+            height: 20px;
+            background: url('../../images/tips_icon.png') center no-repeat;
+            background-size: cover;
+            content: '';
+            margin-right: 4px;
+        }
+        .fileArea .red {
+            font-weight: 700;
+            color: #f04438; 
+        }
+        .download-file {
+            font-size: 16px;
+            background: transparent;
+            color: #eb5c5c;
+            outline: none;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div id="main_con" v-cloak>
+
+    <!-- 内容 -->
+    <div class="gg_weiz">
+        当前位置：{{source == 'gaosu' ? '高速项目':'交易信息'}} > {{infocontent.title_page}}
+    </div>
+
+    <div v-loading="loading"
+         element-loading-text="数据加载中"
+         element-loading-spinner="el-icon-loading">
+        <h1 class="gg_h1" v-if="getSearch('categoryid') !== 'cgxq'">{{infocontent.Data_title}}</h1>
+
+        <template v-if="infoid!='I1301000075038622001G01' && infoid!='I1301000075038622001G03'">
+            <table class="gg_tab" cellpadding="0" cellspacing="0" style="margin-bottom: 20px;" v-if="getSearch('categoryid') !== 'cgxq'">
+                <tr>
+                    <td>
+                        <p>项目编号：{{infocontent.zbprocode}}</p>
+                    </td>
+                    <!-- <td ><p v-if="infoid != 'I1301000075047446001G01'">招标方式：{{(infoid == 'I1301000075042350001001001' || infoid == 'I1301000075042350001001002') ? '公开招标' : infocontent.zbfsname}}</p></td> -->
+                </tr>
+               <tr>
+                     <td>
+                        <p>
+                            项目地点：
+                            <template v-if="infoid == 'I1301000075062745001G01'">
+                                河南省-安阳市
+                            </template>
+                            <template v-else>
+                                {{(infocontent.zbprocode == 'I1301000075044025001' ? '张家口市-桥西区' :
+                                    infocontent.cityname)}}
+                            </template>
+                        </p>
+                    </td>
+                     <!-- <td><p>所属行业：{{infocontent.hyname}}</p></td> -->
+                </tr>
+            </table>
+        </template>
+
+        <div class="gg_lieps">
+            <div v-html="infocontent.Data_content" class="gg_line" style="padding-bottom: 20px !important;"></div>
+            <p v-html="infocontent.htmla"></p>
+        </div>
+
+        <div class="gg_lies">
+            <div v-if="infoid != 'I1301000075047734001G01' && infoid != 'I1301000075047723001G01' && infoid != 'I1301000075047729001G01'">
+                <p class="liehh" v-if="infocontent.liDyCq">补遗答遗：</p>
+                <p v-if="infocontent.liDyCq==''">本公告没有补遗答遗！</p>
+
+                <a
+                        :href="'/pages/jyinfo/detail-con.html?infoid='+v.GGCODE+'&categoryid=bydy'+'&active=0'"
+                        v-for="(v,i) in infocontent.liDyCq"
+                        :key="i"
+                >
+                    {{v.GGNAME}} （{{v.GGFBTIME}}）
+                </a>
+            </div>
+
+            <p class="liehh" v-if="infocontent.liYcgg" style="margin-top:15px;">异常公告：</p>
+            <p v-if="infocontent.liYcgg==''">本公告没有异常公告！</p>
+
+            <a
+                    :href="'/pages/jyinfo/detail-con.html?infoid='+v.GGCODE+'&categoryid=ycgg'+'&active=0'"
+                    v-for="(v,i) in infocontent.liYcgg"
+                    :key="i"
+            >
+                {{v.GGNAME}} （{{v.GGFBTIME}}）
+            </a>
+        </div>
+
+        <!-- <table v-if="categoryid=='hxrgs' && !ext3" class="fjly">
+            <tr>
+                <th>否决投标单位及理由</th>
+                <td v-if="fjdwjly">
+                    <div style="width: 765px" v-html="fjdwjly"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>提出异议渠道和方式</th>
+                <td v-if="ext_complaints">
+                    <div style="width: 765px" v-html="ext_complaints"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>全部投标单位</th>
+                <td v-if="qbtbdw">
+                    <div style="width: 765px" v-html="qbtbdw"></div>
+                </td>
+            </tr>
+        </table> -->
+        
+        <!-- 招标文件下载 -->
+        <div v-if="infocontent.zbfilelist" >
+            <div id="fileArea">
+                <h1 class="liehh" v-if="infocontent.zbfilelist.length">招标文件：</h1>
+                <div v-if="infocontent.zbfilelist.length" style="width:92%;color:red;margin:0 auto;">
+                    1.招标文件获取期限结束后将不能下载招标文件，请在下载完成后及时使用“投标文件制作工具”打开hzb格式招标文件，可查看招标文件正文即为完整有效。
+                    <br/>
+                    2.需妥善保存好验证过的“有效hzb格式招标文件”，没有“有效hzb格式招标文件”将无法制作投标文件。
+                    <br/>
+                    3.全流程电子标.hzb格式招标文件请务必下载，否则将无法制作投标文件。
+                </div>
+                <table class="ggao_tab" cellpadding="0" cellspacing="0" v-if="infocontent.zbfilelist.length">
+                    <tr>
+                        <th class="ggao_tabthd">招标文件名称</th>
+                        <th class="ggao_tabthd">标段名称</th>
+                        <th class="ggao_tabthd">HZB版下载</th>
+                        <th class="ggao_tabthd">PDF版下载</th>
+                        <th class="ggao_tabthd">其他下载</th>
+                        <th class="ggao_tabthd">操作</th>
+                    </tr>
+                    <tr v-for="(v,i) in zbtableData" :key="i">
+                        <td class="ggao_tabtrd">
+                            <p style="margin-top: 15px;">
+                                {{v.zbfilename}}
+                                <span v-if="v.hascq && v.wjlx=='wj'" style="color:red">（请及时获取最新澄清文件）</span>
+                            </p>
+                        </td>
+                        <td class="ggao_tabtrd"><p style="margin-top: 15px;">{{v.bdname}}</p></td>
+                        <td class="ggao_tabtrd">
+                            <!-- HZB版下载 -->
+                            <div>
+                                <template v-if="!v.isend && v.isbegin && v.hasyc !== '1'">
+                                    <my-download-file
+                                        :url="'/standalonfile/download/tender/web/hzb.do?rowguid='+ v.rowguid+'&m='+ Math.random()"
+                                        :rowguid="v.rowguid"
+                                    ></my-download-file>
+                                    <p style="color:#999999">{{v.filesize}}MB</p>
+
+                                    <p style="color:#999999">{{v.filesizekb}}KB</p>
+                                </template>
+
+                                <span
+                                        v-if="(v.isend || !v.isbegin) && v.hasyc !== '1'"
+                                >
+                                    该招标文件未在下载期限<p style="color:#999999">{{v.filesize}}MB</p>
+
+                                    <p style="color:#999999">{{v.filesizekb}}KB</p>
+                                </span>
+
+                                <span v-if="v.hasyc === '1'">
+                                    该标段已发布异常终止
+                                </span>
+                            </div>
+                        </td>
+                        <td class="ggao_tabtrd">
+                            <!-- PDF版下载 -->
+                            <div>
+                                <my-download-file
+                                    v-if="!v.isend && v.isbegin && v.hasyc !== '1'"
+                                    :url="'/standalonfile/download/tender/pdf.do?rowguid='+v.rowguid+''"
+                                    :rowguid="v.rowguid"
+                                ></my-download-file>
+                                <span
+                                        v-if="(v.isend || !v.isbegin) && v.hasyc !== '1'"
+                                >
+                                    该招标文件未在下载期限
+                                </span>
+
+                                <span v-if="v.hasyc === '1'">
+                                    该标段已发布异常终止
+                                </span>
+                            </div>
+                        </td>
+                        <td class="ggao_tabtrd">
+                            <!-- 其他下载 -->
+                            <div>
+                                <span v-if="(v.qtfj==null || v.qtfj=='') && v.hasyc !== '1'">无其他文件</span>
+                                <div v-if="(v.qtfj!=null || v.qtfj!='') && v.hasyc !== '1'">
+                                    <p v-for="item in v.qtfjlist">
+                                        <a :href="'/standalonfile/download/common.do?rowguid='+item.rowguid+''">{{item.filename}}</a>
+                                    </p>
+                                </div>
+                                <span v-if="v.hasyc === '1'">
+                                    该标段已发布异常终止
+                                </span>
+                            </div>
+                        </td>
+                        <td class="ggao_tabtrd"><p><a style="color: #eb5c5c;cursor: pointer;"
+                                                    @click="edit(v.zbfilecode)">质疑</a></p></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 澄清文件下载 -->
+        <div v-if="infocontent.cqfilelist">
+            <h1 class="liehh" v-if="infocontent.cqfilelist.length">澄清文件：</h1>
+            <div v-if="infocontent.cqfilelist.length" style="width:92%;color:red;margin:0 auto;">
+                1.招标文件获取期限结束后将不能下载招标文件，请在下载完成后及时使用“投标文件制作工具”打开hzb格式招标文件，可查看招标文件正文即为完整有效。
+                <br/>
+                2.需妥善保存好验证过的“有效hzb格式招标文件”，没有“有效hzb格式招标文件”将无法制作投标文件。
+            </div>
+            <table class="ggao_tab" cellpadding="0" cellspacing="0" v-if="infocontent.cqfilelist.length">
+                <tr>
+                    <th class="ggao_tabthd">招标文件名称</th>
+                    <th class="ggao_tabthd">标段名称</th>
+                    <th class="ggao_tabthd">HZB版下载</th>
+                    <th class="ggao_tabthd">PDF版下载</th>
+                    <th class="ggao_tabthd">其他下载</th>
+                    <th class="ggao_tabthd">操作</th>
+                </tr>
+                <tr v-for="(v,i) in cqtableData" :key="i">
+                    <td class="ggao_tabtrd"><p style="margin-top: 15px;">{{v.zbfilename}}</p></td>
+                    <td class="ggao_tabtrd"><p style="margin-top: 15px;">{{v.bdname}}</p></td>
+                    <td class="ggao_tabtrd">
+                        <!-- HZB版下载 -->
+                        <div>
+                            <template v-if="!v.isend && v.isbegin && v.hasyc !== '1'">
+                                <my-download-file
+                                    :url="'/standalonfile/download/tender/web/hzb.do?rowguid='+ v.rowguid+'&m='+ Math.random()"
+                                    :rowguid="v.rowguid"
+                                ></my-download-file>
+                                <p style="color:#999999">{{v.filesize}}MB</p>
+                                <p style="color:#999999">{{v.filesizekb}}KB</p>
+                            </template>
+
+                            <span v-if="(v.isend || !v.isbegin) && v.hasyc !== '1'">
+                                该澄清文件未在下载期限
+                                <p style="color:#999999">{{v.filesize}}MB</p>
+                                <p style="color:#999999">{{v.filesizekb}}KB</p>
+                            </span>
+
+                            <span v-if="v.hasyc === '1'">
+                                该标段已发布异常终止
+                            </span>
+                        </div>
+                    </td>
+                    <td class="ggao_tabtrd">
+                        <!-- PDF版下载 -->
+                        <div>
+                            <my-download-file
+                                v-if="!v.isend && v.isbegin && v.hasyc !== '1'"
+                                :url="'/standalonfile/download/tender/pdf.do?rowguid='+v.rowguid+''"
+                                :rowguid="v.rowguid"
+                            ></my-download-file>
+                            <span v-if="(v.isend || !v.isbegin) && v.hasyc !== '1'">该澄清文件未在下载期限</span>
+
+                            <span v-if="v.hasyc === '1'">
+                                该标段已发布异常终止
+                            </span>
+                        </div>
+                    </td>
+                    <td class="ggao_tabtrd">
+                        <!-- 其他下载 -->
+                        <div>
+                            <span v-if="(v.qtfj==null || v.qtfj=='') && v.hasyc !== '1'">无其他文件</span>
+
+                            <div v-if="(v.qtfj!=null || v.qtfj!='') && v.hasyc !== '1'">
+                                <p v-for="item in v.qtfjlist">
+                                    <a :href="'/standalonfile/download/common.do?rowguid='+item.rowguid+''">{{item.filename}}</a>
+                                </p>
+                            </div>
+
+                            <span v-if="v.hasyc === '1'">
+                                该标段已发布异常终止
+                            </span>
+                        </div>
+                    </td>
+                    <td class="ggao_tabtrd"><p><a style="color: #eb5c5c;cursor: pointer;"
+                                                  @click="edit(v.zbfilecode)">质疑</a></p></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 补遗文件下载 -->
+        <div v-if="infocontent.byfilelist">
+            <h1 class="liehh" v-if="infocontent.byfilelist.length">补遗文件：</h1>
+            <table class="ggao_tab" cellpadding="0" cellspacing="0" v-if="infocontent.byfilelist.length">
+                <tr>
+                    <th class="ggao_tabthd">招标文件名称</th>
+                    <th class="ggao_tabthd">标段名称</th>
+                    <th class="ggao_tabthd">文件下载</th>
+                    <th class="ggao_tabthd">其他下载</th>
+                    <th class="ggao_tabthd">操作</th>
+                </tr>
+                <tr v-for="(v,i) in bytableData" :key="i">
+                    <td class="ggao_tabtrd"><p style="margin-top: 15px;">{{v.zbfilename}}</p></td>
+                    <td class="ggao_tabtrd"><p style="margin-top: 15px;">{{v.bdname}}</p></td>
+                    <td class="ggao_tabtrd">
+                        <p>同招标文件（澄清文件）</p>
+                    </td>
+                    <td class="ggao_tabtrd">
+                        <!-- 其他下载 -->
+                        <div>
+                            <span v-if="(v.qtfj==null || v.qtfj=='') && v.hasyc !== '1'">无其他文件</span>
+
+                            <div v-if="(v.qtfj!=null || v.qtfj!='') && v.hasyc !== '1' && isShowCq()">
+                                <p v-for="item in v.qtfjlist" class="wjdown">
+                                    <a :href="'/standalonfile/download/common.do?rowguid='+item.rowguid+''">{{item.filename}}</a>
+                                </p>
+                            </div>
+
+                            <span v-if="v.hasyc === '1'">
+                                该标段已发布异常终止
+                            </span>
+                        </div>
+                    </td>
+                    <td class="ggao_tabtrd"><p><a style="color: #eb5c5c;cursor: pointer;"
+                                                  @click="edit(v.zbfilecode)">质疑</a></p></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+
+    <div v-if="categoryid=='zbgg'" v-loading="loadingOptions"
+         element-loading-text="数据加载中"
+         element-loading-spinner="el-icon-loading">
+        <!--  招标公告配置：变更公告  -->
+        <div class="gg_bggg" style="display: flex;justify-content: flex-start;width: 798px;margin: 0 auto;">
+            <p v-html="infocontentOptions.htmla"></p>
+        </div>
+
+        <!--  招标公告配置：其他  -->
+        <!-- infoid != 'I1301000075047734001G01' && infoid != 'I1301000075047723001G01' && infoid != 'I1301000075047729001G01' -->
+        <div class="gg_lies">
+            <div v-if="showBydy(infoid)">
+                <p class="liehh" v-if="infocontentOptions.liDyCq">补遗答遗：</p>
+                <p v-if="infocontentOptions.liDyCq==''">本公告没有补遗答遗！</p>
+
+                <a
+                        :href="'/pages/jyinfo/detail-con.html?infoid='+v.GGCODE+'&categoryid=bydy'+'&active=0'"
+                        v-for="(v,i) in infocontentOptions.liDyCq"
+                        :key="i"
+                >
+                    {{v.GGNAME}} （{{v.GGFBTIME}}）
+                </a>
+            </div>
+            
+
+            <p class="liehh" v-if="infocontentOptions.liYcgg" style="margin-top:15px;">异常公告：</p>
+            <p v-if="infocontentOptions.liYcgg==''">本公告没有异常公告！</p>
+
+            <a
+                    :href="'/pages/jyinfo/detail-con.html?infoid='+v.GGCODE+'&categoryid=ycgg'+'&active=0'"
+                    v-for="(v,i) in infocontentOptions.liYcgg"
+                    :key="i"
+            >
+                {{v.GGNAME}} （{{v.GGFBTIME}}）
+            </a>
+        </div>
+        <!--  招标公告配置：文件下载 start  -->
+        <div v-if="infocontentOptions.zbfilelist" id="fileArea">
+            <div class="fileArea" v-if="infocontentOptions.zbfilelist.length">
+                <h1 class="title">招标文件（重要提醒）</h1>
+                <div style="width:92%;font-size:14px;color: #000;margin:0 auto;">
+                    1.招标文件获取期限结束后将不能下载招标文件，请在下载完成后<span class="red">立即使用</span>“投标文件<span class="red">制作工具</span>”打开<span class="red">hzb格式</span>招标文件，<span class="red">可查看</span>招标文件正文<span class="red">即为完整有效</span>。
+                    <br/>
+                    2.需妥善保存好<span class="red">验证过</span>的“有效<span class="red">hzb格式</span>招标文件”，没有“<span class="red">有效hzb格式</span>招标文件”将<span class="red">无法制作</span>投标文件。
+                    <br/>
+                    3.全流程电子标<span class="red">.hzb格式</span>招标文件<span class="red">请务必下载</span>，否则将<span class="red">无法制作</span>投标文件。
+                </div>
+            </div>
+            <table class="ggao_tab" cellpadding="0" cellspacing="0" v-if="infocontentOptions.zbfilelist.length">
+                <tr>
+                    <th class="ggao_tabthd">招标文件名称</th>
+                    <th class="ggao_tabthd">标段名称</th>
+                    <th class="ggao_tabthd">HZB版下载</th>
+                    <th class="ggao_tabthd">PDF版下载</th>
+                    <th class="ggao_tabthd">其他下载</th>
+                    <th class="ggao_tabthd">操作</th>
+                </tr>
+                <tr v-for="(v,i) in zbtableData" :key="i">
+                    <td class="ggao_tabtrd">
+                        <p style="margin-top: 15px;">
+                            {{v.zbfilename}}
+                            <span v-if="v.hascq && v.wjlx=='wj'" style="color:red">（请及时获取最新澄清文件）</span>
+                        </p>
+                    </td>
+                    <td class="ggao_tabtrd"><p style="margin-top: 15px;">{{v.bdname}}</p></td>
+                    <td class="ggao_tabtrd">
+                        <!-- HZB版下载 -->
+                        <div>
+                            <template v-if="!v.isend && v.isbegin && v.hasyc !== '1'">
+                                <my-download-file
+                                    :url="'/standalonfile/download/tender/web/hzb.do?rowguid='+ v.rowguid+'&m='+ Math.random()"
+                                    :rowguid="v.rowguid"
+                                ></my-download-file>
+                                <p style="color:#999999">{{v.filesize}}MB</p>
+
+                                <p style="color:#999999">{{v.filesizekb}}KB</p>
+                            </template>
+
+                            <span
+                                    v-if="(v.isend || !v.isbegin) && v.hasyc !== '1'"
+                            >
+                                该招标文件未在下载期限<p style="color:#999999">{{v.filesize}}MB</p>
+
+                                <p style="color:#999999">{{v.filesizekb}}KB</p>
+                            </span>
+
+                            <span v-if="v.hasyc === '1'">
+                                该标段已发布异常终止
+                            </span>
+                        </div>
+                    </td>
+                    <td class="ggao_tabtrd">
+                        <!-- PDF版下载 -->
+                        <div>
+                            <my-download-file
+                                v-if="!v.isend && v.isbegin && v.hasyc !== '1'"
+                                :url="'/standalonfile/download/tender/pdf.do?rowguid='+v.rowguid+''"
+                                :rowguid="v.rowguid"
+                            ></my-download-file>
+                            <span
+                                    v-if="(v.isend || !v.isbegin) && v.hasyc !== '1'"
+                            >
+                                该招标文件未在下载期限
+                            </span>
+
+                            <span v-if="v.hasyc === '1'">
+                                该标段已发布异常终止
+                            </span>
+                        </div>
+                    </td>
+                    <td class="ggao_tabtrd">
+                        <!-- 其他下载 -->
+                        <div>
+                            <span v-if="(v.qtfj==null || v.qtfj=='') && v.hasyc !== '1'">无其他文件</span>
+                            <div v-if="(v.qtfj!=null || v.qtfj!='') && v.hasyc !== '1'">
+                                <p v-for="item in v.qtfjlist">
+                                    <a :href="'/standalonfile/download/common.do?rowguid='+item.rowguid+''">{{item.filename}}</a>
+                                </p>
+                            </div>
+                            <span v-if="v.hasyc === '1'">
+                                该标段已发布异常终止
+                            </span>
+                        </div>
+                    </td>
+                    <td class="ggao_tabtrd"><p><a style="color: #eb5c5c;cursor: pointer;"
+                                                  @click="edit(v.zbfilecode)">质疑</a></p></td>
+                </tr>
+            </table>
+        </div>
+        <div v-if="infocontentOptions.cqfilelist">
+            <div class="fileArea"  v-if="infocontentOptions.cqfilelist.length">
+                <h1 class="title">澄清文件（重要提醒）</h1>
+                <div style="width:92%;font-size:14px;color: #000;margin:0 auto;">
+                    1.招标文件获取期限结束后将不能下载招标文件，请在下载完成后<span class="red">立即使用</span>“投标文件<span class="red">制作工具</span>”打开<span class="red">hzb格式</span>招标文件，<span class="red">可查看</span>招标文件正文<span class="red">即为完整有效</span>。
+                    <br/>
+                    2.需妥善保存好<span class="red">验证过</span>的“有效<span class="red">hzb格式</span>招标文件”，没有“<span class="red">有效hzb格式</span>招标文件”将<span class="red">无法制作</span>投标文件。
+                    <br/>
+                </div>
+            </div>
+            <table class="ggao_tab" cellpadding="0" cellspacing="0" v-if="infocontentOptions.cqfilelist.length">
+                <tr>
+                    <th class="ggao_tabthd">招标文件名称</th>
+                    <th class="ggao_tabthd">标段名称</th>
+                    <th class="ggao_tabthd">HZB版下载</th>
+                    <th class="ggao_tabthd">PDF版下载</th>
+                    <th class="ggao_tabthd">其他下载</th>
+                    <th class="ggao_tabthd">操作</th>
+                </tr>
+                <tr v-for="(v,i) in cqtableData" :key="i">
+                    <td class="ggao_tabtrd"><p style="margin-top: 15px;">{{v.zbfilename}}</p></td>
+                    <td class="ggao_tabtrd"><p style="margin-top: 15px;">{{v.bdname}}</p></td>
+                    <td class="ggao_tabtrd">
+                        <!-- HZB版下载 -->
+                        <div>
+                            <template v-if="!v.isend && v.isbegin && v.hasyc !== '1'">
+                                <my-download-file
+                                    :url="'/standalonfile/download/tender/web/hzb.do?rowguid='+ v.rowguid+'&m='+ Math.random()"
+                                    :rowguid="v.rowguid"
+                                ></my-download-file>
+                                <p style="color:#999999">{{v.filesize}}MB</p>
+                                <p style="color:#999999">{{v.filesizekb}}KB</p>
+                            </template>
+
+                            <span v-if="(v.isend || !v.isbegin) && v.hasyc !== '1'">
+                                该澄清文件未在下载期限
+                                <p style="color:#999999">{{v.filesize}}MB</p>
+                                <p style="color:#999999">{{v.filesizekb}}KB</p>
+                            </span>
+
+                            <span v-if="v.hasyc === '1'">
+                                该标段已发布异常终止
+                            </span>
+                        </div>
+                    </td>
+                    <td class="ggao_tabtrd">
+                        <!-- PDF版下载 -->
+                        <div>
+                            <my-download-file
+                                v-if="!v.isend && v.isbegin && v.hasyc !== '1'"
+                                :url="'/standalonfile/download/tender/pdf.do?rowguid='+v.rowguid+''"
+                                :rowguid="v.rowguid"
+                            ></my-download-file>
+                            <span v-if="(v.isend || !v.isbegin) && v.hasyc !== '1'">该澄清文件未在下载期限</span>
+
+                            <span v-if="v.hasyc === '1'">
+                                该标段已发布异常终止
+                            </span>
+                        </div>
+                    </td>
+                    <td class="ggao_tabtrd">
+                        <!-- 其他下载 -->
+                        <div>
+                            <span v-if="(v.qtfj==null || v.qtfj=='') && v.hasyc !== '1'">无其他文件</span>
+
+                            <div v-if="(v.qtfj!=null || v.qtfj!='') && v.hasyc !== '1'">
+                                <p v-for="item in v.qtfjlist">
+                                    <a :href="'/standalonfile/download/common.do?rowguid='+item.rowguid+''">{{item.filename}}</a>
+                                </p>
+                            </div>
+
+                            <span v-if="v.hasyc === '1'">
+                                该标段已发布异常终止
+                            </span>
+                        </div>
+                    </td>
+                    <td class="ggao_tabtrd"><p><a style="color: #eb5c5c;cursor: pointer;"
+                                                  @click="edit(v.zbfilecode)">质疑</a></p></td>
+                </tr>
+            </table>
+        </div>
+        <div v-if="infocontentOptions.byfilelist">
+            <h1 class="liehh" v-if="infocontentOptions.byfilelist.length">补遗文件：</h1>
+            <table class="ggao_tab" cellpadding="0" cellspacing="0" v-if="infocontentOptions.byfilelist.length">
+                <tr>
+                    <th class="ggao_tabthd">招标文件名称</th>
+                    <th class="ggao_tabthd">标段名称</th>
+                    <th class="ggao_tabthd">文件下载</th>
+                    <th class="ggao_tabthd">其他下载</th>
+                    <th class="ggao_tabthd">操作</th>
+                </tr>
+                <tr v-for="(v,i) in bytableData" :key="i">
+                    <td class="ggao_tabtrd"><p style="margin-top: 15px;">{{v.zbfilename}}</p></td>
+                    <td class="ggao_tabtrd"><p style="margin-top: 15px;">{{v.bdname}}</p></td>
+                    <td class="ggao_tabtrd">
+                        <p>同招标文件（澄清文件）</p>
+                    </td>
+                    <td class="ggao_tabtrd">
+                        <!-- 其他下载 -->
+                        <div>
+                            <span v-if="(v.qtfj==null || v.qtfj=='') && v.hasyc !== '1'">无其他文件</span>
+
+                            <div v-if="(v.qtfj!=null || v.qtfj!='') && v.hasyc !== '1' && isShowCq()">
+                                <p v-for="item in v.qtfjlist" class="wjdown">
+                                    <a :href="'/standalonfile/download/common.do?rowguid='+item.rowguid+''">{{item.filename}}</a>
+                                </p>
+                            </div>
+
+                            <span v-if="v.hasyc === '1'">
+                                该标段已发布异常终止
+                            </span>
+                        </div>
+                    </td>
+                    <td class="ggao_tabtrd"><p><a style="color: #eb5c5c;cursor: pointer;"
+                                                  @click="edit(v.zbfilecode)">质疑</a></p></td>
+                </tr>
+            </table>
+        </div>
+        <!--  招标公告配置：文件下载 end  -->
+    </div>
+
+</div>
+</body>
+<script type="text/javascript">
+Vue.component("my-download-file", {
+	template: '<el-popover\
+                    title="请输入验证码"\
+                    width="180"\
+                    trigger="click"\
+                    v-model="show"\
+                >\
+                    <img v-if="show"\
+                        :src="\'/standalonfile/common/captcha?rowguid=\' + rowguid + \'&t=\' + t"\
+                        style="cursor: pointer; height: 65px"\
+                        @click="updateCaptcha"\
+                        title="换一张"\
+                    />\
+                    <el-input v-model="captcha" size="small"  placeholder="验证码" ref="downloadFileInputRef"/>\
+                    <div style="color: red;font-size: 12px">{{tip}}</div>\
+                    <div style="float: right; margin-top: 6px">\
+                        <el-button size="mini" type="text" @click="show = false">\
+                            取消\
+                        </el-button>\
+                        <el-button size="mini" @click="downloadFile()">\
+                            确定\
+                        </el-button>\
+                    </div>\
+                    <button slot="reference" class="download-file">下载</button>\
+                </el-popover>',
+    props: ["url", "rowguid"],
+    data: function() {
+        return {
+            captcha: '',
+            show: false,
+            tip: '',
+            t: Math.random(),
+        }
+    },
+    watch: {
+        show: function(value) {
+            if (value) {
+                this.tip = ''
+                this.captcha = ''
+                this.updateCaptcha()
+                var that = this
+                this.$nextTick(function () {
+                    that.$refs.downloadFileInputRef.focus()
+                })
+            }
+        }
+    },
+    methods: {
+        updateCaptcha: function() {
+            this.t = Math.random()
+        },
+        downloadFile: function() {
+            if (this.captcha) {
+                this.tip = ''
+            } else {
+                this.tip = '验证码不能为空'
+                return;
+            }
+            this.show = false
+            window.open(this.url + '&captcha=' + this.captcha)
+        }
+    }
+})
+
+new mainVue({
+    data: {
+        infocontent: "",
+        infocontentOptions: "",
+        loading: true,
+        loadingOptions: true,
+
+        categoryid: "",
+        infoid: "",
+        zbtableData: [],
+        cqtableData: [],
+        bytableData: [],
+        ext3: "",
+        fjdwjly: "",
+        qbtbdw: "",
+        ext_complaints: "",
+        xqcode: '',
+        source:''
+    },
+    methods: {
+        isShowCq: function() {
+            // 澄清文件下载
+            if (this.zbtableData.length == 0) {
+                return true
+            }
+            var v = this.zbtableData[0]
+            console.log(v, 1222222);
+            
+            if ((v.isend || !v.isbegin) && v.hasyc !== '1') {
+                return false
+            } else {
+                return true
+            }
+        },
+        //父页面使用
+        goFile: function() {
+            document.getElementById("fileArea").scrollIntoView();
+        },
+        edit: function(ZBFILECODE) {
+            var that = this;
+            that.$get("/web/index/information/AnonymousAddCheck.json", {
+                filecode: ZBFILECODE
+            }, function(data) {
+                layer.open({
+                    type: 2,
+                    area: ["80%", "600px"],
+                    title: "质疑",
+                    content: "zhiyi.html?filecode=" + ZBFILECODE,
+                    maxmin: true,
+                    cancel: function() {
+
+                    }
+                });
+            });
+
+
+        }
+
+    },
+    mounted: function() {
+        var that = this;
+        that.categoryid = getSearch("categoryid");
+        that.infoid = getSearch("infoid");
+
+        if (getSearch("infoid") != undefined && getSearch("categoryid") != undefined) {
+            //  这里判断类型，可以通过路由传值，getSearch('xxx')获取，然后调用不同的接口，公告详情列表赋不同的值
+            switch (that.categoryid) {
+                case "zbgg":
+                    that.loading = true;
+                    that.$get(window.httpUrl.index.getZbggDetail, {
+                        infoid: getSearch("infoid"),
+                        categoryid: getSearch("categoryid")
+                    }, function(data) {
+                        that.infocontent = data;
+                        while (that.infocontent.Data_content) {
+                            if (that.infocontent.Data_content.indexOf(' href="http://www.hbidding.com') == -1) {
+                                break
+                            }
+
+                            that.infocontent.Data_content =
+                                that.infocontent.Data_content.replace(' href="http://www.hbidding.com', ' href="https://www.hbidding.com')
+                        }
+                        that.loading = false;
+
+                        that.zbtableData = data.zbfilelist;
+                        that.cqtableData = data.cqfilelist;
+                        that.bytableData = data.byfilelist;
+
+                        that.ext3 = data.ext3;
+
+                        if (data.Data_model) {
+                            that.fjdwjly = data.Data_model.fjdwjly;
+                            that.ext_complaints = data.Data_model.ext_complaints;
+                            that.qbtbdw = data.Data_model.qbtbdw;
+                        }
+                        this.$nextTick(function() {
+                            // var w=800/($(".gg_lieps").find("table").find("tr").eq(1).children("td").length)
+                            $(".gg_lieps").find("table").attr("border", true);
+                            $(".gg_lieps").find("table").attr("width", "100%");
+                            $(".gg_lieps").find("table").children("tr").children("table").attr("width", "100%");
+                            $(".gg_lieps").find("table").find("tr").children("td").attr("width", "");
+                            var obj = parent.document.getElementById("iframe");  //取得父页面IFrame对象
+                            //alert(obj.height); //弹出父页面中IFrame中设置的高度
+                            obj.height = document.body.scrollHeight;  //调整父页面中IFrame的高度为此页面的高度
+                        });
+
+                    });
+                    that.$get(window.httpUrl.index.getZbggOptions, {
+                        infoid: getSearch("infoid"),
+                        categoryid: getSearch("categoryid")
+                    }, function(data) {
+                        that.infocontentOptions = data;
+                        that.loadingOptions = false;
+                        
+                        setTimeout(function () {
+                            that.infocontentOptions = data;
+                            that.zbtableData = data.zbfilelist;
+                            that.cqtableData = data.cqfilelist;
+                            that.bytableData = data.byfilelist;
+                            
+                            that.$nextTick(function() {
+                                // var w=800/($(".gg_lieps").find("table").find("tr").eq(1).children("td").length)
+                                $(".gg_lieps").find("table").attr("border", true);
+                                $(".gg_lieps").find("table").attr("width", "100%");
+                                $(".gg_lieps").find("table").children("tr").children("table").attr("width", "100%");
+                                $(".gg_lieps").find("table").find("tr").children("td").attr("width", "");
+                                var obj = parent.document.getElementById("iframe");  //取得父页面IFrame对象
+                                //alert(obj.height); //弹出父页面中IFrame中设置的高度
+                                obj.height = document.body.scrollHeight;  //调整父页面中IFrame的高度为此页面的高度
+                                //给父页面赋值
+                                $('#copy', window.parent.document).html($('#main_con').html());
+                            });
+                        }, 500)
+                        
+
+                        that.ext3 = data.ext3;
+
+                        if (data.Data_model) {
+                            that.fjdwjly = data.Data_model.fjdwjly;
+                            that.ext_complaints = data.Data_model.ext_complaints;
+                            that.qbtbdw = data.Data_model.qbtbdw;
+                        }
+                        this.$nextTick(function() {
+                            // var w=800/($(".gg_lieps").find("table").find("tr").eq(1).children("td").length)
+                            $(".gg_lieps").find("table").attr("border", true);
+                            $(".gg_lieps").find("table").attr("width", "100%");
+                            $(".gg_lieps").find("table").children("tr").children("table").attr("width", "100%");
+                            $(".gg_lieps").find("table").find("tr").children("td").attr("width", "");
+                            var obj = parent.document.getElementById("iframe");  //取得父页面IFrame对象
+                            //alert(obj.height); //弹出父页面中IFrame中设置的高度
+                            obj.height = document.body.scrollHeight;  //调整父页面中IFrame的高度为此页面的高度
+                            //给父页面赋值
+                            $('#copy', window.parent.document).html($('#main_con').html());
+                        });
+
+                    });
+                    break;
+                default:
+                    that.$get(window.httpUrl.index.getjyinfodetail, {
+                        infoid: getSearch("infoid"),
+                        categoryid: getSearch("categoryid")
+                    }, function(data) {
+                        that.infocontent = data;
+                        that.loading = false;
+
+                        that.zbtableData = data.zbfilelist;
+                        that.cqtableData = data.cqfilelist;
+                        that.bytableData = data.byfilelist;
+
+                        that.ext3 = data.ext3;
+
+                        if (data.Data_model) {
+                            that.fjdwjly = data.Data_model.fjdwjly;
+                            that.ext_complaints = data.Data_model.ext_complaints;
+                            that.qbtbdw = data.Data_model.qbtbdw;
+                            that.xqcode = data.Data_model.xqcode;
+                        }
+                        this.$nextTick(function() {
+                            // var w=800/($(".gg_lieps").find("table").find("tr").eq(1).children("td").length)
+                            $(".gg_lieps").find("table").attr("border", true);
+                            $(".gg_lieps").find("table").attr("width", "100%");
+                            $(".gg_lieps").find("table").children("tr").children("table").attr("width", "100%");
+                            $(".gg_lieps").find("table").find("tr").children("td").attr("width", "");
+                            var obj = parent.document.getElementById("iframe");  //取得父页面IFrame对象
+                            //alert(obj.height); //弹出父页面中IFrame中设置的高度
+                            obj.height = document.body.scrollHeight + 20;  //调整父页面中IFrame的高度为此页面的高度
+                            //给父页面赋值
+                            $('#copy', window.parent.document).html($('#main_con').html());
+                        });
+
+                    });
+                    break;
+            }
+        } else if (getSearch("bdcode") != undefined) {
+            window.scrollTo(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+            that.loading = true;
+            that.$get("/web/index/information/getgginfodetail.json", {
+                bdcode: getSearch("bdcode")
+            }, function(data) {
+                that.infocontent = data;
+                that.loading = false;
+                that.zbtableData = data.zbfilelist;
+                that.cqtableData = data.cqfilelist;
+                that.bytableData = data.byfilelist;
+
+                that.ext3 = data.ext3;
+
+                if (data.Data_model) {
+                    that.fjdwjly = data.Data_model.fjdwjly;
+                    that.ext_complaints = data.Data_model.ext_complaints;
+                    that.qbtbdw = data.Data_model.qbtbdw;
+                }
+
+                window.location = "#zhidao";
+
+                this.$nextTick(function() {
+                    // var w=800/($(".gg_lieps").find("table").find("tr").eq(1).children("td").length)
+                    $(".gg_lieps").find("table").attr("border", true);
+                    $(".gg_lieps").find("table").attr("width", "100%");
+                    $(".gg_lieps").find("table").children("tr").children("table").attr("width", "100%");
+                    $(".gg_lieps").find("table").find("tr").children("td").attr("width", "");
+                    var obj = parent.document.getElementById("iframe");  //取得父页面IFrame对象
+                    //alert(obj.height); //弹出父页面中IFrame中设置的高度
+                    obj.height = document.body.scrollHeight;  //调整父页面中IFrame的高度为此页面的高度
+
+                    //给父页面赋值
+                    $('#copy', window.parent.document).html($('#main_con').html());
+                });
+            });
+        }
+
+    },
+    created() {
+        var that = this;
+        if (getSearch('source')) {
+            that.source = getSearch('source');
+        }else{
+            that.source = undefined; 
+        }  
+    },
+});
+
+
+$(function() {
+    $("p").css("text-indent", "0");
+
+});
+
+</script>
+
+</html>

@@ -14,6 +14,14 @@ if (!input || !outBase) {
 const md = fs.readFileSync(input, 'utf8');
 fs.mkdirSync(path.dirname(outBase), { recursive: true });
 
+function extractCoverage(text) {
+  const match = text.match(/覆盖周期[:：]\s*(\d{4})-(\d{2})-(\d{2})\s*至\s*(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return '智慧食堂市场资讯周报';
+  return `${match[1]}.${match[2]}.${match[3]}-${match[4]}.${match[5]}.${match[6]}`;
+}
+
+const coverageLabel = extractCoverage(md);
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -240,7 +248,7 @@ function renderSlide(slide) {
       ${body}
       <footer>
         <span>${escapeHtml(slide.source || '智慧食堂市场资讯周报 · 咨询信息图版')}</span>
-        <span>2026.05.05-2026.05.11</span>
+        <span>${escapeHtml(coverageLabel)}</span>
       </footer>
     </section>`;
 }

@@ -1,0 +1,5 @@
+﻿province,scope,records,A_B_records,A_B_rate,interpretation
+北京,全量,594,483,0.8131,全量包含低相关和噪声项目，A/B占比反映整体可追溯质量。
+北京,strong+medium,147,46,0.3129,strong+medium更接近经营分析口径，A/B占比更适合判断可进入售前核验的比例。
+江苏,全量,208,81,0.3894,全量包含低相关和噪声项目，A/B占比反映整体可追溯质量。
+江苏,strong+medium,109,15,0.1376,strong+medium更接近经营分析口径，A/B占比更适合判断可进入售前核验的比例。

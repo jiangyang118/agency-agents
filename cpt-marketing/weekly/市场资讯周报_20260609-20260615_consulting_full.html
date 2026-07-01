@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>市场资讯周报_康比特咨询信息图版</title>
+<style>
+@page { size: 1600px 900px; margin: 0; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #F3F4F6;
+  color: #111827;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif;
+}
+.slide {
+  width: 1600px;
+  height: 900px;
+  padding: 54px 72px 42px;
+  position: relative;
+  page-break-after: always;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.slide::before {
+  content: "";
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 118px;
+  height: 1px;
+  background: #E5E7EB;
+}
+header, .title-row, .content-grid, .judgement, footer, .cover-layout, .toc-layout, .divider-layout, .thanks-layout {
+  position: relative;
+  z-index: 2;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  color: #6B7280;
+  font-size: 18px;
+}
+.page {
+  font-weight: 700;
+  color: #FF5011;
+  letter-spacing: 0;
+}
+.section {
+  padding: 8px 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  color: #111827;
+  background: #FFFFFF;
+}
+.title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.title-row::after {
+  content: "";
+  align-self: end;
+  height: 6px;
+  border-radius: 999px;
+  background: #FF5011;
+}
+h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.16;
+  font-weight: 780;
+  letter-spacing: 0;
+}
+.key-strip {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 22px;
+  align-items: center;
+  min-height: 88px;
+  padding: 14px 24px;
+  margin-bottom: 14px;
+  background: #F3F4F6;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.05);
+}
+.content-grid {
+  height: 390px;
+}
+.key-strip, .card, .toc-card, .mini-card, .cover-panel, .divider-layout, .thanks-layout {
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.06);
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  color: #6B7280;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+.orange { color: #FF5011; }
+.metric {
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 820;
+  color: #FF5011;
+  margin-bottom: 0;
+  word-break: break-all;
+}
+.caption {
+  color: #6B7280;
+  font-size: 20px;
+  line-height: 1.38;
+}
+.cards-grid {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+  height: 100%;
+}
+.card {
+  background: #FFFFFF;
+  padding: 16px 24px;
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+.card-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: #FF5011;
+  margin-bottom: 0;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+li {
+  font-size: 17px;
+  line-height: 1.24;
+  color: #111827;
+  padding-left: 22px;
+  position: relative;
+}
+li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF5011;
+}
+.judgement {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 84px;
+  min-height: 58px;
+  padding: 16px 22px;
+  border-left: 6px solid #FF5011;
+  background: #F3F4F6;
+  border-radius: 0 16px 16px 0;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 760;
+}
+footer {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 36px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: #6B7280;
+  font-size: 15px;
+}
+footer span:first-child {
+  max-width: 1120px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cover-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 32px;
+  height: 548px;
+  align-items: center;
+}
+.cover-layout h1 {
+  font-size: 76px;
+  max-width: 860px;
+  margin-bottom: 24px;
+}
+.cover-layout p {
+  max-width: 760px;
+  color: #6B7280;
+  font-size: 28px;
+  line-height: 1.42;
+  margin: 0;
+}
+.cover-panel {
+  background: #F3F4F6;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+.mini-card {
+  background: #FFFFFF;
+  padding: 24px;
+}
+.mini-card strong {
+  display: block;
+  font-size: 28px;
+  color: #111827;
+  margin-bottom: 8px;
+}
+.mini-card span {
+  font-size: 21px;
+  color: #6B7280;
+}
+.toc-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  height: 548px;
+}
+.toc-card {
+  padding: 34px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.toc-card span {
+  font-size: 76px;
+  font-weight: 840;
+  color: #FF5011;
+}
+.toc-card strong {
+  font-size: 40px;
+}
+.toc-card p {
+  margin: 0;
+  font-size: 24px;
+  color: #6B7280;
+}
+.divider-layout {
+  height: 548px;
+  background: #F3F4F6;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.divider-number {
+  font-size: 118px;
+  line-height: 1;
+  font-weight: 860;
+  color: #FF5011;
+}
+.divider-layout h2 {
+  font-size: 58px;
+  margin: 0 0 28px;
+}
+.thanks-layout {
+  height: 548px;
+  background: #F3F4F6;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.thanks-layout h1 {
+  font-size: 112px;
+  color: #111827;
+}
+.thanks-layout p {
+  color: #6B7280;
+  font-size: 26px;
+}
+</style>
+</head>
+<body>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 01</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>2026年6月第3周市场资讯简报</h1>
+      </div>
+      
+    <div class="cover-layout">
+      <div>
+        <div class="eyebrow orange">CPT MARKET INTELLIGENCE</div>
+        <h1>2026年6月第3周市场资讯简报</h1>
+        <p>汇报部门：市场中心覆盖周期：2026-06-09至2026-06-15说明：本期以2026-06-09至2026-06-15发布信息为主。国内宏观信号来自市场监管总局、国家统计局；海外监管、行业趋势和消费洞察来自Nutr</p>
+      </div>
+      <div class="cover-panel">
+        
+          <div class="mini-card">
+            <strong>运动营养</strong>
+            <span>蛋白 / 电解质</span>
+          </div>
+          <div class="mini-card">
+            <strong>功能食品</strong>
+            <span>合规 / 功效</span>
+          </div>
+          <div class="mini-card">
+            <strong>消费洞察</strong>
+            <span>人群 / 复购</span>
+          </div>
+      </div>
+    </div>
+    <div class="judgement">这不是素材汇总，而是每周市场判断的输入面板。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 02</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>目录</h1>
+      </div>
+      
+    <div class="toc-layout">
+      
+        <div class="toc-card">
+          <span>01</span>
+          <strong>宏观要闻</strong>
+          <p>政策与监管信号</p>
+        </div>
+        <div class="toc-card">
+          <span>02</span>
+          <strong>行业趋势</strong>
+          <p>新品与竞品动作</p>
+        </div>
+        <div class="toc-card">
+          <span>03</span>
+          <strong>消费洞察</strong>
+          <p>数据与人群变化</p>
+        </div>
+    </div>
+    <div class="judgement">目录服务于管理层快速定位，而不是展示信息量。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 03</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 01 宏观要闻</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">03</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>宏观要闻</h2>
+        <ul><li>国家宏观政策本周宏观信号集中在广告合规、标准体系、消费价格和海外补充剂污染限量</li><li>国内监管侧继续提高广告证据、标准化和产品质量表达要求</li><li>消费价格数据说明食品饮料企业仍处在结构性竞争中</li><li>欧洲补充剂污染物限量则提示上游原料、包装和检测体系将成为健康食品全球化的重要门槛</li></ul>
+      </div>
+    </div>
+    <div class="judgement">政策信号决定赛道边界。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 04</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>市场监管总局出台广告引证内容执法指南</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P04</div>
+      </div>
+      <div class="caption">广告审查文件、功能食品宣传页和证据链示意</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>6月12日，市场监管总局发布，聚焦商业广告中引用实验测量、统计调查、文献资料等内容的合规边界</li><li>文件明确广告主应对引证内容的真实性、准确性、合法性负责，并承担举证责任，同时对“大字吸睛，小字免责”、借绝对化用语制造市场地位误认等情形作出细化说明</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>重点在于健康食品、保健食品、运动营养和功能饮料的广告表达高度依赖“研究数据”“用户调研”“行业第一”“专业推荐”等证据型语言</li><li>新指南不是单纯限制广告创意，而是要求企业把证据来源、数据口径、引用范围和展示方式同步管理</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>该政策释放出功能食品营销进入证据经营阶段的趋势</li><li>品牌后续在蛋白、电解质、免疫、肠道、肌骨健康等功能表达中，需要把研发证据、第三方检测、临床或调研引用、页面小字说明和销售话术纳入同一套合规审查</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>国家市场监督管理总局，2026-06-12，https://www.samr.gov.cn/xw/zj/art/2026/art_7733e619da6c477280991f112407f1fb.html</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 05</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>389项国家标准发布，食用农产品与运动器材同步规范</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P05</div>
+      </div>
+      <div class="caption">国家标准文件、蜂蜜和药食同源原料样品</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>6月11日，市场监管总局批准发布389项重要国家标准，覆盖高新技术、传统产业、生态环保、农业生产和百姓生活等领域</li><li>与食品和运动健康相关的部分包括蜂蜜、蛹虫草、葡萄、西瓜、柠檬、山楂、冬枣等10项食用农产品质量国家标准，谷物、豆类、冷却肉、干果等10项农产品辐照技术国家标准，以及羽毛球、乒乓球等4项运动器材相关国家标准</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>重点在于标准化正在同时作用于上游原料质量和下游运动消费基础设施</li><li>对药食同源、植物提取物、功能饮料和营养食品企业而言，原料分级、储藏、辐照、质量指标和检测方法会影响产品稳定性和采购成本</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>该政策体现国家对“健康消费基础设施”的重视</li><li>企业在开发蛹虫草、山楂、柠檬、蜂蜜、谷物和坚果等健康化产品时，不能只看原料故事，还要跟踪国家标准、产地质量和供应链可追溯性</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>国家市场监督管理总局，2026-06-11，https://www.samr.gov.cn/xw/zj/art/2026/art_7faab07e367343eea19d34770c79a29c.html</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 06</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>5月CPI同比上涨1.2%，食品价格仍偏弱</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">1.2%</div>
+      </div>
+      <div class="caption">CPI 数据图、食品饮料货架和消费者选购场景</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>6月10日，国家统计局发布2026年5月份居民消费价格数据</li><li>5月份全国居民消费价格同比上涨1.2%，环比下降0.1%</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>重点在于总体价格温和，但食品内部结构分化明显</li><li>对功能食品和运动营养企业而言，消费者对基础食品价格仍敏感，健康化产品若只依赖概念溢价，将面对更强的替代比较</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>该数据释放出“健康价值必须被清晰证明”的市场信号</li><li>蛋白饮、电解质水、保健食品和功能零食需要在价格带、克重、有效成分、场景频次和复购理由上做得更具体，避免把高价仅建立在健康化包装上</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>国家统计局，2026-06-10，https://www.stats.gov.cn/sj/zxfb/202606/t20260610_1963923.html</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 07</div>
+        <div class="section">宏观要闻</div>
+      </header>
+      <div class="title-row">
+        <h1>欧盟推进MOAH限量，补充剂供应链被拉高门槛</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P07</div>
+      </div>
+      <div class="caption">实验室检测、鱼油胶囊和植物提取物原料组合</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">事实</div>
+        <ul><li>6月11日，NutraIngredients报道，欧盟已通过针对食品和补充剂中矿物油芳香烃MOAH的最高限量要求，并对矿物油饱和烃MOSH提出监测建议</li><li>报道显示，食品补充剂MOAH最高容许水平将从2027年1月起设为10.0mg/kg，并计划在2030年1月降至5.0mg/kg</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">影响</div>
+        <ul><li>重点在于监管焦点从终端功效宣称延伸到原料、加工、包装和污染物控制</li><li>健康食品企业若使用油脂载体、植物提取物、蘑菇类原料或脂溶性营养素，未来出口、跨境电商和高端渠道都需要更完整的检测证据</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">判断</div>
+        <ul><li>该监管趋势说明补充剂竞争正在从“成分故事”进入“全链路质量控制”</li><li>对国内品牌而言，提前建立原料批次检测、供应商审核和标签风险评估，有助于降低后续进入海外或高端渠道的合规成本</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">政策入口正在转化为运动健康消费入口。</div>
+      <footer>
+        <span>NutraIngredients，2026-06-11，https://www.nutraingredients.com/Article/2026/06/11/new-regulations-on-moah-and-mosh-what-it-means-for-food-supplements/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 08</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 02 行业趋势</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">08</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>行业趋势</h2>
+        <ul><li>行业动态与竞品信息本周行业趋势显示，蛋白、高纤、免疫、肠道、情绪健康和跨境电商仍是功能食品高频关键词</li><li>竞争不再停留在单一成分添加，而是转向“好吃、好懂、可复购、可证明”的综合能力</li><li>新品与品牌动作普遍把健康卖点嵌入早餐、零食、甜品、热饮、药房、电商和日常补水等具体场景</li><li>信息需持续跟踪</li></ul>
+      </div>
+    </div>
+    <div class="judgement">新品密度正在抬高货架竞争门槛。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 09</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>David蛋白冰淇淋售罄，低糖高蛋白进入甜品场景</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">30g</div>
+      </div>
+      <div class="caption">高蛋白冰淇淋、蛋白营养标签和低糖甜品场景</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>6月11日，FoodNavigator-USA报道，David推出高蛋白冷冻甜品，单品每品脱提供30g蛋白，糖含量低于1g至2g，热量约210至260卡路里</li><li>新品上线后28分钟售罄</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>值得关注的是，David没有把产品包装成传统减脂食品，而是把“更高蛋白、更低热量、更好口感”作为食品技术能力呈现</li><li>其思路说明高蛋白赛道已经从蛋白棒、粉剂、即饮奶昔扩展到高情绪价值甜品，消费者对健康食品的期待也从“牺牲口感换功能”转向“功能和愉悦同时成立”</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对品牌竞争意味着，单纯增加蛋白含量的产品会越来越难形成差异</li><li>真正能进入日常复购的新品，需要同时解决口感、热量、糖、场景和供应链技术</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>FoodNavigator-USA，2026-06-11，https://www.foodnavigator-usa.com/Article/2026/06/11/davids-peter-rahal-on-protein-ice-cream-epg-and-why-food-tech-beats-branding/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 10</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>蛋白咖啡升温，早餐补给成为新入口</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">21g</div>
+      </div>
+      <div class="caption">蛋白咖啡、办公室早餐和通勤人群组合</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>6月11日，NewYorkPost报道，蛋白咖啡正在成为新的功能饮料趋势</li><li>报道提到，PolarJoe等品牌把咖啡和蛋白结合，面向健身人群、忙碌上班族和希望维持肌肉量的中老年人</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>值得关注的是，蛋白咖啡不是要求消费者建立新习惯，而是在已有的早晨咖啡习惯上增加营养理由</li><li>蛋白摄入正在从训练后延伸到早餐、通勤和办公场景，背后反映出消费者对“省时间、少步骤、有功能”的高频营养需求</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对品牌竞争意味着，液体蛋白和即饮营养产品不应只在健身房场景争夺用户</li><li>早餐咖啡、办公室冰柜、便利店早高峰和中老年肌肉维护，都可能成为蛋白消费入口</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>New York Post，2026-06-11，https://nypost.com/2026/06/11/lifestyle/protein-coffee-boom-fueled-by-growing-concerns-over-muscle-loss/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 11</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>Barebells增长173%，功能零食仍要先好吃</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">86%</div>
+      </div>
+      <div class="caption">蛋白棒、功能爆米花和益生菌巧克力货架组合</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>6月11日，FoodNavigator-USA引用Circana数据报道，消费者对零食的要求正在从“更健康”转向“营养与口感同时成立”</li><li>数据显示，86%的消费者选择零食时仍看重喜欢的口味，但这一比例较2021年下降7个百分点</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>值得关注的是，Barebells的增长并非因为消费者只追求蛋白，而是其把20g蛋白、无添加糖、真实巧克力口感和糖果化体验结合起来，并通过自动售货机、办公室茶水间等非传统健康货架增加触点</li><li>信息需持续跟踪</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对品牌竞争意味着，功能零食不能再以“健康但不好吃”为默认假设</li><li>蛋白、纤维、益生菌、胶原、镁等成分要进入高频零食货架，必须与口味、质地、包装和陈列场景共同设计</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>FoodNavigator-USA，2026-06-11，https://www.foodnavigator-usa.com/Article/2026/06/11/the-next-wave-of-functional-food-taste-meets-nutrition/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 12</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>Berocca推出冷热两用泡腾片，免疫支持进入日常仪式</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">60%</div>
+      </div>
+      <div class="caption">柠檬草姜味泡腾片、热饮杯和冷饮杯组合</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>6月11日，NutraIngredients报道，拜耳旗下BeroccaAustralia推出BeroccaImmuneLemongrass&amp;Ginger</li><li>该产品可热饮也可冷饮，使用维生素C、维生素D和锌作为关键成分，定位为冬季免疫支持与日常舒适饮用场景</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>值得关注的是，免疫支持正在从“症状来临时补充”转向“可重复的日常仪式”</li><li>报道还提到全球研究显示，60%的消费者关注免疫健康，65%的消费者表示疫情后对免疫健康更有意识</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对品牌竞争意味着，泡腾片、条包粉、即饮功能水和草本饮品都需要围绕温度、口味、饮用时刻和心理感受重做场景设计</li><li>免疫产品如果只强调维生素和锌，容易同质化</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>NutraIngredients，2026-06-11，https://www.nutraingredients.com/Article/2026/06/11/berocca-broadens-immune-support-options-with-hot-and-cold-effervescent/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 13</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>Abbott研究指向HMB，肌肉维护更关注老年女性</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">40g</div>
+      </div>
+      <div class="caption">老年女性力量训练、乳清蛋白饮和HMB成分示意</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>6月12日，NutraIngredients报道，AbbottNutrition资助并与诺丁汉大学合作的研究发表在Nutrients</li><li>研究招募24名65至75岁健康成年人，在随机双盲交叉设计中比较40g乳清蛋白单独摄入与40g乳清蛋白加3gHMB的急性肌肉代谢反应</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>值得关注的是，健康老龄化和肌少症预防正在把蛋白消费从健身人群扩展到中老年人群</li><li>研究不只是证明蛋白重要，而是提示老年女性可能存在不同的营养响应，需要更精细的人群分层和配方设计</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对品牌竞争意味着，肌骨健康产品不能只把钙、蛋白、氨糖或胶原简单堆叠</li><li>围绕中老年女性、术后恢复、跌倒风险、肌肉维护和运动能力下降，产品需要建立更清晰的证据路径、剂量设计和教育内容</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>NutraIngredients，2026-06-12，https://www.nutraingredients.com/Article/2026/06/12/older-women-benefit-most-from-HMB-added-to-high-protein-drinks/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 14</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>G-NiiB推情绪益生元，肠脑轴进入药房零售</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">83%</div>
+      </div>
+      <div class="caption">益生菌条包、药房货架和情绪健康图形</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>6月15日，NutraIngredients报道，香港品牌G-NiiB推出MoodWellMQU10，这是其首个面向儿童和成人情绪健康的合生元产品</li><li>产品包含Lactobacillusplantarum、Streptococcusthermophilus、两种Bifidobacterium菌株和低聚果糖，定位通过肠脑轴支持情绪稳定</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>值得关注的是，该产品引用香港中文大学医学院的六周开放标签、多中心研究</li><li>42名轻中度抑郁成年人每日服用一包，研究报告称83%以上受试者在CGI-I指标上有改善，PHQ-9评分从12.1降至7.5，下降38%</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对品牌竞争意味着，益生菌赛道正在从肠道、免疫、皮肤扩展到情绪和睡眠</li><li>但该方向也更容易触碰疾病治疗表达边界</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>NutraIngredients，2026-06-15，https://www.nutraingredients.com/Article/2026/06/15/hong-kongs-g-niib-launches-first-synbiotics-for-mental-wellness-support/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 15</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>可穿戴肠道监测出现，益生菌验证走向客观数据</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P15</div>
+      </div>
+      <div class="caption">可穿戴设备、肠道健康图形和益生菌产品</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>6月10日，NutraIngredients报道，Ventoscity开发的VENTOs可穿戴设备可夹在内衣上，实时测量人体释放的氢气，以评估肠道微生物活动和饮食耐受</li><li>公司表示，该设备希望帮助区分真正改善消化舒适度的产品与效果不足的产品</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>值得关注的是，肠道健康长期依赖主观感受、粪便检测或短期问卷，缺少日常、连续、可量化的数据</li><li>VENTOs将肠道气体这一常被忽视的指标变成可记录信号，背后反映出消费者和行业都在寻找更客观的功能食品验证方法</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对品牌竞争意味着，益生菌、益生元、高纤零食和蛋白产品未来会面对更高的“可感知效果”要求</li><li>功能食品企业需要思考如何用可理解的数据证明消化舒适、耐受性和复购价值，而不是只在包装上堆叠菌株和纤维含量</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>NutraIngredients，2026-06-10，https://www.nutraingredients.com/Article/2026/06/10/cgm-for-your-pants-how-a-continuous-gas-monitor-could-level-up-gut-health-supplements/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 16</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>中国营养补充剂线上化，跨境与社交电商重塑渠道</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">51%</div>
+      </div>
+      <div class="caption">天猫、抖音、微信和跨境电商营养品页面组合</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>6月12日，NutraIngredients报道，WPICMarketing+Technologies在ProbiotaAmericas分享中国补充剂市场观察</li><li>报道显示，中国51%的消费者支出发生在线上</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>值得关注的是，营养补充剂在中国的竞争高度依赖平台生态、内容种草、跨境供应链和价格带设计</li><li>报道还提到，中国消费者在健康补充剂上的支出中，超过54%流向海外品牌</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对品牌竞争意味着，健康食品不是简单把产品放到线上即可</li><li>产品SKU、功效表达、平台内容、仓配、翻译、进口路径和资金回流都需要成为一体化能力</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>NutraIngredients，2026-06-12，https://www.nutraingredients.com/Article/2026/06/12/australian-and-us-brands-favored-by-chinese-supplement-consumers/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 17</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>Blue Diamond换包装，坚果零食强调蛋白与纤维</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">6g</div>
+      </div>
+      <div class="caption">Blue Diamond 类型坚果包装、营养标识和货架陈列</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>6月12日，FoodNavigator-USA报道，BlueDiamondAlmonds进行了二十年来较大规模的包装升级，重点是提升线上线下货架的识别度、口味区分和营养卖点表达</li><li>报道显示，新包装更突出颜色分区、产品图和营养信息，Smokehouse口味包装更醒目地展示6g蛋白和良好纤维来源等信息</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>值得关注的是，品牌改版背后来自超过7,000名购物者调研</li><li>BlueDiamond表示，消费者希望包装更容易导航，并能快速传达产品提供什么</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对品牌竞争意味着，健康化零食的战场不只在配方，也在包装信息层级</li><li>蛋白、纤维、低糖、天然原料等卖点若无法在货架和电商缩略图中被快速理解，就难以形成转化</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>FoodNavigator-USA，2026-06-12，https://www.foodnavigator-usa.com/Article/2026/06/12/blue-diamond-launches-redesigned-packaging-to-boost-visibility-and-recognition-on-shelf/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 18</div>
+        <div class="section">行业趋势</div>
+      </header>
+      <div class="title-row">
+        <h1>David、Barebells与Blue Diamond共同指向包装即转化</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">P18</div>
+      </div>
+      <div class="caption">蛋白甜品、蛋白棒、坚果零食和货架转化漏斗组合</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">动作</div>
+        <ul><li>本周的新品和包装动作显示，功能食品竞争正在从“成分是否存在”转向“消费者能否一眼理解”</li><li>David用蛋白和低糖重塑甜品，Barebells把蛋白棒做成糖果体验，BlueDiamond用包装提升口味和营养识别</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">模式</div>
+        <ul><li>值得关注的是，功能食品的主流渠道不再局限于专业营养店</li><li>办公室茶水间、自动售货机、药房、便利店、跨境电商和普通零食货架都在承接健康化需求</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">信号</div>
+        <ul><li>这对康比特市场工作意味着，运动营养要从专业赛事补给向更多生活场景延伸，但不能丢失专业背书</li><li>可优先沉淀“场景化卖点页”：训练后恢复、早餐蛋白、办公室控糖零食、家庭肌肉维护、夏季补水和中老年肌骨健康，每个场景都要配套核心成分、推荐时刻、渠道和证据素材</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">竞争焦点已从单品上市转向场景占位。</div>
+      <footer>
+        <span>FoodNavigator-USA，2026-06-11 至 2026-06-12，https://www.foodnavigator-usa.com/Article/2026/06/11/davids-peter-rahal-on-protein-ice-cream-epg-and-why-food-tech-beats-branding/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 19</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>PART 03 消费洞察</h1>
+      </div>
+      
+    <div class="divider-layout">
+      <div class="divider-number">19</div>
+      <div>
+        <div class="eyebrow orange">SECTION</div>
+        <h2>消费洞察</h2>
+        <ul><li>消费者调研报告本周消费洞察集中在GLP-1人群、中国营养补充剂线上市场和功能零食购买逻辑</li><li>共同变化是：消费者没有放弃口感，也没有无条件相信功能宣称</li><li>他们更倾向于选择能解释具体场景、能提供明确营养价值、同时不造成额外负担的产品</li><li>信息需持续跟踪</li></ul>
+      </div>
+    </div>
+    <div class="judgement">消费洞察要转化为可执行产品判断。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 20</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>GLP-1用户仍重视口感，蛋白与纤维成为基础组合</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">17%</div>
+      </div>
+      <div class="caption">GLP-1 人群食物偏好、酸奶、汤和高蛋白饮组合</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">结论</div>
+        <ul><li>6月9日，FoodNavigator-USA报道GLP-1使用者的食品偏好</li><li>文章引用MMRResearch、Cargill和Lindt等来源观点，指出GLP-1药物降低食欲，但使用者并没有放弃口感和愉悦体验，而是更倾向于轻负担、易消化、有营养目的的食物</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">数据</div>
+        <ul><li>关键数据包括：Lindt提到2025年GLP-1用户家庭中高端巧克力销售增长17%，非GLP-1家庭增长6.5%</li><li>MMR数据显示，使用者更多饮用零卡风味饮料和草本茶</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">启示</div>
+        <ul><li>行业启示在于，GLP-1不只影响减重品类，也会改变功能食品的口味、克重、消化舒适度和使用时刻</li><li>蛋白饮、功能零食、电解质水和代餐产品需要避免“重口味、重负担、只讲热量”的表达，转向小份量、高营养密度、轻消化和好入口</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">增长机会取决于人群、场景与成分的精确匹配。</div>
+      <footer>
+        <span>FoodNavigator-USA，2026-06-09，https://www.foodnavigator-usa.com/Article/2026/06/09/most-popular-foods-with-glp-1-users/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 21</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>中国线上补充剂规模170亿美元，抖音与天猫接近并跑</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">14%</div>
+      </div>
+      <div class="caption">中国补充剂线上渠道结构、天猫与抖音对比图</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">结论</div>
+        <ul><li>6月12日，NutraIngredients报道WPIC对中国补充剂市场的观察</li><li>中国线上营养补充剂市场2025年规模达到170亿美元，2024至2025年增长14%</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">数据</div>
+        <ul><li>消费者变化主要体现在两点：一是补充剂购买高度线上化，平台生态决定消费者触达和信任形成</li><li>二是中国消费者对海外品牌仍有较强偏好，健康补充剂支出中超过54%流向海外品牌</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">启示</div>
+        <ul><li>行业启示在于，营养补充剂的竞争已经被内容化和平台化重塑</li><li>品牌需要把产品卖点翻译成短视频、直播、搜索、评价和复购场景，而不是只做传统渠道陈列</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">增长机会取决于人群、场景与成分的精确匹配。</div>
+      <footer>
+        <span>NutraIngredients，2026-06-12，https://www.nutraingredients.com/Article/2026/06/12/australian-and-us-brands-favored-by-chinese-supplement-consumers/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 22</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>零食消费者要口味，也要营养强化</h1>
+      </div>
+      
+    <div class="key-strip">
+      <div>
+        <div class="eyebrow">KEY FACT</div>
+        <div class="metric">86%</div>
+      </div>
+      <div class="caption">功能零食消费者选择路径、蛋白棒和功能爆米花组合</div>
+    </div>
+    <div class="content-grid">
+      <main class="cards-grid">
+      <div class="card">
+        <div class="card-title">结论</div>
+        <ul><li>6月11日，FoodNavigator-USA引用Circana在Sweets&amp;SnacksExpo的数据指出，零食消费者的选择标准正在变化</li><li>86%的消费者仍把喜欢的口味作为选择条件，但较2021年下降7个百分点</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">数据</div>
+        <ul><li>这一洞察与本周Barebells、Belle’sGourmetPopcorn、DirtyGut等品牌案例相互印证</li><li>蛋白棒要像糖果，功能爆米花要有胶原、咖啡因、蛋白、纤维或镁等明确理由，益生菌巧克力要把菌株、纤维、低糖和真实巧克力体验结合起来</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">启示</div>
+        <ul><li>行业启示在于，运动营养进入大众零食货架时，必须把“专业成分”翻译成“吃得懂的利益”</li><li>可优先围绕蛋白棒、蛋白脆、低糖甜品、功能坚果和办公室能量零食做小范围概念验证，重点测试口味复购、卖点理解和价格接受度</li></ul>
+      </div></main>
+    </div>
+    <div class="judgement">增长机会取决于人群、场景与成分的精确匹配。</div>
+      <footer>
+        <span>FoodNavigator-USA，2026-06-11，https://www.foodnavigator-usa.com/Article/2026/06/11/the-next-wave-of-functional-food-taste-meets-nutrition/</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <header>
+        <div class="page">PAGE 23</div>
+        <div class="section">消费洞察</div>
+      </header>
+      <div class="title-row">
+        <h1>THANKS</h1>
+      </div>
+      
+    <div class="thanks-layout">
+      <div class="eyebrow orange">CPT MARKET INTELLIGENCE</div>
+      <h1>THANKS</h1>
+      <p>市场中心 · 周度信息图版</p>
+    </div>
+    <div class="judgement">下一步不是增加页数，而是把信号转成产品与渠道动作。</div>
+      <footer>
+        <span>市场资讯周报 · 康比特信息图版</span>
+        <span>2026.06.09-2026.06.15</span>
+      </footer>
+    </section>
+</body>
+</html>

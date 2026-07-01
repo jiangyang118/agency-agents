@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#F3F4F6"/>
+  <rect x="80" y="70" width="1440" height="760" rx="22" fill="#FFFFFF"/>
+  <rect x="80" y="70" width="18" height="760" fill="#FF5011"/>
+  <text x="140" y="155" font-family="PingFang SC, Arial" font-size="44" font-weight="700" fill="#111827">2026年05月第4周智慧食堂市场资讯简报</text>
+  <text x="140" y="215" font-family="PingFang SC, Arial" font-size="24" fill="#4B5563">覆盖周期：2026-05-16 至 2026-05-22</text>
+  <g transform="translate(140,280)">
+    <rect width="390" height="210" rx="12" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <text x="28" y="52" font-family="PingFang SC, Arial" font-size="28" font-weight="700" fill="#FF5011">宏观要闻</text>
+    <text x="28" y="98" font-family="PingFang SC, Arial" font-size="22" fill="#111827">5 条政策监管与公共机构动态</text>
+    <text x="28" y="140" font-family="PingFang SC, Arial" font-size="18" fill="#6B7280">食安、明厨亮灶、营养、监管留痕</text>
+  </g>
+  <g transform="translate(605,280)">
+    <rect width="390" height="210" rx="12" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <text x="28" y="52" font-family="PingFang SC, Arial" font-size="28" font-weight="700" fill="#FF5011">行业趋势</text>
+    <text x="28" y="98" font-family="PingFang SC, Arial" font-size="22" fill="#111827">10 条项目、竞品与招采动态</text>
+    <text x="28" y="140" font-family="PingFang SC, Arial" font-size="18" fill="#6B7280">央国企、校园、园区、公共机构</text>
+  </g>
+  <g transform="translate(1070,280)">
+    <rect width="390" height="210" rx="12" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <text x="28" y="52" font-family="PingFang SC, Arial" font-size="28" font-weight="700" fill="#FF5011">消费洞察</text>
+    <text x="28" y="98" font-family="PingFang SC, Arial" font-size="22" fill="#111827">4 条报告与用户需求信号</text>
+    <text x="28" y="140" font-family="PingFang SC, Arial" font-size="18" fill="#6B7280">营养、健康、家校信任、经营复盘</text>
+  </g>
+  <rect x="140" y="570" width="1320" height="145" rx="12" fill="#111827"/>
+  <text x="180" y="630" font-family="PingFang SC, Arial" font-size="28" font-weight="700" fill="#FFFFFF">输出状态</text>
+  <text x="180" y="675" font-family="PingFang SC, Arial" font-size="22" fill="#E5E7EB">Markdown、sources、HTML、图片 dry-run 任务已生成；PDF 受 Chromium / LibreOffice 沙箱权限阻塞。</text>
+</svg>

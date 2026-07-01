@@ -1,0 +1,160 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="renderer" content="webkit">
+    <meta name="SiteName" content="网站名称">
+    <meta name="SiteDomain" content="网站域名">
+    <meta name="SiteIDCode" content="政府网站标识码">
+    <meta name="Description" content="描述">
+    <meta name="Keywords" content="关键词">
+    <title id="title"></title>
+    <!-- 页面样式 -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/flow.css">
+	 <link rel="stylesheet" href="css/detail.css">
+    <!-- jquery -->
+    <script src="js/lib/jquery.min.js"></script>
+    <script type="text/javascript" src="js/webBuilderCommon.js"></script>
+	<script src="js/layer/layer.js"></script>
+    <!-- <script type="text/javascript" src="js/pageView2.js"></script> -->
+</head>
+
+<body class="ewb-sub-bg">
+    <!-- header -->
+    <div id="header"></div>
+	
+	<div class="container">
+    <!-- main -->
+	
+	<div class="location"> 您现在的位置： <a href="/ggzy/" class="link">首页</a><span>></span><span class="current">交易信息详情页</span></div>
+	
+	 <div class="ewb-container ewb-mt25" style="min-height: 610px;">
+    	
+        <div class="flow-box">
+        	
+			
+			
+			
+			
+			<div class="xmmc" style="text-align: center;margin-bottom: 20px;margin-top: 20px;font-size: 25px;">
+			
+			 <h1 id="mytitle"></h1>
+			</div>
+			
+            <!-- 流程 -->
+            <div class="flow-list">
+                <ul id="categoryUl">
+                
+                </ul>
+            </div>
+			<div class="detail-source">
+				<span>【 信息时间:<lable id="myinfodate"></lable>】</span>
+				<span>【 阅读次数：<span id="infoViewCount"></span> 】</span>
+				<a href="javascript:window.print();" class="print">打印</a>
+				<a onclick="closeFunction()" class="close">关闭</a>
+			</div>
+            <!-- 表格 -->
+            <div class="info-box hidden" id="xmzc">
+                <table class="info-table">
+                    <tr>
+                        <td class="istt">项目名称：</td>
+                        <td id="xmmc">
+                            
+                        </td>
+                        <td class="istt">项目编号：</td>
+                        <td id="xmbh">
+                           
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="istt">招标组织形式：</td>
+                        <td id="zbzzxs">
+                            
+                        </td>
+                        <td class="istt">招标方式：</td>
+                        <td id="zbfs">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="istt">项目投资总额：</td>
+                        <td id="xmtouzi">
+                            
+                        </td>
+                        <td class="istt">核准/备案部门：</td>
+                        <td id="beianbm">
+                            
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="istt">招标主要内容：</td>
+                        <td colspan="3" id="zbzyny">
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="ewb-make-bd">
+              <!--  <iframe id="iframeList" src="" width="100%" frameborder="no" border="0" scrolling="no"></iframe> -->
+            </div>
+        </div>
+    </div>
+
+	</div>
+	
+	
+  <!-- footer -->
+    <div id="footer"></div>
+	
+	    <script type="text/template" id="categoryList">
+    	<li class="flow-node active" id="xmzcmodel" style="display: none;">
+                        <span class="flow-date" ></span>
+                        <div class="flow-name" id="xmzclc">
+                            <span id="xmzcbtn">项目注册
+							<br><label id="xmzcdate">{{infodate}}</label>
+							</span>
+                            <i></i>
+                        </div>
+        </li>
+        {{#categoryList}}
+          <li class="flow-node">
+                        <span class="flow-date"></span>
+                        <div class="flow-name">
+                            <span class="mycategory" data-value="{{categorynum}}">{{categoryname}}
+							<br>{{infodate}}
+							</span>
+                            <i></i>
+                            <!-- 二级 -->
+                            <div class="sub-flow {{ishaveBd}}">
+                                <div class="sub-flow-wrap">
+                                    <ul>
+                                    	{{#bdList}}
+                                        <li class="sub-flow-node">
+                                            <a href="javaScript:void(0)" title="{{bdtitle}}" data-value="{{categorynum}}_{{infoid}}_{{infodate}}" class="{{isthisbd}} bdchild">{{bdtitle}}</a>
+                                        </li>
+                                        {{/bdList}}
+                                    </ul>
+                                    <!--<div class="sub-flow-more">
+                                        <a href="#">更多&gt;&gt;</a>
+                                    </div>-->
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+        {{/categoryList}}
+    </script>
+	
+   
+    <!-- 页面脚本 -->
+    <script src="js/lib/placeholder.min.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/mustache.js"></script>
+    <script src="js/projectDetail.js?v=20251222002"></script>
+
+</body>
+
+</html>

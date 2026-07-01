@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storage Proxy</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    (function () {
+      // 域名白名单配置
+      var ALLOWED_ORIGINS = [
+        'https://news.qq.com',
+        'https://www.qq.com',
+      ];
+
+      /**
+       * 检查来源域名是否在白名单中
+       * @param {string} origin - 消息来源域名
+       * @returns {boolean} 是否允许
+       */
+      function isOriginAllowed(origin) {
+        return ALLOWED_ORIGINS.some((allowedOrigin) => {
+          // 支持精确匹配
+          if (origin === allowedOrigin) {
+            return true;
+          }
+          // 支持通配符匹配（如 *.qq.com）
+          if (allowedOrigin.includes('*')) {
+            var pattern = allowedOrigin.replace(/\*/g, '.*');
+            var regex = new RegExp(`^${pattern}$`);
+            return regex.test(origin);
+          }
+          return false;
+        });
+      }
+
+      /**
+       * 获取存储对象
+       * @param {string} storageType - 存储类型：'local' 或 'session'
+       * @returns {Storage} 存储对象
+       */
+      function getStorage(storageType) {
+        return storageType === 'session' ? sessionStorage : localStorage;
+      }
+
+      /**
+       * 处理存储操作
+       * @param {Object} data - 消息数据
+       * @returns {Object} 操作结果
+       */
+      function handleStorageOperation(data) {
+        var { action, storageType = 'local', key, value } = data;
+        var storage = getStorage(storageType);
+
+        try {
+          switch (action) {
+            case 'getItem':
+              return {
+                success: true,
+                value: storage.getItem(key),
+              };
+
+            case 'setItem':
+              storage.setItem(key, value);
+              return {
+                success: true,
+              };
+
+            case 'removeItem':
+              storage.removeItem(key);
+              return {
+                success: true,
+              };
+
+            case 'clear':
+              storage.clear();
+              return {
+                success: true,
+              };
+
+            case 'getAll':
+              var items = {};
+              for (let i = 0; i < storage.length; i++) {
+                var storageKey = storage.key(i);
+                items[storageKey] = storage.getItem(storageKey);
+              }
+              return {
+                success: true,
+                value: items,
+              };
+
+            case 'length':
+              return {
+                success: true,
+                value: storage.length,
+              };
+
+            case 'key':
+              return {
+                success: true,
+                value: storage.key(value),
+              };
+
+            default:
+              return {
+                success: false,
+                error: `Unknown action: ${action}`,
+              };
+          }
+        } catch (error) {
+          return {
+            success: false,
+            error: error.message,
+          };
+        }
+      }
+
+      /**
+       * 消息处理函数
+       */
+      function handleMessage(event) {
+        // 验证来源域名
+        if (!isOriginAllowed(event.origin)) {
+          // 不响应未授权的域名
+          return;
+        }
+
+        var { data } = event;
+
+        // 验证消息格式
+        if (!data || typeof data !== 'object' || !data.action) {
+          return;
+        }
+
+        // 处理存储操作
+        var result = handleStorageOperation(data);
+
+        // 返回结果
+        event.source.postMessage(
+          {
+            id: data.id,
+            action: data.action,
+            ...result,
+          },
+          event.origin
+        );
+      }
+
+      // 监听消息
+      window.addEventListener('message', handleMessage);
+
+      // 通知父窗口代理页面已准备就绪
+      if (window.parent !== window) {
+        window.parent.postMessage(
+          {
+            type: 'storage-proxy-ready',
+          },
+          '*'
+        );
+      }
+    })();
+  </script>
+</body>
+</html>

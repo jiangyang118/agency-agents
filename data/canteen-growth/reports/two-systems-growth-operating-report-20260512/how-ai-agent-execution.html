@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如何干：智慧食堂增长分析系统 AI Agent 执行手册</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --text: #17202f;
+      --muted: #5d6b7c;
+      --line: #dce3ec;
+      --dark: #111827;
+      --accent: #ff5011;
+      --accent-soft: #fff0e9;
+      --blue: #1f6feb;
+      --green: #168253;
+      --green-soft: #e8f6ee;
+      --purple-soft: #f2ecff;
+      --amber-soft: #fff7df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.58;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .page { max-width: 1200px; margin: 0 auto; padding: 32px 22px 60px; }
+    header { padding: 34px 0 30px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--accent); font-weight: 750; font-size: 13px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 34px; line-height: 1.18; letter-spacing: 0; }
+    .subtitle { max-width: 980px; color: var(--muted); font-size: 17px; margin: 16px 0 0; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      color: #334155;
+    }
+    section { margin-top: 30px; }
+    h2 { font-size: 22px; margin: 0 0 14px; letter-spacing: 0; }
+    h3 { font-size: 17px; margin: 0 0 10px; letter-spacing: 0; }
+    p { margin: 0 0 10px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+    .formula {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--dark);
+      color: #f8fafc;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      overflow-x: auto;
+      margin: 10px 0;
+      white-space: pre-wrap;
+    }
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+    }
+    .callout.green { border-left-color: var(--green); background: var(--green-soft); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th { background: #eef2f6; color: #263445; font-weight: 750; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 1px 5px;
+    }
+    .tag {
+      display: inline-block;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 6px 6px 0;
+      color: #153447;
+      background: #eaf6ff;
+    }
+    .tag.orange { background: var(--accent-soft); color: #9a3412; }
+    .tag.green { background: var(--green-soft); color: #0f5132; }
+    .tag.purple { background: var(--purple-soft); color: #4c1d95; }
+    .tag.amber { background: var(--amber-soft); color: #7c4a03; }
+    .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 10px; }
+    .step {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px;
+      min-height: 112px;
+    }
+    .step strong { display: block; margin-bottom: 5px; color: #102033; }
+    .step span { color: var(--muted); font-size: 13px; }
+    .muted { color: var(--muted); }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-weight: 750;
+    }
+    @media (max-width: 980px) {
+      .span-3, .span-4, .span-6, .span-8 { grid-column: span 12; }
+      .flow { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+      th, td { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">团队版 2/2 · 如何干 · AI Agent 执行手册</div>
+      <h1>智慧食堂增长分析系统：如何让 AI Agent 每周跑出市场、建联、转化和产品 ROI</h1>
+      <p class="subtitle">
+        这份文件承接“为何干”的整体框架，把原 HTML 第 9-13 点拆出来并补成执行手册：哪些数据装入系统，哪些 Agent 负责，周度和月度怎么跑，输出什么文件，如何验收，以及如何把产品研发 ROI 一起纳入增长闭环。
+      </p>
+      <div class="meta">
+        <span class="pill">输入：招投标、项目、建联、交付、回款、产品资料</span>
+        <span class="pill">执行者：AI Agent 编队 + 人工复核</span>
+        <span class="pill">输出：Top 客户、市场洞察、漏斗看板、产品投资卡</span>
+      </div>
+      <div class="nav">
+        <a class="button" href="index.html">返回：为何干</a>
+        <a class="button" href="excel/tender-runs/smart_canteen_tender_daily_2026-05-12.xlsx">查看招投标样例 Excel</a>
+        <a class="button" href="excel/customer-demand/requirement_pool.xlsx">查看需求池 Excel</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>一、执行总图：AI Agent 怎么接手</h2>
+      <div class="flow">
+        <div class="step"><strong>数据装载</strong><span>只处理公开、授权、人工导出的资料。</span></div>
+        <div class="step"><strong>实体合并</strong><span>统一 account_id、project_id、opportunity_id、requirement_id。</span></div>
+        <div class="step"><strong>指标计算</strong><span>市场、覆盖、转化、渗透、收入质量、产品 ROI。</span></div>
+        <div class="step"><strong>动作生成</strong><span>下周 Top 客户、产品投资卡、交付/验收阻塞。</span></div>
+        <div class="step"><strong>人工复核</strong><span>复核高金额项目、客户原话、产品建议和回款风险。</span></div>
+        <div class="step"><strong>周/月复盘</strong><span>每周看动作，每月看目标缺口和经营质量。</span></div>
+      </div>
+      <div class="callout">
+        <strong>边界：</strong>
+        Agent 不直接破解微信、企业微信、浏览器登录态或私有数据库；只读取放入指定目录的公开网页、授权账号导出、用户文件和已确认可处理的资料。
+      </div>
+    </section>
+
+    <section>
+      <h2>二、本机数据如何装入新版体系</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>数据</th>
+            <th>装入位置</th>
+            <th>生成指标</th>
+            <th>当前文件</th>
+            <th>负责 Agent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>乙方宝智慧食堂历史数据</td>
+            <td>外部市场线</td>
+            <td>市场规模、区域机会、客户类型、竞品出现率、价格带。</td>
+            <td><code>/Users/jack/Documents/yifangbao1/dealed/</code></td>
+            <td>市场情报 Agent、实体合并 Agent</td>
+          </tr>
+          <tr>
+            <td>海淀区校园食安项目</td>
+            <td>外部市场线 + 产品参数库</td>
+            <td>产品需求频次、软件参数、评分标准、竞品/中标方、我方差异。</td>
+            <td><a href="excel/tender-dimension-workbooks/2025-haidian-campus-food-safety-reference.xlsx">海淀参考样表</a></td>
+            <td>技术参数 Agent、投标评分 Agent、竞品 Agent</td>
+          </tr>
+          <tr>
+            <td>售前信息采集表、会议纪要、方案文件</td>
+            <td>内部建联线</td>
+            <td>有效建联率、需求确认率、方案转化率、客户痛点和采购角色。</td>
+            <td>Downloads 中的智慧食堂售前、三全、洛阳、首都机场等文件。</td>
+            <td>建联证据 Agent、需求抽取 Agent</td>
+          </tr>
+          <tr>
+            <td>交付进度、上线任务、验收大纲</td>
+            <td>内部建联线 + 收入质量</td>
+            <td>验收阻塞、交付周期、交付高成本需求、验收转收入率。</td>
+            <td>Downloads 和 Desktop 的交付/验收资料。</td>
+            <td>交付验收 Agent、收入质量 Agent</td>
+          </tr>
+          <tr>
+            <td>收入与支出情况汇总表</td>
+            <td>收入质量线</td>
+            <td>客户名称、项目名称、销售金额、业务类别、供货周期、毛利/成本线索。</td>
+            <td><a href="excel/source-finance/2025-2026年项目收入与支出情况汇总表-团餐（无成本）.xlsx">收入与支出源表</a></td>
+            <td>收入质量 Agent、月度经营 Agent</td>
+          </tr>
+          <tr>
+            <td>客户需求池、产品 backlog、产品周报</td>
+            <td>产品研发线</td>
+            <td>需求来源、需求频次、影响阶段、产品优先级、投资卡候选项、上线后采用/转化/收入复盘。</td>
+            <td><a href="excel/customer-demand/requirement_pool.xlsx">requirement_pool.xlsx</a>、<a href="excel/customer-demand/product_backlog.csv">product_backlog.csv</a>、<a href="index/weekly_product_report.md">weekly_product_report.md</a></td>
+            <td>产品 ROI Agent、研发投资卡 Agent</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>三、Agent 编队和职责</h2>
+      <div class="grid">
+        <div class="card span-4">
+          <h3>1. 市场情报 Agent</h3>
+          <p>采集、合并、去重招投标数据，计算项目数、区域机会、价格带、客户类型和竞品出现率。</p>
+          <span class="tag orange">外部市场</span>
+        </div>
+        <div class="card span-4">
+          <h3>2. 账户覆盖 Agent</h3>
+          <p>把招标单位、中标单位、联系人、销售台账合并为目标账户池，计算目标账户覆盖率、触达率、关键人覆盖率。</p>
+          <span class="tag green">建联覆盖</span>
+        </div>
+        <div class="card span-4">
+          <h3>3. 建联证据 Agent</h3>
+          <p>解析项目文件、会议纪要、售前采集表和授权聊天片段，抽取客户原话、痛点、角色、阶段和证据来源。</p>
+          <span class="tag green">需求证据</span>
+        </div>
+        <div class="card span-4">
+          <h3>4. 转化漏斗 Agent</h3>
+          <p>计算有效建联、需求确认、方案/POC、报价/投标、成交/中标、验收、回款各阶段转化。</p>
+          <span class="tag amber">转化率</span>
+        </div>
+        <div class="card span-4">
+          <h3>5. 产品 ROI Agent</h3>
+          <p>把高频需求、软件参数、硬件参数、标准方案和交付卡点转成产品投资卡，计算产品优先级和 ROI。</p>
+          <span class="tag purple">产品研发</span>
+        </div>
+        <div class="card span-4">
+          <h3>6. 增长编排 Agent</h3>
+          <p>汇总各 Agent 输出，生成周度动作清单、月度经营缺口、产品补强动作和人工复核事项。</p>
+          <span class="tag">经营编排</span>
+        </div>
+      </div>
+      <div class="callout green">
+        <strong>已有基础：</strong>
+        招投标 24-35 号 Agent 和 customer-demand-mining 管道继续作为底层能力；这里新增的是面向团队执行的“增长编排层”和“产品 ROI 层”。
+      </div>
+    </section>
+
+    <section>
+      <h2>四、周度怎么干</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>时间</th>
+            <th>Agent 动作</th>
+            <th>人工动作</th>
+            <th>输出</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>周一上午</td>
+            <td>读取上周输出和本周目标账户池，生成本周 Top 10 建联建议。</td>
+            <td>销售负责人确认 owner、客户和触达方式。</td>
+            <td>本周建联作战清单。</td>
+          </tr>
+          <tr>
+            <td>周中</td>
+            <td>持续接收项目资料、会议纪要、售前采集和交付文件，更新证据和漏斗阶段。</td>
+            <td>销售/交付把授权资料放入 inbox，补充关键联系人和阶段。</td>
+            <td>阶段变化、需求证据、阻塞事项。</td>
+          </tr>
+          <tr>
+            <td>周五 17:00</td>
+            <td>招投标 Agent 生成市场信号、区域机会、竞品和参数洞察。</td>
+            <td>复核高金额、高相关、时间紧迫项目。</td>
+            <td>市场洞察和项目优先级表。</td>
+          </tr>
+          <tr>
+            <td>周五 17:30</td>
+            <td>客户需求 Agent 生成需求池、产品 backlog、产品建议周报。</td>
+            <td>产品/交付复核 P0/P1 需求和客户原话。</td>
+            <td>需求池、产品投资卡候选项。</td>
+          </tr>
+          <tr>
+            <td>周五 18:00</td>
+            <td>增长编排 Agent 合并市场、建联、转化、产品 ROI，生成周度战情看板。</td>
+            <td>团队确认下周动作和阻塞 owner。</td>
+            <td>下周 Top 客户、产品补强动作、人工复核清单。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>五、月度怎么干</h2>
+      <div class="grid">
+        <div class="card span-6">
+          <h3>月度经营反推</h3>
+          <div class="formula">增长缺口 = 目标收入 - 当前可预测收入</div>
+          <div class="formula">当前可预测收入 = 当前有效商机金额 × 预计成交率 × 验收确认率</div>
+          <div class="formula">目标商机金额 = 月度销售目标 / 预计成交率</div>
+        </div>
+        <div class="card span-6">
+          <h3>300 万目标示例</h3>
+          <p>预计成交率 30%：需要 1000 万合格商机金额。</p>
+          <p>预计成交率 40%：需要 750 万合格商机金额。</p>
+          <p>如果商机金额够但收入不够，优先查转化、验收、回款和毛利质量。</p>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>月度看板</th>
+            <th>核心指标</th>
+            <th>管理动作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>市场机会看板</td>
+            <td>高相关项目数、机会金额、区域机会占比、客户类型机会占比、价格带。</td>
+            <td>决定下月重点区域、客户类型和渠道投入。</td>
+          </tr>
+          <tr>
+            <td>覆盖和转化看板</td>
+            <td>目标账户覆盖率、有效建联率、深度建联率、方案转化率、投标/报价转化率、成交率。</td>
+            <td>判断缺口是线索不够、建联不够、方案不够还是成交不够。</td>
+          </tr>
+          <tr>
+            <td>产品 ROI 看板</td>
+            <td>产品投入人天、需求频次、方案复用、转化率提升、模块增购率、增量毛利、交付降本。</td>
+            <td>决定研发资源投入、产品包调整和投标材料补强。</td>
+          </tr>
+          <tr>
+            <td>收入质量看板</td>
+            <td>验收转收入率、回款率、毛利率、交付周期、逾期应收、交付阻塞。</td>
+            <td>决定验收专项、回款专项和低毛利项目治理。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>六、最终输出物</h2>
+      <div class="grid">
+        <div class="card span-3">
+          <h3>市场/区域/客户洞察</h3>
+          <p>回答市场在哪里、预算在哪里、哪些客户类型值得优先投入。</p>
+        </div>
+        <div class="card span-3">
+          <h3>下周优先建联客户</h3>
+          <p>从目标账户池和覆盖缺口中反推 Top 10 客户。</p>
+        </div>
+        <div class="card span-3">
+          <h3>覆盖/转化/渗透看板</h3>
+          <p>把触达、建联、需求、方案、投标、成交、验收、回款放在同一漏斗。</p>
+        </div>
+        <div class="card span-3">
+          <h3>竞品和产品缺口</h3>
+          <p>用竞品出现率、参数频次和我方差异判断销售主打和研发短板。</p>
+        </div>
+        <div class="card span-3">
+          <h3>月销 300 万缺口</h3>
+          <p>用成交率和验收确认率反推所需合格商机金额和账户数。</p>
+        </div>
+        <div class="card span-3">
+          <h3>产品研发 ROI 看板</h3>
+          <p>把软件功能、硬件参数、标准方案放入投资卡。</p>
+        </div>
+        <div class="card span-3">
+          <h3>30/60/90 复盘</h3>
+          <p>30 天看采用，60 天看转化，90 天看收入、毛利和 ROI。</p>
+        </div>
+        <div class="card span-3">
+          <h3>人工复核清单</h3>
+          <p>列出高金额、低置信度、合规敏感和需业务确认事项。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>七、下一步执行顺序</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>顺序</th>
+            <th>动作</th>
+            <th>验收标准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>把乙方宝历史数据合并去重，生成目标账户池。</td>
+            <td>有项目数、去重客户数、区域分布、金额分布、客户类型初判。</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>导入最近 10 个真实项目的建联、方案、交付和验收资料。</td>
+            <td>每个项目能计算至少一个漏斗阶段和一个阻塞/成交原因。</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>建立统一 ID：account_id、project_id、opportunity_id、contact_id、requirement_id。</td>
+            <td>外部公告、内部建联、需求、方案、合同和回款能关联。</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>为高频软件功能、硬件参数和标准方案建立产品投资卡。</td>
+            <td>每张卡都有需求来源、影响指标、投入人天、预期收益、ROI 和 30/60/90 天复盘口径。</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>每周五输出市场洞察 + 建联覆盖 + 转化推进 + 产品证据看板。</td>
+            <td>能直接产生下周 Top 10 客户动作清单和产品/方案补强动作。</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>每月按 300 万目标反推商机缺口、账户缺口、转化缺口和产品 ROI 缺口。</td>
+            <td>能判断缺口来自市场、覆盖、转化、产品渗透、客单价、验收、毛利还是回款。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>八、汇报包文件</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>文件</th>
+            <th>用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="excel/tender-runs/smart_canteen_tender_daily_2026-05-12.xlsx">smart_canteen_tender_daily_2026-05-12.xlsx</a></td>
+            <td>招投标日跑结果，可作为外部市场线样例。</td>
+          </tr>
+          <tr>
+            <td><a href="excel/tender-runs/smart-canteen-7day-validation-targets.csv">smart-canteen-7day-validation-targets.csv</a></td>
+            <td>7 天目标客户验证清单，可作为建联动作起点。</td>
+          </tr>
+          <tr>
+            <td><a href="excel/customer-demand/requirement_pool.xlsx">requirement_pool.xlsx</a></td>
+            <td>客户需求池样例，可作为内部需求证据线。</td>
+          </tr>
+          <tr>
+            <td><a href="excel/customer-demand/product_backlog.csv">product_backlog.csv</a></td>
+            <td>产品 backlog，用于把客户需求转成产品动作。</td>
+          </tr>
+          <tr>
+            <td><a href="excel/tender-dimension-workbooks/03_procurement_technical_response.xlsx">03_procurement_technical_response.xlsx</a></td>
+            <td>采购标的与技术响应，包含产品清单和软件端详细参数。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>九、复核规则</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>事项</th>
+            <th>必须人工复核的情况</th>
+            <th>原因</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>招投标项目</td>
+            <td>高金额、时间紧迫、疑似重复、来源不清、竞品判断不确定。</td>
+            <td>防止重复计算市场机会或误判项目优先级。</td>
+          </tr>
+          <tr>
+            <td>客户需求</td>
+            <td>没有客户原话、只有内部转述、模型置信度低、可能涉及承诺边界。</td>
+            <td>防止把猜测变成研发任务或销售承诺。</td>
+          </tr>
+          <tr>
+            <td>产品 ROI</td>
+            <td>把单个项目全部收入归因给某个功能、没有基准转化率、没有投入成本。</td>
+            <td>防止产品贡献被高估。</td>
+          </tr>
+          <tr>
+            <td>收入质量</td>
+            <td>验收、回款、毛利、成本数据缺失或与项目表不一致。</td>
+            <td>防止只看合同额，不看真实经营质量。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

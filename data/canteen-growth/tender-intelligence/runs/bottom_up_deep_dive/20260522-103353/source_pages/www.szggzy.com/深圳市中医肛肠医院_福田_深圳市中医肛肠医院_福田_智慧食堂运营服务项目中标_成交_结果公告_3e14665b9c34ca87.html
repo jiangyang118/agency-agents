@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title class="titles">深圳公共资源交易中心-检索详情</title>
+
+  <link href="../free_Web/free_Web.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/share.min.css">
+  <script type="text/javascript">
+    document.write('<link media="screen" type="text\/css" rel="stylesheet" href="..\/css\/openDetails.css?' + Math.random() + '" \/>');
+    document.write('<link media="screen" type="text\/css" rel="stylesheet" href="..\/css\/home.css?' + Math.random() + '" \/>');
+    document.write('<link media="screen" type="text\/css" rel="stylesheet" href="..\/css\/home-common.css?' + Math.random() + '" \/>');
+    document.write('<link media="screen" type="text\/css" rel="stylesheet" href="..\/css\/footer-common.css?' + Math.random() + '" \/>');
+    document.write('<link media="screen" type="text\/css" rel="stylesheet" href="..\/javaScript\/ueditor\/themes\/default\/css\/ueditor.css?' + Math.random() + '" \/>');
+    document.write('<script src="..\/javaScript\/jquery-3.6.1.min.js"><\/script>');
+    document.write('<script src="..\/javaScript\/dialog\/dialog.js"><\/script>');
+    document.write('<script src="..\/config\/config.js?' + Math.random() + '"><\/script>');
+    document.write('<script src="..\/javaScript\/homeCommon.js?' + Math.random() + '"><\/script>');
+    document.write('<script src="..\/javaScript\/social-share.min.js"><\/script>');
+    document.write('<script src="..\/free_Web\/stot.js"><\/script>');
+    document.write('<script src="..\/free_Web\/jquery.gbk.js"><\/script>');
+    document.write('<script src="..\/free_Web\/free_Web_load.js"><\/script>');
+    document.write('<script src="..\/free_Web\/soundmanager2.js"><\/script>');
+  </script>
+</head>
+
+<body>
+  <div id='trage-common-header'>
+    <div class="header-tip">
+      <div class="header-tip-content">
+        <div id='opTypeId'>
+          <a href="javascript:free_Web.Function.show.Start();" style="cursor: pointer;">无障碍浏览</a>
+          <a id="ST_translate" onclick="do_simple_to_traditional();" style="cursor: pointer;">繁體版</a>
+        </div>
+        <div>
+          <span id='weatherDate'></span>
+          <span id='weatherImg'></span>
+          <span id="weatherType"></span>
+          <span id="tempRange"></span>
+        </div>
+      </div>
+    </div>
+    <div class="header-img">
+      <div class="header-bg-img">
+      </div>
+      <div class="header-search-input">
+        <input id='common-search-input-id' type="text" placeholder="请输入关键词"><span id='common-search-button-id'>搜索</span>
+        <div id="top-phone">统一客服热线电话：0755-36568999</div>
+      </div>
+    </div>
+    <div id="commont-content-main-id">
+      <!-- 中间内容 -->
+      <div class="tab_content">
+        <ul>
+          <script>renderMenu();</script>
+        </ul>
+      </div>
+      <!-- 开始 -->
+      <div id='details-all'>
+        <div class="details-sitemap">
+          <span id="site-map">当前位置：</span>
+        </div>
+        <div class="details-content">
+          <span id="article-title"></span>
+        </div>
+        <div class="details-item">
+          <ul id="article-info">
+          </ul>
+        </div>
+        <div class="announcementFilingTime" style="display: none;">
+          <div class="notice-img">
+            <div>归档时间</div>
+            <div class="notice-time"></div>
+          </div>
+        </div>
+        <div class="article-label" style="display: none;">
+        </div>
+        <div id="article-content" class="details-html edui-default">
+          <div class="edui-editor  edui-default printArea" style="width: 1160px; z-index: 999;">
+            <div style="height: 0px;"></div>
+            <div id="div-content" class="edui-editor-iframeholder edui-default conTxt">
+            </div>
+          </div>
+        </div>
+        <div class="share">
+          <div class="share-tit">分享到：</div>
+          <div class="social-share"></div>
+        </div>
+      </div>
+    </div>
+    <footer id="footer-common-id">
+      <div id="business-footer-class">
+        <div class="about-us-service-guide">
+          <span class="about-us marginR0"><a href="../aboutUs/index.html" target="_blank"
+              style="text-decoration: none; cursor: pointer;color: #FFF;">关于我们</a></span>
+          <!-- <span class="about-us"><a href="javascript:void(0);"
+                      style="text-decoration: none; cursor: pointer;color: #FFF;">业务联系</a></span>
+              <span><a href="javascript:void(0);"
+                          style="text-decoration: none; cursor: pointer;color: #FFF;">网站地图</a></span> -->
+        </div>
+        <div class="footer-img-center">
+        </div>
+        <div class="footer-links">
+          <span>友情链接</span>
+          <script>bottomUrl();</script>
+        </div>
+        <div class="about-us-service-guide footer-copyright">
+          <span>版权所有：深圳交易集团有限公司</span>
+          <span>ICP备案号：粤ICP备19147834号</span>
+          <span>公安备案号：粤公网安备 44030502006094号</span>
+        </div>
+      </div>
+    </footer><!-- 验证码弹窗 -->
+    <script>renderAntDialog();</script>
+  </div>
+  <div id='right-tool-id'>
+    <script>rightBoxs();</script>
+  </div>
+  <!-- 试运行弹窗 -->
+  <div class="runMessageBox">
+    <script>getMessageHtml();</script>
+  </div>
+</body>
+<script>
+  // 调用分享
+  socialShare('.social-share', $config);
+
+  function JSONparse(strObj) {
+      try {
+          var data = JSON.parse(strObj);
+          if (data == null) {
+              return [];
+          }
+          return data;
+      } catch (e) {
+          return []
+      }
+  }
+
+  function tradeAttachments(attachmentsStr) {
+      var htmlTpl = "";
+      attachmentsStr += "";
+      if (!attachmentsStr.startsWith("[{")) {
+          if (attachmentsStr == '[]') {
+              return ''
+          }
+          return attachmentsStr;
+      }
+      var attachments = JSONparse(attachmentsStr);
+      if (attachments.length <= 0) {
+          return htmlTpl;
+      }
+      for (var i = 0; i < attachments.length; i++) {
+          var url = attachments[i].fileUrl;
+          if (!url){
+            url = attachments[i].url;
+          }
+          if (url && url.startsWith("/")) {
+              url = url;
+          }
+          htmlTpl += '<a class="attachment" download="' + attachments[i].fileName + '" href="' + url + '" target="_blank">附件' + (i + 1) + '：' + attachments[i].fileName + '</a><br/>'
+      }
+      return "<div class='attachments'><p class='attachments-title'>公告附件列表：</p><div class='attachments-list'>" + htmlTpl + "</div></div>";
+  }
+
+  function detail(contentId) {
+    if (!contentId) {
+      return;
+    }
+    $.ajax({
+      type: "GET",
+      contentType: 'application/json',
+      crossDomain: true == !(document.all),
+      dataType: 'json',
+      url: baseUrl + "/api/v1/trade/content/detail?contentId=" + contentId,
+      beforeSend: function (XMLHttpRequest) {
+      },
+      success: function (res) {
+        var data = res.data;
+        if (data.status == 99) { // 99 表示文档已归档 需要打标签
+          $('.announcementFilingTime').show()
+          $('.notice-time').text(data.updateTime)
+        } else {
+          $('.announcementFilingTime').hide()
+        }
+        $("#article-title").text(data.title);
+        if (data.redirect) {
+          $("#site-map").html("当前位置：" + text(data.nodeList));
+          $("#article-content").html("<div><span>跳转到外部网站，若要前往请点击：</span><a href=\"" + text(data.redirect) + "\" target=\"_self\">" + text(data.redirect) + "</a>");
+          // window.location.href = data.redirect;
+          return;
+        }
+        if (text(data.nodeList).startsWith("场地信息/")) {
+          window.location.href = "../cdxx/details.html?contentId=" + contentId;
+          return;
+        }
+        var infoHtml = '<li>发布时间：<span id="releaseTime_id">' + date(data.releaseTime) + '</span></li><li>信息来源：<span>' + text(data.source) + '  </span></li><li style="display:none;">浏览次数：<a>' + text(data.views) + '</a></li>'
+        $("#article-info").html(infoHtml);
+        if (data.noticeLabel) {
+          var labelList = data.noticeLabel.split(",");
+          var labelHtml = ''
+          labelList.forEach(element => {
+            labelHtml += '<span class="label-item" code="' + element + '">' + element + '</span>'
+          });
+          $(".article-label").html(labelHtml)
+          $(".article-label").show()
+          $(".article-label .label-item").click(function () {
+            var code = $(this).attr("code")
+            window.location.href = "../globalSearch/index.html?wd=" + encodeURI(encodeURI(code)) + "&type=label";
+          })
+
+        } else {
+          $(".article-label").hide()
+        }
+        var dataTxt = text(data.txt)
+        if (dataTxt.indexOf('<table') !== -1) {
+            // dataTxt = dataTxt.replaceAll('<table', '<div class="tablearea"><table')
+            // dataTxt = dataTxt.replaceAll('</table>', '</table></div>')
+
+            dataTxt = getRegexp(dataTxt, '<table', '<div class="tablearea"><table')
+            dataTxt = getRegexp(dataTxt, '</table>', '</table></div>')
+        }
+        var htmlTpl = changeAttachmentUrl(dataTxt);
+        var attachmentsStr = cattr(data.attrs, "jygg_fjzy");
+        htmlTpl += tradeAttachments(attachmentsStr);
+        $("#div-content").html(htmlTpl).promise().done(function () {
+          afterAttachmentUrlChange(htmlTpl);
+        });
+        $("#site-map").html("当前位置：" + (data.nodeList == '集团咨询' ? '公司动态' : data.nodeList));
+      },
+      error: function (XMLHttpRequest, textStatus, errorThrown) {
+        if (XMLHttpRequest.status == 509) {
+          openAntDialog(top.antApi.contentDetail, function () {
+            detail(contentId);
+          });
+        }
+        $("#div-content").html('<p style="line-height:35px;">暂无正文</p>');
+      }
+    });
+  }
+
+  window.onload = function () {
+    getTopWeather()  // 调用天气
+    gethistoryTime() // 调用弹窗
+    var contentId = queryString("contentId");
+    detail(contentId);
+  }
+</script>
+
+</html>

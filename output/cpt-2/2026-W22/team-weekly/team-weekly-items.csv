@@ -1,0 +1,11 @@
+﻿item_id,task_id,title,summary,strategy_tags,evidence_path,status,risk_or_blocker,next_step
+W22-01,20260529-digital-tech-weekly-meeting,数字技术中心周会材料,已生成周会目录、周报抽取、2月目标对照、周会 SOP、AI Agent IPO 说明、行动项 CSV 和 HTML 入口,产品标准化;AI赋能,work/2026-05-29-weekly-meeting/digital-tech-weekly-meeting-20260529.html,review-ready,待人工确认,周会材料已形成，需团队 review 后进入下周行动
+W22-02,20260529-hardware-capability-strategy,数字技术硬件能力策略,从微盘资料抽取硬件能力，形成 V2 策略、分类表、行动映射和人审页,产品标准化;交付资产化,work/2026-05-29-hardware-capability-strategy-from-wedrive/hardware-capability-strategy-v2.md,review-ready,待人工确认,需确认三类硬件能力包和第一版白名单
+W22-03,20260529-project-product-evidence-db,15个项目复盘产品证据库,将项目复盘转为产品能力、成交买点、竞品和可复制动作证据库,产品差异性;场景产品化,work/2026-05-29-smart-canteen-15-project-product-evidence-database/summary.md,review-ready,待人工确认,需补量化证据和客户授权
+W22-04,20260529-sales-operation-product-work,销售经营 Todo 转产品端工作表,输出 20 项产品端工作表、来源索引、AI 可读 Markdown 和 HTML review 页面,商机;成交;产品标准化,work/2026-05-29-sales-operation-product-work/summary.md,review-ready,待人工确认,需产品负责人确认优先级
+W22-05,20260529-ai-yunxiao-codex-collaboration-intake,AI协同云效闭环资产,将会议纪要与信息图沉淀为云效 x Codex 产研协同闭环资产,AI赋能;管理SOP,work/2026-05-29-ai-yunxiao-codex-collaboration-intake/summary.md,review-ready,待人工确认,需决定 A1-A4 是否拆成真实云效任务
+W22-06,20260529-ai-organization-methodology-intake,AI组织方法论入库,索引 21 个来源文件，生成 Wiki、skill、eval、manifest 和资产卡,AI赋能;组织能力,work/2026-05-29-ai-organization-methodology-intake/summary.md,done,,需选择首个试点链路验证
+W22-07,20260529-delivery-recording-knowledge-agent,交付录音知识库首批资产,纳入录音转写 PDF 和交付管理派生文件，生成经验地图、微盘绑定方案和专属 skill,交付资产化,work/2026-05-29-delivery-implementation-recording-knowledge-agent/summary.md,done,,待录音原件进入微盘后补 SHA256 和时长
+W22-08,20260529-thinking-models-answering-skill,150个思维模型问答知识库,生成 full-content、150 个模型页、词路 CSV 和 project skill,AI赋能;知识库,work/2026-05-29-thinking-models-knowledge-base/summary.md,done,,后续非平凡问答按词路选择模型
+W22-09,20260529-health-economy-sports-research-intake,健康经济与体育营销资料入库,本地 4 个来源路径缺失；先基于两份公开来源形成研究地图和 review HTML,资料治理;风险控制,work/2026-05-29-health-economy-sports-research-intake/summary.md,partial,待人工确认,需补正确本地路径或重新提供 4 个文件
+W22-10,20260529-enterprise-standard-package-delivery-gate-review,企业/机关标准包交付门禁评审,形成企业/机关标准包和交付前置门禁周会评审页,交付;回款;产品标准化,work/2026-05-29-enterprise-standard-package-delivery-gate-review/weekly-review.md,review-ready,待人工确认,需产品、交付、销售确认门禁动作

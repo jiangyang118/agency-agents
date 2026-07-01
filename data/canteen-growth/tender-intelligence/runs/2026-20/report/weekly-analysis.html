@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智慧食堂招投标周度分析 2026-20</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2430;
+      --muted: #667085;
+      --line: #d8dee8;
+      --paper: #f6f8fb;
+      --panel: #ffffff;
+      --green: #15803d;
+      --teal: #0f766e;
+      --blue: #2563eb;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --violet: #6d28d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      letter-spacing: 0;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+    .header-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: end;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.02;
+      font-weight: 800;
+    }
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 720px;
+    }
+    .hero-visual {
+      min-height: 220px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      background: #111827;
+      overflow: hidden;
+    }
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 28px 56px;
+    }
+    section { margin-top: 28px; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: -52px;
+      position: relative;
+      z-index: 2;
+    }
+    .kpi, .card, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, .07);
+    }
+    .kpi { padding: 18px; }
+    .kpi strong {
+      display: block;
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .kpi span { color: var(--muted); font-size: 13px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .panel { padding: 20px; }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card { padding: 18px; min-height: 230px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 650;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+    .tag.watch { background: #fffbeb; color: #92400e; }
+    .tag.ref { background: #ecfdf5; color: #166534; }
+    .project-title {
+      margin: 12px 0 10px;
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 760;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .score-row {
+      margin: 14px 0 10px;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .bar {
+      height: 9px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar > i { display: block; height: 100%; border-radius: 999px; }
+    .b96 { width: 96%; background: var(--green); }
+    .b92 { width: 92%; background: var(--teal); }
+    .b88 { width: 88%; background: var(--blue); }
+    .b86 { width: 86%; background: var(--blue); }
+    .b71 { width: 71%; background: var(--amber); }
+    .b64 { width: 64%; background: var(--amber); }
+    .mini {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: #344054;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .signal-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .signal {
+      border-left: 4px solid var(--blue);
+      background: #fff;
+      border-radius: 8px;
+      padding: 14px;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      min-height: 116px;
+    }
+    .signal:nth-child(2) { border-left-color: var(--green); }
+    .signal:nth-child(3) { border-left-color: var(--amber); }
+    .signal h3, .action h3 { margin: 0 0 8px; font-size: 16px; }
+    .signal p, .action p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: table;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    th { background: #eef2f7; font-size: 13px; color: #344054; }
+    tr:last-child td { border-bottom: 0; }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .business-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .insight-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .insight {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 14px;
+    }
+    .insight b {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+    .insight span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .legend {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .legend-row {
+      display: grid;
+      grid-template-columns: 14px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      color: #344054;
+      font-size: 14px;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 999px; display: inline-block; }
+    .dot.blue { background: var(--blue); }
+    .dot.green { background: var(--green); }
+    .dot.amber { background: var(--amber); }
+    .dot.teal { background: var(--teal); }
+    .dot.violet { background: var(--violet); }
+    .dot.red { background: var(--red); }
+    .action {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .small-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+    .sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .source-pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: #344054;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .source-pill:hover { border-color: var(--blue); color: var(--blue); }
+    footer {
+      max-width: 1200px;
+      margin: 0 auto 36px;
+      padding: 0 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 920px) {
+      .header-grid, .grid-2 { grid-template-columns: 1fr; }
+      .kpis, .project-grid, .signal-list, .actions, .business-grid { grid-template-columns: 1fr 1fr; }
+      .kpis { margin-top: 18px; }
+    }
+    @media (max-width: 640px) {
+      header { padding: 28px 20px; }
+      main, footer { padding-left: 16px; padding-right: 16px; }
+      .kpis, .project-grid, .signal-list, .actions, .business-grid, .insight-strip { grid-template-columns: 1fr; }
+      th, td { font-size: 13px; padding: 10px; }
+    }
+    @media print {
+      body { background: #fff; }
+      header { background: #fff; color: #111827; border-bottom: 1px solid var(--line); }
+      .subtitle { color: #344054; }
+      .hero-visual { display: none; }
+      .kpis { margin-top: 20px; }
+      .card, .panel, .kpi, .action, .signal { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-grid">
+      <div>
+        <h1>智慧食堂招投标周度分析</h1>
+        <div class="subtitle">
+          2026-W20｜统计窗口：2026-05-11 00:00 至 2026-05-15 17:08（Asia/Shanghai）<br>
+          目标：把公开招投标线索转成销售优先级、参数沉淀、竞品池和下周动作。
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="智慧食堂招投标情报视觉摘要">
+        <svg viewBox="0 0 520 260" width="100%" height="100%" role="img">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#134e4a"/>
+              <stop offset="1" stop-color="#1d4ed8"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="260" fill="url(#g1)"/>
+          <g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2">
+            <path d="M70 190 C135 90 185 178 248 112 S360 96 448 54"/>
+            <path d="M80 210 H455"/>
+            <path d="M92 194 V210 M172 151 V210 M252 115 V210 M332 96 V210 M444 56 V210"/>
+          </g>
+          <g fill="#fff">
+            <circle cx="92" cy="194" r="6"/><circle cx="172" cy="151" r="6"/><circle cx="252" cy="115" r="6"/>
+            <circle cx="332" cy="96" r="6"/><circle cx="444" cy="56" r="6"/>
+          </g>
+          <g font-family="Arial, sans-serif" fill="#e0f2fe">
+            <text x="36" y="44" font-size="18" font-weight="700">Opportunity Radar</text>
+            <text x="36" y="70" font-size="12">银行集采 · 校园食安 · 食材验收 · 省平台对接</text>
+          </g>
+          <g transform="translate(38 104)">
+            <rect x="0" y="0" width="132" height="74" rx="8" fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.22)"/>
+            <text x="16" y="28" fill="#fff" font-size="24" font-weight="800">6</text>
+            <text x="16" y="52" fill="#cbd5e1" font-size="12">本周有效线索</text>
+          </g>
+          <g transform="translate(350 144)">
+            <rect x="0" y="0" width="132" height="74" rx="8" fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.22)"/>
+            <text x="16" y="28" fill="#fff" font-size="24" font-weight="800">4</text>
+            <text x="16" y="52" fill="#cbd5e1" font-size="12">高相关机会</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="kpis">
+      <div class="kpi"><strong>6</strong><span>有效线索</span></div>
+      <div class="kpi"><strong>4</strong><span>高相关项目</span></div>
+      <div class="kpi"><strong>5</strong><span>L1-L7 深拆项目</span></div>
+      <div class="kpi"><strong>100%</strong><span>不确定字段待复核</span></div>
+    </div>
+
+    <section class="grid-2">
+      <div class="panel">
+        <h2>本周机会结构</h2>
+        <svg viewBox="0 0 560 250" width="100%" role="img" aria-label="项目相关性柱状图">
+          <g font-family="Arial, sans-serif" font-size="12" fill="#475467">
+            <text x="0" y="22">相关性评分</text>
+            <line x1="92" y1="25" x2="535" y2="25" stroke="#d8dee8"/>
+            <line x1="92" y1="75" x2="535" y2="75" stroke="#d8dee8"/>
+            <line x1="92" y1="125" x2="535" y2="125" stroke="#d8dee8"/>
+            <line x1="92" y1="175" x2="535" y2="175" stroke="#d8dee8"/>
+            <text x="0" y="56">泰安电信 DICT</text>
+            <rect x="92" y="42" width="422" height="18" rx="9" fill="#15803d"/><text x="522" y="56">96</text>
+            <text x="0" y="91">江西中行</text>
+            <rect x="92" y="77" width="405" height="18" rx="9" fill="#0f766e"/><text x="505" y="91">92</text>
+            <text x="0" y="126">兴业银行</text>
+            <rect x="92" y="112" width="387" height="18" rx="9" fill="#2563eb"/><text x="487" y="126">88</text>
+            <text x="0" y="161">青海农牧</text>
+            <rect x="92" y="147" width="378" height="18" rx="9" fill="#2563eb"/><text x="478" y="161">86</text>
+            <text x="0" y="196">溧水食材</text>
+            <rect x="92" y="182" width="312" height="18" rx="9" fill="#b45309"/><text x="412" y="196">71</text>
+            <text x="0" y="231">重庆配送</text>
+            <rect x="92" y="217" width="282" height="18" rx="9" fill="#b45309"/><text x="382" y="231">64</text>
+          </g>
+        </svg>
+      </div>
+      <div class="panel">
+        <h2>市场信号</h2>
+        <div class="signal-list">
+          <div class="signal">
+            <h3>银行食堂</h3>
+            <p>从食堂消费扩展到供应商选型、硬件标准化、支付和结算接口兼容。</p>
+          </div>
+          <div class="signal">
+            <h3>校园监管</h3>
+            <p>重点转向市县校三级联动、食材采购监管、消费监督、预警和省平台对接。</p>
+          </div>
+          <div class="signal">
+            <h3>食材供应链</h3>
+            <p>配送和集采项目本身不是软件采购，但持续释放验收、追溯、留样入口。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>经营视角结论</h2>
+      <div class="business-grid">
+        <div class="panel">
+          <h2>客户类型占比</h2>
+          <svg viewBox="0 0 560 260" width="100%" role="img" aria-label="客户类型占比">
+            <g transform="translate(150 130)">
+              <circle r="86" fill="none" stroke="#e5e7eb" stroke-width="34"/>
+              <circle r="86" fill="none" stroke="#2563eb" stroke-width="34" stroke-dasharray="180 540" stroke-dashoffset="0" transform="rotate(-90)"/>
+              <circle r="86" fill="none" stroke="#0f766e" stroke-width="34" stroke-dasharray="90 540" stroke-dashoffset="-180" transform="rotate(-90)"/>
+              <circle r="86" fill="none" stroke="#b45309" stroke-width="34" stroke-dasharray="90 540" stroke-dashoffset="-270" transform="rotate(-90)"/>
+              <circle r="86" fill="none" stroke="#6d28d9" stroke-width="34" stroke-dasharray="90 540" stroke-dashoffset="-360" transform="rotate(-90)"/>
+              <circle r="86" fill="none" stroke="#15803d" stroke-width="34" stroke-dasharray="90 540" stroke-dashoffset="-450" transform="rotate(-90)"/>
+              <text x="0" y="-6" text-anchor="middle" font-size="30" font-weight="800" fill="#1c2430">6</text>
+              <text x="0" y="22" text-anchor="middle" font-size="13" fill="#667085">项目线索</text>
+            </g>
+            <g transform="translate(300 52)" font-size="14" fill="#344054">
+              <g><rect width="12" height="12" rx="6" fill="#2563eb"/><text x="22" y="11">银行/金融机构 2 条 · 33.3%</text></g>
+              <g transform="translate(0 32)"><rect width="12" height="12" rx="6" fill="#0f766e"/><text x="22" y="11">学校/高职院校 1 条 · 16.7%</text></g>
+              <g transform="translate(0 64)"><rect width="12" height="12" rx="6" fill="#b45309"/><text x="22" y="11">国企/校园餐集采平台 1 条 · 16.7%</text></g>
+              <g transform="translate(0 96)"><rect width="12" height="12" rx="6" fill="#6d28d9"/><text x="22" y="11">政府/公共机构 1 条 · 16.7%</text></g>
+              <g transform="translate(0 128)"><rect width="12" height="12" rx="6" fill="#15803d"/><text x="22" y="11">通信运营商/DICT 总包 1 条 · 16.7%</text></g>
+            </g>
+          </svg>
+          <div class="insight-strip">
+            <div class="insight"><b>83.3%</b><span>按经营归并口径，企事业/公共机构 5 条；学校单列 1 条。</span></div>
+            <div class="insight"><b>33.3%</b><span>银行金融场景 2 条，是本周最清晰的商业化线索。</span></div>
+            <div class="insight"><b>16.7%</b><span>学校直接采购 1 条，但校园食安需求在多个项目里反复出现。</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>区域与机会层级</h2>
+          <svg viewBox="0 0 560 260" width="100%" role="img" aria-label="区域占比和机会层级">
+            <g font-family="Arial, sans-serif" font-size="13" fill="#475467">
+              <text x="0" y="22" font-weight="700" fill="#1c2430">区域归并</text>
+              <text x="0" y="60">华东：江西、江苏、山东</text>
+              <rect x="160" y="46" width="260" height="18" rx="9" fill="#2563eb"/><text x="432" y="60">3 条 · 50.0%</text>
+              <text x="0" y="98">西北：青海</text>
+              <rect x="160" y="84" width="87" height="18" rx="9" fill="#0f766e"/><text x="260" y="98">1 条 · 16.7%</text>
+              <text x="0" y="136">西南：重庆</text>
+              <rect x="160" y="122" width="87" height="18" rx="9" fill="#b45309"/><text x="260" y="136">1 条 · 16.7%</text>
+              <text x="0" y="174">全国/待复核</text>
+              <rect x="160" y="160" width="87" height="18" rx="9" fill="#6d28d9"/><text x="260" y="174">1 条 · 16.7%</text>
+              <text x="0" y="220" font-weight="700" fill="#1c2430">机会层级</text>
+              <rect x="88" y="207" width="250" height="18" rx="9" fill="#2563eb"/><text x="348" y="221">standard 3 条 · 50.0%</text>
+              <rect x="88" y="234" width="83" height="18" rx="9" fill="#15803d"/><text x="181" y="248">large 1 条</text>
+            </g>
+          </svg>
+          <div class="insight-strip">
+            <div class="insight"><b>50.0%</b><span>华东占 3 条，适合优先沉淀区域渠道和伙伴名单。</span></div>
+            <div class="insight"><b>4/6</b><span>相关性 85 分以上，平均相关性 82.8。</span></div>
+            <div class="insight"><b>3/6</b><span>标准项目占半数，是下周可推进的主战场。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>金额与管道判断</h2>
+      <table class="matrix">
+        <thead><tr><th>经营指标</th><th>本周数值</th><th>结论</th><th>下步动作</th></tr></thead>
+        <tbody>
+          <tr><td>公开可见预算总额</td><td>581,872 元</td><td>仅 2 条披露预算，不能代表真实管道规模。</td><td>金额视为已知下限，不用于预测月度目标完成率。</td></tr>
+          <tr><td>预算未披露项目</td><td>4 条</td><td>其中江西中行、兴业银行、泰安 DICT 都是高相关或参数高价值。</td><td>销售优先补预算、成交金额、入围价和硬件型号。</td></tr>
+          <tr><td>高相关项目</td><td>4 条</td><td>本周价值集中在银行集采、校园监管、DICT 总包生态。</td><td>按 Go/Watch 分层推进，不把食材配送误判为软件直接机会。</td></tr>
+          <tr><td>可直接销售推进</td><td>3 条</td><td>江西中行、兴业银行、青海农牧应进入下周销售/售前跟进。</td><td>每条补齐联系人、评分规则、参数附件、竞品/中标方。</td></tr>
+        </tbody>
+      </table>
+      <p class="small-note">经营口径：学校项目单列；银行、国企、政府公共机构和运营商/DICT 总包归入企事业/公共机构，用于判断销售打法和渠道优先级。</p>
+    </section>
+
+    <section>
+      <h2>项目雷达</h2>
+      <div class="project-grid">
+        <article class="card">
+          <span class="tag">Go · 银行选型</span>
+          <div class="project-title">江西中行智慧食堂项目供应商选型</div>
+          <div class="meta">P-202620-001｜江西｜2026-05-15 开标｜JXTC2026020052</div>
+          <div class="score-row"><b>92</b><div class="bar"><i class="b92"></i></div></div>
+          <div class="mini">优先复核开标结果和磋商文件，补银行场景案例、支付/结算接口和硬件兼容清单。</div>
+        </article>
+        <article class="card">
+          <span class="tag">Go · 银行硬件</span>
+          <div class="project-title">兴业银行智慧食堂配套硬件设备选型</div>
+          <div class="meta">P-202620-002｜全国/待复核｜结果公告｜2025-YW-01425-27</div>
+          <div class="score-row"><b>88</b><div class="bar"><i class="b88"></i></div></div>
+          <div class="mini">复核中标供应商、品牌型号和价格区间，建立银行硬件选型竞品库。</div>
+        </article>
+        <article class="card">
+          <span class="tag">Go · 校园平台</span>
+          <div class="project-title">青海农牧科技职业学院智慧食堂管理平台</div>
+          <div class="meta">P-202620-003｜青海西宁｜预算 318,472 元｜开标后待结果</div>
+          <div class="score-row"><b>86</b><div class="bar"><i class="b86"></i></div></div>
+          <div class="mini">跟踪中标结果，沉淀高职院校平台参数、政府采购资格和报价锚点。</div>
+        </article>
+        <article class="card">
+          <span class="tag watch">Watch · 食材集采</span>
+          <div class="project-title">溧水校园食堂大宗食材集采招标代理</div>
+          <div class="meta">P-202620-004｜江苏南京｜控制价 26.34 万元｜2026-05-15 开标</div>
+          <div class="score-row"><b>71</b><div class="bar"><i class="b71"></i></div></div>
+          <div class="mini">不是直接信息化采购，适合作为食材验收、供应商准入、溯源台账的后续入口。</div>
+        </article>
+        <article class="card">
+          <span class="tag watch">Watch · 配送服务</span>
+          <div class="project-title">重庆食堂食材配送服务 CQS26C00718</div>
+          <div class="meta">P-202620-005｜重庆｜投标截止 2026-05-19</div>
+          <div class="score-row"><b>64</b><div class="bar"><i class="b64"></i></div></div>
+          <div class="mini">只做轻量观察，关注验收留痕、配送台账、供应商考核，不投入完整深拆。</div>
+        </article>
+        <article class="card">
+          <span class="tag ref">Reference · DICT 参数</span>
+          <div class="project-title">泰安电信智慧食堂监管 DICT 项目</div>
+          <div class="meta">P-202620-006｜山东泰安｜参数样本｜服务期限 3 年</div>
+          <div class="score-row"><b>96</b><div class="bar"><i class="b96"></i></div></div>
+          <div class="mini">作为三级监管、食材采购、消费监督、预警、省平台对接的投标材料基准。</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <h2>L0-L7 输出结构</h2>
+        <svg viewBox="0 0 560 350" width="100%" role="img" aria-label="L0-L7 工作簿结构">
+          <g font-family="Arial, sans-serif" font-size="13">
+            <rect x="20" y="20" width="520" height="44" rx="8" fill="#0f172a"/>
+            <text x="42" y="48" fill="#fff" font-weight="700">L0 周度组合：00_weekly_portfolio.xlsx</text>
+            <g fill="#fff" stroke="#d8dee8">
+              <rect x="20" y="92" width="245" height="42" rx="8"/><rect x="295" y="92" width="245" height="42" rx="8"/>
+              <rect x="20" y="154" width="245" height="42" rx="8"/><rect x="295" y="154" width="245" height="42" rx="8"/>
+              <rect x="20" y="216" width="245" height="42" rx="8"/><rect x="295" y="216" width="245" height="42" rx="8"/>
+              <rect x="20" y="278" width="245" height="42" rx="8"/><rect x="295" y="278" width="245" height="42" rx="8"/>
+            </g>
+            <g fill="#1c2430">
+              <text x="38" y="118">L1 项目全局</text><text x="313" y="118">L2 客户需求</text>
+              <text x="38" y="180">L3 采购与技术响应</text><text x="313" y="180">L4 评分与合规</text>
+              <text x="38" y="242">L5 竞争与生态</text><text x="313" y="242">L6 我方策略</text>
+              <text x="38" y="304">L7 证据治理</text><text x="313" y="304">公司池 Delta</text>
+            </g>
+            <g stroke="#94a3b8" stroke-width="2" fill="none">
+              <path d="M280 64 V84"/><path d="M144 84 V92"/><path d="M418 84 V92"/>
+              <path d="M144 134 V154"/><path d="M418 134 V154"/><path d="M144 196 V216"/><path d="M418 196 V216"/><path d="M144 258 V278"/><path d="M418 258 V278"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="panel">
+        <h2>L3 边界</h2>
+        <table class="matrix">
+          <thead><tr><th>Sheet</th><th>只回答</th><th>不混入</th></tr></thead>
+          <tbody>
+            <tr><td>产品清单</td><td>采购什么：BOM、数量、品牌、型号、价格、制造商。</td><td>客户痛点、评分规则、我方策略。</td></tr>
+            <tr><td>软件端详细参数表</td><td>软件怎么满足：功能、非功能、安全、集成、数据、运维、证明。</td><td>硬件 BOM、竞品评价、销售动作。</td></tr>
+            <tr><td>技术参数矩阵</td><td>参数、证据、item_id、software_req_id、响应状态的关系。</td><td>周度市场判断。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>下周销售动作</h2>
+      <div class="actions">
+        <div class="action"><h3>江西中行</h3><p>复核开标/成交结果和磋商文件，确认供应商选型口径。</p></div>
+        <div class="action"><h3>兴业银行</h3><p>补中标方、硬件品牌型号和价格区间，更新竞品池。</p></div>
+        <div class="action"><h3>青海农牧</h3><p>跟踪中标结果，沉淀高职院校平台参数和报价锚点。</p></div>
+        <div class="action"><h3>泰安 DICT</h3><p>把三级监管、省平台对接、预警推送拆成可复用证明材料。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Agent 更新 Backlog</h2>
+      <table class="matrix">
+        <thead><tr><th>Agent</th><th>问题</th><th>建议更新</th><th>优先级</th></tr></thead>
+        <tbody>
+          <tr><td>25 Source Discovery</td><td>来源合规</td><td>公开索引摘要或详情不可见的来源自动降级为 low_to_medium trust，并写入待复核项。</td><td>P1</td></tr>
+          <tr><td>30 Software Requirement</td><td>字段缺口</td><td>增加省平台对接、市县校三级联动、数据预警推送枚举。</td><td>P1</td></tr>
+          <tr><td>33 Price To Win</td><td>字段缺口</td><td>硬件选型结果类项目新增品牌、型号、入围价、服务期字段。</td><td>P2</td></tr>
+          <tr><td>34 Go/No-Go</td><td>质量规则</td><td>食材配送/代理项目默认 Watch，除非出现明确软件采购或监管系统。</td><td>P2</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>证据与合规</h2>
+      <p class="small-note">本页仅呈现可公开核验或本地生成的情报摘要。聚合页面、公开搜索索引摘要、隐藏字段、未下载附件、未确认中标方和金额均保留 `needs_manual_check`，不得直接进入报价或投标承诺。</p>
+      <div class="sources">
+        <a class="source-pill" href="https://xin-steel.jczh.com/notice/355379">江西中行选型公告</a>
+        <a class="source-pill" href="https://www.365trade.com.cn/jhwzb/818377.jhtml">兴业银行结果公告</a>
+        <a class="source-pill" href="https://www.cdoview.cn/notice_detail/82f250871a29417db365ec44039db609">青海智慧食堂平台</a>
+        <a class="source-pill" href="https://news.10jqka.com.cn/20260506/c676471232.shtml">溧水食材集采代理</a>
+        <a class="source-pill" href="https://www.zhihuishitang.org.cn/zhaobiao/shownews.php?id=12766">重庆食材配送</a>
+        <a class="source-pill" href="https://www.shitangzhaobiao.com.cn/news-8f277a809c4e255b194a078b84d16aae/">泰安电信 DICT</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    生成路径：/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/2026-20/report/weekly-analysis.html
+  </footer>
+</body>
+</html>

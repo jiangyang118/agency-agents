@@ -1,0 +1,3711 @@
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://gw-static.qianlima.com/gw/jquery/3.4.1/jquery.min.js"></script>
+
+
+<script type="text/javascript">
+	// 如果是未登录或者过期用户就跳转1.0，否则跳转2.0
+	$(function(){
+		var user_name = getDetailCookie("qlm_username");
+		var user_password = getDetailCookie("qlm_password");
+		if(null == user_name || ''==user_name || null == user_password || '' == user_password){
+		} else {
+			var wurl = window.location.pathname;
+			var loginKey = user_name+user_password;
+			$.ajax({
+				url: '//api.qianlima.com/user/loginUniqueKey/checkUserLogin?loginKey='+loginKey,
+				type: 'get',
+				async:false,
+				success: function (data) {
+					if(data){
+						if(wurl.indexOf('/zb/detail') != -1){
+							var cidArr = wurl.split("_");
+							if(cidArr.length > 1) {
+								var cid = cidArr[1].replace(".html", "");
+								if (cid.indexOf("-") != -1) {
+									cid = cid.split("-")[1];
+								}
+								$.ajax({
+									url: '//www.qianlima.com/website-seo/v2/cm/getcatid/' + cid,
+									type: 'get',
+									async: false,
+									success: function (data) {
+										var pageName;
+										var catId = data.data;
+										switch (catId) {
+											case 301:
+											case 601:
+												pageName = "tenderDetail.html";
+												break;
+											case 202:
+												pageName = "projectDetail.html";
+												break;
+											case 201:
+												pageName = "tenderDetail.html";
+												break;
+											case 101:
+												pageName = "projectDetail.html";
+												break;
+											default:
+												pageName = "tenderDetail.html";
+												break;
+										}
+										window.location.href = 'https://detail.vip.qianlima.com/' + pageName + '?id=' + cid;
+										return;
+
+									}
+								});
+							}
+						}
+					} else {
+						window.location.href = 'https://vip.qianlima.com/rest/logout';
+					}
+				}
+			});
+		}
+
+	});
+
+	function getDetailCookie(c_name){
+		var cookValue;
+		if (document.cookie.length>0)
+		{
+			c_start=document.cookie.indexOf(c_name + "=")
+			if (c_start!=-1)
+			{
+				c_start=c_start + c_name.length+1
+				c_end=document.cookie.indexOf(";",c_start)
+				if (c_end==-1) c_end=document.cookie.length
+				cookValue =unescape(document.cookie.substring(c_start,c_end))
+			}
+		}
+		if(cookValue=='""'){
+			cookValue='';
+		}
+		return cookValue;
+	}
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="//www.qianlima.com/detail_new_regist/css/app.a25b75f2.css" rel="stylesheet">
+
+
+
+<script src="//customer.qianlima.com/js/visitor.js"></script>
+<script type="text/javascript" src="//www.qianlima.com/css/newweb/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" src="//gw-static.qianlima.com/0cdn/common/js/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+<link rel="stylesheet" type="text/css" href="//gw-static.qianlima.com/gw/exitAlert/goui.css"/>
+<script type="text/javascript" src="//gw-static.qianlima.com/gw/exitAlert/goui.js" charset="GBK"></script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?6c005568778ffc10268e97cede6945b0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+
+
+
+<style>
+    .right-side-bar {
+        position: fixed;
+        right: 0;
+        top: 138px;
+        z-index: 9999;
+    }
+    .rsb-row {
+        background: #D83E28;
+        border: 1px solid rgba(229, 229, 229, 1);
+        box-shadow: 0px 0px 10px 0px rgba(42, 0, 0, 0.1);
+        border-radius: 10px 0px 0px 10px;
+        margin-bottom: 31px;
+        margin-left: auto;
+        margin-right: 0;
+        width: 81px;
+    }
+    .rsb-row a {
+        text-decoration: none;
+        display: block;
+        position: relative;
+        border-bottom: 1px #e5e5e5 solid;
+        text-align: center;
+        padding: 13px 0;
+        font-size: 12px;
+        color: #666666;
+        width: 60px;
+        margin: 0 auto;
+    }
+    .rsb-row a:hover {
+        color: #000 !important;
+    }
+    .zixun:hover .rsb-tooltip {
+        display: block;
+    }
+    .shouhou:hover .after-sale{
+        display: block;
+    }
+    .rsb-row a.kefua:hover p:last-child {
+        background-color: #74a0e3;
+        border-radius: 50px;
+        color: #fff;
+    }
+
+    .rsb-row a:last-child {
+        border-bottom: 0;
+    }
+
+    .rsb-icon {
+        /*background: url(//gw-static.qianlima.com/gw/images/common/2020-08-07-pic3.png) no-repeat;*/
+        margin: 0 auto;
+    }
+    .tel-rsb {
+        height: 20px;
+        width: 20px;
+        background-position: 0 0;
+    }
+    .wxmp {
+        height: 60px;
+        /*width: 28px;*/
+        background-position: 0 -24px;
+        margin-bottom: 13px;
+
+    }
+    .wxpn {
+        height: 23px;
+        width: 30px;
+        background-position: 0 -55px;
+        margin-bottom: 13px;
+    }
+    .kefu {
+        /*height: 30px;*/
+        /*width: 30px;*/
+        background-position: 0 -85px;
+        margin-bottom: 13px;
+    }
+    .rsb-tooltip {
+        box-sizing: border-box;
+        display: none;
+        position: absolute;
+        width: 130px;
+        height: 61px;
+        right: 90px;
+        top: 56px;
+        padding: 6px 14px 11px 14px;
+        background: #ffffff;
+        border: 1px solid fff;
+        box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.08);
+        border-radius: 10px;
+        /* line-height: 48px; */
+    }
+    .after-sale {
+        box-sizing: border-box;
+        display: none;
+        position: absolute;
+        width: 150px;
+        right: 90px;
+        top: -14px;
+        padding: 16px 12px 12px 12px;
+        background: #ffffff;
+        border: 1px solid fff;
+        box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.08);
+        border-radius: 10px;
+        text-align: center;
+    }
+    .rsb-row p {
+        text-align: center;
+        font-size: 12px;
+        color: white;
+        margin-bottom: 6px;
+    }
+    .rsb-tooltip::after {
+        content: " ";
+        display: block;
+        position: absolute;
+        top: 28px;
+        right: -13px;
+        width: 18px;
+        height: 12px;
+        background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAUBAMAAACkHKocAAAAFVBMVEUAAAAqAADj4uLU0NAqAAD////q6urItgLFAAAABXRSTlMAAn8hAyJZpQ4AAABESURBVAjXY0gWFGAAgSRHCB2mKAimQ5MgEqFhihAaKACmgQJgGiggAKHDFEA0SABGw8UR6hD6kgRh5sLsgduLcAfMXQCUDhSbASCNGwAAAABJRU5ErkJggg==")
+        center no-repeat;
+    }
+    .after-sale::after{
+        content: " ";
+        display: block;
+        position: absolute;
+        top: 66px;
+        right: -13px;
+        width: 18px;
+        height: 12px;
+        background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAUBAMAAACkHKocAAAAFVBMVEUAAAAqAADj4uLU0NAqAAD////q6urItgLFAAAABXRSTlMAAn8hAyJZpQ4AAABESURBVAjXY0gWFGAAgSRHCB2mKAimQ5MgEqFhihAaKACmgQJgGiggAKHDFEA0SABGw8UR6hD6kgRh5sLsgduLcAfMXQCUDhSbASCNGwAAAABJRU5ErkJggg==")
+        center no-repeat;
+    }
+    .rsb-tel {
+        width: 139px;
+        border-radius: 40px 0px 0px 40px;
+        text-align: center;
+        padding: 15px 0px;
+    }
+    .rsb-tel h4 {
+        font-size: 14px;
+        font-weight: 400;
+        margin-bottom: 10px;
+    }
+    .rsb-tel span {
+        display: inline-block;
+        vertical-align: middle;
+    }
+    .rsb-tel h3 {
+        color: #bb282a;
+        font-size: 16px;
+        font-weight: 400;
+    }
+</style>
+<script type="text/javascript" src="//www.qianlima.com/css/newweb/jquery-1.8.3.min.js"></script>
+<div class="right-side-bar">
+    <div class="rsb-row">
+        <!-- <a href="javascript:;">
+                <p class="rsb-icon wxpn"></p>
+                <p>微信公众号</p>
+                <div class="rsb-tooltip">
+                    <p>随时看信息,中标更容易</p>
+                    <p><img src="//gw-static.qianlima.com/gw/images/common/wxpn-code.png" alt="微信公众号" /></p>
+                </div>
+            </a> -->
+        <a href="javascript:;" class="zixun">
+            <p class="rsb-icon wxmp"><img src="//gw-static.qianlima.com/gw/images/common/2020-08-07-pic2.png" alt="" style="width: 50px;margin-top: 9px;" /></p>
+            <p>咨询热线</p>
+            <div class="rsb-tooltip">
+                <span><img src="//gw-static.qianlima.com/0qlmgw/img/gw2/loginImg/logPhone.png" alt="" style="width: 12px;position:absolute;left: 10px;top:17.5px;" /></span>
+                <div style="color: #17181A;font-size: 12px;text-align: left;margin-left: 12px;position:absolute;top:14px;">
+                    咨询热线</div>
+                <div id="400Text" style="color: #BC0118;font-size: 12px;text-align: left;margin-left: 12px;margin-top: 4px;position:absolute;top:28px;">400-688-2000
+                </div>
+            </div>
+        </a>
+        <a id="sq" style="display: none" href="javascript:;" class="kefua" onclick="hyfw()">
+            <p class="rsb-icon kefu"><img src="//gw-static.qianlima.com/gw/images/common/2020-08-07-pic4.png" alt=""
+                                          style="width: 30px;margin-bottom: 6px;"/></p>
+
+            <p>售前咨询</p>
+        </a>
+        <a id="sh" style="display: none" href="javascript:;" class="shouhou">
+            <p class="rsb-icon kefu"><img
+                    src="//gw-static.qianlima.com/0qlmgw/img/gw2/toolbar/icon_problem_s.png" alt=""
+                    style="width: 30px;margin-bottom: 6px;"/></p>
+            <p>售后服务</p>
+            <!-- <p onclick="window.open('//customer.qianlima.com/index?orgid=0')">售后服务</p> -->
+            <div class="after-sale">
+                <img src="//gw-static.qianlima.com/0qlmgw/img/gw2/loginImg/loginCode.jpg" alt=""
+                     style="display: inline-block;font-size: 12px;">
+                <div style="color: #17181A;font-size: 12px;margin-top: 10px;">微信扫码一对一服务</div>
+            </div>
+        </a>
+    </div>
+</div>
+<script>
+
+    $(function () {
+        $("#sq").css("border-bottom","0px")
+        $("#sq").show();
+    });
+
+
+    function hyfw() {
+        var qlm_username = document.cookie.match(new RegExp('(^| )' + "qlm_username" + '=([^;]+)'));
+
+        $.ajax({
+            type: "post",
+            url: "/common/getUseridFromUsername.jsp",
+            data: { orgid: qlm_username },
+            dataType: "json",
+            success: function(data) {
+                window.open("http://customer.qianlima.com/sale_before?orgid=" + data);
+                // window.open("http://117.79.92.66:8910/sale_before?orgid=" + data);
+            },
+            error: function() {}
+        });
+    }
+
+</script>
+<script type="text/javascript">
+    //声明_czc对象:
+    var _czc = _czc || [];
+    //绑定siteid，请用您的siteid替换下方"XXXXXXXX"部分
+    _czc.push(["_setAccount", "1277608403"]);
+</script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        // _czc.push(["_trackEvent", "金融服务测需", "详情页广告展现"]);
+        _czc.push(['_trackEvent', '天眼查导流监控', '详情页广告位曝光']);
+    })
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<head>
+    <!-- 请置于所有广告位代码之前 -->
+    <script src="https://dup.baidustatic.com/js/ds.js"></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=gbk" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
+    
+    <title>[省本级]江西省教育系统“互联网+明厨亮灶”监管平台云租赁服务项目结果公示 - 千里马招标网</title>
+    
+    
+    <link rel="alternate" media="only screen and (max-width: 640px)" href="https://wap.qianlima.com/zb/detail/20231108_384768387.html"/>
+    <meta name="mobile-agent" content="format=html5;url=https://wap.qianlima.com/zb/detail/20231108_384768387.html"/>
+    <meta name="mobile-agent" content="format=xhtml; url=https://wap.qianlima.com/zb/detail/20231108_384768387.html">
+    <meta name="applicable-device" content="pc"/>
+    <link href="//www.qianlima.com/css/guanggao.css" type="text/css" rel="stylesheet"/>
+    <meta name="keywords" content="[省本级]江西省教育系统“互联网+明厨亮灶”监管平台云租赁服务项目结果公示,千里马招标网,招标,采购" />
+    
+    <meta name="description" content='千里马招标网于2023年11月08日发布[省本级]江西省教育系统“互联网+明厨亮灶”监管平台云租赁服务项目结果公示；项目简介：[省本级]**省教育系统“互联网+明厨亮灶”监管平台云租赁服务项目结果公示 【信息时间： 2023-11-08】 **省教育系统“互联网+明厨亮灶”监管平台云租赁服务项目结果公示 一、项目编号： **** 二、项目名称： **省教育系统“互联网+明厨亮灶”监管平台云租赁服务项目 三、中标（成交）信息： 供应商名称：**** 供应商联系人：周峰 供应商联系电话：010-****2665 供应商地址：...' />
+    <!-- InstanceBeginEditable name="doctitle" -->
+    <meta http-equiv="Cache-Control" content="no-siteapp" />
+    <script type="text/javascript"
+            src="//gw-static.qianlima.com/gw/css/newweb/jquery-1.5.1.min.js"></script>
+    <script type='text/javascript' src='//gw-static.qianlima.com/gw/mycenter/bury/bury_point.js'></script>
+    <!-- wzj update 20150507 手机访问PC端detail页面跳转至wap端project.jsp begin-->
+    <script type="text/javascript">
+        if(/AppleWebKit.*Mobile/i.test(navigator.userAgent) || (/MIDP|SymbianOS|NOKIA|SAMSUNG|LG|NEC|TCL|Alcatel|BIRD|DBTEL|Dopod|PHILIPS|HAIER|LENOVO|MOT-|Nokia|SonyEricsson|SIE-|Amoi|ZTE/.test(navigator.userAgent))){
+            if(window.location.href.indexOf("?agent=m")<0){
+                try{
+                    if(/Android|webOS|iPhone|iPod|BlackBerry/i.test(navigator.userAgent)){
+                        window.location.href="//wap.qianlima.com/project.jsp?id="+384768387+"&qtime="+20231108;
+                    }else if(/iPad/i.test(navigator.userAgent)){
+                    }else{
+                        window.location.href="//wap.qianlima.com/project.jsp?id="+384768387+"&qtime="+20231108;
+                    }
+                }catch(e){}
+            }
+        }
+    </script>
+
+    <style>
+        .notices {
+            margin: 30px 25px 0;
+            text-indent: 0;
+            line-height: 20px;
+            font-size: 14px;
+        }
+        .notices .notice-title {
+            margin-bottom: 23px;
+            font-size: 16px;
+        }
+        .notices .notice-list .notice-list-wrap .notice-item {
+            font-size: 14px;
+        }
+        .notices .notice-list .notice-list-wrap .notice-item:not(:last-child) {
+            margin-bottom: 30px;
+        }
+        .notices .notice-list .notice-list-wrap .notice-item .item-title {
+            margin-bottom: 10px;
+            width: 95%;
+            color: #CE382E;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .notices .notice-list .notice-list-wrap .notice-item .item-title a {
+            color: inherit !important;
+            text-decoration: none;
+        }
+        .service-intro {
+            margin: 23px 25px 0;
+            padding: 6px 18px 18px;
+            text-indent: 0;
+            background: url("//gw-static.qianlima.com/0qlmgw/img/gw1/jsp/bg-img1.png") no-repeat;
+            background-size: 100% 100%;
+        }
+        .service-intro .intro-title {
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .service-intro .intro-title p {
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            line-height: 58px;
+            font-weight: bold;
+            font-size: 22px;
+            color: #ad6d1b;
+            background: url("//gw-static.qianlima.com/0qlmgw/img/gw1/jsp/VIP.png") no-repeat;
+            background-position: center;
+            background-size: auto 100%;
+        }
+        .service-intro .intro-title p:after,
+        .service-intro .intro-title p:before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 50%;
+            margin-top: -2px;
+            width: 58px;
+            height: 4px;
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+        }
+        .service-intro .intro-title p:after {
+            left: -69px;
+            background-image: url("//gw-static.qianlima.com/0qlmgw/img/gw1/jsp/title-left.png");
+        }
+        .service-intro .intro-title p:before {
+            right: -69px;
+            background-image: url("//gw-static.qianlima.com/0qlmgw/img/gw1/jsp/title-right.png");
+        }
+        .service-intro .intro-info .intro-item {
+            padding: 24px;
+            border: 1px solid #faecd7;
+            border-radius: 5px;
+            background-color: #FFFFFF;
+            background-repeat: no-repeat;
+            background-position: bottom 24px right 24px;
+            background-size: 90px 90px;
+        }
+        .service-intro .intro-info .intro-item:first-child {
+            background-image: url("//gw-static.qianlima.com/0qlmgw/img/gw1/jsp/icon1.png");
+        }
+        .service-intro .intro-info .intro-item:nth-child(2) {
+            background-image: url("//gw-static.qianlima.com/0qlmgw/img/gw1/jsp/icon2.png");
+        }
+        .service-intro .intro-info .intro-item:not(:last-child) {
+            margin-bottom: 14px;
+        }
+        .service-intro .intro-info .intro-item p {
+            margin-bottom: 12px;
+        }
+        .service-intro .intro-info .intro-item p:first-child {
+            padding-left: 19px;
+            background: url("//gw-static.qianlima.com/0qlmgw/img/gw1/jsp/icon-diamond.png") no-repeat;
+            background-position: left center;
+            background-size: auto 13px;
+            color: #ad6d1b;
+        }
+        .user-login {
+            margin: 16px 25px 0;
+            text-indent: 0;
+            padding: 28px 37px;
+            background: url("//gw-static.qianlima.com/0qlmgw/img/gw1/jsp/bg-img2.png") no-repeat;
+            background-size: 100% 100%;
+        }
+        .user-login .login-title {
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #333333;
+        }
+        .user-login .login-opc {
+            margin-bottom: 15px;
+        }
+        .user-login .login-opc p {
+            display: inline-block;
+            width: 250px;
+            height: 40px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px 0 rgba(212, 33, 33, 0.18);
+            line-height: 40px;
+            text-align: center;
+            color: #FFFFFF;
+            cursor: pointer;
+        }
+        .user-login .login-opc p:hover {
+            opacity: 0.85;
+        }
+        .user-login .login-opc p:first-child {
+            background: #268eff;
+        }
+        .user-login .login-opc p:first-child a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            color: inherit;
+        }
+        .user-login .login-opc p:first-child a:hover {
+            color: inherit !important;
+        }
+        .user-login .login-opc p:nth-child(2) {
+            background: #ce382e;
+        }
+        .user-login .login-tel {
+            padding-left: 29px;
+            background: url("//gw-static.qianlima.com/0qlmgw/img/gw1/jsp/icon-phone.png") no-repeat;
+            background-position: left center;
+            background-size: 20px 20px;
+            font-size: 18px;
+        }
+        .user-login .login-tel span {
+            font-weight: bold;
+            font-size: 22px;
+        }
+    </style>
+
+    <!-- wzj update 20150507 手机访问PC端detail页面跳转至wap端project.jsp end-->
+    <link rel="stylesheet" type="text/css"
+          href="//gw-static.qianlima.com/gw/css/newweb/detail.css" />
+    
+    
+    
+
+    
+    
+
+    
+    <script type="text/javascript">
+        function checkLoginForm() {
+            var un = document.getElementById("name");
+            var pw = document.getElementById("Password");
+            if(un.value == "" || pw.value == "") {
+                alert("用户名或密码不能为空");
+                return false;
+            }
+        }
+    </script>
+    <script type="text/javascript">//注册登录模块
+    $(document).ready(function() {
+        (function($) { $.InFieldLabels = function(label, field, options) { var base = this; base.$label = $(label); base.$field = $(field); base.$label.data("InFieldLabels", base); base.showing = true; base.init = function() { base.options = $.extend({}, $.InFieldLabels.defaultOptions, options); base.$label.css('position', 'absolute'); var fieldPosition = base.$field.position(); base.$label.css({ 'left': fieldPosition.left, 'top': fieldPosition.top }).addClass(base.options.labelClass); if (base.$field.val() != "") { base.$label.hide(); base.showing = false; }; base.$field.focus(function() { base.fadeOnFocus(); }).blur(function() { base.checkForEmpty(true); }).bind('keydown.infieldlabel', function(e) { base.hideOnChange(e); }).change(function(e) { base.checkForEmpty(); }).bind('onPropertyChange', function() { base.checkForEmpty(); }); }; base.fadeOnFocus = function() { if (base.showing) { base.setOpacity(base.options.fadeOpacity); }; }; base.setOpacity = function(opacity) { base.$label.stop().animate({ opacity: opacity }, base.options.fadeDuration); base.showing = (opacity > 0.0); }; base.checkForEmpty = function(blur) { if (base.$field.val() == "") { base.prepForShow(); base.setOpacity(blur ? 1.0 : base.options.fadeOpacity); } else { base.setOpacity(0.0); }; }; base.prepForShow = function(e) { if (!base.showing) { base.$label.css({ opacity: 0.0 }).show(); base.$field.bind('keydown.infieldlabel', function(e) { base.hideOnChange(e); }); }; }; base.hideOnChange = function(e) { if ((e.keyCode == 16) || (e.keyCode == 9)) return; if (base.showing) { base.$label.hide(); base.showing = false; }; base.$field.unbind('keydown.infieldlabel'); }; base.init(); }; $.InFieldLabels.defaultOptions = { fadeOpacity: 0.5, fadeDuration: 300, labelClass: 'infield' }; $.fn.inFieldLabels = function(options) { return this.each(function() { var for_attr = $(this).attr('for'); if (!for_attr) return; var $field = $("input#" + for_attr + "[type='text']," + "input#" + for_attr + "[type='password']," + "input#" + for_attr + "[type='tel']," + "input#" + for_attr + "[type='email']," + "textarea#" + for_attr); if ($field.length == 0) return; (new $.InFieldLabels(this, $field[0], options)); }); }; })(jQuery);
+        $("#RegisterUserForm label").inFieldLabels();
+    });
+    </script>
+    <script language="JavaScript">
+        var ctype = '3';
+        var catid = 43;
+        if(catid > 100){
+            ctype = '' + catid;
+        }
+        function printpage() {
+            recordBehavior({'oid': 30, 'deed': '2', 'cid' : _nts.contentId || '', 'ctype' : ctype});
+            addxwgz();
+            var newstr = document.getElementById("print_dom").innerHTML;
+            document.body.innerHTML = newstr;
+            document.body.style.background = "#ffffff";
+            window.print();
+            document.body.innerHTML = oldstr;
+            window.location.reload();
+            return false;
+        }
+        function addxwgz(){
+            var cid = document.getElementById("contentid").value;
+            $.post("//www.qianlima.com/common/add_xwgz.jsp",{weight:5,cid:cid},function(data){});
+        }
+
+        function exportType(id,dengji,catid){
+            recordBehavior({'oid': 31, 'deed': '2', 'cid' : _nts.contentId || '', 'ctype' : ctype});
+// alert(1)
+// $.post("//www.qianlima.com/common/zb_exportDoc.jsp",{contentid:id},function(data){alert(2)});
+//导出功能不支持异步提交
+            if(dengji >5){
+                var a =document.getElementById("exportType").value;
+                if(a == 1){
+                    if (catid==301){
+                        if(dengji > 20){
+                            $('#exportForm').attr("action", "/common/sp_exportDoc.jsp?contentid="+id).submit();
+                        }else {
+                            alert("此功能只对千里马高级及其以上会员开放！");
+                        }
+                    } else {
+                        $('#exportForm').attr("action", "/common/zb_exportDoc.jsp?contentid="+id).submit();
+                    }
+                }else{
+                    if (catid==301){
+                        if(dengji > 20){
+                            $('#exportForm').attr("action", "/common/sp_exportExcel.jsp?contentid="+id).submit();
+                        }else {
+                            alert("此功能只对千里马高级及其以上会员开放！");
+                        }
+                    } else {
+                        $('#exportForm').attr("action", "/common/zb_exportExcel.jsp?contentid="+id).submit();
+                    }
+// 		       xmlhttp.open("post","www.qianlima.com/common/zb_exportExcel.jsp?contentid="+id,true);
+// 	           xmlhttp.send();
+                }
+            }else{
+                alert("此功能只对千里马会员开放！");
+            }
+        }
+
+    </script>
+    <!-- InstanceEndEditable -->
+    <link href="//gw-static.qianlima.com/gw/css/newweb/global.css"
+          type="text/css" rel="stylesheet" />
+    <link href="//gw-static.qianlima.com/gw/css/newweb/default.css"
+          type="text/css" rel="stylesheet" />
+    <script type="text/javascript"
+            src="//www.qianlima.com/css/newweb/jquery.1.4.2-min.js"></script>
+    
+    <script type="text/javascript"
+            src="//www.qianlima.com/css/newweb/jquery.hoveraccordion.js"></script>
+    <!-- InstanceBeginEditable name="head" -->
+    <!-- InstanceEndEditable -->
+    <SCRIPT language=javascript src="/common/ll_history.jsp?id=384768387"></SCRIPT>
+    <style type="text/css">
+        /*免费招标信息开始*/
+        .tit-free {
+            font-size: 16px;
+            margin-left: 30px;
+            width: 340px
+        }
+
+        .nb-free {
+            margin-top: 20px
+        }
+
+        .zai-free {
+            display: inline-block;
+            border: 1px #B73F2A solid;
+            text-align: center;
+            width: 50px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 8px;
+            background: #FFF5F5;
+            color: #B73F2A;
+            margin-top: 10px;
+        }
+
+        .gu-free {
+            display: inline-block;
+            border: 1px #B73F2A solid;
+            text-align: center;
+            min-width: 180px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 8px;
+            background: #FFF5F5;
+            color: #B73F2A;
+            margin-top: 10px;
+            margin-left: 10px;
+        }
+
+        .zhu-free {
+            color: #333333;
+        }
+
+        .zhu-1-free {
+            font-weight:600
+        }
+
+        .qian-free {
+            color: #666666
+        }
+
+        .centen-free {
+            width: 100%;
+            height: 40px;
+            background: #FFEFE7;
+            margin-top: 10px
+        }
+
+        .kai-free {
+            font-size: 18px;
+            font-weight: bolder;
+            line-height: 40px
+        }
+
+        .dian-free {
+            font-size: 18px;
+            font-weight: bolder;
+            line-height: 40px;
+            color: #D41901
+        }
+
+        .shu-free {
+            color: #666666
+        }
+
+        .qu-free {
+            color: #0084FF;
+            cursor: pointer;
+        }
+
+        .foot-free {
+            margin-left: 100px;
+            line-height: 50px;
+            width: 260px;
+            height: 50px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;//gw-static.qianlima.com/gw/mycenter/tuiguang1.png
+            margin-top: 10px
+        }
+
+        .tu-free {
+            width: 100px;
+            height: 35px;
+        }
+        .popoverFree {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5555555;
+            display: none;
+            min-width: 450px;
+            padding: 1px;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.42857143;
+            text-align: left;
+            white-space: normal;
+            background-color: #fff;
+            -webkit-background-clip: padding-box;
+            background-clip: padding-box;
+            border: 1px solid rgba(0,0,0,.2);
+            border-radius: 6px;
+            -webkit-box-shadow: 0 5px 10px rgba(0,0,0,.2);
+            box-shadow: 0 5px 10px rgba(0,0,0,.2);
+            margin-top: 10px;
+        }
+        .popoverFree .arrow {
+            position: absolute;
+            display: block;
+            width: 0;
+            height: 0;
+            border-color: transparent;
+            border-style: solid;
+            top: -11px;
+            left: 50%;
+            margin-left: -11px;
+            border-bottom-color: red;
+            /*border-bottom-color: rgba(0,0,0,.25);*/
+            border-width: 11px;
+            border-top-width: 0;
+        }
+        .popoverFree .arrow:after {
+            position: absolute;
+            top: 1px;
+            display: block;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+            width: 0;
+            height: 0;
+            border-color: transparent;
+            border-style: solid;
+            content: "";
+            border-width: 10px;
+            margin-left: -10px;
+            border-top-width: 0;
+            border-bottom-color: #fff;
+        }
+        /*免费招标信息结束*/
+        .popTitle-vip{
+            font-size: 19px;
+            font-weight:bold;
+            margin-left:3px;
+        }
+        /*跟随样式开始*/
+        .float_mask{position:fixed;z-index:19999;width:100%;right:0;bottom:0;height:140px;_bottom:auto;_width:100%;_position:absolute;_top:expression(eval(document.documentElement.scrollTop+document.documentElement.clientHeight-this.offsetHeight-(parseInt(this.currentStyle.marginTop,10)||0)-(parseInt(this.currentStyle.marginBottom,10)||0)));background:#071828;filter: alpha(opacity=85);opacity: 0.85;}
+        .float_add{z-index: 1;width: 1000px;height:100%; margin:0 auto; position:relative;}
+        .float_main{z-index: 2;width: 950px;height:100%;margin: 0 auto;padding-right: 50px;_display:none;}
+        .float_main1{z-index: 3;width: 942px;height:138px;margin: 0 auto;padding-right: 50px; display:none;_display:block;background:url(//gw-static.qianlima.com/gw/ZTYfile/yifang_member/ie6_bg.gif) no-repeat;}
+        a.xx_btn{ display:block; padding:2px 10px; border:1px solid #fff; background:#03F; color:#FFF; border-radius:3px; position:absolute; right:5px; top:10px; cursor:pointer;}
+        /*跟随样式结束*/
+        #wen{overflow: scroll;}
+        .shengj{
+            margin: 10px;
+            position: relative;
+        }
+        .shengj-img{
+            width: 112px;
+            height: 24px;
+            position: absolute;
+            right: 15px;
+            top: 4px;
+            cursor: pointer;
+        }
+        .upload-load {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            width:540px;
+            height: 535px;
+            background:#FFFFFF;
+            border-radius:4px;
+            box-sizing: border-box;
+            padding: 20px 47px 20px 47px;
+        }
+        .upload-del {
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            top: -50px;
+            right: 12px;
+        }
+        #dialogId{
+            width: 250px;
+            display:none;
+            padding:10px 10px 10px 10px;
+        }
+        .load-font {
+            font-size: 20px;
+            font-weight:550;
+        }
+        .load-rig-btn {
+            width:120px;
+            height:40px;
+            background:rgba(223,98,80,1);
+            border-radius:4px;
+            color: #FFFFFF;
+            text-align: center;
+            line-height: 40px;
+            margin: auto;
+        }
+        #dialogId_out{
+            display:none;
+            margin: 0px auto;
+            margin-bottom:20px;
+            border:1px solid #96C2F1;
+            background-color: #EFF7FF;
+            position: absolute;
+            z-index:5555;
+        }
+
+        /*vip天眼查开始*/
+        .tit-vip {
+            font-size: 16px;
+            margin-left: 5px;
+            min-width: 340px;
+        }
+        .popover-vip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5555555;
+            display: none;
+            width: 450px;
+            height: 410px;
+            padding: 1px;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.42857143;
+            text-align: left;
+            white-space: normal;
+            background-color: #fff;
+            -webkit-background-clip: padding-box;
+            background-clip: padding-box;
+            border: 1px solid rgba(0,0,0,.2);
+            border-radius: 6px;
+            -webkit-box-shadow: 0 5px 10px rgba(0,0,0,.2);
+            box-shadow: 0 5px 10px rgba(0,0,0,.2);
+            margin-top: 10px;
+        }
+        .popover-vip .arrow {
+            position: absolute;
+            display: block;
+            width: 0;
+            height: 0;
+            border-color: transparent;
+            border-style: solid;
+            top: -11px;
+            left: 50%;
+            margin-left: -11px;
+            border-bottom-color: red;
+            /*border-bottom-color: rgba(0,0,0,.25);*/
+            border-width: 11px;
+            border-top-width: 0;
+        }
+        .popover-vip .arrow:after {
+            position: absolute;
+            top: 1px;
+            display: block;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+            width: 0;
+            height: 0;
+            border-color: transparent;
+            border-style: solid;
+            content: "";
+            border-width: 10px;
+            margin-left: -10px;
+            border-top-width: 0;
+            border-bottom-color: #fff;
+        }
+        /*vip天眼查结束*/
+        .popover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5555555;
+            display: none;
+            width: 400px;
+            padding: 1px;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.42857143;
+            text-align: left;
+            white-space: normal;
+            background-color: #fff;
+            -webkit-background-clip: padding-box;
+            background-clip: padding-box;
+            border: 1px solid rgba(0,0,0,.2);
+            border-radius: 6px;
+            -webkit-box-shadow: 0 5px 10px rgba(0,0,0,.2);
+            box-shadow: 0 5px 10px rgba(0,0,0,.2);
+            margin-top: 10px;
+            border-top: 2px solid red;
+        }
+        .popover .arrow {
+            position: absolute;
+            display: block;
+            width: 0;
+            height: 0;
+            border-color: transparent;
+            border-style: solid;
+            top: -11px;
+            left: 50%;
+            margin-left: -11px;
+            border-bottom-color: red;
+            /*border-bottom-color: rgba(0,0,0,.25);*/
+            border-width: 11px;
+            border-top-width: 0;
+        }
+        .popover .arrow:after {
+            position: absolute;
+            top: 1px;
+            display: block;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+            width: 0;
+            height: 0;
+            border-color: transparent;
+            border-style: solid;
+            content: "";
+            border-width: 10px;
+            margin-left: -10px;
+            border-top-width: 0;
+            border-bottom-color: #fff;
+        }
+
+        * {margin: 0;padding: 0;}
+        .popover .contactBox,.popover .address,.popover .beizhu {
+            margin-top: 10px;
+        }
+        .popover {
+            width: 400px;
+            height: auto;
+            border: 1px solid #999;
+            border-radius: 6px;
+            padding: 16px 28px;
+            box-sizing: border-box;
+            font-family: '宋体';
+        }
+        .popover h3 {
+            font-size: 20px;
+            color: #333;
+        }
+        .popover .contactUser,.popover .addressTxt {
+            font-size: 14px;
+            color: #666;
+        }
+        .popover .contactBox ul {margin-top: 2px;}
+        .popover .contactBox ul li{
+            list-style: none;
+            font-size: 14px;
+            color: #000;
+            margin-left: 22px;
+            height: 24px;
+            line-height: 24px;
+        }
+        .popover .contactBox ul li {display: flex;}
+        .popover .contactBox .name {
+            flex :1;
+            text-align:justify;
+            text-align-last:justify;
+        }
+        .popover .contactBox .phoneNumber {
+            font-size: 16px;
+            color: #f27812;
+            padding-left: 16px;
+            flex: 0 0 83%;
+        }
+        .popover .address .txt{
+            font-size: 14px;
+            color: #000;
+            margin-left: 22px;
+            line-height: 20px;
+            margin-top: 6px;
+        }
+        .popover .beizhu {
+            font-size: 14px;
+            color: #999;
+        }
+        .popover .beizhu .itemNum {
+            font-size: 14px;
+            line-height: 40px;
+            color: #999;
+        }
+        /* 神采奕奕蒙层和弹窗样式开始 */
+        .grayBox {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 9999;
+            background: #000;
+            opacity: 0.5;
+            filter:progid:DXImageTransform.Microsoft.Alpha(opacity=50);
+            display: none;
+        }
+        .tanBox {
+            position: absolute;
+            margin-left: -377px;
+            left: 50%;
+            top: 30%;
+            z-index: 999999;
+            width: 754px;
+            height: 482px;
+            display: none;
+        }
+        .tanBox img {width: 100%;}
+        .tanBox .close {
+            position: absolute;
+            left: 700px;
+            top: -10px;
+            width: 60px;
+            height: 60px;
+            background: #000;
+            opacity: 0;
+            filter:progid:DXImageTransform.Microsoft.Alpha(opacity=0);
+            border-radius: 100%;
+            cursor: pointer;
+        }
+        /* 神采奕奕蒙层和弹窗样式结束 */
+        /*招标热词和采购热词合并样式*/
+        #retuo{width:269px!important;margin-top:10px;margin-bottom:10px;}
+        #bat{overflow:hidden;zoom:1;border:1px solid #ccc;border-bottom:none;}
+        #bat li{float:left;width:133px!important;height:30px;cursor:pointer;line-height:30px;list-style-type:none;text-align:center;background:url(//gw-static.qianlima.com/gw/newDefault/images/tabbg.gif) repeat-x;font-size:14px;color:#FFF;}
+        #bat li.tnerruc{font-weight:bold;color:#900;background:#fff;border-top:2px solid #EE1D25;}
+        #tnetnoc{height:260px;_height:263px;overflow:hidden;border:1px solid #ccc;border-top-width:0;}
+        #tnetnoc ul{display:none;margin:0 5px;}
+        #tnetnoc ul li{background: none!important;padding-left:10px;line-height:29px;}
+        .contentR7 .jingpin {min-height: 20px!important;}
+        /* 微信二维码 */
+        .cf:before,.cf:after {content:"";display: table;}
+        .cf:after {clear: both;}
+        .cf {clear: both;zoom: 1;}
+        #grayBox {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 9999;
+            background: #000;
+            opacity: 0.5;
+            filter:progid:DXImageTransform.Microsoft.Alpha(opacity=50);
+            display: none;
+        }
+        #saomaBox {
+            position: absolute;
+            margin-left: -12%;
+            width: 24%;
+            top: 25%;
+            left: 50%;
+            z-index: 999999;
+            background: #fff;
+            padding: 1em;
+            box-sizing: border-box;
+            display: none;
+        }
+        #saomaBox img {
+            vertical-align: top;
+            width: 100%;
+        }
+        #saomaBox p {
+            font-size: 1em;
+            color: #000;
+            text-align: center;
+            line-height: 1.6em;
+            font-weight: 700;
+        }
+        #saomaBox .closeBox {
+            position: absolute;
+            margin-top: -8%;
+            margin-right: -8%;
+            top: 0;
+            right: 0;
+            z-index: 99999999;
+            width: 16%;
+            cursor: pointer;
+        }
+        #saomaBox .saoma {
+            width: 85%;
+            margin: 0 auto;
+        }
+        #saomaBox .iconBox {
+            width: 64%;
+            margin: 0 auto;
+        }
+        #saomaBox .iconBox .icon {
+            float: left;
+            width: 20%;
+        }
+        /*广告图片样式*/
+        #picBox a {
+            display: block;
+            width: 269px;
+
+        }
+        #picBox a img {width: 100%;}
+
+        #imgBox a {
+            display:block;
+            height:71px;
+        }
+
+        .guangao{
+            display: block;
+            height: auto;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            z-index: 999999;
+        }
+        .shut-gg{
+            display: block;
+            position: absolute;
+            height: 25px;
+            width: 25px;
+            line-height: 25px;
+            font-size: 25px;
+            right: 0;
+            text-align: center;
+            font-weight: bold;
+            background-color: #f8982f;
+        }
+
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        .tabs-wrap{
+            width: 693px;
+        }
+        ul,li{
+            list-style: none;
+        }
+        .tabs-wrap ul{
+            overflow: hidden;
+            border-left: 2px solid #f1f1f1;
+            border-right: 2px solid #f1f1f1;
+            box-sizing: border-box;
+            height: 38px;
+        }
+        .tabItem{
+            width: 284px;
+            padding: 10px 30px;
+            height: 36px;
+            border-top: 2px solid #f1f1f1;
+            background-color: #f1f1f1;
+            /*display: inline-block;*/
+            float: left;
+            text-align: center;
+            /*line-height: 30px;*/
+            font-size: 13px;
+        }
+        .contentItem{
+            width:100%;
+            height:204px;
+            border: 2px solid #f1f1f1;
+            border-top: none;
+            box-sizing: border-box;
+            display: none;
+            color:#ce1111;
+        }
+        .tabActive{
+            background-color: #fff;
+            border-top-color:#ce1111;
+            color: #ce1111;
+        }
+        .contentItem-1{
+            display: block;
+            /*background-color: pink;*/
+        }
+        /*大数据广告*/
+        .ggSec{
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            z-index: 99999;
+            width: 100%;
+        }
+        .ggSec img{
+            width: 100%;
+            min-width: 1000px;
+            height: auto;
+        }
+        .ggSec .ggbtn{
+            position: absolute;
+            top: 26%;
+            right: 23%;
+            width: 8%;
+            height: 44%;
+            border-radius: 8px;
+            background-color: #ef1901;
+            color: #fff;
+            font-size: 20px;
+            outline: none;
+            cursor: pointer;
+        }
+        .ggbtn img{
+            min-width: 0;
+            height: 16px;
+            width: 24px;
+            margin-right: 5px;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        .white_content{
+            top:10%;
+        }
+
+    </style>
+    <style type="text/css">
+        .chuangxin400 {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            z-index: 99999;
+            width: 100%;
+            height: 83px !important;
+            background-color: #e25653;
+        }
+        .chuangxin400-container {
+            position: relative;
+            width: 1200px;
+            margin: 0 auto;
+            height: 135px;
+            background: url(//gw-static.qianlima.com/gw/newDefault/images/2020-03-05-pic01.png) bottom no-repeat;
+            background-size: contain;
+            bottom: 52px;
+        }
+        .chuangxin400 .ask401{
+            position: absolute;
+            top: 10px;
+            right: 170px;
+            background-color: transparent;
+            border-radius: 8px;
+        }
+        .chuangxin400 .close401{
+            position: absolute;
+            bottom: 20%;
+            right: 2%;
+            /*border-radius: 8px;*/
+        }
+        .close401 img{
+            min-width: 0;
+            height: 20px;
+        }
+        .ask401 img{
+            min-width: 0;
+            height: 45px;
+        }
+    </style>
+    
+    <style type="text/css">
+        .popover .arrow { position: absolute; display: block; width: 0; height: 0; border-color: transparent; border-style: solid; top: -11px; left: 50%; margin-left: -11px; border-bottom-color: red; /*border-bottom-color: rgba(0,0,0,.25);*/ border-width: 11px; border-top-width: 0; } .popover .arrow:after { position: absolute; top: 1px; display: block; -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; width: 0; height: 0; border-color: transparent; border-style: solid; content: ""; border-width: 10px; margin-left: -10px; border-top-width: 0; border-bottom-color: #fff; } * { margin: 0; padding: 0; } .popover .contactBox, .popover .address, .popover .beizhu { margin-top: 10px; } .popover { width: 450px; height: auto; border: 1px solid #999; border-radius: 6px; padding: 16px 28px; box-sizing: border-box; font-family: "宋体"; } .popover h3 { font-size: 20px; color: #333; } .popover .contactBox ul { margin-top: 2px; } .popover .contactBox ul li { list-style: none; font-size: 14px; color: #000; margin-left: 22px; height: 24px; line-height: 24px; } .popover .contactBox ul li { display: flex; } .popover .contactBox .name { flex: 1; text-align: justify; text-align-last: justify; } .popover .contactBox .phoneNumber { font-size: 16px; color: #f27812; padding-left: 16px; flex: 0 0 83%; } .popover .address .txt { font-size: 14px; color: #000; margin-left: 22px; line-height: 20px; margin-top: 6px; } .popover .beizhu { font-size: 14px; color: #999; } .popover .beizhu .itemNum { font-size: 14px; line-height: 40px; color: #999; } /*天眼查弹框样式*/ /*.popWrap{*/ /*max-width: 400px;*/ /*padding: 20px 20px;*/ /*!*padding: 35px 50px;*!*/ /*!*background-color: pink;*!*/ /*color: #333;*/ /*box-shadow:black 0px 0px 10px;*/ /*}*/ .popTitle { font-size: 20px; font-weight: bold; margin-bottom: 30px; } .popItem { margin-bottom: 20px; display: flex; justify-content: flex-start; align-items: flex-start; } .popItem span { width: 25%; display: block; } .popItem .right { width: 65%; } .popBottom { margin-top: 55px; text-align: right; font-size: 14px; } .popBottom img { vertical-align: bottom; margin-left: 5px; } .popBottom a { color: #999; margin-left: 8px; text-decoration: none; } .contact { border-bottom: 1px solid #ebebeb; margin-bottom: 15px; } .popItem .left { width: 25%; text-align: right; display: inline-block; margin-right: 5%; } .contact .gtip { font-size: 14px; color: #999; padding-left: 5%; margin-bottom: 20px; } .contactItem { margin-bottom: 15px; } .moreBtn { /*display: inline;*/ margin-left: 0px; cursor: pointer; position: absolute; height: 21px; width: 83px; top: 106px; left: 362px; } .moreBtn:hover { color: red; } .popWrap { min-width: 400px; position: relative; } .elseBox { position: absolute; right: -410px; top: -68px; background-color: #fff; display: none; max-width: 400px; padding: 20px 20px; color: #333; border: 1px solid #999; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2); } .moreBtn:hover .elseBox { display: block; } /* 找人引荐 样式*/ .right-href { width: 93px; height: 19px; text-align: center; line-height: 19px; border-radius: 6px; display: inline-block; margin-left: 14px; background: #eb7d3a; color: #fff !important; text-decoration: none; } .right-href:hover { color: #fff !important; } /*底部提示*/ .approval-tip { background: #ffffff; border-radius: 4px; border: 1px solid #efb0a7; margin: 15px auto; width: 690px; } .approval-tip_head { text-align: center; padding: 14px 0 0; } .approval-tip_head img { display: inline-block; vertical-align: middle; width: 10px; height: 16px; margin-right: 5px; } .approval-tip_head span { display: inline-block; vertical-align: middle; font-size: 16px; font-weight: 600; color: rgba(51, 51, 51, 1); } .approval-tip_body { font-size: 13px; font-weight: 400; color: #666666; padding: 15px; line-height: 26px; } #contacts { width: 180px; height: 290px; z-index: 999; position: absolute; top: 50%; margin-top: -145px; margin-left: 6px; background-image: url("https://gw-static.qianlima.com/0qlm/web_dthyh/cs/web/image/contacts.png"); background-size: 100% 100%; } #contacts_close { width: 14px; height: 14px; position: absolute; right: 10px; top: 10px; cursor: pointer; } #contacts_hand { width: 30px; height: 30px; position: absolute; left: 50%; bottom: 40px; margin-left: -10px; animation: myhand 2s infinite; cursor: pointer; } #contacts_hand:active { width: 30px; height: 30px; padding: 10px; bottom: 30px; margin-left: -20px; /* border:  1px solid red; */ box-shadow: 0 0 10px #f2a7a5; border-radius: 50%; } @keyframes myhand { 0% { transform: translate(0px, 0px); } 50% { transform: translate(0px, 10px); } 100% { transform: translate(0px, 0px); } } .nav-title { width: 1000px; box-sizing: border-box; margin: 0 auto; padding: 7px 10px 7px 12px; font-size: 12px; background: #fbeeec; border-radius: 4px; border: 1px solid #ffbaba; margin-top: 12px; color: #333333; display: none; } .nav-title img { width: 13px; margin-right: 2px; vertical-align: middle; } .nav-title a { text-decoration: underline; color: #cc0000; } .nav-title span { color: #e67804; } .nav-upload { width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); position: fixed; top: 0; left: 0; z-index: 99999; display: none; } .upload-load { display: none; position: fixed; left: 0; right: 0; top: 0; bottom: 0; margin: auto; width: 540px; height: 535px; background: #ffffff; border-radius: 4px; box-sizing: border-box; padding: 20px 47px 20px 47px; } .load-top { text-align: center; color: #333333; } .load-top img { width: 279px; display: block; margin: 0 auto; } .load-font { font-size: 20px; font-weight: 550; } .load-bottom { width: 446px; font-size: 14px; color: #666666; } .load-title { color: #333333; margin-bottom: 10px; margin-top: 20px; } .load-bottom p { padding: 0; margin: 0; color: #666666; } .load-bottom p span { color: #ee4f3b; } .load-btn { width: 120px; height: 40px; background: #df6250; border-radius: 4px; text-align: center; color: #ffffff; font-size: 14px; line-height: 40px; margin: 0 auto; margin-top: 20px; } .upload-del { width: 20px; height: 20px; position: absolute; top: 12px; right: 12px; } #nav-rig-upload { display: none; text-align: center; position: fixed; left: 0; right: 0; top: 0; bottom: 0; margin: auto; widows: 480px !important; height: 229px !important; background: #ffffff; border-radius: 4px; } #nav-rig-upload p { font-size: 14px; color: #666666; margin-top: 20px; text-align: left; margin-bottom: 25px; } .load-rig-btn { width: 120px; height: 40px; background: rgba(223, 98, 80, 1); border-radius: 4px; color: #ffffff; text-align: center; line-height: 40px; margin: auto; }
+    </style>
+</head>
+
+<body>
+
+<!-- 神采奕奕蒙层和弹窗开始-->
+<div id="grayBox"></div>
+<div id="saomaBox">
+    <!-- 		<p> -->
+    <!-- 			扫码添加您的专属顾问，</br> -->
+    <!-- 			获取商机详情！ -->
+    <!-- 		</p> -->
+    <!-- 		<div class="saoma"><img src="" alt=""></div> -->
+    <!-- 		<div class="closeBox"><img src="//gw-static.qianlima.com/gw/detail/close.png" alt=""></div> -->
+    <!-- 		<div class="iconBox"> -->
+    <!-- 			<div class="icon"><img src="//gw-static.qianlima.com/gw/detail/icon.png" alt=""></div>		 -->
+    <!-- 			<p style="font-size: 1.1em;">微信扫一扫</p> -->
+    <!-- 		</div> -->
+</div>
+
+<div class="tanBox">
+    <a href="javascript:void(0)" target="_blank"><img src="//gw-static.qianlima.com/gw/newDefault/images/box.png" alt="" /></a>
+    <div class="close" onclick="closeBtn()"></div>
+</div>
+<input type="hidden" id="userNameId" value="" />
+<input type="hidden" id="userNameIp" value="219.143.184.226" />
+<script type="text/javascript">
+    /*   $().ready(function(){
+           // 先查询表中有没有对该用户展示过广告，有的话不弹框，没有则弹出
+           var isShow  = queryIsShow();
+           if(isShow == 0){ // 弹出
+               $('.grayBox,.tanBox').show();
+               $("body,html").css({"height":"100%","overflow":"hidden"});
+               // 该用户展示过广告记录到数据库中
+               var username = $("#userNameId").val();
+               var ip = $("#userNameIp").val();
+               $.ajax({
+                   type:"get",
+                   url:"//www.qianlima.com/common/dy_showscyy_save.jsp",
+                   data:{username:username,ip:ip},
+                   success:function(data){
+                   }
+               });
+           }
+       })*/
+    function closeBtn() {
+        $('.grayBox,.tanBox').hide();
+        $("body,html").css({"height":"auto","overflow":"visible"});
+    }
+    function closeAdFun(event) {
+        var closeUrl  = "//api.qianlima.com/detail/find/connection/detail/close?adType=1&userId=" + 0;
+        $.ajax({
+            type:"get",
+            url: closeUrl,
+            success:function(data1){
+            },
+            error:function (data) {
+            }
+        });
+        document.getElementById('contacts').style.display='none';
+        // 阻止点击事件冒泡
+        event.stopPropagation();
+    }
+    function closeAdChuangXinPage() {
+        var closeChuangXinUrl  = "//api.qianlima.com/detail/find/connection/detail/close?adType=0&userId="+0;
+        $.ajax({
+            type:"get",
+            url: closeChuangXinUrl,
+            success:function(data1){
+            },
+            error:function (data) {
+            }
+        });
+        document.getElementById('chuangxinpage').style.display = 'none';
+    }
+    function queryIsShow(){
+        var username = $("#userNameId").val();
+        var ip = $("#userNameIp").val();
+        var flag = 0;
+        $.ajax({
+            type:"get",
+            url:"//www.qianlima.com/common/dy_showscyy_query.jsp",
+            data:{username:username,ip:ip},
+            dataType:"json",
+            async:false,
+            success:function(data){
+                flag = data;
+            }
+        });
+        return flag;
+    }
+    function showregister(){
+        $(".nts_btn_login").click()
+    }
+</script>
+<script>
+    function isshow() {
+        msgBox.confirm('您确定要退出登录？',"提示",{
+            cancel:function(a,b,done){
+                done();
+            },
+            confirm:function(a,b,done){
+                Cookies.remove("qlm_username",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                Cookies.remove("qlm_password",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                Cookies.remove("cookie_insert_log",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                Cookies.remove("rem_login",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                Cookies.remove("xAuthToken",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                Cookies.remove("userInfo",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                Cookies.remove("userAppMenu",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                Cookies.remove("userLeftMenuClick",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                window.location.href = "//vip.qianlima.com/login.html"
+            }
+        });
+    }
+</script>
+<!-- 神采奕奕蒙层和弹窗结束-->
+<input id="registtype" type="hidden" value="1"/>
+<iframe name=cang width=0px smarginwidth=0 height=0 marginheight=0 scrolling=no frameborder=0></iframe>
+
+
+<div class="topnav">
+    <div class="top">
+        <div class="topL">
+            <p id="loginTopDef">您好，欢迎您来到千里马招标网
+                <span><a href="https://vip.qianlima.com/login.html"
+                         target="_blank"
+                         rel="nofollow">登录</a>&nbsp;|&nbsp;<a href="https://vip.qianlima.com/register.html">注册</a></span>
+            </p>
+            <p id="loginTopLogin" style="display: none">
+                <span class="loginTopUserName" title="">欢迎你，&nbsp;</span>&nbsp;
+                [<a href="https://vip.qianlima.com/" class="link_a" target="_blank" rel="nofollow">我的会员中心</a>]&nbsp;
+                [<a href="javascript:;" onclick="isshow()" class="link_a" rel="nofollow">退出</a>]&nbsp;
+                [<a href="//www.qianlima.com/common/huiyuan.jsp" target="_blank" onclick="parent.recordBehavior({'oid':'154', 'deed':'2'})" >资费标准</a>]&nbsp;
+                [<a href="//www.qianlima.com/about/fkfs.shtml" target="_blank" onclick="parent.recordBehavior({'oid':'155', 'deed':'2'})" >付款方式</a>]
+            </p>
+        </div>
+        <script>
+            function isshow() {
+                msgBox.confirm('您确定要退出登录？',"提示",{
+                    cancel:function(a,b,done){
+                        done();
+                    },
+                    confirm:function(a,b,done){
+                        $.cookie("qlm_username","more",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                        $.cookie("qlm_password","more",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                        $.cookie("cookie_insert_log","more",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                        $.cookie("rem_login","more",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                        $.cookie("xAuthToken","more",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                        $.cookie("userInfo","more",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                        $.cookie("userAppMenu","more",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                        $.cookie("userLeftMenuClick","more",{ expires: -1,path:'/',domain:'.qianlima.com' });
+                        window.location.href = "//vip.qianlima.com/login.html"
+                    }
+                });
+            }
+        </script>
+        <ul id="sddm">
+            <li><a href="#" onmouseover="mopen('m5')" onmouseout="mclosetime()" class="more">更多>></a>
+                <div id="m5" onmouseover="mcancelclosetime()" onmouseout="mclosetime()">
+                    <ul class="fenquwrap">
+                        <li><span class="fenqu">华北</span><a href="/zb/area_2/" class="blue121" target="_blank" title="北京招标网">北京</a><a href="/zb/area_26/" class="blue121" target="_blank" title="天津招标网">天津</a><a href="/zb/area_9/" class="blue121" target="_blank" title="河北招标网">河北</a><a href="/zb/area_22/" class="blue121" target="_blank" title="山西招标网">山西</a><a href="/zb/area_18/" class="blue121" target="_blank" title="内蒙古招标网">内蒙古</a></li>
+                        <li><span class="fenqu">华中</span><a href="/zb/area_10/" class="blue121" target="_blank" title="河南招标网">河南</a><a href="/zb/area_12/" target="_blank" title="湖北招标网" class="blue121">湖北</a><a href="/zb/area_13/" target="_blank" title="湖南招标网" class="blue121">湖南</a><a href="/zb/area_16/" target="_blank" title="江西招标网" class="blue121">江西</a></li>
+                        <li><span class="fenqu">华南</span><a href="/zb/area_5/" target="_blank" title="广东招标网" class="blue121">广东</a><a href="/zb/area_6/" target="_blank" title="广西招标网" class="blue121">广西</a><a href="/zb/area_8/" target="_blank" title="海南招标网" class="blue121">海南</a></li>
+                        <li><span class="fenqu">东北</span><a href="/zb/area_14/" target="_blank" title="吉林招标网" class="blue121">吉林</a><a href="/zb/area_17/" target="_blank" title="辽宁招标网" class="blue121">辽宁</a><a href="/zb/area_11/" target="_blank" title="黑龙江招标网" class="blue121">黑龙江</a></li>
+                        <li><span class="fenqu">西北</span><a href="/zb/area_23/" target="_blank" title="陕西招标网" class="blue121">陕西</a><a href="/zb/area_4/" target="_blank" title="甘肃招标网" class="blue121">甘肃</a><a href="/zb/area_19/" target="_blank" title="宁夏招标网" class="blue121">宁夏</a><a href="/zb/area_20/" target="_blank" title="青海招标网" class="blue121">青海</a><a href="/zb/area_28/" target="_blank" title="新疆招标网" class="blue121">新疆</a></li>
+                        <li><span class="fenqu">华东</span><a href="/zb/area_21/" target="_blank" title="山东招标网" class="blue121">山东</a><a href="/zb/area_1/" target="_blank" title="安徽招标网" class="blue121">安徽</a><a href="/zb/area_24/" target="_blank" title="上海招标网" class="blue121">上海</a><a href="/zb/area_15/" target="_blank" title="江苏招标网" class="blue121">江苏</a><a href="/zb/area_30/" target="_blank" title="浙江招标网" class="blue121">浙江</a><a href="/zb/area_3/" target="_blank" title="福建招标网" class="blue121">福建</a></li>
+                        <li><span class="fenqu">西南</span><a href="/zb/area_29/" target="_blank" title="云南招标网" class="blue121">云南</a><a href="/zb/area_7/" target="_blank" title="贵州招标网" class="blue121">贵州</a><a href="/zb/area_25/" target="_blank" title="四川招标网" class="blue121">四川</a><a href="/zb/area_31/" target="_blank" title="重庆招标网" class="blue121">重庆</a><a href="/zb/area_27/" target="_blank" title="西藏招标网" class="blue121">西藏</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li><a href="/zb/area_9/" target="_blank" title="河北招标网" class="blue121">河北</a></li>
+            <li><a href="/zb/area_10/" target="_blank" title="河南招标网" class="blue121">河南</a></li>
+            <li><a href="/zb/area_26/" target="_blank" title="天津招标网" class="blue121">天津</a></li>
+            <li><a href="/zb/area_5/" target="_blank" title="广东招标网" class="blue121">广东</a></li>
+            <li><a href="/zb/area_24/" target="_blank" title="上海招标网" class="blue121">上海</a></li>
+            <li><a href="/zb/area_2/" target="_blank" title="北京招标网" class="blue121">北京</a></li>
+            <li><a href="#"><img src="//gw-static.qianlima.com/gw/newDefault/images/site.gif" width="55" height="27"/></a></li>
+        </ul>
+    </div>
+</div>
+<form id="exportForm" method="post">
+    <input type="hidden" id="contentid" value="384768387"/>
+
+</form>
+<div style="display:none;" title="地区分站">
+    <li><a href="#" onmouseover="mopen('m5')" onmouseout="mclosetime()" class="more area-more-btn">地区分站</a>
+        <div id="m5" onmouseover="mcancelclosetime()" onmouseout="mclosetime()">
+            <ul class="fenquwrap">
+                <li><span class="fenqu">华北</span><a href="//www.qianlima.com/zb/area_2/" class="blue121" target="_blank" title="北京招标网">北京</a><a href="//www.qianlima.com/zb/area_26/" class="blue121" target="_blank" title="天津招标网">天津</a><a href="//www.qianlima.com/zb/area_9/" class="blue121"  target="_blank" title="河北招标网">河北</a><a href="//www.qianlima.com/zb/area_22/" class="blue121" target="_blank" title="山西招标网">山西</a><a href="//www.qianlima.com/zb/area_18/" class="blue121" target="_blank" title="内蒙古招标网">内蒙古</a></li>
+                <li><span class="fenqu">华中</span><a href="//www.qianlima.com/zb/area_10/" class="blue121" target="_blank" title="河南招标网">河南</a><a href="//www.qianlima.com/zb/area_12/" target="_blank" title="湖北招标网" class="blue121">湖北</a><a href="//www.qianlima.com/zb/area_13/" target="_blank" title="湖南招标网" class="blue121">湖南</a><a href="//www.qianlima.com/zb/area_16/" target="_blank" title="江西招标网" class="blue121">江西</a></li>
+                <li><span class="fenqu">华南</span><a href="//www.qianlima.com/zb/area_5/" target="_blank" title="广东招标网" class="blue121">广东</a><a href="//www.qianlima.com/zb/area_6/" target="_blank" title="广西招标网" class="blue121">广西</a><a href="//www.qianlima.com/zb/area_8/" target="_blank" title="海南招标网" class="blue121">海南</a></li>
+                <li><span class="fenqu">东北</span><a href="//www.qianlima.com/zb/area_14/" target="_blank" title="吉林招标网" class="blue121">吉林</a><a href="//www.qianlima.com/zb/area_17/" target="_blank" title="辽宁招标网" class="blue121" >辽宁</a><a href="//www.qianlima.com/zb/area_11/" target="_blank" title="黑龙江招标网" class="blue121">黑龙江</a></li>
+                <li><span class="fenqu">西北</span><a href="//www.qianlima.com/zb/area_23/" target="_blank" title="陕西招标网" class="blue121">陕西</a><a href="//www.qianlima.com/zb/area_4/" target="_blank" title="甘肃招标网" class="blue121">甘肃</a><a href="//www.qianlima.com/zb/area_19/" target="_blank" title="宁夏招标网" class="blue121">宁夏</a><a href="//www.qianlima.com/zb/area_20/" target="_blank" title="青海招标网" class="blue121">青海</a><a href="//www.qianlima.com/zb/area_28/" target="_blank" title="新疆招标网" class="blue121">新疆</a></li>
+                <li><span class="fenqu">华东</span><a href="//www.qianlima.com/zb/area_21/" target="_blank" title="山东招标网" class="blue121">山东</a><a href="//www.qianlima.com/zb/area_1/" target="_blank" title="安徽招标网" class="blue121">安徽</a><a href="//www.qianlima.com/zb/area_24/" target="_blank" title="上海招标网" class="blue121">上海</a><a href="//www.qianlima.com/zb/area_15/" target="_blank" title="江苏招标网" class="blue121">江苏</a><a href="//www.qianlima.com/zb/area_30/" target="_blank" title="浙江招标网" class="blue121">浙江</a><a href="//www.qianlima.com/zb/area_3/" target="_blank" title="福建招标网" class="blue121">福建</a></li>
+                <li><span class="fenqu">西南</span><a href="//www.qianlima.com/zb/area_29/" target="_blank" title="云南招标网" class="blue121">云南</a><a href="//www.qianlima.com/zb/area_7/" target="_blank" title="贵州招标网" class="blue121">贵州</a><a href="//www.qianlima.com/zb/area_25/" target="_blank" title="四川招标网" class="blue121">四川</a><a href="//www.qianlima.com/zb/area_31/" target="_blank" title="重庆招标网" class="blue121">重庆</a><a href="//www.qianlima.com/zb/area_27/" target="_blank" title="西藏招标网" class="blue121">西藏</a></li>
+            </ul>
+        </div>
+    </li>
+</div>
+<!--放假通知<div style="width:1000px;margin:0 auto;"><img src="//gw-static.qianlima.com/gw/newDefault/images/tongzhi.png" /></div>-->
+
+
+
+
+
+
+
+
+
+<!-- 导航样式修改开始 -->
+<style type="text/css">
+    .nav1 {
+        position: relative;
+        width: 1016px;
+        background: none;
+        background: #1a2046;
+        border-radius: 0;
+    }
+    .nav1 li {
+        width: 25%;
+        background: url("//gw-static.qianlima.com/gw/newDefault/images3/line.png") no-repeat right;
+        height: 40px;
+        line-height: 40px;
+    }
+    .nav1 .left,.nav1 .right {position: absolute;}
+    .nav1 .left {
+        left: 0;
+        top: 38px;
+    }
+    .nav1 .right {
+        right: 0;
+        top: 38px;
+    }
+    .nav1 li a {font-weight: normal!important;text-decoration: none!important;}
+    .nav1 li a .littleTxt {
+        font-size:  12px;
+        color: #cccfe3;
+        font-family: "Simsun";
+    }
+    .nav1 li a .bigTxt{
+        font-size: 16px;
+        color: #ff4c19;
+        font-weight: bold;
+        margin-right: 4px;
+        font-family: "微软雅黑";
+    }
+    .nav2 {
+        border-radius: 0;
+        box-shadow: 0 0 10px #b8b8b8;
+    }
+</style>
+<script type="text/javascript" src="//www.qianlima.com/css/newweb/jquery-1.8.3.min.js"></script>
+<!-- 导航样式修改结束 -->
+<div class="logo">
+    <div class="logoL"><a href="//www.qianlima.com" target="_blank" title="千里马招标网"><img src="//gw-static.qianlima.com/gw/newDefault/images/logo.gif" width="149" height="81" alt="千里马招标网"/></a></div>
+    <div id="footer1">
+        <ul id="selectsearch">
+            <span>招标项目信息</span>
+            <img id="400Img" src="//gw-static.qianlima.com/0qlmgw/img/gw1/text_400-688-2000.png" width="147" height="33"/>
+            <script type="text/javascript" src="//www.qianlima.com/css/newweb/jquery-1.8.3.min.js"></script>
+            <script type="text/javascript">
+                //zb/detail 必为未登录用户
+                function getCookieVal(objName) {
+                    var arrStr = document.cookie.split("; ");
+                    for (var i = 0; i < arrStr.length; i++) {
+                        var temp = arrStr[i].split("=");
+                        if (temp[0] == objName) return String(unescape(temp[1] == '""' ? '' : temp[1]));
+                    }
+                    return "";
+                }
+            </script>
+        </ul>
+        <form name="form2" method="GET" target="_blank" action="//search.qianlima.com/" id="main_a_serach" onsubmit="return check_curr_search(this)">
+            <div id="Footsearchinput">
+                <span class="input"><input type="text" class="hui" id="fkeyword" name="q" value="请输入您要搜索的内容" onclick="if(this.value=='请输入您要搜索的内容'){this.value='';this.className='hei'}" onblur="if(this.value==''){this.value='请输入您要搜索的内容';this.className='hui'}" /></span>
+                <span class="submit"><input type="submit" id="fsubmit"  value=" "/></span>
+            </div>
+        </form>
+        <script type="text/javascript">
+            function check_curr_search(obj){
+                var q=document.getElementById("fkeyword").value;
+                parent.recordBehavior({'deed': '2', 'oid': '190', 'ctx': (q == '请输入您要搜索的内容' ? '' : q)})
+                if(q=='请输入您要搜索的内容'){
+                    document.getElementById("fkeyword").value='';
+                } else {
+                    var _url = "//search.qianlima.com/?q=" + q;
+                    window.open(encodeURI(_url));
+                    return false;
+                }
+            }
+        </script>
+        <ul id="resou">热搜关键词:<a href="//search.qianlima.com/?q=%B5%E7%CC%DD&image.x=34&image.y=8" target="_blank">电梯</a><a href="//search.qianlima.com/?q=%B5%F1%CB%DC&image.x=34&image.y=8" target="_blank">雕塑</a><a href="//search.qianlima.com/?q=%B1%C3&image.x=34&image.y=8" target="_blank">泵</a><a href="//search.qianlima.com/?q=%BE%B0%B9%DB&image.x=34&image.y=8" target="_blank">景观</a>
+            <a href="//search.qianlima.com/?q=%B7%A7%C3%C5&image.x=34&image.y=8" target="_blank">阀门</a><a href="//search.qianlima.com/?q=%CE%DB%CB%AE&image.x=34&image.y=8" target="_blank">污水</a><a href="//search.qianlima.com/?q=%C5%E7%C8%AA&image.x=34&image.y=8" target="_blank">喷泉</a><a href="//search.qianlima.com/?q=%BB%FA%B3%A1&image.x=34&image.y=8" target="_blank">机场</a>
+            <a href="//search.qianlima.com/index.html#/advancedSearch" target="_blank" style="padding-left:150px; padding-right:0; outline:none" onclick="parent.recordBehavior({'deed':'2', 'oid':'192'})" >进入高级检索>></a>
+        </ul>
+    </div>
+
+</div>
+<script>
+    $(document).ready(function() {
+        $('#resou a').on("click",  function() {
+            if(!(this.text == '进入高级检索>>')){
+                recordBehavior({'deed': '2', 'oid': '191', 'ctx': this.text})
+            }
+        })
+    })
+</script>
+<!-- 导航改动开始 -->
+<div class="nav1">
+    <li><a href="//www.qianlima.com" target="_blank"><span class="bigTxt">千里马招标网</span><span class="littleTxt">招标信息平台</span></a></li>
+    <li><a href="//www.qianlima.com/jxxm/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'158'})"><span class="bigTxt">千里马工程网</span><span class="littleTxt">工程信息平台</span></a></li>
+    <li><a href="//data.qianlima.com?srcType=1" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'159'})"><span class="bigTxt">千里马数据商城</span><span class="littleTxt">数据平台</span></a><span style="position: absolute;margin-top: -10px;"><img src="//gw-static.qianlima.com/gw/rewards/dataMall/assets/new.png"></span></li>
+    <li class="nobg"><a href="//www.qianlima.com/dashuju/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'160'})"><span class="bigTxt" >招投标大数据</span><span class="littleTxt">数据分析平台</span></a></li>
+    <div class="left"><img src="//gw-static.qianlima.com/gw/newDefault/images3/left.png" alt="" /></div>
+    <div class="right"><img src="//gw-static.qianlima.com/gw/newDefault/images3/right.png" alt="" /></div>
+</div>
+<!-- 导航改动结束      -->
+<div class="nav2">
+    <dl>
+        <dt><img src="//gw-static.qianlima.com/gw/newDefault/images/zhaobiao.gif" width="33" height="48" alt="千里马招标导航"/></dt>
+        <dd>
+            <ul class="nav2L">
+                <li><a href="//www.qianlima.com/zbyg/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'161'})" >招标预告</a></li>
+                <li><a href="//www.qianlima.com/zbgg/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'162'})" >招标公告</a></li>
+                <li><a href="//www.qianlima.com/zbbg/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'163'})" >招标变更</a></li>
+            </ul>
+            <ul class="nav2R">
+                <li><a href="//www.qianlima.com/zbjg/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'164'})" >中标结果</a></li>
+                <li><a href="//www.qianlima.com/mfzb/" target="_blank" class="red" onclick="parent.recordBehavior({'deed':'2', 'oid':'165'})" >免费招标</a></li>
+                <li><a href="//center.qianlima.com/tracker_create.jsp" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'166'})" >招标跟踪</a></li>
+            </ul>
+        </dd>
+    </dl>
+    <dl>
+        <dt><img src="//gw-static.qianlima.com/gw/newDefault/images/xiangmu.gif" width="31" height="49" alt="千里马项目导航"/></dt>
+        <dd>
+            <ul class="nav2L">
+                <li><a href="//www.qianlima.com/jxxm/" target="_blank" class="red" onclick="parent.recordBehavior({'deed':'2', 'oid':'167'})" >拟在建项目</a></li>
+                <li><a href="//www.qianlima.com/jxxm/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'168'})" >精选项目</a></li>
+                <li><a href="//www.qianlima.com/vipxm/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'169'})" >VIP项目</a></li>
+            </ul>
+            <ul class="nav2R">
+                <li><a href="//www.qianlima.com/common/nzj_index_search.jsp?leixing=zf" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'170'})" >政府项目</a></li>
+                <li><a href="//www.qianlima.com/common/nzj_index_search.jsp?leixing=sy" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'171'})" >商业项目</a></li>
+                <li><a href="//search.qianlima.com/spxm/index.html" target="_blank" class="red" onclick="parent.recordBehavior({'deed':'2', 'oid':'172'})" >审批项目</a></li>
+            </ul>
+        </dd>
+    </dl>
+    <dl>
+        <dt><img src="//gw-static.qianlima.com/gw/newDefault/images/jigou.gif" width="32" height="48" alt="千里马机构导航"/></dt>
+        <dd>
+            <ul class="nav2L">
+                <li><a href="//www.qianlima.com/common/agents_1_0_1/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'173'})" >招标代理机构</a></li>
+                <li><a href="//www.qianlima.com/common/agents_2_0_1/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'174'})" >工程交易中心</a></li>
+                <li><a href="//www.qianlima.com/common/agents_3_0_1/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'175'})" >政府采购中心</a></li>
+            </ul>
+            <ul class="nav2R">
+                <li><a href="//vip.qianlima.com/userApplication_Database.html" class="red" target="_blank" rel="nofollow" onclick="parent.recordBehavior({'deed':'2', 'oid':'176'})" >设计单位</a></li>
+                <li><a href="//vip.qianlima.com/userApplication_Database.html"  target="_blank" rel="nofollow" onclick="parent.recordBehavior({'deed':'2', 'oid':'177'})" >业主单位</a></li>
+                <li><a href="//vip.qianlima.com/userApplication_Database.html" target="_blank" rel="nofollow" onclick="parent.recordBehavior({'deed':'2', 'oid':'178'})" >企业名录</a></li>
+            </ul>
+        </dd>
+    </dl>
+    <dl id="sevice1">
+        <dt><img src="//gw-static.qianlima.com/gw/newDefault/images/fuwu.gif" width="33" height="48" alt="千里马服务导航"/></dt>
+        <dd>
+            <ul class="nav2L">
+                <li><a href="//center.qianlima.com/tools_add_zbxx.jsp" target="_blank" class="red" onclick="parent.recordBehavior({'deed':'2', 'oid':'179'})" >发布招标</a></li>
+                <!--                         <li><a href="//www.qianlima.com/common/yqzb.jsp" target="_blank">邀请招标</a></li> -->
+                <li><a href="//www.qianlima.com/vipxm/" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'180'})" >邀请招标</a></li>
+                <li><a href="//www.qianlima.com/zone_customer/recommend/index.html" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'181'})" >推荐招标</a></li>
+            </ul>
+            <ul class="nav2L">
+                <li><a href="//data.qianlima.com?srcType=2" class="red" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'182'})" >数据商城</a></li>
+                <li><a href="//center.qianlima.com/db_qy.jsp" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'183'})"  >企业名录</a></li>
+                <li><a href="//vip.qianlima.com/userApplication_Monitor.html" target="_blank" class="red" onclick="parent.recordBehavior({'deed':'2', 'oid':'184'})" >企业监控</a></li>
+            </ul>
+            <ul class="nav2L">
+                <li><a href="//www.qianlima.com/about/ruwei.shtml" target="_blank" class="red" onclick="parent.recordBehavior({'deed':'2', 'oid':'185'})" >推荐业主</a></li>
+                <li><a href="//vip.qianlima.com/userApplication_AddTender.html" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'179'})" >发布招标</a></li>
+                <li><a href="//center.qianlima.com/tracker_create.jsp" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'166'})" >招标跟踪</a></li>
+            </ul>
+            <ul class="nav2R">
+                <li><a href="//www.qianlima.com/common/cat.jsp?catid=54&progid=-1" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'187'})" >谈判采购</a></li>
+                <li><a href="//www.qianlima.com/common/cgal.jsp" target="_blank" onclick="parent.recordBehavior({'deed':'2', 'oid':'188'})" >成功案例</a></li>
+                <li><a href="//www.qianlima.com/about/huiyuan.shtml" target="_blank" style="color:#f00;" onclick="parent.recordBehavior({'deed':'2', 'oid':'189'})" >服务列表</a></li>
+            </ul>
+        </dd>
+    </dl>
+</div>
+<script>
+    function openwin(url) {
+        window.open (url, "_blank", "")
+    }
+</script>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<style type="text/css">
+    /*添加按钮样式*/
+    #fixRightBtn {
+    	position: fixed;
+    	top: 300px;
+    	right: 0;
+    	z-index: 999999;
+    	width: 157px;
+    	height: auto;
+    	display: none;
+    }
+    #fixRightBtn li {
+		list-style: none;
+    	width: 157px;
+    	height: 55px;
+    }
+    #fixRightBtn li a {
+    	display: block;
+    	min-width: 48px;
+    	max-width: 157px;
+    	height: 50px;
+		float: right;
+    }
+    #fixRightBtn li img {float: right;}
+    #fixRightBtn li .hides {
+    	margin-right: -167px;
+    }
+    /*添加按钮样式结束*/
+</style> 
+<!-- 添加按钮 -->
+	<div id="fixRightBtn">
+		<ul>
+			<li>
+				<a href="#" onclick="shoucang()" onclick="window.external.addFavorite(this.href,this.title);return false;"  title='千里马-千里马招标网|招投标|中国招标行业第一门户网站' rel="sidebar">
+					<img class="hides" src="//gw-static.qianlima.com/gw/shoucang/collection2.gif" alt="" />
+					<img class="hides" src="//gw-static.qianlima.com/gw/shoucang/collection.gif" alt="" />
+				</a>
+			</li>
+			<li>
+				<a href="#">
+					<img class="hides" src="//gw-static.qianlima.com/gw/shoucang/tel2.gif" alt="" />
+					<img class="hides" src="//gw-static.qianlima.com/gw/shoucang/tel.gif" alt="" />
+				</a>
+			</li>
+		</ul>
+	</div>
+<script type="text/javascript" src="//gw-static.qianlima.com/gw/css/newweb/jquery-1.5.1.min.js"></script>
+	<script type="text/javascript">
+		// 鼠标滑过和移开按钮效果 
+		$(document).ready(function(){
+			$('#fixRightBtn a').hover(function(){
+			$(this).children('img.hides').show();
+			$(this).children('img.shows').hide();
+			$(this).children('img.hides').animate({marginRight:'0px'},'slow'); 
+
+			},function(){
+			        if($(this).href == ''){
+			        	var w = -160;
+			        }else{
+			        	var w = -143;
+			        } 
+					$(this).children('img.hides').animate({marginRight:w},'slow',function(){
+						$(this).hide();
+						$(this).next('img.shows').show();
+					});
+
+			});
+		});
+		// 收藏本站
+		function shoucang() {
+			var userAgent = navigator.userAgent; //取得浏览器的userAgent字符串
+		    var isOpera = userAgent.indexOf("Opera") > -1;
+		     if (userAgent.indexOf("Chrome") > -1){
+			    alert("请使用Ctrl+D将本页加入收藏夹！ipad用户请使用command+D收藏！");  
+			 }
+			 if (userAgent.indexOf("compatible") > -1 && userAgent.indexOf("MSIE") > -1){
+			    alert("请使用Ctrl+D将本页加入收藏夹！ipad用户请使用command+D收藏！");  
+			 }
+		}
+	</script>
+	<!-- 添加按钮结束 -->
+</div>
+
+
+
+
+
+
+
+
+
+
+<!--我是主站详情页左侧悬浮二维码-->
+<!--20161021 zxhy hhj end-->
+
+<!-- 升级引导 -->
+<div class="nav-title">
+    <img src="//gw-static.qianlima.com/gw/invoice/1593394382_812d33a00d.png" alt="通知">
+    升级通知：为提高千里马网站稳定性、提升整体使用体验，现对网站进行全面升级。即日起公司将停止当前网站的更新及维护，全部用户将升级至
+    <a href="//www.qianlima.com/upgrade/index.html" target="_blank">新版网站</a>
+    <span class="nav-time">2020年7月1日至8月31日</span>
+    活动期间老用户可
+    <span class="nav-color">免费</span>
+    升级，点击此处
+    <a href="javascript:;" class="upload-btn">立即升级</a>
+</div>
+
+<div class='nav-upload'>
+    <!-- 确认升级弹窗 -->
+    <div class='upload-load' id="nav-rig-upload">
+        <div class="upload-del" id="rig-upload-del">
+            <img src="//gw-static.qianlima.com/gw/invoice/1593394367_5847d3bc3d.png" alt="关闭">
+        </div>
+        <div class="load-font">
+            千里马新版服务升级须知
+        </div>
+        <p>
+            亲爱的用户，您将自动升级为千里马新版用户，新版系统更加稳定、界面设计更加简洁、信息查找更加方便，考虑到数据安全的问题，升级后将无法回退至旧版，千里马将继续努力为您创造优质的用户体验，感谢您的理解与支持！
+        </p>
+        <div class='load-rig-btn'>
+            确定
+        </div>
+    </div>
+</div>
+<div class="content">
+    <div class="contentLL" id="print_dom">
+        
+        
+        <p class="daoh2">位置><a href="//www.qianlima.com" target="_blank" title="千里马招标网">千里马招标网</a>&gt;
+            
+            <a href="//www.qianlima.com/common/zb.jsp" title="招标中心">招标中心</a>&gt;
+            
+            <span style="padding-left:5px;">[省本级]江西省教育系统“互联网+明厨亮灶”监管平台云租赁服务项目结果公示</span></p>
+        <div class="wenshang">
+            <h2>[省本级]江西省教育系统“互联网+明厨亮灶”监管平台云租赁服务项目结果公示</h2>
+            <div class="daoxiao">
+                <span class="site"><a href=/zb/area_16/ target=_blank title=江西招标网>江西-</a><a href=/zb/area_1392/ target=_blank title=南昌招标网>南昌-</a><a href=/zb/area_1456/ target=_blank title=南昌县招标网>南昌县</a></span>
+                <span class="zhuangtai">状态：结果</span>
+                <span><a href=javascript:alert('此功能仅对千里马会员开放，请登陆后操作。');><img src=//gw-static.qianlima.com/gw/newDefault/images/take.jpg border=0 style=vertical-align:sub;padding-right:5px;*vertical-align:middle;>加入收藏</a></span>
+                <span><a onclick="javascript:printpage('print_dom')" style="cursor:pointer;"><img src="//gw-static.qianlima.com/gw/newDefault/images/print.jpg"  style="vertical-align:sub;*vertical-align:middle;padding:0 5px;"/>打印</a></span>
+                <span><a onclick="exportType(384768387,0,43)" style="cursor:pointer;"><img src="//gw-static.qianlima.com/gw/export.jpg"  style="vertical-align:sub;*vertical-align:middle;padding:0 5px;width:21px;height:17px"/>导出为</a><select style="margin-left:0px;margin-top:7px" id="exportType"> <option value ="1">word</option><option value ="2">Excel</option></select></span>
+
+
+                <!--                 <span><button onclick="exportType(384768387,0)">导出为</button><select id="exportType"> <option value ="1">word</option><option value ="2">Excel</option></select></span> -->
+            </div>
+        </div>
+        
+        
+
+
+
+        
+        <div class="wenzhong">
+            <script type="text/javascript">
+                var _nts = {
+                    total: 0,
+                    userName: "",
+                    contentId: 384768387
+                } ;
+            </script>
+            
+            <div class="biaoge">
+                <table cellpadding="0" cellspacing="0" class="table_content" style="font-size: 12px;margin: 0px; margin-bottom: 10px;width:680px;">
+                    <div id="gg_jianjie" class="gg_xinxi"></div>
+                    <tr>
+                        <td width="89" align="center" class="bg">
+                            <span class="b2">更新时间:</span>
+                        </td>
+                        <td width="195">
+                            <table cellpadding="0" cellspacing="0" border="0" class="table1"><tr><td><span class="d2">2023年11月08日</span></td></tr></table>
+                        </td>
+                        <td width="89" align="center" class="bg"><span class="b2">招标单位:</span> </td>
+                        <td width="187">
+                            
+                            
+                            <span class="d2">
+                                
+                                <a class="nts-look" target="_blank" onclick="recordBehavior({'oid': 204, 'deed': '2', 'cid' : '384768387'}),registOrLogin()" >立即查看</a>
+                                    
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="89" align="center" class="bg">
+                            <span class="b2">截止时间:</span>
+                        </td>
+                        <td width="187">
+                            
+                            
+                            
+                            <span class="d2">
+                                
+                                <a class="nts-look" target="_blank" onclick="recordBehavior({'oid': 204, 'deed': '2', 'cid' : '384768387'}),registOrLogin()" >立即查看</a>
+                                    
+                            </span>
+                            
+                        </td>
+                        <td width="89" align="center" class="bg">
+                            <span class="b2">招标编号:</span>
+                        </td>
+                        <td width="187">
+                            
+                            
+                            <span class="d2">
+                                
+                                <a class="nts-look" target="_blank" onclick="recordBehavior({'oid': 204, 'deed': '2', 'cid' : '384768387'}),registOrLogin()" >立即查看</a>
+                                    
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="89" align="center" class="bg">
+                            <span class="b2">项目名称:</span>
+                        </td>
+                        <td width="187">
+                            
+                            
+                            <span class="d2">
+                                
+                                <a class="nts-look" target="_blank" onclick="recordBehavior({'oid': 204, 'deed': '2', 'cid' : '384768387'}),registOrLogin()" >立即查看</a>
+                                    
+                            </span>
+                        </td>
+                        <td width="89" align="center" class="bg">
+                            <span class="b2">代理机构:</span>
+                        </td>
+                        <td width="187">
+                            
+                            
+                            <span class="d2">
+                                
+                                <a class="nts-look" target="_blank" onclick="recordBehavior({'oid': 204, 'deed': '2', 'cid' : '384768387'}),registOrLogin()" >立即查看</a>
+                                    
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        
+                        <td width="89" align="center" class="bg">
+                            <span class="b2">关键信息:</span>
+                        </td>
+                        <td width="187">
+                            <span class="d2"><a href='/gjxx/245503_2703_4' target=_blank class=blue124>互联网</a>&nbsp;<a href='/gjxx/1630_2703_4' target=_blank class=blue124>租赁服务</a>&nbsp;</span>
+                        </td>
+                        
+                        <td width="89" align="center" class="bg">
+                            <span class="b2">招标文件:</span>
+                        </td>
+                        <td width="187">
+                            
+                            
+                            <span class="d2">
+                                
+                                <a class="nts-look" target="_blank" onclick="recordBehavior({'oid': 204, 'deed': '2', 'cid' : '384768387'}),registOrLogin()" >立即查看</a>
+                                    
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" width="276" align="center"><span style="color:red">下文中****为隐藏内容，仅对千里马会员用户开放，
+
+                            
+                             <a class="nts-look" target="_blank" onclick="recordBehavior({'oid': 211, 'deed': '2', 'cid' : '384768387'}),registOrLogin()" >【注册/登录】</a>
+                            
+                            后可查看内容详情 </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="clear" style=" clear:both;"></div>
+            <!--20161114 咨询--><style type="text/css">
+            div.box5{width: 659px; padding: 10px;background: #ffc;height:45px;line-height:25px;border: 1px solid #efefef; text-align: left; margin-top: 15px; font-size: 14px; font-weight: 700;color: #333;}
+            div.box5 dl{width: 80%;height:40px;margin: 0 auto;} div.box5 dl dd{margin-top: 10px;}
+            a.zx16{padding:5px 20px;background:#FE4D19;text-align: center;text-decoration: none;color: #fff;border-radius: 20px; border-bottom: 2px solid #C42C03;}a.zx16:hover{color: #fff;}
+        </style>
+
+            
+
+            
+        </div>
+        <div>
+            <div class="loadMode">
+                <div class="load-con">
+                    <p style="color:#333333;font-weight:500;">
+                        您尚未开通该权限！
+                    </p>
+                    <p style="color:#666666;margin-top:16px;font-size:14px;">咨询客服：<span
+                            style="color: #F0A93E;">400-688-2000</span>，掌握更多商机线索！</p>
+                    <div id="dw" onclick="delClick()">&times;</div>
+                </div>
+            </div>
+            <div id="eyecheck_app" class="App">
+                <div class="company-flex">
+                    
+                    <div class="company-list" id="companyNameFlagContent">
+                    </div>
+                    <script type="text/javascript">
+                        $(function () {
+                            if (!$("#companyNameFlag").val()) {
+                                return;
+                            }
+                            var companyNameFlag = ($("#companyNameFlag").val() || "").split(",");
+                            var companyNameFlagTpl = "";
+                            for (var i = 0; i < companyNameFlag.length; i++) {
+                                companyNameFlagTpl += '<a href="javascript:;">' +
+                                    '<label>*****公司</label>' +
+                                    '<img src="//www.qianlima.com/enterprise_compatible/dialog/image/company.png" alt="">' +
+                                    /*'<span class="span-flag company-name-flag" lay-id="'+ companyNameFlag[i] +'" >[企业信息]</span>' +*/
+
+                                    '</a>';
+                            }
+                            companyNameFlagTpl = '<h5>相关企业：</h5><div class="company-list-content">' + companyNameFlagTpl + '<div style="clear: both;"></div></div>';
+                            $("#companyNameFlagContent").html(companyNameFlagTpl);
+                        });
+                    </script>
+                    
+                    <div class="popup">
+                        <ul class="popup-box">
+                            <div id="popup-box-con">
+                            </div>
+                            <li class="popup-phonenumber">咨询:400-688-2000查看全部商机</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="wen" class="nts_btn_login">
+            
+            
+
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+            
+            
+            <div><p>[省本级]**省教育系统“互联网+明厨亮灶”监管平台云租赁服务项目结果公示</p> <ul><li>【信息时间： 2023-11-08】</li></ul><div> <div><p>**省教育系统“互联网+明厨亮灶”监管平台云租赁服务项目结果公示</p><p>一、项目编号：</p><p>**** </p><p>二、项目名称：</p><p>**省教育系统“互联网+明厨亮灶”监管平台云租赁服务项目 </p><p>三、中标（成交）信息：</p><p>供应商名称：****</p><p>供应商联系人：周峰</p><p>供应商联系电话：010-****2665</p><p>供应商地址：**市**区**路 33 号 13 层东塔 13 层 1308 室</p><p>中标（成交）金额（元）\（%）：999000.00</p><p>四、主要标的信息：</p><p></p><table><tr><td>名称</td><td>服务范围</td><td>服务要求</td><td>服务时间</td><td>服务标准</td></tr><tr><td>**省教育系统“互联网+明厨亮灶”监管平台租赁</td><td>详见附件采购文件</td><td>详见附件采购文件</td><td>合同服务期为12个月</td><td>详见附件采购文件</td></tr></table><p>五、评审专家名单：</p><p>万志伟,李薏,杨有亮,张新,肖斌 </p><p>六、代理服务收费标准及金额：</p><p>14985.00 元 </p><p>七、公告期限：</p><p>自本公告发布之日起1个工作日。</p><p>八、其他补充事宜：</p><p>无</p><p>九、凡对本次公告内容提出询问，请按以下方式联系：</p><p>1.采购人信息</p><p>名称：****</p><p>地址：**市红谷滩新区赣**大道 2888 号**教育发展大厦（****）</p><p>联系方式：0791-****6193</p><p>2.采购代理机构信息</p><p>名称：****</p><p>地址：江****省政府大院北二路92号（咨询大厦）</p><p>联系方式：0791-****9341</p><p>3.项目联系方式</p><p>项目联系人：刘震云</p><p>电话：0791-****9341</p></div><br/>本项目代理费用金额为14985.0元<br/><br/><br/>标段编号：****<br/>评委姓名：万志伟,李薏,杨有亮,张新,肖斌<br/><br/> </div><div></div></div>
+
+        </div>
+        
+        <div class="notices">
+            <h5 class="notice-title">相关公告</h5>
+            <div class="notice-list">
+                <div class="notice-list-wrap">
+                    
+                    <div class="notice-item">
+                        <p class="item-title"><a href="https://www.qianlima.com/bid-602186453.html" target="_blank">HT-省本级-2026-00027</a></p>
+                        <p class="item-intro"></p>
+                    </div>
+                    
+                    <div class="notice-item">
+                        <p class="item-title"><a href="https://www.qianlima.com/bid-602183793.html" target="_blank">HT-省本级-2026-01740</a></p>
+                        <p class="item-intro"></p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+
+        
+        <div class="service-intro">
+            <div class="intro-title"><p>注册会员享贴心服务</p></div>
+            <div class="intro-info">
+                <div class="intro-item">
+                    <p>项目查询服务</p>
+                    <p>·让您全面及时掌握全国各省市拟建、报批、立项、施工在建项目的项目信息</p>
+                    <p>·帮您跟对合适的项目、找对准确的负责人，全面掌握各项目的业主单位、设计院、总包单位、施工企业的项目经理、项目负责人的详细联系方式</p>
+                    <p>·帮您第一时间获得全国项目业主、招标代理公司和政府采购中心发布的招标、中标项目信息</p>
+                </div>
+                <div class="intro-item">
+                    <p>项目定制服务</p>
+                    <p>·根据您的关注重点定制项目，从海量的项目中筛选出符合您的要求和标准的工程并及时找出关键负责人和联系方式</p>
+                    <p>·根据您的需要，向您指定的手机、电子邮箱及时反馈项目进展情况</p>
+                </div>
+            </div>
+        </div>
+        <div class="user-login">
+            <div class="login-title">登录后可查看全文</div>
+            <div class="login-opc">
+                <p><a href="https://vip.qianlima.com/login.html" target="_blank">立即登录</a></p>
+                
+                
+                <p onclick="registOrLogin()">还不是会员？立即免费注册</p>
+                
+            </div>
+            <div class="login-tel">24小时咨询热线：<span>400-688-2000</span></div>
+        </div>
+        
+
+        
+        <input type="hidden" value="CA217F1598FCC0787B3C7AAAE31D6347" id="companyNameFlag" />
+        
+        <div class="contentLB" style="margin-top: 13px;">
+            <div class="tabs-wrap">
+                <ul>
+                    <li class="tabItem tabActive" style="border-left: 1px solid #f1f1f1;">猜你喜欢</li>
+                    <li class="tabItem">更多<font color="red">南昌县</font>招标采购信息</li>
+                </ul>
+                <div class="contentItem contentItem-1 box2">
+                    <dl class="np">
+                        
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        
+
+                        
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768384.html" target="_blank">湖北亿优物业管理有限责任公司笃行楼</a></dt>
+                        <dd>11月08日</dd>
+                        
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768368.html" target="_blank">温泉水文站迁建项目结算审核</a></dt>
+                        <dd>11月08日</dd>
+                        
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768355.html" target="_blank">兴隆县人民法院本级2023年01至</a></dt>
+                        <dd>11月08日</dd>
+                        
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768342.html" target="_blank">阿勒泰市人民政府办公室关于车辆定点</a></dt>
+                        <dd>11月08日</dd>
+                        
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768334.html" target="_blank">遵义市生态环境局关于播州区枫乐风电</a></dt>
+                        <dd>11月08日</dd>
+                        
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768332.html" target="_blank">湛江市物资回收总公司场地经营项目补</a></dt>
+                        <dd>11月08日</dd>
+                        </dl><dl class='np'>
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768322.html" target="_blank">阿勒泰市人民政府办公室关于车辆定点</a></dt>
+                        <dd>11月08日</dd>
+                        
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768300.html" target="_blank">[备案] 国瑞协创沈阳6GWh钠离</a></dt>
+                        <dd>11月08日</dd>
+                        
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768289.html" target="_blank">轮台县第十一小学（轮台县策大雅乡中</a></dt>
+                        <dd>11月08日</dd>
+                        
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768283.html" target="_blank">博乐市市政工程服务中心关于车辆保险</a></dt>
+                        <dd>11月08日</dd>
+                        
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768275.html" target="_blank">新疆甘家湖梭梭林国家级自然保护区管</a></dt>
+                        <dd>11月08日</dd>
+                        
+
+                        <dt><a href="https://www.qianlima.com/zb/detail/20231108_384768265.html" target="_blank">湖南食品药品职业学院圭塘校区、洞井</a></dt>
+                        <dd>11月08日</dd>
+                        </dl><dl class='np'>
+                    </dl>
+                </div>
+                <div class="contentItem">
+                    <dl class="np">
+                        
+
+                        <a href="https://www.qianlima.com/hot11456" target="">南昌县建材网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot61456" target="">南昌县采购信息网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot71456" target="">南昌县政府公开信息</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot81456" target="">南昌县公共资源交易网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot91456" target="">南昌县电力交易中心</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot101456" target="">南昌县交易中心</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot111456" target="">南昌县房产交易中心</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot121456" target="">南昌县工程交易中心</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot131456" target="">南昌县钢铁交易中心</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot141456" target="">南昌县建设交易中心</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot151456" target="">南昌县招投标交易中心</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot161456" target="">南昌县政府交易中心</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot171456" target="">南昌县造价信息网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot191456" target="">南昌县市政工程信息网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot201456" target="">南昌县水利工程信息网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot211456" target="">南昌县通信工程信息网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot231456" target="">南昌县医药招标网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot241456" target="">南昌县建筑招标网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot251456" target="">南昌县工程招标网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot261456" target="">南昌县建设招标网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot321456" target="">南昌县施工招标</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot331456" target="">南昌县装饰工程招标</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot341456" target="">南昌县建设工程网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot421456" target="">南昌县水利招标信息网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot601456" target="">南昌县建委招投标网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot661456" target="">南昌县建筑管理网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot721456" target="">南昌县建设信息港</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot741456" target="">南昌县教育招标网</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot811456" target="">南昌县装修招标</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot1321456" target="">南昌县人力和社会保障局</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot2841456" target="">南昌县总包工程</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot2911456" target="">南昌县政府工程招标
+</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot2961456" target="">南昌县工程施工招标
+</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot2991456" target="">南昌县工程公开项目
+</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot3031456" target="">南昌县工程采购信息</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot3081456" target="">南昌县招标投标采购平台</a>
+                        <dd></dd>
+                        
+
+                        <a href="https://www.qianlima.com/hot3741456" target="">南昌县省市工程建设网</a>
+                        <dd></dd>
+                        
+                    </dl>
+                </div>
+                <!--  <div class="contentItem">33</div>
+                <div class="contentItem">44</div>
+                <div class="contentItem">55</div>
+                <div class="contentItem">66</div>-->
+            </div>
+        </div>
+        <div id="imgBox">
+            <!-- 广告位：C1-1 -->
+<div style='width:713px;height:60px'><!-- 广告位：C1-2 -->
+<script>
+(function() {
+    var s = "_" + Math.random().toString(36).slice(2);
+    document.write('<div id="' + s + '"></div>');
+    (window.slotbydup=window.slotbydup || []).push({
+        id: '5867454',
+        container: s,
+        size: '713,70',
+        display: 'inlay-fix'
+    });
+})();
+</script>
+<script src="https://dup.baidustatic.com/js/os.js"></script></div>
+        </div>
+    </div>
+    <!-- 入口效果  -->
+    <script type="text/javascript">
+        var tabItems = document.querySelectorAll(".tabItem");
+        var contentItems = document.querySelectorAll('.contentItem');
+
+        for (var i = 0; i < tabItems.length; i++) {
+            tabItems[i].index = i;
+            tabItems[i].onmouseover = function () {
+                for (var j = 0; j < tabItems.length; j++) {
+                    tabItems[j].classList.remove('tabActive');
+                    contentItems[j].style.display = "none";
+                }
+
+                this.classList.add('tabActive');
+                contentItems[this.index].style.display = "block";
+            }
+        }
+    </script>
+
+
+    <div class="contentR" style="">
+        <!--<div style="width:269px;height:96px;margin-bottom:10px;"><a href="//www.qianlima.com/common/publish_bidding.jsp" target="_blank"><img src="//gw-static.qianlima.com/gw/34fffdafs.jpg" /></a></div>-->
+        <style type="text/css">
+            .loginRight#loginRightDef {display: block}
+            .loginRight#loginRightLogin {display: none}
+            .loginRight * { margin: 0;padding: 0; list-style: none; font-size: 12px; border: 0;}
+            .loginRight a:link, .loginRight a:visited { text-decoration: none; color: #333;}
+            .loginRight {width: 271px;float: left;}
+            .loginRight .huiyuan { display: block;width: 269px;height: 34px;}
+            .loginRight .rt1 {width: 269px;height: 173px;border: 1px solid #d8d8d8; border-top: none;}
+            .loginRight .rt1 p a { padding-left: 25px;}
+            .loginRight .huiyuanhou { display: block;width: 272px;_width: 271px;height: 34px; line-height: 34px;background: #BF232B; position: relative;}
+            .loginRight .huiyuanhou .huanying { font-weight: bold; color: #fff; font-size: 12px; padding-left: 10px;}
+            .loginRight .tuichu { display: block; width: 70px;height: 20px; position: absolute; top: 5px;right: 10px;}
+            .loginRight .leixing { background: url(//gw-static.qianlima.com/gw/newDefault/images/1leixing.gif) no-repeat left center; padding: 0 0 0 20px;}
+            .loginRight .jibie {height: 47px;background: url(//gw-static.qianlima.com/gw/newDefault/images/1jibie.gif) no-repeat left center; padding: 0 0 0 20px;}
+            .loginRight .jibie_title {color: #333;display: block;float: left;height: 47px;line-height: 47px;}
+            .loginRight .jibie_content {width: 85px; display: block; float: left;height: 47px;line-height: 47px;}
+            .loginRight .renzheng { background: url(//gw-static.qianlima.com/gw/newDefault/images/1zhuangtai.gif) no-repeat left center; padding: 0 0 0 20px;}
+            .loginRight .leixing span, .loginRight .jibie span, .loginRight .renzheng span {color: #F00;}
+            .loginRight .mycenter { padding-top: 10px;}
+            .loginRight ul {height: 135px;float: left;}
+            .loginRight .denglu_h1 {width: 264px;_width: 264px;height: 158px;border: 1px solid #d8d8d8; border-top: none; padding: 15px 0 0 5px;}
+            .loginRight .denglu_hL {width: 170px;height: 135px;border-right: 1px dashed #ccc; line-height: 32px;}
+            .loginRight .denglu_hr {width: 75px; padding-left: 5px; line-height: 30px;}
+            .loginRight .zhao { background: url(//gw-static.qianlima.com/gw/newDefault/images/1zhaobiao.gif) no-repeat left; padding-left: 20px;}
+            .loginRight .xiang { background: url(//gw-static.qianlima.com/gw/newDefault/images/1xiangmu.gif) no-repeat left; padding-left: 20px;}
+            .loginRight .qi { background: url(//gw-static.qianlima.com/gw/newDefault/images/1danwei.gif) no-repeat left; padding-left: 20px;}
+            .loginRight .she { background: url(//gw-static.qianlima.com/gw/newDefault/images/1sheji.gif) no-repeat left; padding-left: 20px;}
+        </style>
+        <!--登录前-->
+        <div class="loginRight" id="loginRightDef">
+            <span class="huiyuan"><img src="//gw-static.qianlima.com/gw/fenzhan/fenzhanzhuceh2.gif"
+                                       width="271"
+                                       height="34" /></span>
+            <div class="rt1">
+                <span><a href="https://vip.qianlima.com/register.html?a=1"
+                         target="_blank"
+                         rel="nofollow"><img src="//gw-static.qianlima.com/gw/fenzhan/fenzhanshuo.gif"
+                                             width="269"
+                                             height="129" /></a></span>
+                <p>
+                    <a href="https://vip.qianlima.com/register.html?a=1"
+                       target="_blank"
+                       rel="nofollow"><img src="//gw-static.qianlima.com/gw/newDefault/images/lijimianfei.gif"
+                                           width="99"
+                                           height="24" /></a>
+                    <a href="https://vip.qianlima.com/login.html"
+                       target="_blank"
+                       rel="nofollow"><img src="//gw-static.qianlima.com/gw/newDefault/images/dengluxiao.gif"
+                                           width="73"
+                                           height="24" /></a>
+                </p>
+            </div>
+        </div>
+        <!--登录后-->
+        <div class="loginRight" id="loginRightLogin">
+            <h2 class="huiyuanhou">
+                <span class="huanying" title="">欢迎您：</span>
+                <span class="tuichu"><a href="https://vip.qianlima.com/rest/logout"
+                                        target="_blank"><img
+                        src="//gw-static.qianlima.com/gw/newDefault/images/20120425095529_298.gif"
+                        width="70"
+                        height="20"
+                        alt="退出登录" /></a></span>
+            </h2>
+            <div class="denglu_h1">
+                <ul class="denglu_hL">
+                    <li class="leixing">会员类型：<span class="leixing_content">高级会员</span></li>
+                    <li class="jibie">
+                        <span class="jibie_title">会员级别：</span>
+                        <span class="jibie_content">高级</span>
+                    </li>
+                    <li class="renzheng">认证状态：<span class="renzheng_content">已认证</span></li>
+                    <li class="mycenter"><a href="https://vip.qianlima.com/" target="_blank" rel="nofollow"><img
+                            src="//gw-static.qianlima.com/gw/newDefault/images/mycenter.gif"
+                            width="112"
+                            height="20"
+                            alt="会员中心" /></a></li>
+                </ul>
+                <ul class="denglu_hr">
+                    <li class="zhao"><a href="https://vip.qianlima.com/subscriptionCenter_Information.html#?tabId=1" target="_blank">招标跟踪</a></li>
+                    <li class="xiang"><a href="https://vip.qianlima.com/subscriptionCenter_Information.html#?tabId=1" target="_blank">项目跟踪</a></li>
+                    <li class="qi"><a href="https://vip.qianlima.com/userApplication_Database.html" target="_blank">企业单位</a></li>
+                    <li class="she"><a href="https://vip.qianlima.com/userApplication_Database.html" target="_blank">设计单位</a></li>
+                </ul>
+            </div>
+        </div>
+        <script>
+            $(function() {
+                // 登录模块初始化
+                var qlm_username_for_bottom = getCookieBottom("qlm_username");
+                if (qlm_username_for_bottom) {
+                    // 顶部登录条
+                    $("#loginTopDef").hide();
+                    $("#loginTopLogin").show();
+                    $("#loginTopLogin .loginTopUserName").replaceWith('<span class="loginTopUserName" title="' + qlm_username_for_bottom + '">欢迎你，&nbsp;' + qlm_username_for_bottom + '</span>')
+
+                    // 右侧登录条
+                    $.ajax({
+                        url: "//api.qianlima.com/user/api/member/single/findUserContent",
+                        type: 'get',
+                        xhrFields: {
+                            withCredentials: true
+                        },
+                        crossDomain: true,
+                        success: function(res) {
+                            if (res.code !== 200) return;
+
+                            res = res.data;
+
+                            $("#loginRightDef").hide();
+                            $("#loginRightLogin").show();
+                            // 欢迎您：xxx
+                            $("#loginRightLogin .huanying").replaceWith('<span class="huanying" title="' + qlm_username_for_bottom + '">欢迎您：' + qlm_username_for_bottom + '</span>')
+                            // 类型
+                            $("#loginRightLogin .leixing_content").html(res.typesName);
+                            // 级别
+                            $("#loginRightLogin .jibie_content").html(res.gradeName);
+                            // 认证
+                            $("#loginRightLogin .renzheng_content").html(res.shenhe);
+                        }
+                    });
+                }
+
+                function getCookieBottom(c_name) {
+                    var cookValue;
+                    if (document.cookie.length > 0) {
+                        c_start = document.cookie.indexOf(c_name + "=");
+                        if (c_start != -1) {
+                            c_start = c_start + c_name.length + 1;
+                            c_end = document.cookie.indexOf(";", c_start);
+                            if (c_end == -1) c_end = document.cookie.length;
+                            cookValue = unescape(document.cookie.substring(c_start, c_end));
+                        }
+                    }
+                    if (cookValue == '""') {
+                        cookValue = "";
+                    }
+                    return cookValue;
+                }
+            })
+        </script>
+        <!-- 添加招标信息图片开始 -->
+        <div class="release" >
+        </div>
+        <!-- 添加招标信息图片结束-->
+        <!--20160111 hu fbzb <div style="margin:10px auto;border:1px solid #ccc;"><a href="//www.qianlima.com/common/publish_bidding.jsp?source=3" target="_blank"><img src="//gw-static.qianlima.com/gw/newDefault/images/fbzbxiao.gif" width="271" height="122" alt="千里马招标网发布招标信息"></div>-->
+        
+        <div class="contentR3">
+            
+                    <h2 class="tongyong9"><a href=/zb/area_1456/ target=_blank title=南昌县招标网>南昌县招标网</a></h2>
+                    <ul>
+                    
+                        <li><a href=/zb/area_1456/ target=_blank title=南昌县招标网>南昌县招标</a></li>
+                        
+                        <li><a href=/zb/area_1457/ target=_blank title=新建县招标网>新建县招标</a></li>
+                        
+                        <li><a href=/zb/area_1453/ target=_blank title=安义县招标网>安义县招标</a></li>
+                        
+                        <li><a href=/zb/area_1455/ target=_blank title=南昌市招标网>南昌市招标</a></li>
+                        
+                        <li><a href=/zb/area_1454/ target=_blank title=进贤县招标网>进贤县招标</a></li>
+                        
+            </ul>
+        </div>
+        
+        <!-- c2广告-->
+
+        <div class="contentR6">
+            <h2 class="tongyong9">今日招标<span></span></h2>
+            <div class="jingpin">
+                
+                <dl class="np">
+                    <dt style="width: 250px;"><a href="https://jx.qianlima.com/zbcontent-602188424.html" title="关于文具套装/礼盒的网上超市合同公告(2471401000006439127)" target="_blank">关于文具套装/礼盒的网上超市合同公告(2</a></dt></dl>
+                
+                <dl class="np">
+                    <dt style="width: 250px;"><a href="https://jx.qianlima.com/zbcontent-602188029.html" title="江西中医药大学附属医院药学部医用冰箱设备项目议价结果公示" target="_blank">江西中医药大学附属医院药学部医用冰箱设备</a></dt></dl>
+                
+                <dl class="np">
+                    <dt style="width: 250px;"><a href="https://jx.qianlima.com/zbcontent-602188028.html" title="江西中医药大学附属医院病理科医用冷冻冷藏箱设备项目议价结果公示" target="_blank">江西中医药大学附属医院病理科医用冷冻冷藏</a></dt></dl>
+                
+                <dl class="np">
+                    <dt style="width: 250px;"><a href="https://jx.qianlima.com/zbcontent-602188078.html" title="江西鹰鹏2026年6月2日彩钢瓦安装外协询价变更公告" target="_blank">江西鹰鹏2026年6月2日彩钢瓦安装外协</a></dt></dl>
+                
+                <dl class="np">
+                    <dt style="width: 250px;"><a href="https://jx.qianlima.com/zbcontent-602187886.html" title="[湾里区]南昌市湾里管理局招贤镇乌井村牛形山、梨树佬荒山林地土地使用权交易公告" target="_blank">[湾里区]南昌市湾里管理局招贤镇乌井村牛</a></dt></dl>
+                
+                <dl class="np">
+                    <dt style="width: 250px;"><a href="https://jx.qianlima.com/zbcontent-602187832.html" title="芳菲社区关于开展食品安全活动采购物品的网上超市合同(编号132号)公告" target="_blank">芳菲社区关于开展食品安全活动采购物品的网</a></dt></dl>
+                
+                <dl class="np">
+                    <dt style="width: 250px;"><a href="https://jx.qianlima.com/zbcontent-602187801.html" title="江西鹰鹏2026年6月2日彩钢瓦安装外协询价" target="_blank">江西鹰鹏2026年6月2日彩钢瓦安装外协</a></dt></dl>
+                
+                <dl class="np">
+                    <dt style="width: 250px;"><a href="https://jx.qianlima.com/zbcontent-602187686.html" title="华电科工股份有限公司沁北翻车机备件-制动器采购预成交公示" target="_blank">华电科工股份有限公司沁北翻车机备件-制动</a></dt></dl>
+                
+                <dl class="np">
+                    <dt style="width: 250px;"><a href="https://jx.qianlima.com/zbcontent-602186520.html" title="朝阳沟文化旅游综合开发项目" target="_blank">朝阳沟文化旅游综合开发项目</a></dt></dl>
+                
+                <dl class="np">
+                    <dt style="width: 250px;"><a href="https://jx.qianlima.com/zbcontent-602186312.html" title="德乐信地块改扩建项目规划方案公示牌" target="_blank">德乐信地块改扩建项目规划方案公示牌</a></dt></dl>
+                
+            </div>
+        </div>
+
+        <!-- 招标热词和采购热词合并 开始-->
+        <div id="retuo">
+            <ul id="bat" style="position:  relative; position:  relative;">
+                <li class="tnerruc" style="width: 90px !important; ">招标热词</li>
+                <li style="width: 90px !important;"> 采购热词</li>
+                <a href="//www.qianlima.com/gjxx/sitemap.html"  target="_blank" style="font-weight:  normal;     margin-top: 10px; margin-right: 4px; position:  absolute; right: 0;">更多>></a>
+            </ul>
+            <div id="tnetnoc">
+                <ul style="display:block;">
+                    <li>
+                        <a href="//www.qianlima.com/gjxx/tag3/" target="_blank" >建筑工程</a>
+                        <a href="//www.qianlima.com/gjxx/tag8/" target="_blank" >市政工程</a>
+                        <a href="//www.qianlima.com/gjxx/tag5/" target="_blank" >给排水</a>
+                        <a href="//www.qianlima.com/gjxx/tag6/" target="_blank" >钢结构</a><br>
+
+                        <a href="//www.qianlima.com/gjxx/tag96/" target="_blank" >园林</a>
+                        <a href="//www.qianlima.com/gjxx/tag14/" target="_blank" >中央空调</a>
+                        <a href="//www.qianlima.com/gjxx/tag69/" target="_blank" >路灯护栏</a>
+                        <a href="//www.qianlima.com/gjxx/tag4/" target="_blank" >防水工程</a><br>
+
+                        <a href="//www.qianlima.com/gjxx/tag106/" target="_blank" >广告牌</a>
+                        <a href="//www.qianlima.com/gjxx/tag191/" target="_blank" >配电</a>
+                        <a href="//www.qianlima.com/gjxx/tag98/" target="_blank" >绿化</a>
+                        <a href="//www.qianlima.com/gjxx/tag94/" target="_blank" >交通运输</a> <br>
+
+                        <a href="//www.qianlima.com/gjxx/tag150/" target="_blank" >色谱仪</a>
+                        <a href="//www.qianlima.com/gjxx/tag180/" target="_blank" >水利工程</a>
+                        <a href="//www.qianlima.com/gjxx/tag283/" target="_blank" >办公家具</a>
+                        <a href="//www.qianlima.com/gjxx/tag68/" target="_blank" >道路标志</a><br>
+
+                        <a href="//www.qianlima.com/gjxx/tag117/" target="_blank" >医疗设备</a>
+                        <a href="//www.qianlima.com/gjxx/tag247/" target="_blank" >系统集成</a>
+                        <a href="//www.qianlima.com/gjxx/tag245/" target="_blank" >弱电工程</a>
+                        <a href="//www.qianlima.com/gjxx/tag101/" target="_blank" >垃圾处理</a><br>
+
+                        <a href="//www.qianlima.com/gjxx/tag187/" target="_blank" >电力设备</a>
+                        <a href="//www.qianlima.com/gjxx/tag105/" target="_blank" >喷泉</a>
+                        <a href="//www.qianlima.com/gjxx/tag2/" target="_blank" >房屋建筑</a>
+                        <a href="//www.qianlima.com/gjxx/tag248/" target="_blank" >安防监控</a>	<br>
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        <a href="//www.qianlima.com/gjxx/tag18/" target="_blank" >建材</a>
+                        <a href="//www.qianlima.com/gjxx/tag19/" target="_blank" >建设</a>
+                        <a href="//www.qianlima.com/gjxx/tag13/" target="_blank" >电梯</a>
+                        <a href="//www.qianlima.com/gjxx/tag91/" target="_blank" >管道管材</a>	<br>
+
+                        <a href="//www.qianlima.com/gjxx/tag112/" target="_blank" >净化</a>
+                        <a href="//www.qianlima.com/gjxx/tag141/" target="_blank" >试剂</a>
+                        <a href="//www.qianlima.com/gjxx/tag143/" target="_blank" >超声波B超</a>
+                        <a href="//www.qianlima.com/gjxx/tag172/" target="_blank" >仪器仪表</a>	<br>
+
+                        <a href="//www.qianlima.com/gjxx/tag196/" target="_blank" >水泵</a>
+                        <a href="//www.qianlima.com/gjxx/tag213/" target="_blank" >化工设备</a>
+                        <a href="//www.qianlima.com/gjxx/tag219/" target="_blank" >能源化工</a>
+                        <a href="//www.qianlima.com/gjxx/tag298/" target="_blank" >广告</a><br>
+
+                        <a href="//www.qianlima.com/gjxx/tag291/" target="_blank" >办公设备</a>
+                        <a href="//www.qianlima.com/gjxx/tag317/" target="_blank" >软件</a>
+                        <a href="//www.qianlima.com/gjxx/tag321/" target="_blank" >数字数显</a>
+                        <a href="//www.qianlima.com/gjxx/tag324/" target="_blank" >止回阀调节阀</a><br>
+
+                        <a href="//www.qianlima.com/gjxx/tag351/" target="_blank" >台式机</a>
+                        <a href="//www.qianlima.com/gjxx/tag358/" target="_blank" >铝材药材</a>
+                        <a href="//www.qianlima.com/gjxx/tag419/" target="_blank" >肉类</a>
+                        <a href="//www.qianlima.com/gjxx/tag440/" target="_blank" >纱窗窗帘</a>	<br>
+
+                        <a href="//www.qianlima.com/gjxx/tag516/" target="_blank" >坐垫坐便</a>
+                        <a href="//www.qianlima.com/gjxx/tag227/" target="_blank" >橡胶</a>
+                        <a href="//www.qianlima.com/gjxx/tag21/" target="_blank" >泥处理</a>
+                        <a href="//www.qianlima.com/gjxx/tag132/" target="_blank" >医保药品</a>	<br>
+
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- 招标热词和采购热词合并 结束-->
+        <div id="picBox">
+            <!-- 广告位：内容详情页C3 -->
+<script>
+(function() {
+    var s = "_" + Math.random().toString(36).slice(2);
+    document.write('<div id="' + s + '"></div>');
+    (window.slotbydup=window.slotbydup || []).push({
+        id: '5871753',
+        container: s,
+        size: '271,177',
+        display: 'inlay-fix'
+    });
+})();
+</script>
+        </div>
+
+        <div class="contentR7">
+            <div class="jingpin">
+                <dl class="np1">
+                    <dt>全国免费信息服务热线：<font id="400font" color=red style="font-size:15px">400-688-2000</font>；</dt>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="clear" style="clear: both;"></div>
+</div>
+<!-- 广告js-->
+<script type="text/javascript">
+    var disableCacheParam = new Date().getTime();
+    document.write('<link href="//gw-static.qianlima.com/0cdn/qlmPatchJS/pc/adsense/advertisement.css?_=' + disableCacheParam + '" type="text/css" rel="stylesheet" />');
+    document.write('<script src="//gw-static.qianlima.com/0cdn/qlmPatchJS/pc/adsense/advertisement.js?_=' + disableCacheParam + '" type="text/javascript"><\/script>');
+
+</script>
+<!-- 大数据广告结束 -->
+<div id="detail_user_state_app"></div>
+<script src="//gw-static.qianlima.com/0cdn/common/js/jquery/1.12.4/jquery-1.12.4.min.js"></script>
+<script src="//gw-static.qianlima.com/0qlmgw/seo_freemarker/js/seo/qlm_referer.js" type="text/javascript" defer="defer" charset="UTF-8"></script>
+<script src="//www.qianlima.com/detail_new_regist/js/vendors~app.4940c69f.js" type="text/javascript" defer="defer" charset="UTF-8"></script>
+<script
+        id="pointClient"
+        data-page-type="SEO_PC" charset="utf-8"
+        src="//gw-static.qianlima.com/0cdn/static/front/qlmBidding1_ForJSP/js/pointClient.js">
+</script>
+<script src="https://gw-static.qianlima.com/0qlmgw/seo_freemarker/js/seo/loginDialogGBKDetail.js?_t=1780449775574"></script>
+
+
+<!-- 采集数据页面 -->
+    
+	<input id="refererUrl" type="hidden" value="null">
+	<input id="contentId2" type="hidden" value="384768387">
+	<input id="subscribe" type="hidden" value="1">
+	<script type="text/javascript" src="//www.qianlima.com/css/newweb/add_Behavior_record.js"></script>
+
+
+
+
+<link href="//gw-static.qianlima.com/gw/css/newweb/default.css" type="text/css" rel="stylesheet"/>
+
+
+
+	
+
+
+<script src="https://gw-static.qianlima.com/0cdn/static/front/qlmBidding1_ForJSP/js/for400BottomBanner.js?_t=1780449775575" charset="utf-8" type="text/javascript"></script>
+
+	
+
+<div class="bottom">
+        	<div class="footer">
+    <p><a href="//www.qianlima.com/" target="_blank">千里马首页</a> ┊ <a href="//www.qianlima.com/about/about.shtml" target="_blank" rel="nofollow">关于我们</a> ┊ <a  href="//www.qianlima.com/about/contact.shtml" onctarget="_blank" rel="nofollow">联系我们</a> ┊ <a href="//www.qianlima.com/common/cgal.jsp" target="_blank" rel="nofollow">成功案例</a> ┊ <a href="//www.qianlima.com/about/huiyuan.shtml" target="_blank" rel="nofollow"><font color=red>会员服务</font></a> ┊ <a href="//www.qianlima.com/about/fkfs.shtml" target="_blank" rel="nofollow">付款方式</a> ┊ <a href="//www.qianlima.com/common/law_list.jsp" target="_blank" rel="nofollow">招标法规</a> ┊ <a href="//www.qianlima.com/about/copyright.shtml" target="_blank" rel="nofollow">网站声明</a> ┊ <a href="//www.qianlima.com/about/yqlj.shtml" target="_blank" rel="nofollow">友情链接</a> ┊ <a href="//www.qianlima.com/common/sitemap.html" target="_blank" >网站地图</a> ┊ <a onclick="addEnshrine_Static()" href="javascript:window.external.AddFavorite('//www.qianlima.com/','千里马招标网')" rel="nofollow">收藏本站</a></p>
+                  <p id="footer_banquan">
+				<p id="footer_dizhi">地址：北京市海淀区上地东路1号院1号楼8层A801-5 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 客服电话：400-688-2000</p>
+				<div style="width:300px;margin:0 auto; padding:20px 0;">
+		 		<a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802022728" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;"><img src="" style="float:left;"/><p style="float:left;height:20px;line-height:20px;margin: 0px 0px 0px 5px; color:#939393;"><img src="//gw-static.qianlima.com/gw/newDefault/images/beian.png" />京公网安备 11010802022728号</p></a>
+		 	</div></p>
+				 	
+                  
+                  	<p>
+	                  	<span><a href="javascript:openwin('http://net.china.cn/')" target="_blank" rel="nofollow"><img src="//gw-static.qianlima.com/gw/newDefault/images/bot_1.gif" width="118" height="48" /></a></span>
+	                    <span><a href="javascript:openwin('http://www.bj.cyberpolice.cn/index.do')" target="_blank" rel="nofollow"><img src="//gw-static.qianlima.com/gw/newDefault/images/bot_2.gif" width="118" height="48" /></a></span>
+                    </p>
+					<p>
+
+				    <script type="text/javascript">
+					    function addEnshrine_Static(){
+					    	var url=window.location.href;//当前页面url
+					    	var action=1;
+					        var userName=getCookie('qlm_username');
+					        var ifMoNiLogin=getCookie('cookie_insert_log');
+					        if(userName!=''&&userName!=undefined&&url!=''&&url!=undefined &&ifMoNiLogin!='1'){
+					        	$.post("//www.qianlima.com/common/add_Behavior_record.jsp",{"userName":userName,"url":url,"action":action});
+					         }
+					    }
+				    </script>
+				</p>
+					
+	     </div>
+        </div>			
+      <div class="areaf" style="height:90px; width:100%;background-color:#fff;"></div>
+
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm  = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?5dc1b78c0ab996bd6536c3a37f9ceda7";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm,s);
+    })();
+</script>
+<script>
+    <!--百度推送-->
+    (function(){
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        }
+        else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+<script>(function(){
+    <!--360推送-->
+	var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+	document.write('<script src="' + src + '" id="sozz"><\/script>');
+})();
+</script>
+<script type="text/javascript">
+    //底部 版权
+    $(document).ready(function(){
+        var myDate = new Date();
+        var tYear = myDate.getFullYear();
+        $("#footer_banquan").html("版权所有 2008-"+tYear+" 北京千里马网信科技有限公司 www.qianlima.com 京ICP证160587号 京ICP备16007318号 ");
+    });
+</script>
+
+
+
+<SCRIPT LANGUAGE="JavaScript">function check_search(obj){
+    var q=document.getElementById("fkeyword").value;
+    if(q=='请输入您要搜索的内容'){
+        document.getElementById("fkeyword").value='';
+    }
+} // </SCRIPT> <SCRIPT LANGUAGE="JavaScript"> // </SCRIPT>
+<script type="text/javascript">var timeout         = 500;var closetimer		= 0;var ddmenuitem      = 0;
+// open hidden layer
+function mopen(id)
+{	// cancel close timer
+    mcancelclosetime();
+    // close old layer
+    if(ddmenuitem) ddmenuitem.style.visibility = 'hidden';
+    // get new layer and show it
+    ddmenuitem = document.getElementById(id);ddmenuitem.style.visibility = 'visible';
+}
+// close showed layer
+function mclose()
+{if(ddmenuitem) ddmenuitem.style.visibility = 'hidden';}
+// go close timer
+function mclosetime()
+{closetimer = window.setTimeout(mclose, timeout);}
+// cancel close timer
+function mcancelclosetime()
+{if(closetimer)
+{window.clearTimeout(closetimer);closetimer = null;}
+}
+// close layer when click-out
+document.onclick = mclose;
+// -->
+</script>
+<!--top结束-->
+
+<SCRIPT LANGUAGE="JavaScript">function check_search1(obj){
+
+    var q1=document.getElementById("b_fkeyword").value;
+    if(q1=='请输入您要搜索的内容'){
+        document.getElementById("b_fkeyword").value='';
+    }
+} // </SCRIPT>
+<script type="text/javascript">
+    jQuery(".close-f").click(function (){
+        jQuery(".scroll").slideUp(function(){
+            jQuery(".scroll").remove();
+        });
+    })
+</script>
+<script type="text/javascript">
+    var userid=0;
+    var ctype = '3';
+    var catid = 43;
+    if(catid > 100){
+        ctype = '' + catid;
+    }
+    $(function(){
+        if(userid > 0){
+            recordBehavior({'oid': 28, 'deed': '0', 'cid' : '384768387', 'ctype' : ctype});
+        }
+        showScroll();
+        function showScroll(){
+            $(window).scroll( function() {
+                var scrollValue=$(window).scrollTop();
+                scrollValue >100 ? $('div[class=scroll]').fadeIn():$('div[class=scroll]').fadeOut();
+            } );
+        }
+        $(".shut-gg").click(function(){
+            $('.guangao').hide();
+        });
+    })
+    //针对js下载做的单独处理
+    function myopen(id){
+        var url="http://bidding.sdic.com.cn:8080/projectname/reglogins/entity/iczsupplyreginfo/download.do?id="+id+'&flag=nw';
+        window.open(url);
+    }
+</script>
+
+
+
+
+
+<input id="acsUserIdStr" type="hidden" value="364795E80B1C83CFF37CEFB81402E4FF"/>
+<input id="acsDengjiStr" type="hidden" value="364795E80B1C83CFF37CEFB81402E4FF"/>
+<input id="acsContentIdStr" type="hidden" value="FDD6F9003BBC2E8745EED3936A83AF6D"/>
+<script type="text/javascript">
+    var back_url = location.href;
+    $("#urlPath").val(back_url);
+</script>
+
+<script type="text/javascript" src="//www.qianlima.com/css/newweb/jquery-1.8.3.min.js"></script>
+
+<script type="text/javascript">
+    $(function (){
+
+        $(".shengj-img").on('click',function(){
+            $("#nav-rig-upload").show();
+            $(".nav-upload").show();
+        })
+        $("#rig-upload-del").click(function(){
+            $("#nav-rig-upload").hide();
+            $(".nav-upload").hide();
+        });
+    })
+</script>
+
+
+
+
+
+<script type="text/javascript">
+    var BASE_URL = "//api.qianlima.com/detail/";
+    // var BASE_URL = "http://117.79.92.66:9030/";
+    var USER_DATA = '';
+    var cookieInsertLog = +" ";
+    $(function() {
+        if (cookieInsertLog !== 1){
+            getfindUserContent();
+        }
+        //显示第一个弹窗
+        $(".upload-btn").click(function(){
+            $("#nav-rig-upload").show();
+            $(".nav-upload").show();
+        });
+
+    });
+
+    //获取用户信息
+    function getfindUserContent() {
+        $.ajax({
+            url: "//api.qianlima.com/user/api/member/single/findUserContent",
+            type: 'get',
+            xhrFields: {
+                withCredentials: true
+            },
+            crossDomain: true,
+            success: function(res) {
+                if (res.code == 200) {
+                    USER_DATA = res.data;
+                }
+            }
+        });
+    }
+</script>
+
+
+<script type="text/javascript">
+    $(function() {
+        var _isLogin = _getCookie("qlm_username") && _getCookie("qlm_password");
+        $("#sddm").html((_isLogin ?
+                '<li><a href="//www.qianlima.com/enterprise_account/index.html" target="_blank" class="blue121 enterprise-btn">企业会员中心</a></li>' :
+                '<li><a href="https://vip.qianlima.com/login.html?redirect=http%3A%2F%2Fwww.qianlima.com%2Fenterprise_account%2Findex.html" target="_blank" class="blue121 enterprise-btn">企业版登陆</a></li>'
+            ) +
+            '<li><a href="#" onmouseover="mopen(\'m5\')" onmouseout="mclosetime()" class="more area-more-btn">地区分站</a>' +
+            '<div id="m5" onmouseover="mcancelclosetime()" onmouseout="mclosetime()">' +
+            '<ul class="fenquwrap">' +
+            '<li><span class="fenqu">华北</span><a href="//www.qianlima.com/zb/area_2/" class="blue121" target="_blank" title="北京招标网">北京</a><a href="//www.qianlima.com/zb/area_26/" class="blue121" target="_blank" title="天津招标网">天津</a><a href="//www.qianlima.com/zb/area_9/" class="blue121"  target="_blank" title="河北招标网">河北</a><a href="//www.qianlima.com/zb/area_22/" class="blue121" target="_blank" title="山西招标网">山西</a><a href="//www.qianlima.com/zb/area_18/" class="blue121" target="_blank" title="内蒙古招标网">内蒙古</a></li>' +
+            '<li><span class="fenqu">华中</span><a href="//www.qianlima.com/zb/area_10/" class="blue121" target="_blank" title="河南招标网">河南</a><a href="//www.qianlima.com/zb/area_12/" target="_blank" title="湖北招标网" class="blue121">湖北</a><a href="//www.qianlima.com/zb/area_13/" target="_blank" title="湖南招标网" class="blue121">湖南</a><a href="//www.qianlima.com/zb/area_16/" target="_blank" title="江西招标网" class="blue121">江西</a></li>' +
+            '<li><span class="fenqu">华南</span><a href="//www.qianlima.com/zb/area_5/" target="_blank" title="广东招标网" class="blue121">广东</a><a href="//www.qianlima.com/zb/area_6/" target="_blank" title="广西招标网" class="blue121">广西</a><a href="//www.qianlima.com/zb/area_8/" target="_blank" title="海南招标网" class="blue121">海南</a></li>' +
+            '<li><span class="fenqu">东北</span><a href="//www.qianlima.com/zb/area_14/" target="_blank" title="吉林招标网" class="blue121">吉林</a><a href="//www.qianlima.com/zb/area_17/" target="_blank" title="辽宁招标网" class="blue121" >辽宁</a><a href="//www.qianlima.com/zb/area_11/" target="_blank" title="黑龙江招标网" class="blue121">黑龙江</a></li>' +
+            '<li><span class="fenqu">西北</span><a href="//www.qianlima.com/zb/area_23/" target="_blank" title="陕西招标网" class="blue121">陕西</a><a href="//www.qianlima.com/zb/area_4/" target="_blank" title="甘肃招标网" class="blue121">甘肃</a><a href="//www.qianlima.com/zb/area_19/" target="_blank" title="宁夏招标网" class="blue121">宁夏</a><a href="//www.qianlima.com/zb/area_20/" target="_blank" title="青海招标网" class="blue121">青海</a><a href="//www.qianlima.com/zb/area_28/" target="_blank" title="新疆招标网" class="blue121">新疆</a></li>' +
+            '<li><span class="fenqu">华东</span><a href="//www.qianlima.com/zb/area_21/" target="_blank" title="山东招标网" class="blue121">山东</a><a href="//www.qianlima.com/zb/area_1/" target="_blank" title="安徽招标网" class="blue121">安徽</a><a href="//www.qianlima.com/zb/area_24/" target="_blank" title="上海招标网" class="blue121">上海</a><a href="//www.qianlima.com/zb/area_15/" target="_blank" title="江苏招标网" class="blue121">江苏</a><a href="//www.qianlima.com/zb/area_30/" target="_blank" title="浙江招标网" class="blue121">浙江</a><a href="//www.qianlima.com/zb/area_3/" target="_blank" title="福建招标网" class="blue121">福建</a></li>' +
+            '<li><span class="fenqu">西南</span><a href="//www.qianlima.com/zb/area_29/" target="_blank" title="云南招标网" class="blue121">云南</a><a href="//www.qianlima.com/zb/area_7/" target="_blank" title="贵州招标网" class="blue121">贵州</a><a href="//www.qianlima.com/zb/area_25/" target="_blank" title="四川招标网" class="blue121">四川</a><a href="//www.qianlima.com/zb/area_31/" target="_blank" title="重庆招标网" class="blue121">重庆</a><a href="//www.qianlima.com/zb/area_27/" target="_blank" title="西藏招标网" class="blue121">西藏</a></li>' +
+            '</ul>' +
+            '</div>' +
+            '</li>');
+
+        function _getCookie(name) {
+            var arr,
+                reg = new RegExp("(^| )" + name + "=([^;]*)(;|$)");
+
+            if ((arr = document.cookie.match(reg))) return unescape(arr[2]);
+            else return null;
+        }
+    });
+</script>
+
+<script type="text/javascript">
+
+    function openCompany(mtype,ev){
+        var userid=0;
+        var usertype=0;
+        var contentid=384768387;
+        $.ajax({
+            type: "get",
+            url: "//www.qianlima.com/common/detail_preview_company.jsp",
+            data:{user_id:userid,user_type:usertype,contentid:contentid,mtype:mtype},
+            dataType : "json",
+            async:true,
+            success: function (data) {}
+        });
+        if(mtype == 2){
+            window.open("http://qyzx.qianlima.com/");
+        }else if(mtype == 4){
+            var acsUserId = $("#acsUserIdStr").val();
+            var acsDengji = $("#acsDengjiStr").val();
+            var acsContentId = $("#acsContentIdStr").val();
+            window.open("//www.qianlima.com/enterprise/detail_enterprise.html?userid="+acsUserId+"&usertype="+acsDengji+"&contentid="+acsContentId+"&company="+ev);
+        }
+
+    }
+    function overPopFree() {
+        $('#popoverFree').css({"display":"block"});
+    }
+    function outPopFree () {
+        $('#popoverFree').css({"display":"none"});
+
+    }
+
+    function businessScopeSlice(businessScope){
+        if("undefined" == businessScope){
+            businessScope = "";
+        }else if(businessScope.length > 60){
+            businessScope=  businessScope.slice(0,60)+"...";
+        }
+        return businessScope;
+    }
+    function strSlice(str){
+        var startTerm = "----";
+        var endTerm = "----";
+        var businessTerm = "";
+        if(str.length >= 29){
+            startTerm = format(parseInt(str.slice(0,13)));
+            endTerm = format(parseInt(str.slice(16,29)));
+        }else if(str.length >= 20){
+            if(str.slice(0,4) != "undefined"){
+                startTerm = format(parseInt(str.slice(0,13)));
+            }else{
+                endTerm = format(parseInt(str.slice(7,20)));
+            }
+
+        }
+        businessTerm = startTerm+" 至 "+endTerm;
+        return businessTerm;
+    }
+
+    function add0(m){return m<10?'0'+m:m }
+    function format(shijianchuo){
+//shijianchuo是整数，否则要parseInt转换
+        var time = new Date(shijianchuo);
+        var y = time.getFullYear();
+        var m = time.getMonth()+1;
+        var d = time.getDate();
+        return y+'-'+add0(m)+'-'+add0(d);
+    }
+
+    var oTimer=null;
+
+    //鼠标移出事件
+    function goOut(obj){
+        oTimer=setTimeout(function () {
+            $("body #popover").remove();
+            oTimer=null;
+        },1000);
+    }
+    //鼠标悬浮事件
+    function preview(o) {
+        if(oTimer) {
+            clearTimeout(oTimer);
+            oTimer=null;
+        }
+        var ev = $(o).attr("name");
+        var explorer =navigator.userAgent;
+        // 得到位置
+        var offset = $(o).offset();
+        // 得到位置
+        var left1 = offset.left -160;
+        // 得到位置  encodeURI(ev)
+        var top1 = offset.top + 20;
+        // onmouseover="overPop();" onmouseout="outPop();"
+        var _popover =
+            '<div id="popover" class="popover" onmouseover="overPop();" onmouseout="outPop();">' +
+            '<div class="arrow" style="left: 50%;"></div>' +
+            '<div id="popover-content" class="popover-content"></div>' +
+            '</div>';
+
+        $('body').append(_popover);
+        $('#popover').css({"top":top1, "left":left1, "display":"block"});
+        var _popLoadingContent =
+            '<p style="padding:15px 0;text-align: center;"><img style="width: 80px;height: 80px;" src="//gw-static.qianlima.com/gw/loading.gif"></p>' +
+            '<p style="text-align: center;">正在加载中...</p>';
+        $('#popover-content').html('').append(_popLoadingContent);
+        $.ajax({
+            type: "get",
+            url: "//center.qianlima.com/preview_qy.jsp",
+            data:{gsmc:ev},
+            dataType : "jsonp",
+            async:false,
+            success: function (data) {
+
+                var obj = data;
+                //console.log(obj);
+                if(obj.flag == 0){
+                    var _popContent =
+                        '<p>您的中标库服务已到期，请联系客服！</p>' +
+                        '<p>咨询电话：400-688-2000</p>';
+                    $('#popover-content').html('').append(_popContent);
+                }else if(obj.flag == 2){
+                    var _popContent =
+                        '<p>您的中标库免费条数已用尽，请联系您的专属客服！</p>' +
+                        '<p>咨询电话：400-688-2000</p>';
+                    $('#popover-content').html('').append(_popContent);
+                }else if(obj.flag == -1){
+                    var _popContent =
+                        '<p>该企业暂无联系方式！</p>' +
+                        '<p>咨询电话：400-688-2000</p>';
+                    $('#popover-content').html('').append(_popContent);
+                }else if(obj.flag == 1){
+                    // var _qlmservicelxt='';
+                    // for(var item in obj.submsg){
+                    //     _qlmservicelxt =_qlmservicelxt+ '<li>'+'<span class="name">' + obj.submsg[item].lxr + '</span>'+'<span class="phoneNumber">'+obj.submsg[item].phone+'</span></li>'
+                    // };
+                    // var _popContent =
+                    //     '<h3>' + obj.company + '<h3>' +'<div class="contactBox"><img src="//gw-static.qianlima.com/gw/newDefault/images/detail_user.png" alt=""><p class="contactUser" style="margin-top: -17px;margin-left: 24px;">联系人：</p><ul>'+_qlmservicelxt+'</ul></div>'+
+                    //     '<div class="address"><img src="//gw-static.qianlima.com/gw/newDefault/images/detail_address.png" alt=""><p class="addressTxt" style="margin-top: -18px;margin-left: 24px;">地址：</p><p  class="txt">' + obj.address + '</p></div>' +
+                    //     '<div class="beizhu"><p style="font-size:12px;color:#B0B0B0">该联系方式是千里马数据库提供，仅供参考</p></div>';
+                    // if(obj.totalCou >0){
+                    //     _popContent =
+                    //         '<h3>' + obj.company + '<h3>' +'<div class="contactBox"><img src="//gw-static.qianlima.com/gw/newDefault/images/detail_user.png" alt=""><p class="contactUser" style="margin-top: -17px;margin-left: 24px;">联系人：</p><ul>'+_qlmservicelxt+'</ul></div>'+
+                    //         '<div class="address"><img src="//gw-static.qianlima.com/gw/newDefault/images/detail_address.png" alt=""><p class="addressTxt" style="margin-top: -18px;margin-left: 24px;">地址：</p><p  class="txt">' + obj.address + '</p></div>' +
+                    //         '<div class="beizhu"><p style="font-size:12px;color:#B0B0B0">该联系方式是千里马数据库提供，仅供参考</p><p class="itemNum">您共有免费条数<span class="red">'+obj.totalCou+'</span>,现已用<span class="red">'+obj.useCou+'</span>,剩余<span class="red">'+obj.otherCou+'</span>条</p></div>';
+                    // }
+
+                    var _popContent =
+                        '<div class="popTitle">'+obj.company+'</div>'+
+                        '	<div class="contact">'+
+                        '		<div class="popItem">'+
+                        '		<span class="left">联系方式：</span>'+
+                        '	</div>';
+                    for(var item in obj.submsg) {
+
+                        _popContent +='	<div class="popItem contactItem">' +
+                            '	<span class="left">' + obj.submsg[item].lxr + '</span>' +
+                            '		<span class="right">' + obj.submsg[item].phone + '</span>' +
+                            '		</div>';
+                    }
+                    _popContent +='	<div class="popItem">' +
+                        '		<span class="left">地址：</span>' +
+                        '	<span class="right">'+obj.address+'</span>' +
+                        '	</div>' +
+                        '		<div class="gtip">该联系方式是千里马数据库提供，仅供参考</div>' +
+                        '	</div>';
+
+                    $('#popover-content').html('').append(_popContent);
+                }else if(obj.flag == 3){
+                    if (!obj.name || $.isEmptyObject(obj.name)){
+                        obj.name="暂无";
+                    }
+                    if (!obj.regStatus || $.isEmptyObject(obj.regStatus)){
+                        obj.regStatus="暂无";
+                    }
+                    if (!obj.companyOrgType || $.isEmptyObject(obj.companyOrgType)){
+                        obj.companyOrgType="暂无";
+                    }else {
+                        if (obj.companyOrgType.length>18){
+                            obj.companyOrgType=obj.companyOrgType.substring(0,18)+"...";
+                        }
+                    }
+                    if (!obj.phoneNumber || $.isEmptyObject(obj.phoneNumber)){
+                        obj.phoneNumber="暂无";
+                    }
+                    if (!obj.email || $.isEmptyObject(obj.email)){
+                        obj.email="暂无";
+                    }
+                    if (!obj.address || $.isEmptyObject(obj.address)){
+                        obj.address="暂无";
+                    }
+                    if(obj.industrialDetail){
+                        if (!obj.industrialDetail.industry || $.isEmptyObject(obj.industrialDetail.industry)){
+                            obj.industrialDetail.industry="暂无";
+                        }
+                        if (!obj.industrialDetail.regCapital|| $.isEmptyObject(obj.industrialDetail.regCapital)){
+                            obj.industrialDetail.regCapital="暂无";
+                        }
+                        if (!obj.industrialDetail.estiblishTime || $.isEmptyObject(obj.industrialDetail.estiblishTime)){
+                            obj.industrialDetail.estiblishTime="暂无";
+                        }else{
+                            obj.industrialDetail.estiblishTime = fmtDate(obj.industrialDetail.estiblishTime);
+                        }
+                        if (!obj.industrialDetail.businessScope || $.isEmptyObject(obj.industrialDetail.businessScope)){
+                            obj.industrialDetail.businessScope="暂无";
+                        }else {
+                            if (obj.industrialDetail.businessScope.length>60){
+                                obj.industrialDetail.businessScope=obj.industrialDetail.businessScope.substring(0,60)+"...";
+                            }
+                        }
+                    }else{
+                        obj.industrialDetail = {};
+                        obj.industrialDetail.industry="暂无";
+                        obj.industrialDetail.regCapital="暂无";
+                        obj.industrialDetail.estiblishTime="暂无";
+                        obj.industrialDetail.businessScope="暂无";
+                    }
+
+                    var _popContent =
+                        '<div class="popTitle-vip">'
+                        +'<span>'+obj.name+'</span>'
+                        +'</div>'
+                        +'<div class="tit-vip  ">'
+                        +'<span class="zai-free">'+obj.regStatus+'</span>'
+                        +'<span class="gu-free" >'+obj.companyOrgType+'</span>'
+                        +'</div>'
+                        +'<div class="tit-vip nb-free">'
+                        +'<span class="zhu-free">电&nbsp;&nbsp;话：</span>'
+                        +'<span class="qian-free">'+obj.phoneNumber+'</span>'
+                        +'</div>'
+                        +'<div class="tit-vip nb-free">'
+                        +'<span class="zhu-free">邮&nbsp;&nbsp;箱：</span>'
+                        +'<span class="qian-free">'+obj.email+'</span>'
+                        +'</div>'
+                        +'<div class="tit-vip nb-free">'
+                        +'<span class="zhu-free">地&nbsp;&nbsp;址：</span>'
+                        +'<span class="qian-free">'+obj.address+'</span>'
+                        +'</div>'
+                        +'<div class="tit-vip nb-free">'
+                        +'<span class="zhu-free">行&nbsp;&nbsp;业：</span>'
+                        +'<span class="qian-free">'+obj.industrialDetail.industry+'</span>'
+                        +'</div>'
+                        +'<div class="tit-vip nb-free">'
+                        +'<span class="zhu-free">注册资本：</span>'
+                        +'<span class="qian-free">'+obj.industrialDetail.regCapital+'</span>'
+                        +'</div>'
+                        +'<div class="tit-vip nb-free">'
+                        +'<span class="zhu-free">注册时间：</span>'
+                        +'<span class="qian-free">'+obj.industrialDetail.estiblishTime+'</span>'
+                        +'</div>'
+                        +'<div class="tit-vip nb-free" style="line-height:20px">'
+                        +'<span class="zhu-free zhu-1-free">经营范围：</span>'
+                        +'<span class="qian-free">'+ obj.industrialDetail.businessScope+'</span>'
+                        +'</div>'
+                        +'<div class="tit-vip nb-free">';
+
+                    if(obj.totalCou > 0){
+                        _popContent +=
+                            '<span style="color:#666666">(可免费看<font style="color:#BE523F">'+obj.otherCou+'</font>条/共'+obj.totalCou+'条)</span>';
+                    }
+
+                    _popContent +=
+                        "<span class='qu-free' style='float:right;' onclick=openCompany(4,'"+encodeURI(obj.name)+"')>查看更多线索></span>"
+                        +'</div>';
+
+                    if (obj.submsg!=null&&obj.submsg!="") {
+                        _popContent +=
+                            '<div class="moreBtn btnMore" id="btnMore" style="color: red;">更多>>' +
+                            '<div class="elseBox">' +
+                            '<div class="popWrap">' +
+                            '<div class="popTitle">' + obj.name + '</div>' +
+                            '<div class="contact">' +
+                            '<div class="popItem">' +
+                            '<span class="left">联系方式：</span>' +
+                            '</div>';
+                        for (var item in obj.submsg) {
+                            _popContent += '	<div class="popItem contactItem">' +
+                                '	<span class="left">' + obj.submsg[item].lxr + '</span>' +
+                                '		<span class="right">' + obj.submsg[item].phone + '</span>' +
+                                '		</div>';
+                        }
+                        _popContent +=
+                            '<div class="popItem contactItem">' +
+                            '<span class="left">地址：</span>' +
+                            '<span class="right">' + obj.address + '</span>' +
+                            '</div>' +
+                            '<div class="gtip">该联系方式是千里马数据库提供，仅供参考</div>' +
+                            '</div>' +
+                            '</div>' +
+                            '</div>' +
+                            '</div>';
+                    }
+                    $('#popover-content').html('').append(_popContent);
+                }
+                openCompany(3,ev);//记录日志
+            },
+            error:function(){
+                alert("error");
+            }
+        });
+    }
+
+    function overPop () {
+        if(oTimer) {
+            clearTimeout(oTimer);
+            oTimer=null;
+        }
+    }
+
+    function outPop () {
+        oTimer=setTimeout(function () {
+            $("body #popover").remove();
+            oTimer=null;
+        },1000);
+    }
+
+    function fmtDate(obj){
+        var date =  new Date(obj);
+        var y = 1900+date.getYear();
+        var m = "0"+(date.getMonth()+1);
+        var d = "0"+date.getDate();
+        return y+"-"+m.substring(m.length-2,m.length)+"-"+d.substring(d.length-2,d.length);
+    }
+</script>
+<div id="dialogId"></div>
+<div id="dialogId_out"></div>
+<script type="text/javascript">
+    $(function(){
+        var nav = $('#bat li');
+        var content = $('#tnetnoc ul');
+        $(nav).each(function(index){
+            $(this).hover(function(){
+                $(this).addClass('tnerruc').siblings().removeClass('tnerruc');
+                $(content).eq(index).show().siblings().hide();
+            })
+        })
+    })
+</script>
+<script src="//gw-static.qianlima.com/0qlmgw/seo_freemarker/js/seo/qlm_referer.js"></script>
+
+<input type="hidden" class="zhaobiaoUnit" value="" />
+
+
+<script type="text/javascript">
+    
+    //填充招标0 /中标信息1
+    function fillZb(x0,zhaobiaoUnit) {
+        if (zhaobiaoUnit!=null && zhaobiaoUnit!= ""){
+            $.ajax({
+                type:"get",
+                url:"//www.qianlima.com/common/getZdyMembers.jsp",
+                data:{
+                    userid:0,
+                    projectType:2,
+                    contentId:384768387,
+                    publicType: x0 ? 1 : 2,
+                    userType : 1
+                },
+                success:function(data0){
+                    showX1X2X3(x0,zhaobiaoUnit,data0);
+                }
+            });
+        }
+    }
+    function showX1X2X3(x1,x2,x3) {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        var cmpMsg = x1 ? "中标单位":"招标单位";
+        var yinjian = x1 ? "中标单位":"甲方";
+        var JKtype = x1 ? 2 : 1;
+        var htmlComp =
+            '   <td width="89" align="center" class="bg">'+
+            '      <span class="b2">'+cmpMsg+':</span>'+
+            '    </td>'+
+            '    <td width="195">'+
+            '       <table cellpadding="0" cellspacing="0" border="0" class="table1"><tr><td><span class="d2">'+x2+'</span></td></tr></table>'+
+            '   </td>';
+        var htmlRefer =
+            '   <td width="89" align="center" class="bg">'+
+            '      <span class="b2">找人引荐:</span>'+
+            '    </td>'+
+            '    <td width="195">'+
+            '       <table cellpadding="0" cellspacing="0" border="0" class="table1">'+
+            '           <tr>'+
+            '               <td width="150px"><span class="d2">请中间人引荐该'+yinjian+'</span></td>' +
+            '               <td><a href="'+x3+'" class="right-href" target="_blank">立刻引荐</a></td>'+
+            '           </tr></table>'+
+            '   </td>';
+        var htmlQYJK =
+            '   <td width="89" align="center" class="bg">'+
+            '      <span class="b2">企业监控:</span>'+
+            '    </td>'+
+            '    <td width="195">'+
+            '       <table cellpadding="0" cellspacing="0" border="0" class="table1">'+
+            '           <tr>'+
+            '               <td width="150px"><span class="d2">监控该单位业务动态</span></td>' +
+            '               <td><div class="btnMonitor" data-cname="'+x2+'" data-ctype="'+JKtype+'">企业监控</div></td>'+
+            '           </tr></table>'+
+            '   </td>';
+        var htmlMJS=
+            '<input id="monitorInfoType" type="hidden" value="'+JKtype+'" />'+
+            '<input id="monitorLv" type="hidden" value="0" />'+
+            '<input id="monitorContentId" type="hidden" value="384768387" />'+
+            '<input id="monitorUid" type="hidden" value="0" />'+
+            '<script type=\'text/javascript\' src=\'//gw-static.qianlima.com/0qlm/js/gwstatic/dialogMonitorGBK.js\'><\/script>';
+
+        $('#buryPtsComp').html(htmlComp);
+        $('#buryPtsRefer').html(htmlRefer);
+        $('#trMonitor').html(htmlQYJK);
+        $('#trMonitorJS').html(htmlMJS);
+    }
+</script>
+
+
+<input type="hidden" id="buryStatus" value="false"/>
+
+
+
+<script type="text/javascript">
+    $(function () {
+        // 2.0广告
+        var contentTpl =`<div class="release" id="rightRelease" style="width: 100%;margin-bottom: 10px;">
+        <a href="https://file-smallv.qianlima.com/0qlm/web_qlmFindDealer/index.html?type=1"><img src="https://gw-static.qianlima.com/gw/invoice/1600227750_ff15ab0f0e.png" width="271" alt=""></a>
+        </div>`;
+        $(".release").before(contentTpl);
+
+    });
+
+</script>
+
+
+
+<script type="text/javascript">
+    $(function () {
+        var tableTRHtml = '<div style="vertical-align: middle;">' +
+            '<div width="276" align="center" style="background: #e0221f;vertical-align: middle;line-height: 40px;">' +
+            '<img src="https://gw-static.qianlima.com/gw/fenzhan/zhaobiao.png" style="width: 100%;height: 50px;line-height: 50px;letter-spacing: 3px;display: inherit;" alt="" />'+
+            '</div>' +
+            '</div>';
+        $('.biaoge').append(tableTRHtml);
+        $('#wen').append(tableTRHtml);
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+    var cnzz_protocol = (("https:" == document.location.protocol) ? "https://" : "http://");
+    document.write(unescape("%3Cspan id='cnzz_stat_icon_1277608403' style=display:none %3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s5.cnzz.com/z_stat.php%3Fid%3D1277608403' type='text/javascript'%3E%3C/script%3E"));
+</script>
+
+
+<link rel="stylesheet" href="//www.qianlima.com/enterprise_compatible/dialog/css/index.css">
+<script src="//gw-static.qianlima.com/0cdn/common/js/jquery/1.9.0/jquery.min.js"></script>
+
+
+<script type="text/javascript" src="//www.qianlima.com/css/newweb/jquery-1.8.3.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+        var cookieUsername = getCookieVal("qlm_username");
+        if(IsNull(cookieUsername)){
+            return ;
+        }
+        var param = {"username": cookieUsername};
+        console.log("detail-username:" + cookieUsername);
+        $.ajax({
+            type: "get",
+            url: "//api.qianlima.com/user/oldOfficialWebsiteUsers/checkUserOpeningSituation",
+            /*            url: "http://117.79.92.66:8090/oldOfficialWebsiteUsers/checkUserOpeningSituation",*/
+            data: param,
+            dataType: "json",
+            success: function (res) {
+                if (res.code != 200) {
+                    console.log("用户信息查询失败")
+                    return;
+                }
+                if (res.data) {
+                    $("#400Text").text("400-900-6616");
+                    $("#400font").text("400-900-6616");
+                    $("#400Img").attr("src", "//gw-static.qianlima.com/0qlmgw/img/gw1/text_400-900-6616.png");
+                }
+            }
+        });
+    });
+
+    function getCookieVal(objName) {
+        var arrStr = document.cookie.split("; ");
+        for (var i = 0; i < arrStr.length; i++) {
+            var temp = arrStr[i].split("=");
+            if (temp[0] == objName) return String(unescape(temp[1] == '""' ? '' : temp[1]));
+        }
+        return "";
+    }
+
+    function IsNull(str) {
+        // return str === undefined || str.length === 0;
+        return str === undefined || str === "undefined"
+            || str === null || str === "null"
+            || str.length === 0;
+    }
+</script>
+</body>
+<!-- InstanceEnd -->
+</html>
+
+
+
+
+
+
+

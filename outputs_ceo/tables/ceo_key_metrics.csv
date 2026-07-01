@@ -1,0 +1,17 @@
+﻿metric,value,source
+全量记录数,5017,unified_smart_canteen_tender.csv
+strong项目数,1858,relevance_level
+strong+medium项目数,1908,relevance_level
+近期机会项目数,1074,阶段=采购意向/招标公告/意见征集/重新招标
+销售机会清单项目数,247,sales_opportunity_list.csv
+P0销售机会,120,priority
+P1销售机会,125,priority
+P2销售机会,2,priority
+异常金额项目数,108,amount_outlier_flag
+无金额或0金额项目数,1378,amount_normalized_yuan
+证据等级D,2762,evidence_level
+证据等级B,1821,evidence_level
+证据等级C,375,evidence_level
+证据等级A,59,evidence_level
+detail_extracted=False,3012,detail_extracted
+detail_extracted=True,2005,detail_extracted

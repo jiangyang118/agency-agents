@@ -1,0 +1,2001 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+	
+
+
+
+
+
+
+
+
+
+<link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>天津市政府采购网</title>
+	<meta name="description" content="天津市电子化政府采购统一平台"/>
+	<meta name="Keywords" content="tianjin,天津,天津市,天津市政府采购网,人民政府,政府采购,政府,www.ccgp-tianjin.gov.cn,http://tjgp.cz.tj.gov.cn/">
+	<meta name="sitename" content="天津市政府采购网"/>
+	<meta name="SiteIDCode" content="1200000090"/>
+	<meta name="ColumnName" content="天津市政府采购网"/>
+	<meta name="ColumnDescription" content="tianjin,天津,天津市,天津市政府采购网,人民政府,政府采购,政府,www.ccgp-tianjin.gov.cn,http://tjgp.cz.tj.gov.cn/">
+	<meta name="ColumnKeywords" content="tianjin,天津,天津市,天津市政府采购网,人民政府,政府采购,政府,www.ccgp-tianjin.gov.cn,http://tjgp.cz.tj.gov.cn/">
+	
+	<!-- <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9" /> -->
+	<meta name="SiteName" content="天津市政府采购网"/>
+	<meta name="SiteIDCode" content="1200000090"/>
+	<meta name="SiteDomain" content="www.ccgp-tianjin.gov.cn"/>
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<link href="/App_Themes/reset.css" rel="stylesheet" type="text/css" />
+	<link href="/App_Themes/WebStyle/Global.css" rel="stylesheet"
+		  type="text/css" />
+	<link href="/App_Themes/WebStyle/index.css" rel="stylesheet"
+		  type="text/css" />
+	<link href="/javascript/control/css/control.css" rel="stylesheet"
+		  type="text/css" />
+	<link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
+	<script src="/javascript/jquery-3.3.1.mim.js" type="text/javascript"></script>
+
+	<!-- 首页庆典 -->
+	<link href="/common/index.css" rel="stylesheet" type="text/css" />
+	<script src="/common/index.js" type="text/javascript"></script>
+	<script src="/javascript/grayscale.js" type="text/javascript"></script>
+	<style>
+		#kefu{ width:120px; height:auto; position:fixed; top:50%; right:5px;z-index:8888; background:#fff; border:1px solid #d1d1d1;border-top:2px solid #ca2d25; display:none; margin-top:parseInt((browser.getWindow().height) / 2 + browser.getScroll().height);}
+		#kefu .top{ width:100%; height:35px; line-height:35px;font-family:"Microsoft YaHei"; font-size:14px; color:#333; font-weight:bold; text-align:center;}
+		#kefu .middle{ font-size:12px; width:100%; text-align:center;}
+		#kefu .middle p{ color:#991C0A;}
+		#kefu .close{float:right; margin-right:10px; margin-top:10px; cursor:pointer;}
+		#ad_left{ width:100px; height:auto; margin-top:70px;}
+		#ad_left .clos{float:right; cursor:pointer;}
+		.right_bar{ width:28px; height:95px; position:fixed; top:50%; right:0; margin-top:parseInt((browser.getWindow().height - 95) / 2 + browser.getScroll().height); z-index:9999;}
+		.right_bar img{cursor:pointer;}
+		<!-- css样式end -->
+	</style>
+</head>
+<body id="body">
+
+<div id="kefu">
+	<div class="top"><img src="/images/close.gif" class="close" />
+		技术支持在线
+	</div>
+	<div class="middle">
+		<a target="_blank" rel="noopener noreferrer" ><img src="/images/qq.png" /></a><br />
+		<p style="padding-bottom:6px;">QQ:1747156841</p>
+		<hr/>
+		<p style="padding-bottom:6px;">
+			微信扫描：<br/>
+			<img src="/images/wx20220304.jpg" width="100px" height="100px"/>
+		</p><br/>
+	</div>
+</div>
+<div class="right_bar">
+	<img src="/images/right_bar.jpg" />
+</div>
+
+<div id="header">
+		<div class="head layoutWidth">
+		<span style="float: right;color: white;font-size: 20px;margin-top: -79px;">
+		<button class="orange-ellipse-btn" id="toolbarSwitch" onclick="EsdInit.openClickFunc();" onkeydown="EsdInit.openKeydownFunc(event);">
+    <i class="fas fa-rocket btn-icon"></i>
+    <span class="btn-text">无障碍</span>
+</button></span>
+			<a id="logo"><img src="/App_Themes/WebStyle/images/logo.png"
+				alt="首页" /></a>
+		</div>
+		<div class="navRow">
+			<div class="layoutWidth clearfix">
+				<div id="globalSearch">
+					<div id="divSearch">
+						<form method="post" target="searchWin"
+							action="/portal/topicView.do" onsubmit="return checkValue()">
+							<input type="hidden" name="method" value="findAllTitle" /> <input
+								type="submit" value="搜索"  class="btnSearch" /> <input autocomplete="off"
+								type="text" class="txtSearch" id="titName" name="name" width="140px"
+								value="请输入标题搜索"
+								onfocus="if(value=='请输入标题搜索'){value=''}"
+								onblur="if (value ==''){value='请输入标题搜索'}" />
+						</form>
+					</div>
+				</div>
+				<script type="text/javascript">
+					$(
+							function() {
+								$("#searchSelect .title").bind("click",
+										function(event) {
+											$(this).next().toggle();
+											event.stopPropagation();
+										})
+
+								$("#searchSelect li").bind("click", function() {
+									var txt = $(this).text();
+									$("#searchSelect .title").text(txt);
+								})
+								$(document).bind("click", function() {
+									$("#searchSelect .showUl").hide();
+								})
+							})
+				</script>
+				<ul id="nav">
+					<li><a href="/" target="_self">首页</a></li>
+					<li><a
+						href="/portal/topicView.do?method=view&view=news&id=709&ver=2&st=1"
+						target="_self">工作动态</a></li>
+					
+					<li><a
+						href="/portal/topicView.do?method=view&view=Infor&id=1665&ver=2&st=1"
+						target="_self">采购信息</a></li>
+					<li><a
+						href="http://cz.tj.gov.cn/zwgk_53713/jggk/ldxx/"
+						target="_self">机构设置</a></li>
+					<li><a
+						href="/portal/topicView.do?method=view&view=zcfg&id=1995&ver=2&st=1"
+						target="_self">政策法规</a></li>
+					<li><a
+						href="/portal/topicView.do?method=view&view=xzzq&id=1912401&ver=2&st=1"
+						target="_self">下载专区</a></li>
+					<li><a
+						href="/wjhb/assembly.jsp"
+						target="_self">热点问答</a></li>
+						<li><a
+						href="/bdcg/bdcg.jsp"
+						target="_self">部队采购</a></li>
+				</ul>
+
+			</div>
+		</div>
+	</div>
+<div id="content">
+	<div class="layoutWidth">
+		<div class="message">
+			欢迎访问天津市政府采购信息管理系统！<span class="sTimes">今天是：<b class="ymd">2026年06月17日 </b><b class="week">星期三</b><b class="lunar">农历五月初三</b></span>
+		</div>
+		<div class="rowIndex clearfix">
+			<div class="userLink">
+				<a class="active">用户登录栏目</a> <a href="glbm_login.jsp" target="_self">监管部门</a>
+				<a href="cgr_login.jsp" target="_self">采购人</a> <a
+					href="dljg_login.jsp" target="_self">代理机构</a> <a
+					href="gys_login.jsp" target="_self">供应商</a> <a
+					href="zjjg_login.jsp" target="_self">专家用户</a>
+			</div>
+			<div class="imgTxtWrap">
+				<div class="newsBox">
+					<div class="top">
+						工作动态<a class="more"
+							   href="/portal/topicView.do?method=view&view=news&id=7019&ver=2&st=1&stmp=Wed Jun 17 09:06:43 CST 2026"
+							   target="_self">更多>></a>
+					</div>
+					<div class="interior" id="newsList">
+						 
+						<ul class="txtList" style="height:280px">
+							
+								 
+									<li><b>·</b><a
+											href="/viewer.do?id=1025074963&ver=2"
+											target="documentViewer1025074963"
+											title="财政部部署2026年度立法工作明确推进《政府采购法实施条例》等修改">财政部部署2026年度立法工作明确推进《政府采购法实施条例》等修改</a><span class="times">2026-6-8</span></li>
+								 
+							
+								 
+									<li><b>·</b><a
+											href="/viewer.do?id=1014665438&ver=2"
+											target="documentViewer1014665438"
+											title="“开局起步‘十五五’”系列主题新闻发布会提及政府采购">“开局起步‘十五五’”系列主题新闻发布会提及政府采购</a><span class="times">2026-5-29</span></li>
+								 
+							
+								 
+									<li><b>·</b><a
+											href="/viewer.do?id=975257403&ver=2"
+											target="documentViewer975257403"
+											title="关于举办2026全国政府采购业务从业人员研修班的通知">关于举办2026全国政府采购业务从业人员研修班的通知</a><span class="times">2026-5-19</span></li>
+								 
+							
+								 
+									<li><b>·</b><a
+											href="/viewer.do?id=1003323502&ver=2"
+											target="documentViewer1003323502"
+											title="全国人大常委会2026年度立法工作计划 《政府采购法》（修改）已列为初次审议项目">全国人大常委会2026年度立法工作计划 《政府采购法》（修改）已列为初次审议项目</a><span class="times">2026-5-18</span></li>
+								 
+							
+								 
+									<li><b>·</b><a
+											href="/viewer.do?id=994004277&ver=2"
+											target="documentViewer994004277"
+											title="中办、国办出台节能降碳意见 深入实施节能产品政府强制采购和优先采购制度">中办、国办出台节能降碳意见 深入实施节能产品政府强制采购和优先采购制度</a><span class="times">2026-5-9</span></li>
+								 
+							
+								 
+									<li><b>·</b><a
+											href="/viewer.do?id=974295910&ver=2"
+											target="documentViewer974295910"
+											title="关于举办2026年天津政府采购代理机构线上培训班的通知">关于举办2026年天津政府采购代理机构线上培训班的通知</a><span class="times">2026-4-22</span></li>
+								 
+							
+								 
+									<li><b>·</b><a
+											href="/viewer.do?id=967349860&ver=2"
+											target="documentViewer967349860"
+											title="全国政府采购工作会议在北京召开">全国政府采购工作会议在北京召开</a><span class="times">2026-4-13</span></li>
+								 
+							
+								 
+									<li><b>·</b><a
+											href="/viewer.do?id=953030067&ver=2"
+											target="documentViewer953030067"
+											title="财政部发布2025年财政政策执行情况报告 政府采购政策效能显著提升">财政部发布2025年财政政策执行情况报告 政府采购政策效能显著提升</a><span class="times">2026-3-30</span></li>
+								 
+							
+						</ul>
+					</div>
+				</div>
+				<div class="imgGun">
+					<ul>
+						
+							
+							<li><a href="https://www.12371.cn/special/20jsizqh/?mcpParams={}" target="_blank" rel="noopener noreferrer"><img
+									src="/uploads/indexImg/202604/20260423.1776908690433.png" width="464" height="345"
+									title="学习贯彻党的二十届四中全会精神 " /></a></li>
+						
+					</ul>
+				</div>
+			</div>
+		</div>
+
+
+		<div class="boxIndex">
+			<div class="top clearfix">
+				<a href="#" onclick="moreAndMore('zcfg',1);" class="more">更多>></a>
+				<h2 class="title">
+					政策法规<input type="hidden" value="0" id="zcfgNum" />
+				</h2>
+				<ul class="tab">
+					<li class="active" id="zcfg0" name="zcfg" topId="1995">国家级<span
+							class="shadow"></span></li>
+					<li id="zcfg1" name="zcfg" topId="1996">市级<span
+							class="shadow"></span></li>
+				</ul>
+			</div>
+			<div class="in clearfix" style="height:206px;">
+				<div class="inLeftColumn">
+					<a>
+						<div class="imgTs"></div>
+						<p style="margin-top: -15px;">政策法规</p>
+					</a>
+				</div>
+				<div id="12222" class="details" style="height:206px;">
+					<ul class="txtList" style="display:block;">
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=1018747634&ver=2"
+									target="documentViewer1018747634"
+									title="财政部 市场监管总局关于推进地方政府采购电子卖场高质量发展的指导意见">财政部 市场监管总局关于推进地方政府采购电子卖场高质量发展的指导意见</a><span class="times">2026-6-2</span></li>
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=1018735969&ver=2"
+									target="documentViewer1018735969"
+									title="财政部办公厅关于印发《政府采购电子卖场产品分类指导标准（2026年版）》的通知">财政部办公厅关于印发《政府采购电子卖场产品分类指导标准（2026年版）》的通知</a><span class="times">2026-6-2</span></li>
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=900037838&ver=2"
+									target="documentViewer900037838"
+									title="关于推动解决政府采购异常低价问题的通知">关于推动解决政府采购异常低价问题的通知</a><span class="times">2026-1-22</span></li>
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=869936135&ver=2"
+									target="documentViewer869936135"
+									title="关于贯彻落实《国务院办公厅关于在政府采购中实施本国产品标准及相关政策的通知》的意见">关于贯彻落实《国务院办公厅关于在政府采购中实施本国产品标准及相关政策的通知》的意见</a><span class="times">2025-12-22</span></li>
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=858934845&ver=2"
+									target="documentViewer858934845"
+									title="财政部办公厅关于印发《政府采购房屋租赁合同（示范文本）》的通知">财政部办公厅关于印发《政府采购房屋租赁合同（示范文本）》的通知</a><span class="times">2025-12-10</span></li>
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=806236748&ver=2"
+									target="documentViewer806236748"
+									title="国务院办公厅关于在政府采购中实施本国产品标准及相关政策的通知">国务院办公厅关于在政府采购中实施本国产品标准及相关政策的通知</a><span class="times">2025-10-9</span></li>
+						
+					</ul>
+					<ul class="txtList" style="display:none;">
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=955025649&ver=2"
+									target="documentViewer955025649"
+									title="天津市财政局关于开展2026年政府采购代理机构专项监督检查工作的通知">天津市财政局关于开展2026年政府采购代理机构专项监督检查工作的通知</a><span class="times">2026-4-1</span></li>
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=955022674&ver=2"
+									target="documentViewer955022674"
+									title="天津市财政局关于印发《天津市政府采购领域招标投标行政监督责任清单》的通知">天津市财政局关于印发《天津市政府采购领域招标投标行政监督责任清单》的通知</a><span class="times">2026-4-1</span></li>
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=874164752&ver=2"
+									target="documentViewer874164752"
+									title="市财政局市工业和信息化局关于深入贯彻落实在政府采购中实施本国产品标准及相关政策的通知">市财政局市工业和信息化局关于深入贯彻落实在政府采购中实施本国产品标准及相关政策的通知</a><span class="times">2025-12-26</span></li>
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=865428745&ver=2"
+									target="documentViewer865428745"
+									title="天津市财政局关于开展2025年市级集中采购机构监督考核的通知">天津市财政局关于开展2025年市级集中采购机构监督考核的通知</a><span class="times">2025-12-17</span></li>
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=747476062&ver=2"
+									target="documentViewer747476062"
+									title="市财政局市公安局市市场监管委关于开展天津市2025年政府采购领域“四类”违法违规行为专项整治工作的通知">市财政局市公安局市市场监管委关于开展天津市2025年政府采购领域“四类”违法违规行为专项整治工作的通知</a><span class="times">2025-7-17</span></li>
+						
+							<li><b>·</b><a
+									href="/viewer.do?id=672280922&ver=2"
+									target="documentViewer672280922"
+									title="天津市财政局关于做好2025年政府采购信息统计工作的通知">天津市财政局关于做好2025年政府采购信息统计工作的通知</a><span class="times">2025-3-6</span></li>
+						
+					</ul>
+				</div>
+			</div>
+		</div>
+
+
+		<div class="rowIndex clearfix">
+			<div class="col4Index">
+				<div class="btnLink">
+					<h2>政府采购机构信息公开</h2>
+					<a
+							href="/portal/topicView.do?method=view&view=jgxx&id=1912390&typeIn=1&ver=2"
+							target="_self"><i class="icon"
+											  style="background-position:left 0;"></i>监督管理部门</a> <a
+						href="/portal/topicView.do?method=Departlist&typeIn=2&view=jgxx&id=1912391"
+						target="_self"><i class="icon"
+										  style="background-position:left 0;"></i>集中采购机构</a> <a
+						href="/portal/topicView.do?method=Departlist&typeIn=3&view=jgxx&id=1912392"
+						target="_self"><i class="icon"
+										  style="background-position:left 0;"></i>采购代理机构</a>
+				</div>
+				<div class="btnLink">
+					<h2>政民零距离</h2>
+					<a href="http://ms.enorth.com.cn/zmljl/bumen/caizhengju/" target="_blank" rel="noopener noreferrer"><i class="icon"
+																								 style="background-position:left -96px;"></i>咨询信箱</a>
+					<a href="http://ms.enorth.com.cn/zmljl/bumen/huifu.html" target="_blank" rel="noopener noreferrer"><i class="icon"
+																								style="background-position:left -64px;"></i>回复统计</a>
+
+				</div>
+				<div class="areas">
+					<p>
+						<a
+								href="/portal/topicView.do?method=view&view=zcfg&id=1995&ver=2&st=1"
+								target="_self"><i class="icon"
+												  style="background-position:right 0;"></i>政策法规</a>
+					</p>
+					<p>
+						<a
+								href="/portal/topicView.do?method=view&view=zqyj&id=1912396&ver=2&st=1"
+								target="_self"><i class="icon"
+												  style="background-position:left -160px;"></i>征求意见</a>
+					</p>
+					<p>
+						<a style="height: 58px;"
+						   href="/portal/topicView.do?method=view&view=cgxe&id=1916195&ver=2"><i
+								class="icon"
+								style="background-position:right -32px; margin-top: 8px;"></i>政府集中采购目录、<br/>政府采购限额标准、<br/>公开招标数额标准</a>
+					</p>
+					<p>
+						<a href="/viewer.do?id=10008782&ver=22" target="_blank" rel="noopener noreferrer"><i class="icon"
+																						 style="background-position:right -64px;"></i>政府采购品目分类目录</a>
+					</p>
+					<p>
+						<a href="https://www.crcrfsp.org.cn" target="_blank" rel="noopener noreferrer"><i class="icon"
+																	  style="background-position:right -96px;"></i>中征应收账款<br />融资服务平台</a>
+					</p>
+					<p>
+						<a
+								href="/portal/topicView.do?method=view&view=xzzq&id=1912401&ver=2"><i
+								class="icon" style="background-position:right -128px;"></i>下载专区</a>
+					</p>
+					<p>
+						<a href="https://gcycloud.cn/gpmall-main-web/index?regionguid=20" target="_self"><i class="icon"
+																													   style="background-position:left -32px;"></i>电子卖场</a>
+					</p>
+				</div>
+				<div class="btnLink">
+					<h2>友情链接</h2>
+					<select dataWidth="200" id="meiti">
+						<option selected="selected">--中国采购媒体--</option>
+						
+							
+						
+							
+								<option value="http://www.ccgp.gov.cn/">中国政府采购网
+								</option>
+							
+						
+							
+						
+							
+								<option value="http://www.cfen.com.cn/">中国财经报网
+								</option>
+							
+						
+							
+						
+							
+								<option value="http://www.caigou2003.com/">政府采购信息网
+								</option>
+							
+						
+							
+								<option value="http://www.cgpnews.cn/">中国政府采购新闻网
+								</option>
+							
+						
+					</select> <select dataWidth="200">
+					<option selected="selected">--采购代理机构网--</option>
+					
+						
+							<option value="http://tjgpc.zwfwb.tj.gov.cn">天津市政府采购中心网
+							</option>
+						
+					
+						
+					
+						
+					
+						
+					
+						
+					
+						
+					
+						
+					
+				</select>
+					<select dataWidth="200">
+						<option selected="selected">--其他网站--</option>
+						
+							
+						
+							
+						
+							
+								<option value="https://cz.tj.gov.cn/">天津市财政局网站
+								</option>
+							
+						
+							
+						
+							
+								<option value="http://xxtj.ccgp.gov.cn/rone/SignOnServlet">地方政府采购信息统计管理系统
+								</option>
+							
+						
+							
+						
+							
+						
+					</select>
+				</div>
+				<a href="https://www.creditchina.gov.cn/" target="_blank" rel="noopener noreferrer"
+				   class="imgLink"> <img
+						src="App_Themes/WebStyle/images/xyzg.jpg" /></a> <a
+					href="http://www.ccgp.gov.cn/cr/list" target="_blank" rel="noopener noreferrer" class="imgLink">
+				<img src="App_Themes/WebStyle/images/xxcx.jpg" />
+			</a>
+				<a
+						href="/zcd/zcdList.jsp" target="_self" class="imgLink">
+					<img src="App_Themes/WebStyle/images/zcd.png" />
+				</a>
+			</div>
+			<div class="col8Index">
+
+				<div class="boxIndex">
+					<div class="top clearfix">
+						<a href="/myjj/myjj.jsp" class="more">更多>></a>
+						<h2 class="title">
+							定向支持
+						</h2>
+						<ul class="tab">
+							<li class="active" id="dxzc0" name="dxzc" topId="2019">市级<span
+									class="shadow"></span></li>
+							<li id="dxzc1" name="dxzc" topId="2061">区级<span
+									class="shadow"></span></li>
+						</ul>
+					</div>
+					<div class="in clearfix" style="height:206px;">
+						<div class="inLeftColumn">
+							<a>
+								<div class="imgTss"></div>
+								<p style="margin-top: -15px;">定向支持</p>
+							</a>
+						</div>
+						<div id="12222" class="details" style="height:206px;">
+							<ul class="txtList" style="display:block;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029532994&ver=2"
+											target="documentViewer1029532994"
+											title="天津市机关事务管理局系统2025年面向中小企业预留项目执行情况公告">天津市机关事务管理局系统2025年面向中小企业预留项目执行情况公告</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=996242663&ver=2"
+											target="documentViewer996242663"
+											title="天津市人力资源和社会保障局系统2025年面向中小企业预留项目执行情况公告">天津市人力资源和社会保障局系统2025年面向中小企业预留项目执行情况公告</a><span class="times">2026-5-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=992164758&ver=2"
+											target="documentViewer992164758"
+											title="中国国际贸易促进委员会天津市分会系统2025年面向中小企业预留项目执行情况公告">中国国际贸易促进委员会天津市分会系统2025年面向中小企业预留项目执行情况公告</a><span class="times">2026-5-7</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=992164713&ver=2"
+											target="documentViewer992164713"
+											title="中国国际贸易促进委员会天津市分会系统2024年面向中小企业预留项目执行情况公告">中国国际贸易促进委员会天津市分会系统2024年面向中小企业预留项目执行情况公告</a><span class="times">2026-5-7</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=955174644&ver=2"
+											target="documentViewer955174644"
+											title="中国共产主义青年团天津市委员会系统2025年面向中小企业预留项目执行情况公告">中国共产主义青年团天津市委员会系统2025年面向中小企业预留项目执行情况公告</a><span class="times">2026-4-1</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=946065848&ver=2"
+											target="documentViewer946065848"
+											title="天津渤海轻工投资集团有限公司系统2025年面向中小企业预留项目执行情况公告">天津渤海轻工投资集团有限公司系统2025年面向中小企业预留项目执行情况公告</a><span class="times">2026-3-23</span></li>
+								
+							</ul>
+							<ul class="txtList" style="display:none;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1027302796&ver=2"
+											target="documentViewer1027302796"
+											title="天津市滨海新区应急管理局系统2025年面向中小企业预留项目执行情况公告">天津市滨海新区应急管理局系统2025年面向中小企业预留项目执行情况公告</a><span class="times">2026-6-10</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1026430392&ver=2"
+											target="documentViewer1026430392"
+											title="天津市静海区人力资源和社会保障局系统2025年面向中小企业预留项目执行情况公告">天津市静海区人力资源和社会保障局系统2025年面向中小企业预留项目执行情况公告</a><span class="times">2026-6-9</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1022292013&ver=2"
+											target="documentViewer1022292013"
+											title="天津市和平区文学艺术界联合会系统2024年面向中小企业预留项目执行情况公告">天津市和平区文学艺术界联合会系统2024年面向中小企业预留项目执行情况公告</a><span class="times">2026-6-5</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1007337221&ver=2"
+											target="documentViewer1007337221"
+											title="中国共产主义青年团天津市和平区委员会系统2025年面向中小企业预留项目执行情况公告">中国共产主义青年团天津市和平区委员会系统2025年面向中小企业预留项目执行情况公告</a><span class="times">2026-5-22</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=978919603&ver=2"
+											target="documentViewer978919603"
+											title="天津市南开区人民政府体育中心街道办事处系统2025年面向中小企业预留项目执行情况公告">天津市南开区人民政府体育中心街道办事处系统2025年面向中小企业预留项目执行情况公告</a><span class="times">2026-4-24</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=969364884&ver=2"
+											target="documentViewer969364884"
+											title="天津市河西区总工会系统2025年面向中小企业预留项目执行情况公告">天津市河西区总工会系统2025年面向中小企业预留项目执行情况公告</a><span class="times">2026-4-15</span></li>
+								
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="boxIndex" style="margin-top:12;">
+					<div class="top clearfix">
+						<a href="#" onclick="moreAndMore('intention',2);" class="more">更多>></a>
+						<h2 class="title">采购意向公开<input type="hidden" value="0" id="intentionNum" /></h2>
+						<ul class="tab">
+							<li class="active" name="intention">市级<span class="shadow"></span></li>
+							<li name="intention">区级<span class="shadow"></span></li>
+						</ul>
+					</div>
+					<div class="in clearfix" style="height:206px;">
+
+						<div class="inLeftColumn inTabLink caigou">
+							<input type="hidden" value="0" id="intentionRows" /> <a id="intention0"
+																					name="intention" topId0="2021" topId1="2022" class="active">采购意向公开<span
+								class="jt"></span></a><span class="jt"></span></a>
+
+						</div>
+						<div id="qxIntention" class="details" style="display:block; height:206px;">
+							<ul class="txtList" style="display:block;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1034530709&ver=2"
+											target="documentViewer1034530709"
+											title="天津市经济贸易学校政府采购意向公告">天津市经济贸易学校政府采购意向公告</a><span class="times">2026-6-17</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033894664&ver=2"
+											target="documentViewer1033894664"
+											title="天津市财政局机关政府采购意向公告">天津市财政局机关政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033856032&ver=2"
+											target="documentViewer1033856032"
+											title="天津市第一中心医院政府采购意向公告">天津市第一中心医院政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033775320&ver=2"
+											target="documentViewer1033775320"
+											title="天津市农业发展服务中心政府采购意向公告">天津市农业发展服务中心政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033726389&ver=2"
+											target="documentViewer1033726389"
+											title="天津市环湖医院政府采购意向公告">天津市环湖医院政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033654444&ver=2"
+											target="documentViewer1033654444"
+											title="天津市天津医院政府采购意向公告">天津市天津医院政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033482172&ver=2"
+											target="documentViewer1033482172"
+											title="天津市血液中心政府采购意向公告">天津市血液中心政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033470349&ver=2"
+											target="documentViewer1033470349"
+											title="中共天津市委网络安全和信息化委员会办公室（天津市互联网信息办公室）机关政府采购意向公告">中共天津市委网络安全和信息化委员会办公室（天津市互联网信息办公室）机关政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1032697954&ver=2"
+											target="documentViewer1032697954"
+											title="天津市数据发展中心机关政府采购意向公告">天津市数据发展中心机关政府采购意向公告</a><span class="times">2026-6-15</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1032693458&ver=2"
+											target="documentViewer1032693458"
+											title="天津地热勘查开发设计院政府采购意向公告">天津地热勘查开发设计院政府采购意向公告</a><span class="times">2026-6-15</span></li>
+								
+							</ul>
+							<ul class="txtList" style="display:none;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1034520135&ver=2"
+											target="documentViewer1034520135"
+											title="天津市卓越中学政府采购意向公告">天津市卓越中学政府采购意向公告</a><span class="times">2026-6-17</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033838362&ver=2"
+											target="documentViewer1033838362"
+											title="天津市西青区中北第二小学政府采购意向公告">天津市西青区中北第二小学政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033837623&ver=2"
+											target="documentViewer1033837623"
+											title="天津市西青区中北小学政府采购意向公告">天津市西青区中北小学政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033829324&ver=2"
+											target="documentViewer1033829324"
+											title="天津市第四十二中学政府采购意向公告">天津市第四十二中学政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033824211&ver=2"
+											target="documentViewer1033824211"
+											title="天津经济技术开发区建设和交通局政府采购意向公告">天津经济技术开发区建设和交通局政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033821891&ver=2"
+											target="documentViewer1033821891"
+											title="天津市滨海新区住房和建设事务服务中心政府采购意向公告">天津市滨海新区住房和建设事务服务中心政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033788785&ver=2"
+											target="documentViewer1033788785"
+											title="天津市西青区张家窝镇人民政府机关政府采购意向公告">天津市西青区张家窝镇人民政府机关政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033719052&ver=2"
+											target="documentViewer1033719052"
+											title="天津市和平区教师发展中心政府采购意向公告">天津市和平区教师发展中心政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033719049&ver=2"
+											target="documentViewer1033719049"
+											title="天津市和平区教师发展中心政府采购意向公告">天津市和平区教师发展中心政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033719046&ver=2"
+											target="documentViewer1033719046"
+											title="天津市和平区教师发展中心政府采购意向公告">天津市和平区教师发展中心政府采购意向公告</a><span class="times">2026-6-16</span></li>
+								
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="boxIndex" style="margin-top:12;">
+					<div class="top clearfix">
+						<a href="#" onclick="moreAndMore('only',2);" class="more">更多>></a>
+						<h2 class="title">单一来源公示<input type="hidden" value="0" id="onlyNum" /></h2>
+						<ul class="tab">
+							<li class="active" name="only">市级<span class="shadow"></span></li>
+							<li name="only">区级<span class="shadow"></span></li>
+						</ul>
+					</div>
+					<div class="in clearfix" style="height:206px;">
+						
+						<div class="inLeftColumn inTabLink caigou">
+							<input type="hidden" value="0" id="onlyRows" /> <a id="only0"
+																			   name="only" topId0="2033" topId1="2034" class="active">单一来源公示<span
+								class="jt"></span></a><!--  <a id="only1"
+									name="only" topId0="5796354" topId1="5796355">异议处理中单一来源公示 --><span class="jt"></span></a>
+							
+						</div>
+						<div id="qxdyBulletins" class="details" style="display:block; height:206px;">
+							<ul class="txtList" style="display:block;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1032489807&ver=2"
+											target="documentViewer1032489807"
+											title="关于天津市电子信息技师学院（天津市仪表无线电工业学校）第48届世赛智慧安防技术中国集训基地设备采购项目项目拟采用单一来源采购方式的公示">关于天津市电子信息技师学院（天津市仪表无线电工业学校）第48届世赛智慧安防技术中国集训基地设备采购项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-15</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029858227&ver=2"
+											target="documentViewer1029858227"
+											title="关于天津市公安局治安管理总队天津市公安局治安管理总队烟花爆竹储存服务项目项目拟采用单一来源采购方式的公示">关于天津市公安局治安管理总队天津市公安局治安管理总队烟花爆竹储存服务项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029736523&ver=2"
+											target="documentViewer1029736523"
+											title="关于天津市医疗保障基金管理中心天津市医疗保障基金管理中心办公用房租赁项目单一来源采购公示项目拟采用单一来源采购方式的公示">关于天津市医疗保障基金管理中心天津市医疗保障基金管理中心办公用房租赁项目单一来源采购公示项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029629637&ver=2"
+											target="documentViewer1029629637"
+											title="关于天津市医疗保障基金结算中心天津市医疗保障基金结算中心办公用房租赁项目项目拟采用单一来源采购方式的公示">关于天津市医疗保障基金结算中心天津市医疗保障基金结算中心办公用房租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028479111&ver=2"
+											target="documentViewer1028479111"
+											title="关于天津市医疗保障局机关天津市医疗保障局办公用房租赁项目项目拟采用单一来源采购方式的公示">关于天津市医疗保障局机关天津市医疗保障局办公用房租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028403435&ver=2"
+											target="documentViewer1028403435"
+											title="关于天津市看守所食堂食材配送服务项目项目拟采用单一来源采购方式的公示">关于天津市看守所食堂食材配送服务项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028356360&ver=2"
+											target="documentViewer1028356360"
+											title="关于天津市医疗保障基金监督检查所办公用房租赁项目项目拟采用单一来源采购方式的公示">关于天津市医疗保障基金监督检查所办公用房租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+							</ul>
+							<ul class="txtList" style="display:none;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029551812&ver=2"
+											target="documentViewer1029551812"
+											title="关于天津市公安局宁河分局机关天津市公安局宁河分局市民中心场地租赁项目项目拟采用单一来源采购方式的公示">关于天津市公安局宁河分局机关天津市公安局宁河分局市民中心场地租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029308362&ver=2"
+											target="documentViewer1029308362"
+											title="关于天津市南开区教育局机关天津南开学校教育集团新建高中中水接入服务项目拟采用单一来源采购方式的公示">关于天津市南开区教育局机关天津南开学校教育集团新建高中中水接入服务项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029309081&ver=2"
+											target="documentViewer1029309081"
+											title="关于天津市南开区教育局机关天津南开学校教育集团新建高中自来水接入服务项目拟采用单一来源采购方式的公示">关于天津市南开区教育局机关天津南开学校教育集团新建高中自来水接入服务项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028810731&ver=2"
+											target="documentViewer1028810731"
+											title="关于天津经济技术开发区南港工业区综合办公室2026年天津经济技术开发区南港工业区绿色石化科创中心大厦租赁项目项目拟采用单一来源采购方式的公示">关于天津经济技术开发区南港工业区综合办公室2026年天津经济技术开发区南港工业区绿色石化科创中心大厦租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028576992&ver=2"
+											target="documentViewer1028576992"
+											title="关于天津市南开区教育局机关天津南开学校教育集团新建高中项目供热管网接入服务项目拟采用单一来源采购方式的公示">关于天津市南开区教育局机关天津南开学校教育集团新建高中项目供热管网接入服务项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028530407&ver=2"
+											target="documentViewer1028530407"
+											title="关于天津滨海高新区华苑科技园社区卫生服务中心机关华苑科技园社区卫生服务中心华苑社区卫生服务站用房租赁项目项目拟采用单一来源采购方式的公示">关于天津滨海高新区华苑科技园社区卫生服务中心机关华苑科技园社区卫生服务中心华苑社区卫生服务站用房租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1027563674&ver=2"
+											target="documentViewer1027563674"
+											title="关于天津经济技术开发区南港工业区综合办公室2026年天津经济技术开发区南港工业区绿色石化科创中心大厦租赁项目项目拟采用单一来源采购方式的公示">关于天津经济技术开发区南港工业区综合办公室2026年天津经济技术开发区南港工业区绿色石化科创中心大厦租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-10</span></li>
+								
+							</ul>
+						</div>
+						
+					</div>
+				</div>
+
+				<div class="boxIndex">
+					<div class="top clearfix">
+						<a href="#" onclick="moreAndMore('Infor',2);" class="more">更多>></a>
+						<h2 class="title">
+							采购信息<input type="hidden" value="0" id="InforNum" />
+						</h2>
+						<ul class="tab">
+							<li class="active" name="Infor">市级<span class="shadow"></span></li>
+							<li name="Infor">区级<span class="shadow"></span></li>
+						</ul>
+					</div>
+					<div class="in clearfix">
+						<div class="inLeftColumn inTabLink caigou">
+							<input type="hidden" value="5" id="InforRows" /> <a id="Infor0"
+																				name="Infor" topId0="1662" topId1="1994">采购需求征求意见<span
+								class="jt"></span></a> <a id="Infor1" name="Infor" topId0="1665"
+														  topId1="1664">采购公告<span class="jt"></span></a> <a id="Infor2"
+																											name="Infor" topId0="1663" topId1="1666">更正公告<span
+								class="jt"></span></a> <a id="Infor3" name="Infor" topId0="2014"
+														  topId1="2013">采购结果公告<span class="jt"></span></a> <a id="Infor4"
+																											  name="Infor" topId0="2015" topId1="2016">合同及验收公告<span
+								class="jt"></span></a>
+							<!-- <a id="Infor5" name="Infor" topId0="2033" topId1="2034">单一来源公示<span class="jt"></span></a> -->
+						</div>
+						<div id="sjzqStockBulletins" class="details"
+							 style="display:none;">
+							<ul class="txtList" style="display:block; height: 303px;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033731693&ver=2"
+											target="documentViewer1033731693"
+											title="天津市市场监督管理委员会天津市特种设备行政许可鉴定评审服务项目（项目编号：TDZX-2026-C-022） 采购需求征集意见公告">天津市市场监督管理委员会天津市特种设备行政许可鉴定评审服务项目（项目编号：TDZX-2026-C-022） 采购需求征集意见公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1026346861&ver=2"
+											target="documentViewer1026346861"
+											title="天津市市场监督管理委员会2026年天津市消费品质量监督抽查（项目编号：TJDHGP-2026-096A） 采购需求征集意见公告">天津市市场监督管理委员会2026年天津市消费品质量监督抽查（项目编号：TJDHGP-2026-096A） 采购需求征集意见公告</a><span class="times">2026-6-9</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1025452989&ver=2"
+											target="documentViewer1025452989"
+											title="天津市市场监督管理委员会2026年产品质量国家与地方联动抽查（项目编号：TJDHGP-2026-095A） 采购需求征集意见公告">天津市市场监督管理委员会2026年产品质量国家与地方联动抽查（项目编号：TJDHGP-2026-095A） 采购需求征集意见公告</a><span class="times">2026-6-8</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1025452987&ver=2"
+											target="documentViewer1025452987"
+											title="天津市市场监督管理委员会2026年天津市电动自行车及其相关产品质量监督抽查（项目编号：TJDHGP-2026-088A） 采购需求征集意见公告">天津市市场监督管理委员会2026年天津市电动自行车及其相关产品质量监督抽查（项目编号：TJDHGP-2026-088A） 采购需求征集意见公告</a><span class="times">2026-6-8</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1025451552&ver=2"
+											target="documentViewer1025451552"
+											title="天津市市场监督管理委员会2026年天津市服纺类产品质量监督抽查（项目编号：TJDHGP-2026-089A） 采购需求征集意见公告">天津市市场监督管理委员会2026年天津市服纺类产品质量监督抽查（项目编号：TJDHGP-2026-089A） 采购需求征集意见公告</a><span class="times">2026-6-8</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1025367839&ver=2"
+											target="documentViewer1025367839"
+											title="天津市市场监督管理委员会2026年天津市产品质量安全风险监测项目（项目编号：TJDHGP-2026-090A） 采购需求征集意见公告">天津市市场监督管理委员会2026年天津市产品质量安全风险监测项目（项目编号：TJDHGP-2026-090A） 采购需求征集意见公告</a><span class="times">2026-6-8</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1025134270&ver=2"
+											target="documentViewer1025134270"
+											title="天津市市场监督管理委员会2026年天津市工业品质量监督抽查（项目编号：ZCZBZC-GK-2026050274） 采购需求征集意见公告">天津市市场监督管理委员会2026年天津市工业品质量监督抽查（项目编号：ZCZBZC-GK-2026050274） 采购需求征集意见公告</a><span class="times">2026-6-8</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1020926276&ver=2"
+											target="documentViewer1020926276"
+											title="天津市市场监督管理委员会2026年天津市食品相关产品质量监督抽查（项目编号：ZCZBZC-GK-2026050259） 采购需求征集意见公告">天津市市场监督管理委员会2026年天津市食品相关产品质量监督抽查（项目编号：ZCZBZC-GK-2026050259） 采购需求征集意见公告</a><span class="times">2026-6-4</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1020925527&ver=2"
+											target="documentViewer1020925527"
+											title="天津市市场监督管理委员会2026年天津市非成品油其它环保产品监督抽查（项目编号：ZCZBZC-GK-2026050281） 采购需求征集意见公告">天津市市场监督管理委员会2026年天津市非成品油其它环保产品监督抽查（项目编号：ZCZBZC-GK-2026050281） 采购需求征集意见公告</a><span class="times">2026-6-4</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1020925525&ver=2"
+											target="documentViewer1020925525"
+											title="天津市市场监督管理委员会2026年天津市成品油产品质量监督抽查（项目编号：ZCZBZC-GK-2026050277） 采购需求征集意见公告">天津市市场监督管理委员会2026年天津市成品油产品质量监督抽查（项目编号：ZCZBZC-GK-2026050277） 采购需求征集意见公告</a><span class="times">2026-6-4</span></li>
+								
+							</ul>
+							<ul class="txtList" style="display:none; height: 303px;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1032871579&ver=2"
+											target="documentViewer1032871579"
+											title="天津滨海高新技术产业开发区城市管理和生态环境局高新区2026-2028年绿化养护项目（渤龙湖创新大道以北区域）（项目编号：TJBHGP-BH-2026-045） 采购需求征集意见公告">天津滨海高新技术产业开发区城市管理和生态环境局高新区2026-2028年绿化养护项目（渤龙湖创新大道以北区域）（项目编号：TJBHGP-BH-2026-045） 采购需求征集意见公告</a><span class="times">2026-6-15</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1032690835&ver=2"
+											target="documentViewer1032690835"
+											title="天津滨海高新技术产业开发区资产管理办公室（天津滨海高新技术产业开发区基本建设管理办公室）天津市高新区华苑完全中学(高中部)项目质量检测（项目编号：BJSJZC202606203） 采购需求征集意见公告">天津滨海高新技术产业开发区资产管理办公室（天津滨海高新技术产业开发区基本建设管理办公室）天津市高新区华苑完全中学(高中部)项目质量检测（项目编号：BJSJZC202606203） 采购需求征集意见公告</a><span class="times">2026-6-15</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1030343472&ver=2"
+											target="documentViewer1030343472"
+											title="中共天津滨海高新技术产业开发区委员会党建工作部新华社综合信息服务与品牌传播合作项目（项目编号：1029287922） 采购需求征集意见公告">中共天津滨海高新技术产业开发区委员会党建工作部新华社综合信息服务与品牌传播合作项目（项目编号：1029287922） 采购需求征集意见公告</a><span class="times">2026-6-13</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029553553&ver=2"
+											target="documentViewer1029553553"
+											title="天津市滨海新区教育综合保障服务中心采购塘沽第一中学高中部（本部）开办设备实验室项目（项目编号：TJBH-2026-A-0028） 采购需求征集意见公告">天津市滨海新区教育综合保障服务中心采购塘沽第一中学高中部（本部）开办设备实验室项目（项目编号：TJBH-2026-A-0028） 采购需求征集意见公告</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028614954&ver=2"
+											target="documentViewer1028614954"
+											title="天津滨海高新技术产业开发区法制工作办公室（天津滨海高新技术产业开发区审计局）2026年政府经责审计、专项审计、其他审计服务项目（项目编号：SYZXZC-2026-026） 采购需求征集意见公告">天津滨海高新技术产业开发区法制工作办公室（天津滨海高新技术产业开发区审计局）2026年政府经责审计、专项审计、其他审计服务项目（项目编号：SYZXZC-2026-026） 采购需求征集意见公告</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028534067&ver=2"
+											target="documentViewer1028534067"
+											title="天津市滨海新区卫生健康委员会本级2026年度滨海新区公共外环境病媒生物防制消杀项目（项目编号：JGDGP-2026-B-026） 采购需求征集意见公告">天津市滨海新区卫生健康委员会本级2026年度滨海新区公共外环境病媒生物防制消杀项目（项目编号：JGDGP-2026-B-026） 采购需求征集意见公告</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028366172&ver=2"
+											target="documentViewer1028366172"
+											title="天津市滨海新区教育综合保障服务中心天津市滨海新区教育综合保障服务中心采购塘沽第一中学高中部（本部）开办设备专用教室项目（项目编号：TJBH-2026-A-0029） 采购需求征集意见公告">天津市滨海新区教育综合保障服务中心天津市滨海新区教育综合保障服务中心采购塘沽第一中学高中部（本部）开办设备专用教室项目（项目编号：TJBH-2026-A-0029） 采购需求征集意见公告</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1027606563&ver=2"
+											target="documentViewer1027606563"
+											title="天津滨海高新技术产业开发区城市管理和生态环境局“117项目”片区蓝海公园盘活利用项目代建服务项目（项目编号：TJBHGP-BH-2026-043） 采购需求征集意见公告">天津滨海高新技术产业开发区城市管理和生态环境局“117项目”片区蓝海公园盘活利用项目代建服务项目（项目编号：TJBHGP-BH-2026-043） 采购需求征集意见公告</a><span class="times">2026-6-10</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1027177219&ver=2"
+											target="documentViewer1027177219"
+											title="泰达国际心血管病医院泰达国际心血管病医院采购监护仪及中央监护系统项目（项目编号：TJBH-2026-A-0027） 采购需求征集意见公告">泰达国际心血管病医院泰达国际心血管病医院采购监护仪及中央监护系统项目（项目编号：TJBH-2026-A-0027） 采购需求征集意见公告</a><span class="times">2026-6-10</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1026541915&ver=2"
+											target="documentViewer1026541915"
+											title="天津滨海高新技术产业开发区城市管理和生态环境局高新区两高之间西中环以东地块污染状况调查服务项目（项目编号：TJBHGP-BH-2026-042） 采购需求征集意见公告">天津滨海高新技术产业开发区城市管理和生态环境局高新区两高之间西中环以东地块污染状况调查服务项目（项目编号：TJBHGP-BH-2026-042） 采购需求征集意见公告</a><span class="times">2026-6-9</span></li>
+								
+							</ul>
+						</div>
+						<div id="sjcgBulletins" class="details" style="display:none;">
+							<ul class="txtList" style="display:block; height: 303px;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033920536&ver=2"
+											target="documentViewer1033920536"
+											title="天津市戒毒管理局机关 天津市戒毒管理局机关食堂采购管理项目 (项目编号:JHZB20260603)竞争性磋商公告">天津市戒毒管理局机关 天津市戒毒管理局机关食堂采购管理项目 (项目编号:JHZB20260603)竞争性磋商公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033875212&ver=2"
+											target="documentViewer1033875212"
+											title="天津市安定医院医疗设备采购项目 (项目编号:BH-ADYY2026590)公开招标公告">天津市安定医院医疗设备采购项目 (项目编号:BH-ADYY2026590)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033839869&ver=2"
+											target="documentViewer1033839869"
+											title="天津市规划和自然资源局（天津市海洋局）机关 2026年度第二批24个矿业权出让底价评估 (项目编号:XCSD-2026-B-207)竞争性磋商公告">天津市规划和自然资源局（天津市海洋局）机关 2026年度第二批24个矿业权出让底价评估 (项目编号:XCSD-2026-B-207)竞争性磋商公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033839865&ver=2"
+											target="documentViewer1033839865"
+											title="天津机电职业技术学院保安服务项目 (项目编号:TGPC-2026-D-0626)公开招标公告">天津机电职业技术学院保安服务项目 (项目编号:TGPC-2026-D-0626)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033809452&ver=2"
+											target="documentViewer1033809452"
+											title="天津市第二中级人民法院安保服务项目 (项目编号:TGPC-2026-D-0625)竞争性磋商公告">天津市第二中级人民法院安保服务项目 (项目编号:TGPC-2026-D-0625)竞争性磋商公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033808669&ver=2"
+											target="documentViewer1033808669"
+											title="天津市残疾人综合服务中心采购光纤租赁服务项目 (项目编号:TGPC-2026-D-0628)公开招标公告">天津市残疾人综合服务中心采购光纤租赁服务项目 (项目编号:TGPC-2026-D-0628)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033791330&ver=2"
+											target="documentViewer1033791330"
+											title="天津医科大学总医院学生宿舍（第一批）租赁服务项目 (项目编号:TJYL-ZFCG-20260006)公开招标公告">天津医科大学总医院学生宿舍（第一批）租赁服务项目 (项目编号:TJYL-ZFCG-20260006)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033785554&ver=2"
+											target="documentViewer1033785554"
+											title="平津战役纪念馆保安服务项目 (项目编号:TGPC-2026-D-0621)公开招标公告">平津战役纪念馆保安服务项目 (项目编号:TGPC-2026-D-0621)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033780793&ver=2"
+											target="documentViewer1033780793"
+											title="短波、微波频段干扰地面逼近查找设备配置项目 (项目编号:0615-2641021190525)公开招标公告">短波、微波频段干扰地面逼近查找设备配置项目 (项目编号:0615-2641021190525)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033780786&ver=2"
+											target="documentViewer1033780786"
+											title="船载可搬移监测站建设项目 (项目编号:0615-2641021200526)公开招标公告">船载可搬移监测站建设项目 (项目编号:0615-2641021200526)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+							</ul>
+							<ul class="txtList" style="display:none; height: 303px;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033922694&ver=2"
+											target="documentViewer1033922694"
+											title="天津滨海高新技术产业开发区城市管理和生态环境局 “117项目”片区蓝海公园盘活利用项目代建服务项目 (项目编号:TJBHGP-BH-2026-043)公开招标公告">天津滨海高新技术产业开发区城市管理和生态环境局 “117项目”片区蓝海公园盘活利用项目代建服务项目 (项目编号:TJBHGP-BH-2026-043)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033871454&ver=2"
+											target="documentViewer1033871454"
+											title="天津市河西区教育招生考试中心 河西区教育招生考试中心迁址装修工程项目 (项目编号:TJHX-2026-C-0085)竞争性磋商公告">天津市河西区教育招生考试中心 河西区教育招生考试中心迁址装修工程项目 (项目编号:TJHX-2026-C-0085)竞争性磋商公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033865723&ver=2"
+											target="documentViewer1033865723"
+											title="天津市河西区东楼小学 天津市河西区东楼小学2026年保安服务项目 (项目编号:TJHX-2026-D-0070)公开招标公告">天津市河西区东楼小学 天津市河西区东楼小学2026年保安服务项目 (项目编号:TJHX-2026-D-0070)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033858282&ver=2"
+											target="documentViewer1033858282"
+											title="天津市宝坻区钰华医院 天津市宝坻区钰华医院医疗设备购置项目 (项目编号:ZCZBZC-GK-2026050325)公开招标公告">天津市宝坻区钰华医院 天津市宝坻区钰华医院医疗设备购置项目 (项目编号:ZCZBZC-GK-2026050325)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033845852&ver=2"
+											target="documentViewer1033845852"
+											title="天津市和平区教师发展中心 2026年和平区小学及职校学业质量监测运维服务项目 (项目编号:TJHP-2026-D-0023)竞争性磋商公告">天津市和平区教师发展中心 2026年和平区小学及职校学业质量监测运维服务项目 (项目编号:TJHP-2026-D-0023)竞争性磋商公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033844358&ver=2"
+											target="documentViewer1033844358"
+											title="天津市河东区香山道小学 天津市河东区香山道小学外聘教师服务项目 (项目编号:JHZC2026-Jun062)公开招标公告">天津市河东区香山道小学 天津市河东区香山道小学外聘教师服务项目 (项目编号:JHZC2026-Jun062)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033822705&ver=2"
+											target="documentViewer1033822705"
+											title="天津市和平区金街管理委员会机关 天津和平区金街总体更新提升项目前期咨询服务 (项目编号:HZZX-ZB-2026-002)竞争性磋商公告">天津市和平区金街管理委员会机关 天津和平区金街总体更新提升项目前期咨询服务 (项目编号:HZZX-ZB-2026-002)竞争性磋商公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033776117&ver=2"
+											target="documentViewer1033776117"
+											title="天津市滨海新区妇幼保健计划生育服务中心 滨海新区妇幼保健计划生育服务中心医用耗材供货项目 (项目编号:TJBHGP-BH-2026-028)公开招标公告">天津市滨海新区妇幼保健计划生育服务中心 滨海新区妇幼保健计划生育服务中心医用耗材供货项目 (项目编号:TJBHGP-BH-2026-028)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033774530&ver=2"
+											target="documentViewer1033774530"
+											title="中新天津生态城管理委员会办公室 中新天津生态城管理委员会办公室采购城管中心物业（含餐饮）和中心渔港服务中心餐饮服务项目 (项目编号:TJBH-2026-D-0092)公开招标公告">中新天津生态城管理委员会办公室 中新天津生态城管理委员会办公室采购城管中心物业（含餐饮）和中心渔港服务中心餐饮服务项目 (项目编号:TJBH-2026-D-0092)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033769589&ver=2"
+											target="documentViewer1033769589"
+											title="天津市河东区配套服务中心（天津市河东区河长制事务中心） 天津市河东区配套服务中心（天津市河东区河长制事务中心）2026年污泥处置项目 (项目编号:TJBD-2026-C-210)公开招标公告">天津市河东区配套服务中心（天津市河东区河长制事务中心） 天津市河东区配套服务中心（天津市河东区河长制事务中心）2026年污泥处置项目 (项目编号:TJBD-2026-C-210)公开招标公告</a><span class="times">2026-6-16</span></li>
+								
+							</ul>
+						</div>
+						<div id="sjgzBulletins" class="details" style="display:none;">
+							<ul class="txtList" style="display:block; height: 303px;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033891062&ver=2"
+											target="documentViewer1033891062"
+											title="天津市食品安全检测技术研究院天津市食品安全检测技术研究院食品检验检测试剂采购项目_第1包(项目编号:BNZB-2026-C-0427)更正公告">天津市食品安全检测技术研究院天津市食品安全检测技术研究院食品检验检测试剂采购项目_第1包(项目编号:BNZB-2026-C-0427)更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033885313&ver=2"
+											target="documentViewer1033885313"
+											title="天津市交通运输综合行政执法总队 天津市交通运输综合行政执法总队2026年度采购车辆项目（项目编号:TGPC-2026-A-0098）更正公告">天津市交通运输综合行政执法总队 天津市交通运输综合行政执法总队2026年度采购车辆项目（项目编号:TGPC-2026-A-0098）更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033832234&ver=2"
+											target="documentViewer1033832234"
+											title="平津战役纪念馆2026年财务部购置空调1.5匹(项目编号:市本级〔2026〕405642号)更正公告">平津战役纪念馆2026年财务部购置空调1.5匹(项目编号:市本级〔2026〕405642号)更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033829322&ver=2"
+											target="documentViewer1033829322"
+											title="平津战役纪念馆2026年办公室购置台式计算机(项目编号:市本级〔2026〕401094号)更正公告">平津战役纪念馆2026年办公室购置台式计算机(项目编号:市本级〔2026〕401094号)更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033827848&ver=2"
+											target="documentViewer1033827848"
+											title="天津工业大学 2026年度天津工业大学教职工体检项目（项目编号:SHGP-2026-B297）更正公告">天津工业大学 2026年度天津工业大学教职工体检项目（项目编号:SHGP-2026-B297）更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033815042&ver=2"
+											target="documentViewer1033815042"
+											title="天津市口腔医院 天津市口腔医院物业及综合外包服务项目（项目编号:TGPC-2026-D-0553）更正公告">天津市口腔医院 天津市口腔医院物业及综合外包服务项目（项目编号:TGPC-2026-D-0553）更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033698350&ver=2"
+											target="documentViewer1033698350"
+											title="天津中医药大学 天津中医药大学2026年度实验室危险废物处置项目（项目编号:SHGP-2026-B245）更正公告">天津中医药大学 天津中医药大学2026年度实验室危险废物处置项目（项目编号:SHGP-2026-B245）更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033584583&ver=2"
+											target="documentViewer1033584583"
+											title="天津石油职业技术学院 2026屋面防水维修工程项目（项目编号:QXZB-2026-034）更正公告">天津石油职业技术学院 2026屋面防水维修工程项目（项目编号:QXZB-2026-034）更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1032821102&ver=2"
+											target="documentViewer1032821102"
+											title="天津市卫生健康委员会综合服务中心 2026年天津市县域医共体医疗设备更新便携式彩色多普勒超声诊断仪采购项目（项目编号:XCSD-2026-A-365）更正公告">天津市卫生健康委员会综合服务中心 2026年天津市县域医共体医疗设备更新便携式彩色多普勒超声诊断仪采购项目（项目编号:XCSD-2026-A-365）更正公告</a><span class="times">2026-6-15</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1032517086&ver=2"
+											target="documentViewer1032517086"
+											title="天津市和平保育院 天津市和平保育院南京路88号（西楼）修缮（项目编号:HT0932026000015-004）更正公告">天津市和平保育院 天津市和平保育院南京路88号（西楼）修缮（项目编号:HT0932026000015-004）更正公告</a><span class="times">2026-6-15</span></li>
+								
+							</ul>
+							<ul class="txtList" style="display:none; height: 303px;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033797890&ver=2"
+											target="documentViewer1033797890"
+											title="天津市北辰区水务综合服务中心双青污水系统两处塌陷管道维修项目施工及监理_第1包(项目编号:SWZX-HFGP-2026001)更正公告">天津市北辰区水务综合服务中心双青污水系统两处塌陷管道维修项目施工及监理_第1包(项目编号:SWZX-HFGP-2026001)更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033778478&ver=2"
+											target="documentViewer1033778478"
+											title="天津市滨海新区第一中等职业学校 滨海新区第一中等职业学校空调线路改造及楼顶防水项目（项目编号:FYZC-2026-06-07）更正公告">天津市滨海新区第一中等职业学校 滨海新区第一中等职业学校空调线路改造及楼顶防水项目（项目编号:FYZC-2026-06-07）更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1032752179&ver=2"
+											target="documentViewer1032752179"
+											title="天津市宁河区农业农村委员会机关 天津市宁河区农业农村委员会采购农村基础设施补短板项目设计（含测绘）服务（项目编号:ZCLXZB-2026-06-01）更正公告">天津市宁河区农业农村委员会机关 天津市宁河区农业农村委员会采购农村基础设施补短板项目设计（含测绘）服务（项目编号:ZCLXZB-2026-06-01）更正公告</a><span class="times">2026-6-15</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1032675175&ver=2"
+											target="documentViewer1032675175"
+											title="天津市河东区军队离休退休干部第二休养所 河东区军休二所顺达路军体干部话动站修缮项目（项目编号:CYZC-2026-008）更正公告">天津市河东区军队离休退休干部第二休养所 河东区军休二所顺达路军体干部话动站修缮项目（项目编号:CYZC-2026-008）更正公告</a><span class="times">2026-6-15</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1032634801&ver=2"
+											target="documentViewer1032634801"
+											title="天津市和平区教育综合服务中心 2026-2027年教育大楼物业服务项目（项目编号:TJHP-2026-D-0025）更正公告">天津市和平区教育综合服务中心 2026-2027年教育大楼物业服务项目（项目编号:TJHP-2026-D-0025）更正公告</a><span class="times">2026-6-15</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029685406&ver=2"
+											target="documentViewer1029685406"
+											title="天津市津南区教育招生考试中心 天津市津南区教育招生考试中心津南区教育网络建设及安全运维项目（项目编号:TGPC-2026-D-0490）更正公告">天津市津南区教育招生考试中心 天津市津南区教育招生考试中心津南区教育网络建设及安全运维项目（项目编号:TGPC-2026-D-0490）更正公告</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028481420&ver=2"
+											target="documentViewer1028481420"
+											title="天津市西青区妇幼保健计划生育服务中心 儿童孤独症康复训练服务项目（项目编号:ZXZB-GP-2026-012）更正公告">天津市西青区妇幼保健计划生育服务中心 儿童孤独症康复训练服务项目（项目编号:ZXZB-GP-2026-012）更正公告</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028376346&ver=2"
+											target="documentViewer1028376346"
+											title="天津市静海区沿庄镇人民政府机关 静海区沿庄镇乡村公路结构性修复养护工程项目（项目编号:YCD-ZC-2026-007）更正公告">天津市静海区沿庄镇人民政府机关 静海区沿庄镇乡村公路结构性修复养护工程项目（项目编号:YCD-ZC-2026-007）更正公告</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1027511856&ver=2"
+											target="documentViewer1027511856"
+											title="天津市宝坻区司法局机关复印纸(项目编号:宝坻区〔2026〕404994号)更正公告">天津市宝坻区司法局机关复印纸(项目编号:宝坻区〔2026〕404994号)更正公告</a><span class="times">2026-6-10</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1027509608&ver=2"
+											target="documentViewer1027509608"
+											title="天津市宝坻区司法局机关复印纸项目(项目编号:宝坻区〔2026〕404996号)更正公告">天津市宝坻区司法局机关复印纸项目(项目编号:宝坻区〔2026〕404996号)更正公告</a><span class="times">2026-6-10</span></li>
+								
+							</ul>
+						</div>
+						<div id="sjjgBulletins" class="details" style="display:none;">
+							<ul class="txtList" style="display:block; height: 303px;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033908329&ver=2"
+											target="documentViewer1033908329"
+											title="天津市体育局机关 足球事业发展专项服务采购项目 (项目编号:TJRD-2026-B-0121)成交公告">天津市体育局机关 足球事业发展专项服务采购项目 (项目编号:TJRD-2026-B-0121)成交公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033871451&ver=2"
+											target="documentViewer1033871451"
+											title="天津市交通运输委员会机关 公交线网优化调整效果及公交成本绩效管理政策实施情况评估项目 (项目编号:2683-2641TJJT0501)中标公告">天津市交通运输委员会机关 公交线网优化调整效果及公交成本绩效管理政策实施情况评估项目 (项目编号:2683-2641TJJT0501)中标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033845877&ver=2"
+											target="documentViewer1033845877"
+											title="天津市第一中心医院 天津市第一中心医院OPO相关服务项目 (项目编号:BH-YZXQC2026502)中标公告">天津市第一中心医院 天津市第一中心医院OPO相关服务项目 (项目编号:BH-YZXQC2026502)中标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033845848&ver=2"
+											target="documentViewer1033845848"
+											title="天津市公安局警务保障部 天津市公安局警务保障部2026至2027年度市局机关保安服务项目 (项目编号:TGPC-2026-D-0488)中标公告">天津市公安局警务保障部 天津市公安局警务保障部2026至2027年度市局机关保安服务项目 (项目编号:TGPC-2026-D-0488)中标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033832953&ver=2"
+											target="documentViewer1033832953"
+											title="天津市卫生健康委员会综合服务中心 2026年天津市县域医共体医疗设备更新数字化摄影X射线机等设备采购项目 (项目编号:YTZB2026ZC023)中标公告">天津市卫生健康委员会综合服务中心 2026年天津市县域医共体医疗设备更新数字化摄影X射线机等设备采购项目 (项目编号:YTZB2026ZC023)中标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033819723&ver=2"
+											target="documentViewer1033819723"
+											title="天津市司法局机关 天津市司法局购买新能源轿车项目 (项目编号:TGPC-2026-A-0091)中标公告">天津市司法局机关 天津市司法局购买新能源轿车项目 (项目编号:TGPC-2026-A-0091)中标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033819602&ver=2"
+											target="documentViewer1033819602"
+											title="天津师范大学 管护监测服务 (项目编号:YHCG2026-S-009)成交公告">天津师范大学 管护监测服务 (项目编号:YHCG2026-S-009)成交公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033818079&ver=2"
+											target="documentViewer1033818079"
+											title="天津市殡仪墓地事务服务中心 天津市殡仪墓地事务服务中心采购食堂原材料采购及配送服务项目 (项目编号:ZCZBZC-GK-2026050293)中标公告">天津市殡仪墓地事务服务中心 天津市殡仪墓地事务服务中心采购食堂原材料采购及配送服务项目 (项目编号:ZCZBZC-GK-2026050293)中标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033800981&ver=2"
+											target="documentViewer1033800981"
+											title="天津市公安局交通管理总队机动勤务支队（天津市公安局交通管理局机动勤务支队） 食堂食材配送项目 (项目编号:GYZD-2026-B-011)成交公告">天津市公安局交通管理总队机动勤务支队（天津市公安局交通管理局机动勤务支队） 食堂食材配送项目 (项目编号:GYZD-2026-B-011)成交公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033790345&ver=2"
+											target="documentViewer1033790345"
+											title="天津市农业生态环境监测与农产品质量检测中心（天津市农业机械质量鉴定中心、天津市农药兽药检定中心） 2026年农产品质量安全检测（质检中心） (项目编号:TDZX-2026-B-055)终止公告">天津市农业生态环境监测与农产品质量检测中心（天津市农业机械质量鉴定中心、天津市农药兽药检定中心） 2026年农产品质量安全检测（质检中心） (项目编号:TDZX-2026-B-055)终止公告</a><span class="times">2026-6-16</span></li>
+								
+							</ul>
+							<ul class="txtList" style="display:none; height: 303px;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1034118628&ver=2"
+											target="documentViewer1034118628"
+											title="天津市东丽区军队离休退休干部休养所 2026年军休干部及无军籍职工健康体检项目 (项目编号:YXS-ZB【LZ】-2026-06)成交公告">天津市东丽区军队离休退休干部休养所 2026年军休干部及无军籍职工健康体检项目 (项目编号:YXS-ZB【LZ】-2026-06)成交公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033910485&ver=2"
+											target="documentViewer1033910485"
+											title="天津市滨海新区妇幼保健计划生育服务中心 天津市滨海新区妇幼保健计划生育服务中心采购检验试剂项目(变更) (项目编号:TJBHGP-BH-2026-023(变更))更正公告">天津市滨海新区妇幼保健计划生育服务中心 天津市滨海新区妇幼保健计划生育服务中心采购检验试剂项目(变更) (项目编号:TJBHGP-BH-2026-023(变更))更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033902576&ver=2"
+											target="documentViewer1033902576"
+											title="天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程全过程造价咨询服务项目 (项目编号:ZZTJ-HD2026-004)成交公告">天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程全过程造价咨询服务项目 (项目编号:ZZTJ-HD2026-004)成交公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033901868&ver=2"
+											target="documentViewer1033901868"
+											title="天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程项目管理服务项目 (项目编号:ZZTJ-HD2026-003)成交公告">天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程项目管理服务项目 (项目编号:ZZTJ-HD2026-003)成交公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033900412&ver=2"
+											target="documentViewer1033900412"
+											title="天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程测绘服务项目 (项目编号:ZZTJ-HD2026-009)成交公告">天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程测绘服务项目 (项目编号:ZZTJ-HD2026-009)成交公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033861957&ver=2"
+											target="documentViewer1033861957"
+											title="天津市河西区人民政府越秀路街道办事处机关 天津市河西区人民政府越秀路街道办事处2026年度物业和食堂服务项目 (项目编号:TJHX-2026-D-0063)成交公告">天津市河西区人民政府越秀路街道办事处机关 天津市河西区人民政府越秀路街道办事处2026年度物业和食堂服务项目 (项目编号:TJHX-2026-D-0063)成交公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033856031&ver=2"
+											target="documentViewer1033856031"
+											title="天津市河东区教育综合服务中心 天津市河东区教育综合服务中心2026年课桌椅项目(变更) (项目编号:TJHD-2026-A-0001(变更))更正公告">天津市河东区教育综合服务中心 天津市河东区教育综合服务中心2026年课桌椅项目(变更) (项目编号:TJHD-2026-A-0001(变更))更正公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033849529&ver=2"
+											target="documentViewer1033849529"
+											title="天津市北辰医院 2026年天津市北辰医院无线内网改造项目 (项目编号:SRIBS-ZB05-26-121)中标公告">天津市北辰医院 2026年天津市北辰医院无线内网改造项目 (项目编号:SRIBS-ZB05-26-121)中标公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033846596&ver=2"
+											target="documentViewer1033846596"
+											title="天津市和平区教师发展中心 2026-2027年和平教育专网信息化服务项目 (项目编号:TJHP-2026-D-0019)成交公告">天津市和平区教师发展中心 2026-2027年和平教育专网信息化服务项目 (项目编号:TJHP-2026-D-0019)成交公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033842144&ver=2"
+											target="documentViewer1033842144"
+											title="天津市西青区王稳庄中学 2026-2027年天津市西青区王稳庄中学物业管理服务采购项目 (项目编号:TJXQ-2026-D-0037)成交公告">天津市西青区王稳庄中学 2026-2027年天津市西青区王稳庄中学物业管理服务采购项目 (项目编号:TJXQ-2026-D-0037)成交公告</a><span class="times">2026-6-16</span></li>
+								
+							</ul>
+						</div>
+						<div id="sjhtBulletins" class="details" style="display:none;">
+							<ul class="txtList" style="display:block; height: 303px;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1034046156&ver=2"
+											target="documentViewer1034046156"
+											title="天津市社会治理研究中心（天津市社会治安综合治理中心）复印纸(项目编号:市本级〔2026〕407917号)合同公告">天津市社会治理研究中心（天津市社会治安综合治理中心）复印纸(项目编号:市本级〔2026〕407917号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033901856&ver=2"
+											target="documentViewer1033901856"
+											title="天津市水产研究所2026年预算公用经费项目（财政拨款-一般公共预算）-便携式计算机（国产化）(项目编号:市本级〔2026〕408549号)合同公告">天津市水产研究所2026年预算公用经费项目（财政拨款-一般公共预算）-便携式计算机（国产化）(项目编号:市本级〔2026〕408549号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033893946&ver=2"
+											target="documentViewer1033893946"
+											title="天津市水产研究所2026年预算公用经费项目（财政拨款-一般公共预算）-台式计算机（国产化）(项目编号:市本级〔2026〕408548号)合同公告">天津市水产研究所2026年预算公用经费项目（财政拨款-一般公共预算）-台式计算机（国产化）(项目编号:市本级〔2026〕408548号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033883154&ver=2"
+											target="documentViewer1033883154"
+											title="天津市归国华侨联合会机关采购操作系统(项目编号:市本级〔2026〕407997号)合同公告">天津市归国华侨联合会机关采购操作系统(项目编号:市本级〔2026〕407997号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033875944&ver=2"
+											target="documentViewer1033875944"
+											title="天津铁道职业技术学院学院采购多功能一体机项目(项目编号:市本级〔2026〕407487号)合同公告">天津铁道职业技术学院学院采购多功能一体机项目(项目编号:市本级〔2026〕407487号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033874465&ver=2"
+											target="documentViewer1033874465"
+											title="天津市归国华侨联合会机关采购便携式计算机(项目编号:市本级〔2026〕407996号)合同公告">天津市归国华侨联合会机关采购便携式计算机(项目编号:市本级〔2026〕407996号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033873720&ver=2"
+											target="documentViewer1033873720"
+											title="天津市中心妇产科医院天津市中心妇产科医院南开和平两院区液氧及瓶装氧气采购项目_第1包(项目编号:TGPC-2026-A-0052)合同公告">天津市中心妇产科医院天津市中心妇产科医院南开和平两院区液氧及瓶装氧气采购项目_第1包(项目编号:TGPC-2026-A-0052)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033855312&ver=2"
+											target="documentViewer1033855312"
+											title="天津市食品安全检测技术研究院天津市食品安全检测技术研究院食品检验检测试剂采购项目_第1包(项目编号:BNZB-2026-C-0427)合同公告">天津市食品安全检测技术研究院天津市食品安全检测技术研究院食品检验检测试剂采购项目_第1包(项目编号:BNZB-2026-C-0427)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033849520&ver=2"
+											target="documentViewer1033849520"
+											title="天津市卫生健康委员会综合服务中心2026年天津市县域医共体医疗设备更新胃肠镜与支气管镜等设备采购项目_第3包(项目编号:YTZB2026ZC022)合同公告">天津市卫生健康委员会综合服务中心2026年天津市县域医共体医疗设备更新胃肠镜与支气管镜等设备采购项目_第3包(项目编号:YTZB2026ZC022)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033848800&ver=2"
+											target="documentViewer1033848800"
+											title="天津市卫生健康委员会综合服务中心2026年天津市县域医共体医疗设备更新胃肠镜与支气管镜等设备采购项目_第2包(项目编号:YTZB2026ZC022)合同公告">天津市卫生健康委员会综合服务中心2026年天津市县域医共体医疗设备更新胃肠镜与支气管镜等设备采购项目_第2包(项目编号:YTZB2026ZC022)合同公告</a><span class="times">2026-6-16</span></li>
+								
+							</ul>
+							<ul class="txtList" style="display:none; height: 303px;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1034542652&ver=2"
+											target="documentViewer1034542652"
+											title="天津市和平区劝业场街社区卫生服务中心劝业空调机采购(项目编号:和平区〔2026〕406527号)合同公告">天津市和平区劝业场街社区卫生服务中心劝业空调机采购(项目编号:和平区〔2026〕406527号)合同公告</a><span class="times">2026-6-17</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1034541900&ver=2"
+											target="documentViewer1034541900"
+											title="天津市和平区劝业场街社区卫生服务中心劝业空调机采购(项目编号:和平区〔2026〕406528号)合同公告">天津市和平区劝业场街社区卫生服务中心劝业空调机采购(项目编号:和平区〔2026〕406528号)合同公告</a><span class="times">2026-6-17</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033902578&ver=2"
+											target="documentViewer1033902578"
+											title="天津市蓟州区渔阳镇中心卫生院基础软件-桌面操作系统采购项目(项目编号:蓟州区〔2026〕403764号)合同公告">天津市蓟州区渔阳镇中心卫生院基础软件-桌面操作系统采购项目(项目编号:蓟州区〔2026〕403764号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033895384&ver=2"
+											target="documentViewer1033895384"
+											title="天津市蓟州区渔阳镇中心卫生院基础软件-办公套件-数科采购项目(项目编号:蓟州区〔2026〕403762号)合同公告">天津市蓟州区渔阳镇中心卫生院基础软件-办公套件-数科采购项目(项目编号:蓟州区〔2026〕403762号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033872221&ver=2"
+											target="documentViewer1033872221"
+											title="天津市蓟州区渔阳镇中心卫生院基础软件-办公套件采购项目(项目编号:蓟州区〔2026〕403763号)合同公告">天津市蓟州区渔阳镇中心卫生院基础软件-办公套件采购项目(项目编号:蓟州区〔2026〕403763号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033860463&ver=2"
+											target="documentViewer1033860463"
+											title="天津市和平区人民政府五大道街道办事处机关2026五大道街空调机采购(项目编号:和平区〔2026〕408757号)合同公告">天津市和平区人民政府五大道街道办事处机关2026五大道街空调机采购(项目编号:和平区〔2026〕408757号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033857562&ver=2"
+											target="documentViewer1033857562"
+											title="天津市和平区体育局机关2026年度和平区体育局采购复印纸项目(项目编号:和平区〔2026〕408836号)合同公告">天津市和平区体育局机关2026年度和平区体育局采购复印纸项目(项目编号:和平区〔2026〕408836号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033847337&ver=2"
+											target="documentViewer1033847337"
+											title="中共天津市静海区委宣传部机关采购A4复印纸(项目编号:静海区〔2026〕408526号)合同公告">中共天津市静海区委宣传部机关采购A4复印纸(项目编号:静海区〔2026〕408526号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033831499&ver=2"
+											target="documentViewer1033831499"
+											title="天津市规划和自然资源局西青分局机关打印纸(项目编号:西青区〔2026〕408152号)合同公告">天津市规划和自然资源局西青分局机关打印纸(项目编号:西青区〔2026〕408152号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1033822653&ver=2"
+											target="documentViewer1033822653"
+											title="天津市河西区妇产科医院天津市河西区妇产科医院复印纸采购项目(项目编号:河西区〔2026〕408432号)合同公告">天津市河西区妇产科医院天津市河西区妇产科医院复印纸采购项目(项目编号:河西区〔2026〕408432号)合同公告</a><span class="times">2026-6-16</span></li>
+								
+							</ul>
+						</div>
+						<div id="sjdyBulletins" class="details" style="display:block;">
+							<ul class="txtList" style="display:block;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1032489807&ver=2"
+											target="documentViewer1032489807"
+											title="关于天津市电子信息技师学院（天津市仪表无线电工业学校）第48届世赛智慧安防技术中国集训基地设备采购项目项目拟采用单一来源采购方式的公示">关于天津市电子信息技师学院（天津市仪表无线电工业学校）第48届世赛智慧安防技术中国集训基地设备采购项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-15</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029858227&ver=2"
+											target="documentViewer1029858227"
+											title="关于天津市公安局治安管理总队天津市公安局治安管理总队烟花爆竹储存服务项目项目拟采用单一来源采购方式的公示">关于天津市公安局治安管理总队天津市公安局治安管理总队烟花爆竹储存服务项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029736523&ver=2"
+											target="documentViewer1029736523"
+											title="关于天津市医疗保障基金管理中心天津市医疗保障基金管理中心办公用房租赁项目单一来源采购公示项目拟采用单一来源采购方式的公示">关于天津市医疗保障基金管理中心天津市医疗保障基金管理中心办公用房租赁项目单一来源采购公示项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029629637&ver=2"
+											target="documentViewer1029629637"
+											title="关于天津市医疗保障基金结算中心天津市医疗保障基金结算中心办公用房租赁项目项目拟采用单一来源采购方式的公示">关于天津市医疗保障基金结算中心天津市医疗保障基金结算中心办公用房租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028479111&ver=2"
+											target="documentViewer1028479111"
+											title="关于天津市医疗保障局机关天津市医疗保障局办公用房租赁项目项目拟采用单一来源采购方式的公示">关于天津市医疗保障局机关天津市医疗保障局办公用房租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028403435&ver=2"
+											target="documentViewer1028403435"
+											title="关于天津市看守所食堂食材配送服务项目项目拟采用单一来源采购方式的公示">关于天津市看守所食堂食材配送服务项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028356360&ver=2"
+											target="documentViewer1028356360"
+											title="关于天津市医疗保障基金监督检查所办公用房租赁项目项目拟采用单一来源采购方式的公示">关于天津市医疗保障基金监督检查所办公用房租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+							</ul>
+							<ul class="txtList" style="display:none;">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029551812&ver=2"
+											target="documentViewer1029551812"
+											title="关于天津市公安局宁河分局机关天津市公安局宁河分局市民中心场地租赁项目项目拟采用单一来源采购方式的公示">关于天津市公安局宁河分局机关天津市公安局宁河分局市民中心场地租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029308362&ver=2"
+											target="documentViewer1029308362"
+											title="关于天津市南开区教育局机关天津南开学校教育集团新建高中中水接入服务项目拟采用单一来源采购方式的公示">关于天津市南开区教育局机关天津南开学校教育集团新建高中中水接入服务项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1029309081&ver=2"
+											target="documentViewer1029309081"
+											title="关于天津市南开区教育局机关天津南开学校教育集团新建高中自来水接入服务项目拟采用单一来源采购方式的公示">关于天津市南开区教育局机关天津南开学校教育集团新建高中自来水接入服务项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-12</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028810731&ver=2"
+											target="documentViewer1028810731"
+											title="关于天津经济技术开发区南港工业区综合办公室2026年天津经济技术开发区南港工业区绿色石化科创中心大厦租赁项目项目拟采用单一来源采购方式的公示">关于天津经济技术开发区南港工业区综合办公室2026年天津经济技术开发区南港工业区绿色石化科创中心大厦租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028576992&ver=2"
+											target="documentViewer1028576992"
+											title="关于天津市南开区教育局机关天津南开学校教育集团新建高中项目供热管网接入服务项目拟采用单一来源采购方式的公示">关于天津市南开区教育局机关天津南开学校教育集团新建高中项目供热管网接入服务项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028530407&ver=2"
+											target="documentViewer1028530407"
+											title="关于天津滨海高新区华苑科技园社区卫生服务中心机关华苑科技园社区卫生服务中心华苑社区卫生服务站用房租赁项目项目拟采用单一来源采购方式的公示">关于天津滨海高新区华苑科技园社区卫生服务中心机关华苑科技园社区卫生服务中心华苑社区卫生服务站用房租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1027563674&ver=2"
+											target="documentViewer1027563674"
+											title="关于天津经济技术开发区南港工业区综合办公室2026年天津经济技术开发区南港工业区绿色石化科创中心大厦租赁项目项目拟采用单一来源采购方式的公示">关于天津经济技术开发区南港工业区综合办公室2026年天津经济技术开发区南港工业区绿色石化科创中心大厦租赁项目项目拟采用单一来源采购方式的公示</a><span class="times">2026-6-10</span></li>
+								
+							</ul>
+						</div>
+					</div>
+				</div>
+				
+				<div id="zixunBox" class="boxIndex" style="width: 1100px;">
+					<div class="top clearfix">
+						<a onclick="moreAndMore('tscl',2);" href="#" class="more">更多>></a>
+						<h2 class="title">
+							监督处罚信息<input type="hidden" value="0" id="tsclRows" /> <input
+								type="hidden" value="0" id="tsclNum" />
+						</h2>
+						<ul class="tab">
+							<li class="active" name="tscl">市级<span class="shadow"></span></li>
+							<li name="tscl">区级<span class="shadow"></span></li>
+						</ul>
+						<!--  <ul class="tab">
+                              <li class="active" name="zixun">国家级<span class="shadow"></span></li>
+                              <li name="zixun">市级<span class="shadow"></span></li>
+                              <li name="zixun">节能环保清单<span class="shadow"></span></li>
+                          </ul> -->
+					</div>
+					<div class="in clearfix">
+						<div class="inLeftColumn inTabLink">
+							<a class="active" id="tscl0" name="tscl" topId0="5776729" topId1="5903425"
+							>投诉处理决定公告<span class="jt"></span></a>
+							<a id="tscl1" name="tscl" topId0="5776730" topId1="5903537" >监督检查处理决定公告<span
+									class="jt"></span></a> <a id="tscl2" name="tscl" topId0="5776731" topId1="5903539"
+						>集中采购机构考核结果公告<span class="jt"></span></a>
+						</div>
+						<div id="123" class="details"
+							 style="height:157px; display:block">
+							<ul class="txtList" style="height:157px; display:block">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1022349256&ver=2"
+											target="documentViewer1022349256"
+											title="政府采购投诉处理决定公告（津财采投决〔2026〕24号）">政府采购投诉处理决定公告（津财采投决〔2026〕24号）</a><span class="times">2026-6-5</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1022349255&ver=2"
+											target="documentViewer1022349255"
+											title="政府采购投诉处理决定公告（津财采投决〔2026〕23号）">政府采购投诉处理决定公告（津财采投决〔2026〕23号）</a><span class="times">2026-6-5</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1022348540&ver=2"
+											target="documentViewer1022348540"
+											title="政府采购投诉处理决定公告（津财采投决〔2026〕22号）">政府采购投诉处理决定公告（津财采投决〔2026〕22号）</a><span class="times">2026-6-5</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1020164844&ver=2"
+											target="documentViewer1020164844"
+											title="政府采购投诉处理决定公告（津财采投决〔2026〕21号）">政府采购投诉处理决定公告（津财采投决〔2026〕21号）</a><span class="times">2026-6-3</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1020164841&ver=2"
+											target="documentViewer1020164841"
+											title="政府采购投诉处理决定公告（津财采投决〔2026〕20号）">政府采购投诉处理决定公告（津财采投决〔2026〕20号）</a><span class="times">2026-6-3</span></li>
+								
+							</ul>
+							<ul class="txtList" style="height:157px; display:none">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1028636973&ver=2"
+											target="documentViewer1028636973"
+											title="政府采购投诉处理决定公告 （南财采投决〔2026〕1号）">政府采购投诉处理决定公告 （南财采投决〔2026〕1号）</a><span class="times">2026-6-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1025359943&ver=2"
+											target="documentViewer1025359943"
+											title="投诉处理结果公告（宝财采投决〔2026〕2号）">投诉处理结果公告（宝财采投决〔2026〕2号）</a><span class="times">2026-6-8</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1011803588&ver=2"
+											target="documentViewer1011803588"
+											title="政府采购投诉处理决定公告（津滨财采投决〔2026〕5号）">政府采购投诉处理决定公告（津滨财采投决〔2026〕5号）</a><span class="times">2026-5-26</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1011712088&ver=2"
+											target="documentViewer1011712088"
+											title="政府采购投诉处理决定公告（津滨财采投决〔2026〕4号）">政府采购投诉处理决定公告（津滨财采投决〔2026〕4号）</a><span class="times">2026-5-26</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=948035822&ver=2"
+											target="documentViewer948035822"
+											title="政府采购投诉处理决定公告（蓟财决〔2026〕4号）">政府采购投诉处理决定公告（蓟财决〔2026〕4号）</a><span class="times">2026-3-25</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=946088195&ver=2"
+											target="documentViewer946088195"
+											title="投诉处理结果公告 （津宝财采投决〔2026〕1号）">投诉处理结果公告 （津宝财采投决〔2026〕1号）</a><span class="times">2026-3-24</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=933972632&ver=2"
+											target="documentViewer933972632"
+											title="政府采购投诉处理决定公告（蓟财决〔2026〕3号）">政府采购投诉处理决定公告（蓟财决〔2026〕3号）</a><span class="times">2026-3-11</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=928871650&ver=2"
+											target="documentViewer928871650"
+											title="政府采购投诉处理决定公告（津滨财采投决〔2026〕3号）">政府采购投诉处理决定公告（津滨财采投决〔2026〕3号）</a><span class="times">2026-3-6</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=920368787&ver=2"
+											target="documentViewer920368787"
+											title="政府采购投诉处理决定公告 津东财采投决〔2026〕3号">政府采购投诉处理决定公告 津东财采投决〔2026〕3号</a><span class="times">2026-2-13</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=920363299&ver=2"
+											target="documentViewer920363299"
+											title="政府采购投诉处理决定公告 津东财采投决〔2026〕2号">政府采购投诉处理决定公告 津东财采投决〔2026〕2号</a><span class="times">2026-2-13</span></li>
+								
+							</ul>
+						</div>
+						<div id="12" class="details"
+							 style="height:157px; display:none">
+							<ul class="txtList" style="height:157px; display:block">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=949031440&ver=2"
+											target="documentViewer949031440"
+											title="政府采购监督检查处理决定公告（津财决〔2026〕13号）">政府采购监督检查处理决定公告（津财决〔2026〕13号）</a><span class="times">2026-3-26</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=941732917&ver=2"
+											target="documentViewer941732917"
+											title="政府采购行政处罚决定公告（津财决〔2026〕11号）">政府采购行政处罚决定公告（津财决〔2026〕11号）</a><span class="times">2026-3-20</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=911745537&ver=2"
+											target="documentViewer911745537"
+											title="天津市2025年政府采购代理机构专项监督检查结果公示">天津市2025年政府采购代理机构专项监督检查结果公示</a><span class="times">2026-2-4</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=900232010&ver=2"
+											target="documentViewer900232010"
+											title="政府采购行政处罚决定公告（ 津财决〔2026〕4号）">政府采购行政处罚决定公告（ 津财决〔2026〕4号）</a><span class="times">2026-1-22</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=893116492&ver=2"
+											target="documentViewer893116492"
+											title="政府采购行政处罚决定公告（ 津财决〔2026〕3号）">政府采购行政处罚决定公告（ 津财决〔2026〕3号）</a><span class="times">2026-1-15</span></li>
+								
+							</ul>
+							<ul class="txtList" style="height:157px; display:none">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1026504480&ver=2"
+											target="documentViewer1026504480"
+											title="政府采购行政处罚决定公告（津滨财采罚决[2026]2号）">政府采购行政处罚决定公告（津滨财采罚决[2026]2号）</a><span class="times">2026-6-9</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1025363061&ver=2"
+											target="documentViewer1025363061"
+											title="监督检查处理决定公告（宝财采监决〔2026〕2号）">监督检查处理决定公告（宝财采监决〔2026〕2号）</a><span class="times">2026-6-8</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=1000353738&ver=2"
+											target="documentViewer1000353738"
+											title="政府采购行政处罚决定公告（津北财采罚决〔2026〕1号）">政府采购行政处罚决定公告（津北财采罚决〔2026〕1号）</a><span class="times">2026-5-15</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=983537513&ver=2"
+											target="documentViewer983537513"
+											title="政府采购行政处罚决定公告 （宁河财采决〔2026〕4号）">政府采购行政处罚决定公告 （宁河财采决〔2026〕4号）</a><span class="times">2026-4-29</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=981689978&ver=2"
+											target="documentViewer981689978"
+											title="政府采购行政处罚决定公告（津南财采罚决〔2026〕3号）">政府采购行政处罚决定公告（津南财采罚决〔2026〕3号）</a><span class="times">2026-4-28</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=981692981&ver=2"
+											target="documentViewer981692981"
+											title="政府采购行政处罚决定公告（津南财采罚决〔2026〕4号）">政府采购行政处罚决定公告（津南财采罚决〔2026〕4号）</a><span class="times">2026-4-28</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=974272418&ver=2"
+											target="documentViewer974272418"
+											title="监督检查处理决定公告（津滨财采监决[2026]2号）">监督检查处理决定公告（津滨财采监决[2026]2号）</a><span class="times">2026-4-20</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=956322908&ver=2"
+											target="documentViewer956322908"
+											title="政府采购行政处罚决定公告（津河西财决〔2026〕3号）">政府采购行政处罚决定公告（津河西财决〔2026〕3号）</a><span class="times">2026-4-2</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=946094137&ver=2"
+											target="documentViewer946094137"
+											title="监督检查处理决定公告 （宝财采监决〔2026〕1号）">监督检查处理决定公告 （宝财采监决〔2026〕1号）</a><span class="times">2026-3-24</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=942125545&ver=2"
+											target="documentViewer942125545"
+											title="政府采购事项行政处罚决定公告（津丽财采罚决〔2025〕2号）">政府采购事项行政处罚决定公告（津丽财采罚决〔2025〕2号）</a><span class="times">2026-3-19</span></li>
+								
+							</ul>
+						</div>
+						<div id="13" class="details"
+							 style="height:157px; display:none">
+							<ul class="txtList" style="height:157px; display:block">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=911506932&ver=2"
+											target="documentViewer911506932"
+											title="天津市财政局关于2025年市级集中采购机构监督考核结果的通报">天津市财政局关于2025年市级集中采购机构监督考核结果的通报</a><span class="times">2026-2-4</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=648147084&ver=2"
+											target="documentViewer648147084"
+											title="天津市财政局关于2024年市级集中采购机构监督考核结果的通报">天津市财政局关于2024年市级集中采购机构监督考核结果的通报</a><span class="times">2025-1-15</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=523355316&ver=2"
+											target="documentViewer523355316"
+											title="天津市财政局关于2023年市级集中采购机构监督考核结果的通报">天津市财政局关于2023年市级集中采购机构监督考核结果的通报</a><span class="times">2024-4-3</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=129877529&ver=2"
+											target="documentViewer129877529"
+											title="东疆保税港区2018年政府集中采购机构">东疆保税港区2018年政府集中采购机构</a><span class="times">2018-11-27</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=28804358&ver=2"
+											target="documentViewer28804358"
+											title="武清区2016年政府集中采购机构监督考核情况报告">武清区2016年政府集中采购机构监督考核情况报告</a><span class="times">2017-2-27</span></li>
+								
+							</ul>
+							<ul class="txtList" style="height:157px; display:none">
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=982494040&ver=2"
+											target="documentViewer982494040"
+											title="天津市南开区财政服务中心考核结果公告">天津市南开区财政服务中心考核结果公告</a><span class="times">2026-4-28</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=911530811&ver=2"
+											target="documentViewer911530811"
+											title="天津市蓟州区政府采购中心考核结果公告">天津市蓟州区政府采购中心考核结果公告</a><span class="times">2026-2-4</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=910816889&ver=2"
+											target="documentViewer910816889"
+											title="武清区政府采购中心考核结果公告">武清区政府采购中心考核结果公告</a><span class="times">2026-2-3</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=901194524&ver=2"
+											target="documentViewer901194524"
+											title="天津市静海区政府集中采购机构监督考核结果公告">天津市静海区政府集中采购机构监督考核结果公告</a><span class="times">2026-1-26</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=878917386&ver=2"
+											target="documentViewer878917386"
+											title="天津市宁河区2025年集中采购机构监督考核结果公告">天津市宁河区2025年集中采购机构监督考核结果公告</a><span class="times">2025-12-31</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=876699281&ver=2"
+											target="documentViewer876699281"
+											title="天津市北辰区政府采购中心考核结果公告">天津市北辰区政府采购中心考核结果公告</a><span class="times">2025-12-29</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=871914965&ver=2"
+											target="documentViewer871914965"
+											title="天津市西青区2025年集中采购机构监督考核结果公告">天津市西青区2025年集中采购机构监督考核结果公告</a><span class="times">2025-12-24</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=852563828&ver=2"
+											target="documentViewer852563828"
+											title="天津市滨海新区2025年政府集中采购机构监督考核结果公告">天津市滨海新区2025年政府集中采购机构监督考核结果公告</a><span class="times">2025-12-3</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=847460824&ver=2"
+											target="documentViewer847460824"
+											title="红桥区2025年政府集中采购机构监督考核结果公告">红桥区2025年政府集中采购机构监督考核结果公告</a><span class="times">2025-11-27</span></li>
+								
+									<li><b>·</b><a
+											href="/viewer.do?id=827850263&ver=2"
+											target="documentViewer827850263"
+											title="天津市河东区财政服务中心考核结果公告">天津市河东区财政服务中心考核结果公告</a><span class="times">2025-11-5</span></li>
+								
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+ 
+<div class="automv" id="pc_articles">
+	<div class="imgv" id="imgv" >
+	</div>
+	 
+	<span class="delete_span"></span>
+</div>
+
+<style>
+	.automv{
+		 
+		overflow: hidden;
+		z-index: 111999;
+
+		text-align: left;
+		box-sizing: border-box;
+		position: absolute;
+		overflow:hidden
+	}
+	.automv .imgv{
+		background:url("/images/zytz1.png") no-repeat;
+		width: 200px;
+		height:200px;
+		padding: 0px;
+		margin:0px;
+		cursor: pointer;
+	}
+	.automv .imgv1{
+		background:url("/images/pic2.png") no-repeat;
+		width: 330px;
+		height:200px;
+		padding: 0px;
+		margin-top:3px;
+		cursor: pointer;
+	}
+	.automv .delete_span{
+		position: absolute;
+		top: 5px;
+		right: 5px;
+		display: block;
+		width: 10px;
+		height: 10px;
+		background:url(/images/delete.png) no-repeat;
+		background-size: 10px 10px;
+		cursor: pointer;
+	}
+</style>
+  <script type="text/javascript">
+	var x = 0, y = 0
+	var xin = true, yin = true
+	var step = 1
+	var delay = 25
+	var obj = document.getElementById("pc_articles")
+	function float_contract_us() {
+		var L = T = 0
+		var R = document.documentElement.clientWidth - obj.offsetWidth
+		var B = document.documentElement.clientHeight - obj.offsetHeight
+		obj.style.left = x + document.documentElement.scrollLeft + 'px'
+		obj.style.top = y + document.documentElement.scrollTop + 'px'
+		x = x + step*(xin?1:-1)
+		if (x < L) { xin = true; x = L}
+		if (x > R){ xin = false; x = R}
+		y = y + step*(yin?1:-1)
+		if (y < T) { yin = true; y = T }
+		if (y > B) { yin = false; y = B }
+	}
+	var itl= setInterval("float_contract_us()", delay)
+	obj.onmouseover=function(){clearInterval(itl)}
+	obj.onmouseout=function(){itl=setInterval("float_contract_us()", delay)}
+
+	$('.imgv').click(function(){
+		window.open("/viewer.do?id=900037838&ver=2");
+	})
+
+	$('.delete_span').click(function(){
+		$('.automv').hide();
+	})
+</script>  
+
+
+<script src='https://auth.mangren.com/boots/tjgp.cz.tj.gov.cn/esdToolsInit.js' charset='UTF-8'></script>
+<div id="footer">
+    <div class="layoutWidth">
+        <div>
+            <div style="width: 620px;margin: 0 auto;">
+                <div style="float: left;">
+                    <a href="//bszs.conac.cn/sitename?method=show&amp;id=0A50581CDA434A5BE053022819ACEFF3" target="_blank" rel="noopener noreferrer"><img src="/App_Themes/WebStyle/images/organs.png" style="margin-left: 87px" alt=""/></a>
+                </div>
+                <div style="float: right; margin-left: 10px;" >
+
+					<script id="_jiucuo_" sitecode='1200000090' src='/App_Themes/WebStyle/jiucuo.js''></script>
+
+                </div>
+                <p class="fw">
+                    <span>今日访问：569,033</span><span>累计访问：208,881,492</span>
+                </p>
+                <p class="ban">
+                    <span>网站标识码：1200000090</span><br/>
+					<a target="_blank" rel="noopener noreferrer" href="https://beian.miit.gov.cn/#/Integrated/recordQuery" style="color:white;">津ICP备05005594号-5</a>&nbsp;&nbsp;     
+					<a target="_blank" rel="noopener noreferrer" href="https://beian.miit.gov.cn/#/Integrated/recordQuery" style="color:white;">津ICP备05005594号-7</a>&nbsp;&nbsp;
+					<a target="_blank" rel="noopener noreferrer" href="https://beian.miit.gov.cn/#/Integrated/recordQuery" style="color:white;">津ICP备05005594号-9</a>
+					</span>
+					
+                </p>
+            </div>
+        </div>
+        <div>
+            <p class="xx">
+                <span>主办单位：天津市财政局</span>
+                <span style="padding-right:25px;"> &copy; 2015 天津市财政局政府采购处 版权所有</span><span><a target="_blank" rel="noopener noreferrer" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=12010102000169" style="color:white;"><img src='/App_Themes/WebStyle/images/P020170904364125855266.png'/>津公网安备 12010102000169号</a></span>
+            </p>
+            <p class="xx">
+                
+                    <span>地址：天津市和平区曲阜道4号(天津市财政局)</span> <span>邮编：300042</span><span>电话：022-59032028、022-59032034</span>
+					
+            </p>
+        </div>
+    </div>
+</div>
+
+<script src="/0915js/ad.js" type="text/javascript"></script>
+</body>
+</html>
+<<script >
+$(function () {
+	var festivalUrl ='/common/71341213cc8a5ff465ee4902dde1528.jpg';
+	// 庆典弹窗背景色
+	var festivalColor ='#ff0000';
+	//festival(festivalType,festivalUrl, festivalColor);
+	//$("html").addClass("htmlBox");
+	//grayscale(document.body);
+});
+</script>
+<script src="javascript/control/control.js" type="text/javascript"></script>
+<script src="javascript/photoEffect/photoEffect.js"
+		type="text/javascript"></script>
+<script src="/javascript/moreAndmore.js" type="text/javascript"></script>
+<script type="text/javascript">
+
+	$(function() {
+		var proto = window.location.protocol;
+		var localHost = window.location.hostname;
+		
+		if(localHost == 'tjgp.cz.tj.gov.cn'){
+			window.location.replace('https://www.ccgp-tianjin.gov.cn');
+		}
+		if(localHost == 'www.ccgp-tianjin.gov.cn' && proto === "http:"){
+			var newUrl = window.location.href.replace("http://", "https://");
+			window.location.replace(newUrl);
+		}
+		
+		$(".imgGun").ImgRoll();
+		//tab选中切换；
+		function tabClass() {
+			$(this).addClass("active").siblings().removeClass("active");
+		}
+		//为面板切换tab头部加MyIndex索引属性;
+		function setIndex(parengE, findE) {
+			$(parengE).each(function() {
+				for (var i = 0; i < $(this).find(findE).length; i++) {
+					$(this).find(findE).eq(i).attr("MyIndex", i);
+				}
+			})
+		}
+		$("#nav li,.userLink a").bind("click", tabClass);
+
+		setIndex(".inTabLink", "a");
+		setIndex(".tab", "li");
+		setIndex(".inTabLink1", "a");
+
+		$(".tab li")
+				.bind(
+						"mouseover",
+						function() {
+							$(this).addClass("active").siblings().removeClass(
+									"active");
+							var index = $(this).attr("MyIndex");
+							$("#" + $(this).attr("name") + "Num").attr("value",
+									index);
+							var parens = $(this).parents(".boxIndex");
+							$(parens).find(".details:visible .txtList").eq(
+									index).show().siblings().hide();
+						})
+		$("#tab li")
+				.bind(
+						"mouseover",
+						function() {
+							$(this).addClass("active").siblings().removeClass(
+									"active");
+							var index = $(this).attr("MyIndex");
+							var parens = $(this).parents(".boxIndex");
+							$(parens).find(".details:visible .txtList1").eq(
+									index).show().siblings().hide();
+						})
+		$("#tab1 li")
+				.bind(
+						"mouseover",
+						function() {
+							$(this).addClass("active").siblings().removeClass(
+									"active");
+							var index = $(this).attr("MyIndex");
+							var parens = $(this).parents(".boxIndex");
+							$(parens).find(".details:visible .txtList1").eq(
+									index).show().siblings().hide();
+						})
+		$(".inTabLink a")
+				.bind(
+						"mouseover",
+						function() {
+							$(this).addClass("active").siblings().removeClass(
+									"active");
+							var index = $(this).attr("MyIndex");
+							$("#" + $(this).attr("name") + "Rows").attr(
+									"value", index);
+							var parens = $(this).parents(".boxIndex");
+							$(parens).find(".details").eq(index).show()
+									.siblings(".details").hide();
+							var tabActive = $(parens).find(".tab li.active")
+									.attr("MyIndex");
+							$(parens).find(".details:visible .txtList").eq(
+									tabActive).show().siblings().hide();
+						})
+		function initInfor1(node) {
+			$(node).addClass("active").siblings().removeClass("active");
+			var index = $(node).attr("MyIndex");
+			$("#" + $(node).attr("name") + "Rows").attr("value", index);
+			var parens = $(node).parents(".boxIndex");
+			$(parens).find(".details").eq(index).show().siblings(".details")
+					.hide();
+			var tabActive = $(parens).find(".tab li.active").attr("MyIndex");
+			$(parens).find(".details:visible .txtList").eq(tabActive).show()
+					.siblings().hide();
+		}
+		;
+		initInfor1($('#Infor1'));
+
+		$("#zixunBox .inTabLink a")
+				.bind(
+						"mouseover",
+						function() {
+							$(this).addClass("active").siblings().removeClass(
+									"active");
+							var index = $(this).attr("MyIndex");
+							if (index == 0) {
+								$("#zixunBox .tab").eq(1).show().siblings(
+										".tab").hide();
+							} else {
+								$("#zixunBox .tab").eq(0).show().siblings(
+										".tab").hide();
+							}
+
+							var parens = $(this).parents(".boxIndex");
+							$(parens).find(".details").eq(index).show()
+									.siblings(".details").hide();
+
+							var tabActive = $(parens).find(
+									".tab:visible li.active").attr("MyIndex");
+							$('#zixunRows').attr("value", index);
+							$('#zixunNum').attr("value", tabActive);
+							$(parens).find(".details:visible .txtList").eq(
+									tabActive).show().siblings().hide();
+						})
+	})
+
+</script>

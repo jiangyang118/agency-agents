@@ -1,0 +1,8 @@
+﻿source_group,source_count,row_or_signal_count,evidence_grade,coverage_note,allowed_use
+authorized_exports,5,2393,B,5个授权导出文件，覆盖平台导出范围，不等于全网数据库。,可用于市场扫描、线索分层；逐标报价需回源。
+market_master_deduped,1,5017,B/C/D混合,去重后市场记录 5017 条，其中 strong+medium 1908 条。,可做方向性分析；不能直接当完整市场规模。
+public_source_fetch_log,313,206,A/C混合,源站抓取尝试 313 条，成功且文本长度>500的 206 条。,A类样本可做逐标样例；覆盖率不足。
+attachment_candidates,58,4,A/C混合,附件候选 58 条，疑似真实非HTML附件 4 条。,附件证据偏少，硬件参数/评分办法不能泛化。
+haidian_case,1,239,A/用户给定案例,海淀 53 条清单 + 186 条软件需求。,适合做标杆拆解，不代表一般项目平均需求。
+yangguang_case,8,859,A/用户给定案例,阳光智园 8 个项目、859 条功能需求。,适合教育局监管方向，不代表所有智慧食堂。
+raw_product_signal_detail,5,5991,A/B/C混合,产品信号为多标签展开行，会放大频次。,只能看方向和证据样本，不能把行数当项目数。

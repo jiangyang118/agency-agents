@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-05-22T10:33:36+08:00",
+  "market_row_count": 200,
+  "authorized_export_rows": 2393,
+  "origin_candidate_rows": 1226,
+  "origin_fetchable_unique_urls": 313,
+  "fetched_source_rows": 313,
+  "attachment_rows": 0,
+  "raw_html_rows": 37,
+  "detail_extracted_count": 31,
+  "no_detail_evidence_count": 8,
+  "product_signal_rows": 33,
+  "outputs": {
+    "detail_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/bottom_up_deep_dive/20260522-103335/bottom_up_tender_detail_full.csv",
+    "source_fetch_log_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/bottom_up_deep_dive/20260522-103335/source_fetch_log.csv",
+    "attachment_index_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/bottom_up_deep_dive/20260522-103335/attachment_index.csv",
+    "product_signal_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/bottom_up_deep_dive/20260522-103335/product_item_signal_full.csv",
+    "workbook": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/bottom_up_deep_dive/20260522-103335/bottom_up_tender_deep_dive_full.xlsx"
+  },
+  "caveat": "No login/CAPTCHA/paywall/WAF bypass. Blocked or unavailable sources remain explicit gaps."
+}

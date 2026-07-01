@@ -17,21 +17,63 @@
 - `references/`：参考 Excel 与历史标书样表。
 - `templates/`：周度大表、项目单表、企业池字段模板。
 - `raw/`：每周原始网页、公告、PDF、截图、导出表。
+- `imports/historical_exports/`：已从其他工作区复制进本项目的历史招投标导出；后续重建总表优先使用这里的项目内副本。
+- `imports/authorized_exports/`：Jack 扫码登录后手工导出的乙方宝、千里马或其他授权平台全量结果；不保存 cookie、localStorage、密码、验证码或 token。
 - `runs/`：每周正式输出目录，格式建议为 `YYYY-WW/`。
 - `companies/`：乙方宝、天眼查、企查查、爱企查等企业池与竞品画像。
 - `automation/`：周度 Codex 自动化提示词与执行说明。
-- `config/`：每日采集的信息源与关键词清单，后续扩充来源和关键词先改这里。
+- `config/`：每日采集的信息源、关键词、竞品公司和实验种子 URL 清单，后续扩充来源和关键词先改这里。
 - `scripts/`：每日采集、清洗、去重和 Excel 输出脚本。
 
 ## 每日采集
 
-每日 09:00 运行 `automation/daily_yesterday_prompt.md`，默认采集前一天数据，输出到 `runs/daily/YYYY-MM-DD/`：
+每日 09:00 运行 `automation/daily_yesterday_prompt.md`，默认采集前一天数据，统一回写到 `runs/smart/tender_daily/`：
 
-- `smart_canteen_tender_daily_YYYY-MM-DD.xlsx`
-- `smart_canteen_tender_daily_YYYY-MM-DD.csv`
-- `smart_canteen_tender_daily_YYYY-MM-DD_run_log.json`
+- `smart_canteen_tender_daily.xlsx`
+- `smart_canteen_tender_daily_records.csv`
+- `smart_canteen_tender_daily_yifangbao_fields.csv`
+- `smart_canteen_tender_daily_run_log.json`
 
 每日模式只跑轻量 Agent 链路：24 编排、25 来源、26 证据、27 实体、32 企业补联、35 Excel/销售动作。高价值项目再进入 28-34 深拆，并汇入周度 L0-L7 输出。
+
+可选区间实验使用 `--start-date/--end-date`，输出到 `runs/smart/cutting_daily/range/YYYY-MM-DD_to_YYYY-MM-DD/`。`--seed-urls` 只用于一次性实验复抓已发现的候选 URL，不进入每日 09:00 自动化。
+
+## 历史导入
+
+项目内历史招投标数据放在 `imports/historical_exports/`。当前 canonical 文件是：
+
+- `imports/historical_exports/yifangbao_smart_canteen_tender_2023_2025.xls`
+
+它来自 NotebookLM/ChatGPT intake 外部目录，已复制进本项目并登记在 `imports/historical_exports/manifest.json`。重建或重新导入时使用项目内路径：
+
+```bash
+python3 data/canteen-growth/tender-intelligence/scripts/collect_daily_tenders.py \
+  --import-historical-tender-file data/canteen-growth/tender-intelligence/imports/historical_exports/yifangbao_smart_canteen_tender_2023_2025.xls
+```
+
+导入后会更新：
+
+- `runs/smart/cutting_daily/smart_canteen_tender_historical_records.csv`
+- `runs/smart/cutting_daily/smart_canteen_tender_historical_original.csv`
+- `runs/smart/cutting_daily/smart_canteen_tender_master.xlsx`
+- `runs/smart/cutting_daily/smart_canteen_tender_YYYY.xlsx`
+
+## 全量线索与源头回溯
+
+乙方宝、千里马等商业聚合平台用于授权发现“全量线索”，但事实确认优先回到源头公告。授权导出文件放入 `imports/authorized_exports/` 后，运行：
+
+```bash
+python3 data/canteen-growth/tender-intelligence/scripts/trace_tender_origins.py
+```
+
+输出：
+
+- `runs/smart/cutting_daily/tender_origin_trace.xlsx`
+- `runs/smart/cutting_daily/tender_origin_candidates.csv`
+- `runs/smart/cutting_daily/tender_origin_domain_rollup.csv`
+- `runs/smart/cutting_daily/tender_origin_trace_run_log.json`
+
+这些文件用于识别哪些项目可以从政府采购、公共资源交易、央企采购、运营商采购、军队采购等源头平台直采，哪些只能保留为聚合线索并人工复核。
 
 ## 周度输出契约
 

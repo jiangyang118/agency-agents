@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-05-22T10:28:32+08:00",
+  "haidian_file": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/trace/user_reference_files/【2025】海淀区校园食安项目.xlsx",
+  "haidian_sha256": "d7f7edfbe75d69cb0c756c30a5fcaa08e80bbeb00f278bb1c60e047abc4aeccb",
+  "yangguang_file": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/trace/user_reference_files/阳光智园科技有限公司.xlsx",
+  "yangguang_sha256": "58f3b3abcdfc9388234a3fc4ff71365b8971efdfb9c3e8f16a58b13260d2e930",
+  "haidian_item_rows": 53,
+  "haidian_software_rows": 186,
+  "haidian_score_rows": 18,
+  "haidian_competitor_rows": 16,
+  "yangguang_project_count": 8,
+  "yangguang_function_rows": 859,
+  "cluster_rows": 8,
+  "outputs": {
+    "workbook": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/school_food_safety_case_analysis/20260522-102832/校园食安项目与阳光智园标的深度分析_增强版.xlsx",
+    "run_dir": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/school_food_safety_case_analysis/20260522-102832"
+  }
+}

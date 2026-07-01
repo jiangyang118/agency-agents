@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智慧食堂招投标分析逻辑信息图 2026-W20</title>
+  <style>
+    :root {
+      --ink: #162033;
+      --muted: #657083;
+      --line: #d9e1ec;
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --blue: #2563eb;
+      --green: #15803d;
+      --teal: #0f766e;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --violet: #6d28d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      letter-spacing: 0;
+    }
+    .page {
+      width: min(1180px, calc(100vw - 36px));
+      margin: 0 auto;
+      padding: 28px 0 52px;
+    }
+    .hero {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 10px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      gap: 28px;
+      align-items: center;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 42px;
+      line-height: 1.08;
+    }
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .chip {
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: #e2e8f0;
+      font-size: 13px;
+    }
+    .hero-art {
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111827;
+    }
+    .section {
+      margin-top: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 10px 24px rgba(22, 32, 51, .07);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 16px;
+      background: #fff;
+    }
+    .metric b {
+      display: block;
+      font-size: 31px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .metric span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .flow {
+      width: 100%;
+      min-height: 420px;
+    }
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    th {
+      background: #eef3f8;
+      color: #344054;
+      font-size: 12.5px;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .source-card {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 13px;
+      background: #fff;
+      min-height: 138px;
+    }
+    .source-card .sid {
+      color: var(--blue);
+      font-weight: 760;
+      font-size: 13px;
+    }
+    .source-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 720;
+      color: #fff;
+      background: var(--blue);
+    }
+    .badge.green { background: var(--green); }
+    .badge.amber { background: var(--amber); }
+    .badge.red { background: var(--red); }
+    .badge.violet { background: var(--violet); }
+    .rule-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .rule-list li {
+      border-left: 4px solid var(--blue);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #344054;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .rule-list li:nth-child(2) { border-left-color: var(--green); }
+    .rule-list li:nth-child(3) { border-left-color: var(--amber); }
+    .rule-list li:nth-child(4) { border-left-color: var(--violet); }
+    .term-box {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .term-box strong {
+      display: block;
+      color: #1d4ed8;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .term-box p {
+      margin: 0;
+      color: #344054;
+      line-height: 1.62;
+      font-size: 14px;
+    }
+    .term-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .term-step {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #344054;
+    }
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .section, .hero { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 900px) {
+      .hero, .grid-2, .grid-3, .term-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>招投标分析逻辑信息图</h1>
+        <p>把公开线索转成可验证的经营结论：先保留证据，再抽取字段，再按客户、区域、金额、机会层级归并，最后输出销售动作和人工复核清单。</p>
+        <div class="chips">
+          <span class="chip">2026-W20</span>
+          <span class="chip">6 条线索</span>
+          <span class="chip">4 条高相关</span>
+          <span class="chip">581,872 元已知预算</span>
+          <span class="chip">4 条预算待复核</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 430 270" width="100%" role="img" aria-label="分析漏斗图">
+          <rect width="430" height="270" fill="#111827"/>
+          <g transform="translate(42 34)" font-family="Arial, sans-serif">
+            <path d="M0 0 H346 L300 55 H46 Z" fill="#2563eb"/>
+            <path d="M50 70 H296 L255 125 H91 Z" fill="#0f766e"/>
+            <path d="M98 140 H248 L218 195 H128 Z" fill="#b45309"/>
+            <path d="M134 210 H212 L196 240 H150 Z" fill="#15803d"/>
+            <text x="22" y="34" fill="#fff" font-size="18" font-weight="700">公开线索与来源</text>
+            <text x="88" y="104" fill="#fff" font-size="18" font-weight="700">字段抽取与证据</text>
+            <text x="124" y="174" fill="#fff" font-size="18" font-weight="700">经营归并</text>
+            <text x="145" y="232" fill="#fff" font-size="15" font-weight="700">销售动作</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>一页读懂：本次分析怎么做</h2>
+      <svg class="flow" viewBox="0 0 1120 420" role="img" aria-label="分析方法流程图">
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/>
+          </marker>
+        </defs>
+        <g font-family="Arial, sans-serif">
+          <rect x="20" y="34" width="180" height="76" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="44" y="64" font-size="17" font-weight="700" fill="#1d4ed8">1. 采集来源</text>
+          <text x="44" y="88" font-size="13" fill="#475467">公开页面 / 索引摘要</text>
+
+          <rect x="250" y="34" width="180" height="76" rx="10" fill="#ecfdf5" stroke="#bbf7d0"/>
+          <text x="274" y="64" font-size="17" font-weight="700" fill="#15803d">2. 保留证据</text>
+          <text x="274" y="88" font-size="13" fill="#475467">source_id / URL / 时间</text>
+
+          <rect x="480" y="34" width="180" height="76" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+          <text x="504" y="64" font-size="17" font-weight="700" fill="#b45309">3. 抽取字段</text>
+          <text x="504" y="88" font-size="13" fill="#475467">项目 / 客户 / 金额 / 阶段</text>
+
+          <rect x="710" y="34" width="180" height="76" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+          <text x="734" y="64" font-size="17" font-weight="700" fill="#6d28d9">4. 经营归并</text>
+          <text x="734" y="88" font-size="13" fill="#475467">类型 / 区域 / 层级</text>
+
+          <rect x="940" y="34" width="160" height="76" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="964" y="64" font-size="17" font-weight="700" fill="#b91c1c">5. 输出动作</text>
+          <text x="964" y="88" font-size="13" fill="#475467">Go / Watch / 复核</text>
+
+          <path d="M202 72 H246" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M432 72 H476" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M662 72 H706" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M892 72 H936" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="64" y="176" width="210" height="92" rx="10" fill="#fff" stroke="#d9e1ec"/>
+          <text x="84" y="206" font-size="15" font-weight="700" fill="#162033">纳入规则</text>
+          <text x="84" y="230" font-size="13" fill="#475467">命中智慧食堂/食安/团餐</text>
+          <text x="84" y="252" font-size="13" fill="#475467">处于本周窗口或影响销售</text>
+
+          <rect x="330" y="176" width="210" height="92" rx="10" fill="#fff" stroke="#d9e1ec"/>
+          <text x="350" y="206" font-size="15" font-weight="700" fill="#162033">降级规则</text>
+          <text x="350" y="230" font-size="13" fill="#475467">纯配送/代理默认 Watch</text>
+          <text x="350" y="252" font-size="13" fill="#475467">无原文附件标待复核</text>
+
+          <rect x="596" y="176" width="210" height="92" rx="10" fill="#fff" stroke="#d9e1ec"/>
+          <text x="616" y="206" font-size="15" font-weight="700" fill="#162033">金额规则</text>
+          <text x="616" y="230" font-size="13" fill="#475467">只汇总数字预算字段</text>
+          <text x="616" y="252" font-size="13" fill="#475467">缺失金额不做管道估算</text>
+
+          <rect x="862" y="176" width="210" height="92" rx="10" fill="#fff" stroke="#d9e1ec"/>
+          <text x="882" y="206" font-size="15" font-weight="700" fill="#162033">验证规则</text>
+          <text x="882" y="230" font-size="13" fill="#475467">逐项打开 source_url</text>
+          <text x="882" y="252" font-size="13" fill="#475467">对照 Excel 和 evidence</text>
+
+          <path d="M170 112 V172" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M570 112 V172" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M800 112 V172" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M1020 112 V172" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="72" y="320" width="976" height="58" rx="10" fill="#0f172a"/>
+          <text x="96" y="354" font-size="18" font-weight="700" fill="#fff">最终判断：能销售推进的进 Go；只有参数价值的进 Reference；纯配送/代理进 Watch；所有不确定字段进 needs_manual_check。</text>
+        </g>
+      </svg>
+    </section>
+
+    <section class="section">
+      <h2>经营结论的计算口径</h2>
+      <div class="grid-3">
+        <div class="metric"><b>83.3%</b><span>企事业/公共机构占比：银行、国企、政府公共机构、通信运营商/DICT 总包项目共 5 条。</span></div>
+        <div class="metric"><b>16.7%</b><span>学校直接采购占比：青海农牧科技职业学院智慧食堂管理平台 1 条。</span></div>
+        <div class="metric"><b>50.0%</b><span>华东区域占比：江西、江苏、山东共 3 条。</span></div>
+        <div class="metric"><b>581,872</b><span>公开可见预算合计：仅合并 318,472 元和 263,400 元两个数字预算。</span></div>
+        <div class="metric"><b>4 条</b><span>预算待复核：江西中行、兴业银行、重庆配送、泰安 DICT 均未纳入金额汇总。</span></div>
+        <div class="metric"><b>82.8</b><span>平均相关性评分。4 条项目达到 85 分以上，进入重点跟进或参数沉淀。</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>术语解释：什么是 DICT</h2>
+      <div class="term-box">
+        <strong>DICT 不是“字典”，也不是单纯买一个软件。</strong>
+        <p>在电信、移动、联通等运营商语境里，DICT 通常指面向政企客户的一揽子数字化项目，常见含义是“通信网络 + 信息化系统 + 云/数据/物联网 + 集成服务”。放到智慧食堂场景里，它往往意味着运营商作为总包或集成商，把平台软件、终端设备、网络、数据对接、部署调测、培训运维一起打包交付。</p>
+      </div>
+      <div class="term-steps">
+        <div class="term-step"><b>1. 谁来做</b><br>运营商或其生态伙伴做总包/集成，不一定是最终软件厂商。</div>
+        <div class="term-step"><b>2. 买什么</b><br>不是单一系统，通常包含平台、硬件终端、网络、数据接口、运维服务。</div>
+        <div class="term-step"><b>3. 为什么重要</b><br>它暴露真实技术参数：三级监管、省平台对接、预警推送、终端部署。</div>
+        <div class="term-step"><b>4. 怎么处理</b><br>本报告把泰安电信 DICT 作为参数样本和渠道线索，不直接当成本周可投标项目。</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>来源如何支撑结论</h2>
+      <div class="grid-3">
+        <div class="source-card"><div class="sid">SRC-202620-001</div><h3>江西中行智慧食堂供应商选型</h3><span class="badge">Go</span><p>来源：新钢集团数字采购平台。用于支撑银行场景、江西区域、2026-05-15 开标。预算和结果待复核。</p></div>
+        <div class="source-card"><div class="sid">SRC-202620-002</div><h3>兴业银行硬件设备选型结果</h3><span class="badge">Go</span><p>来源：中招联合。用于支撑银行硬件选型与竞品池动作。中标方、型号、价格待复核。</p></div>
+        <div class="source-card"><div class="sid">SRC-202620-003</div><h3>青海农牧智慧食堂管理平台</h3><span class="badge green">Go</span><p>来源：数智观察/青海政府采购转载。用于支撑学校项目、预算 318,472 元和平台建设需求。</p></div>
+        <div class="source-card"><div class="sid">SRC-202620-004</div><h3>溧水校园食材集采代理</h3><span class="badge amber">Watch</span><p>来源：同花顺转载。用于支撑预算 263,400 元、江苏区域和食材验收监管切入口判断。</p></div>
+        <div class="source-card"><div class="sid">SRC-202620-005</div><h3>重庆食堂食材配送服务</h3><span class="badge amber">Watch</span><p>来源：中国智慧食堂网转载。用于支撑食材配送观察线索，不作为直接软件机会。</p></div>
+        <div class="source-card"><div class="sid">SRC-202620-006</div><h3>泰安电信智慧食堂监管 DICT</h3><span class="badge violet">Reference</span><p>来源：食堂招标网转载。DICT 在这里理解为运营商总包式数字化集成项目，用于沉淀三级监管、省平台对接、预警推送等参数样本。</p></div>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div>
+        <h2>可验证的推导链</h2>
+        <table class="matrix">
+          <thead><tr><th>报告结论</th><th>字段来源</th><th>验证方式</th></tr></thead>
+          <tbody>
+            <tr><td>银行场景最清晰</td><td>`buyer_type=银行/金融机构` 有 2 条</td><td>核对 L0 大表项目类型和标题</td></tr>
+            <tr><td>华东占 50%</td><td>江西、江苏、山东三条</td><td>核对 `buyer_region` 并按大区归并</td></tr>
+            <tr><td>预算只算 581,872 元</td><td>只有两条数字预算</td><td>318,472 + 263,400</td></tr>
+            <tr><td>食材项目只 Watch</td><td>标的是配送/代理，不是系统采购</td><td>核对采购标的摘要和 L3</td></tr>
+            <tr><td>泰安 DICT 做参数样本</td><td>运营商总包式数字化集成项目，包含三级监管、省平台、预警等参数</td><td>核对 P-202620-006 L3/L4/L6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>人工复核清单</h2>
+        <ul class="rule-list">
+          <li>复核江西中行：成交结果、评分规则、预算或合同规模。</li>
+          <li>复核兴业银行：中标方、硬件品牌型号、入围价、服务期。</li>
+          <li>复核青海农牧：中标结果、完整平台参数和评分细则。</li>
+          <li>复核食材类项目：是否出现验收监管、溯源、留样或供应商考核系统。</li>
+          <li>复核泰安电信 DICT：确认它的总包范围、成交结果、生态伙伴，以及参数是否可合法复用到我方投标材料模板。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>验证者怎么检查</h2>
+      <table class="matrix">
+        <thead><tr><th>步骤</th><th>检查内容</th><th>通过标准</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>打开 `00_weekly_portfolio.xlsx`</td><td>看到 6 条项目，字段包含客户类型、区域、金额、来源 URL。</td></tr>
+          <tr><td>2</td><td>逐个打开 `source_url`</td><td>能对应项目标题或来源摘要；不可见字段保持待复核。</td></tr>
+          <tr><td>3</td><td>复算经营占比</td><td>银行 2/6，学校 1/6，华东 3/6，标准项目 3/6。</td></tr>
+          <tr><td>4</td><td>复算预算</td><td>只汇总两个数字预算，得到 581,872 元。</td></tr>
+          <tr><td>5</td><td>检查 L3 边界</td><td>产品清单和软件端详细参数分 sheet，不混入评分、策略、竞品。</td></tr>
+          <tr><td>6</td><td>检查报告结论</td><td>所有经营结论都能追溯到 Excel 字段或 evidence source_id。</td></tr>
+        </tbody>
+      </table>
+      <p class="footer-note">限制：本次部分来源为转载页或公开索引摘要，企业工商信息未使用授权账号深挖。报告适合销售跟进和售前准备，不可直接作为投标承诺或成交预测。</p>
+    </section>
+  </main>
+</body>
+</html>

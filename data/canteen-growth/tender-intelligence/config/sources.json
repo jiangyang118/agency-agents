@@ -511,6 +511,236 @@
       "domain": "hnzbcg.cn",
       "access_level": "public_web",
       "notes": "补充河南本地招投标结果公告。"
+    },
+    {
+      "id": "zgdlzb",
+      "name": "电力招标采购网",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "http://www.zgdlzb.org.cn/",
+      "domain": "zgdlzb.org.cn",
+      "access_level": "public_web",
+      "notes": "补充电力、央企、职工餐厅改造类招标公告线索；需回溯原始招标方。"
+    },
+    {
+      "id": "chinabidding",
+      "name": "采购与招标网",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.chinabidding.cn/",
+      "domain": "chinabidding.cn",
+      "access_level": "public_web_may_block_bot",
+      "notes": "补充采购与招标网公开摘要线索；验证码或登录内容不采集。"
+    },
+    {
+      "id": "chinamae",
+      "name": "中国机电设备招标中心",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.chinamae.com/",
+      "domain": "chinamae.com",
+      "access_level": "public_web",
+      "notes": "补充设备、中央厨房、智慧餐厅材料采购类公告线索。"
+    },
+    {
+      "id": "jianyu360",
+      "name": "剑鱼标讯",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.jianyu360.cn/",
+      "domain": "jianyu360.cn",
+      "access_level": "public_web_may_require_account",
+      "notes": "补充公开首页/搜索摘要中的智慧食堂和食堂智慧化线索；登录、验证码或会员详情不采集。"
+    },
+    {
+      "id": "chinatelecom_procurement",
+      "name": "中国电信阳光采购网",
+      "category": "central_enterprise_procurement",
+      "province": "全国",
+      "home_url": "https://caigou.chinatelecom.com.cn/",
+      "domain": "caigou.chinatelecom.com.cn",
+      "access_level": "public_web",
+      "notes": "历史聚合导出高频源头；用于直采电信智慧食堂、餐厅平台、后勤信息化项目。"
+    },
+    {
+      "id": "chinaunicom_bidding",
+      "name": "中国联通采购与招标网",
+      "category": "central_enterprise_procurement",
+      "province": "全国",
+      "home_url": "https://www.chinaunicombidding.cn/",
+      "domain": "chinaunicombidding.cn",
+      "access_level": "public_web",
+      "notes": "历史聚合导出高频源头；用于直采联通智慧餐厅、机关食堂和信息化采购项目。"
+    },
+    {
+      "id": "ctbpsp",
+      "name": "中国招标投标公共服务平台镜像域",
+      "category": "official_national",
+      "province": "全国",
+      "home_url": "https://ctbpsp.com/",
+      "domain": "ctbpsp.com",
+      "access_level": "public_web",
+      "notes": "历史导出中出现的招标投标公共服务平台域名，和 cebpubservice 互为源头校验。"
+    },
+    {
+      "id": "chinabidding_com_cn",
+      "name": "中国采购与招标网",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.chinabidding.com.cn/",
+      "domain": "chinabidding.com.cn",
+      "access_level": "public_web_may_require_account",
+      "notes": "历史聚合导出高频源头；只采集公开摘要和可访问公告，不绕过登录或会员限制。"
+    },
+    {
+      "id": "youzhicai",
+      "name": "优质采云采购平台",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.youzhicai.com/",
+      "domain": "youzhicai.com",
+      "access_level": "public_web_may_require_account",
+      "notes": "历史聚合导出高频源头；用于补充高校、医院、企事业单位食堂承包和智慧食堂项目。"
+    },
+    {
+      "id": "yuncaitong",
+      "name": "云采通高校采购联盟",
+      "category": "education_procurement_platform",
+      "province": "全国",
+      "home_url": "https://www.yuncaitong.cn/",
+      "domain": "yuncaitong.cn",
+      "access_level": "public_web",
+      "notes": "历史聚合导出中出现的高校智慧食堂设备采购源头。"
+    },
+    {
+      "id": "plap",
+      "name": "军队采购网",
+      "category": "official_military_procurement",
+      "province": "全国",
+      "home_url": "https://www.plap.cn/",
+      "domain": "plap.cn",
+      "access_level": "public_web_may_block_bot",
+      "notes": "历史聚合导出中出现的军队采购源头；只采集公开公告。"
+    },
+    {
+      "id": "cfcpn",
+      "name": "中国财经报网采购平台",
+      "category": "third_party_tender_aggregator",
+      "province": "全国",
+      "home_url": "https://www.cfcpn.com/",
+      "domain": "cfcpn.com",
+      "access_level": "public_web",
+      "notes": "历史聚合导出中出现的采购公告源头。"
+    },
+    {
+      "id": "chinaccs_szyc",
+      "name": "中通服供应链管理招标平台",
+      "category": "central_enterprise_procurement",
+      "province": "全国",
+      "home_url": "https://szyc.chinaccs.cn/",
+      "domain": "szyc.chinaccs.cn",
+      "access_level": "public_web",
+      "notes": "历史聚合导出中出现的中通服/通信服务采购源头。"
+    },
+    {
+      "id": "china_tower_procurement",
+      "name": "中国铁塔采购平台",
+      "category": "central_enterprise_procurement",
+      "province": "全国",
+      "home_url": "https://www.tower.com.cn/",
+      "domain": "tower.com.cn",
+      "access_level": "public_web",
+      "notes": "历史聚合导出中出现的央企采购源头。"
+    },
+    {
+      "id": "hbncp",
+      "name": "湖北农村产权交易平台",
+      "category": "local_tender_portal",
+      "province": "湖北",
+      "home_url": "https://www.hbncp.com.cn/",
+      "domain": "hbncp.com.cn",
+      "access_level": "public_web",
+      "notes": "历史聚合导出中出现的本地交易源头。"
+    },
+    {
+      "id": "csg_bidding",
+      "name": "南方电网供应链统一服务平台",
+      "category": "central_enterprise_procurement",
+      "province": "全国",
+      "home_url": "https://www.bidding.csg.cn/",
+      "domain": "bidding.csg.cn",
+      "access_level": "public_web",
+      "notes": "历史聚合导出中出现的南方电网采购源头。"
+    },
+    {
+      "id": "ahtba",
+      "name": "安徽省招标投标信息网",
+      "category": "local_tender_portal",
+      "province": "安徽",
+      "home_url": "https://www.ahtba.org.cn/",
+      "domain": "ahtba.org.cn",
+      "access_level": "public_web",
+      "notes": "历史聚合导出中出现的安徽招投标源头。"
+    },
+    {
+      "id": "cdt_ec",
+      "name": "中国大唐电子商务平台",
+      "category": "central_enterprise_procurement",
+      "province": "全国",
+      "home_url": "https://www.cdt-ec.com/",
+      "domain": "cdt-ec.com",
+      "access_level": "public_web_may_require_account",
+      "notes": "历史聚合导出中出现的央企采购源头；只采集公开公告。"
+    },
+    {
+      "id": "cuecp",
+      "name": "中国华电集团电子商务平台",
+      "category": "central_enterprise_procurement",
+      "province": "全国",
+      "home_url": "https://www.cuecp.cn/",
+      "domain": "cuecp.cn",
+      "access_level": "public_web_may_require_account",
+      "notes": "历史聚合导出中出现的央企采购源头；只采集公开公告。"
+    },
+    {
+      "id": "cq_zhyc_service_mall",
+      "name": "重庆政府采购云平台服务超市",
+      "category": "local_government_procurement",
+      "province": "重庆",
+      "home_url": "https://chinazhyc.zbj.com/",
+      "domain": "chinazhyc.zbj.com",
+      "access_level": "public_web_js",
+      "notes": "乙方宝原始页面回溯到的重庆政府采购云平台服务超市新站；旧域名 www.chinazhyc.com 已提示迁移。"
+    },
+    {
+      "id": "zcygov",
+      "name": "政采云平台",
+      "category": "government_procurement_platform",
+      "province": "全国",
+      "home_url": "https://www.zcygov.cn/",
+      "domain": "zcygov.cn",
+      "access_level": "public_web_js",
+      "notes": "历史授权导出中出现的政府采购平台源头；用于直采政采云体系合同、成交和采购公告。"
+    },
+    {
+      "id": "china_tower_ebid",
+      "name": "中国铁塔电子采购平台",
+      "category": "central_enterprise_procurement",
+      "province": "全国",
+      "home_url": "https://ebid.chinatowercom.cn/",
+      "domain": "ebid.chinatowercom.cn",
+      "access_level": "public_web_may_require_account",
+      "notes": "历史授权导出中出现的中国铁塔项目源头；只采集公开公告，不绕过登录。"
+    },
+    {
+      "id": "ccb_ibuy",
+      "name": "中国建设银行龙集采平台",
+      "category": "financial_institution_procurement",
+      "province": "全国",
+      "home_url": "https://ibuy.ccb.com/",
+      "domain": "ibuy.ccb.com",
+      "access_level": "public_web_may_require_account",
+      "notes": "历史授权导出中出现的银行采购源头；用于直采建行智慧食堂、数字人民币食堂等项目公告。"
     }
   ]
 }

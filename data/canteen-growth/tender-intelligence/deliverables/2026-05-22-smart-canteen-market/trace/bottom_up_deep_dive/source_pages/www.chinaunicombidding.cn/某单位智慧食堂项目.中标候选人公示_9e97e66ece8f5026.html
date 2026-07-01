@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#007AEB" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="keywords"
+      content="antd,umi,umijs,ant design,Scaffolding, layout, Ant Design, project, Pro, admin, console, homepage, out-of-the-box, middle and back office, solution, component library"
+    />
+    <meta
+      name="description"
+      content="
+    An out-of-box UI solution for enterprise applications as a React boilerplate."
+    />
+    <meta
+      name="description"
+      content="
+      Out-of-the-box mid-stage front-end/design solution."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <title>中国联通采购与招标网</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="/umi.25299c3f.css" />
+    <meta id="TsxfIreYGf6o" content="a4KVqhzM6Zx9mU2bc0.tkrWgcD0qdu9J" r='m'><!--[if lt IE 9]><script r='m'>document.createElement("section")</script><![endif]--><script type="text/javascript" r='m'>$_ts=window['$_ts'];if(!$_ts)$_ts={};$_ts.nsd=114939;$_ts.cd="qERJrrQlEpZoES3lJAqIrpZcEu7IqkEmoaQnmGAIqPWKqSZqoalQlA7lkuVqoaVIqPW4JAqIqrZrEnLIrcWKrsVqoaEhifGZlAaYxkVqoalIrPW4JAqhiG0TlpZqoalOiSZoWGVIqPWKqagqoalQlA0lmsVqoaEIqnWjoa3OmGWIr1WKqfZJl1PRJsQDJkE66Cv.MjRFYs425hiBvjVjBLp166g6mGdOoHIMGnvAy9agSsloy8hdkYI4rg9zMwD6rR7chEZNUUavzsL4wOWdYOhAsCGTs22AQ5NAQOr.RnVdamGutcq9tuIDUPZbhlrwUeYNK9Nqsm3T4oQCsKem1O6lpcl5KY06tM9fhuq_KTLNXswqUYzfs6MUFKyvVYwAJZJpFuxDYv3vLYf3Jcg9x1bNi2yRhPAuV.Ym1VyKYTYLdOxJIYTSM6MtV0mkEkSQUj7BE13XHTN3znmosm30W0vcpOAa1sxTVHRtMD2JH6wcXs23UuEjx186J2yRhPpc1HZ4QOwkQbyC_DTN1kY2RbMchKxkEkSQUj7BE13XJYN3znmD3mQTWUISwUJ5MCmjMFfSF9RT1YRlXs23UuEjx186JuNRUnL2AiNrA9StJbNPemzmF6raMDu.RbAep1AeU7quhn3GtOVnSPe3Jcg9x1bNiTgLKs3.x49BWkpIt2aTznlftkl6KPvqWnZbEcL0JZ3BKkAXxcVNjkr8tm9Ctn8yhuqaUnNQJMQfE1GSWTLNakWBxPqjJkHDhTG0hPA2tFG0UPfRJP7vX1ZaHmZjUkK6E1lLWseFtQquhn3GtOWTSPe3Jcg9x1bBW2gLKs3.x49BJuRIt2aTznlftk3TK2P6EVVCpvWnIeJD1mA7Qbpx.sq6MUJppb1yiYfIWPL2x4Qni22ItPYcnmRiR2rvVuM3w0NJMTY8M89zF9zuxkT8akWBxPqjWTODhnmHWbZT3FyWYDmU32YNnVSsFuJ0Y6kQEs2IKs3.x49BJY2ItPYVTCrW1K2dJshtsTmHWVzrwWeN1VykxkT8akWBxPqjJsIDhTG0hPA2tF9aUPfRJP7vX1ZSWmZjUkK6E1lLWkJFtQquhn3GtOVuS2gBx2AnM6H3JYmBRoxCQ_zSJvpm1CmLjlEfH22wJnbyE1ZTWmzFtM2VpoYLIuR74KTlIvxs39OpMOJxVuwCx_m3KkAXxcVNjOr8K1g9VmsSVCR1VCJiUFTHR0rmwbx9eY70p1qZUm_.hnlbhOQ6KW3BEYSARCpenvRbsKJP3T6nYm3jUY2spHLfiYeRJP7vX1ZnKYZjxYdJsm2DQbYe18T1W0fpAK2.uVA6AbW9HY4qWnZbEcLaKW3BEYyuAY0S.90010RIs0.dAoxj86pkFHLfiYeRJP7vX1ZnW2eMtnI5K2S7VYeqtex9K6SoQVfCZmY4Y6NrxsdqKkWLEcA.WFe8UPGGMOyBg6Yiw0fupmudY0RVM6JcpzySQP3gUYaTznlftkqCK2P6EKzhROYIJJpo1ulnHCy6aKfmtvzII0tyiYfIWPL2x4Q6JY2ItPYz_Cxct9eX1UoksulSYUS1VIL6i9RuxkT8akWBxPqjJO6DUPZbFTRAs82pQDeYJUrb4ur7w6En1soi3Pl5KY06tM9fhuq6KTLNXKNR32fKRouA8Yr7YYRPMwNhYlf0Mb3vLYf3Jcg9x1bjJTyRhPpzJj2SKOmiQVl640mxA2mx1Vvj8up2EkSQUj7BE13XJur3SPZfM2TLQbuTV6xAi02a3tzzs6wT1Oyc5PlyUT9Ctn8yhuETUT7.xdq61bG4WCrW5VeM3bwUpssKY2Yos9l2HZr3WnGGxc7S.my8tcrjRUugJDfbMKwCsIJN89rxUbJa60ecxOfwUkK6E1lLi2zFtM2XWnND3YpBd0341YR0Jmh5RuJX1Cwbx_m3KkAXxcVNjOR8K1g9wCI1WY7e3K76W8yMW9rMpspHSlTNw1qZUm_.hnlbhOW6KW3BEUpXADyjgvNnAsRGIv8PFKwtV6YpseLfiYeRJP7vX1ZuKYZjxUkkw9pkWumCUtT2slNHVuwveVetADW9HY4qWnZbEcLTJWR8IPf7QCzNzTf3JcyLQbv6hCTSMbL.F5yBMnf7QCzNSPe3JcyLQbv6hCTSMbL.F5yBMnf7QCzNSPe3JcywUcImhoz2QUpOtB2X3vRN36JCdvmTMKmOtDO0MKNaMUAL3By7hDJvQ9p746LftoR0QbkDhTGbUc2dRifSRnzGwDf9dCmCwCzL3vMLhDe.RKeNtBSbwTwvwUp7eDTtFbpNx1vBQURfUT7.F5yBMnf7QCzNzCTCFDyMtT_.hCTSMbL.F5yBMnf7QCzNzCTCFDyMtT_.hTfIEmGLwBx9MUQzRDeT_cSGFKRjQuK.WOW0hKp6JF7ahDY2wDxGnoRfFKznx1vBQURfUnNQxZV7QDT2FoAj5KzuwnTTQbICFvQ.wCfXRBpXhDNnFbNP_1SGFKRjQuK.WOW0hKwGRizjhDx.FbEjdCS0FbyNRbD0E1eaQoJPKW3BMUmXFPz.4beBtDSuFCvDhTG0hbfnFIQBMUmXFPz.4beBtDSuFCvDhTG0hbfnFIQBMUmXFPz.4beBtDSuFCvDhTG0hbfnFIQBMUmXFPz.4beBtDSuFCvDhTG0hbfnFIQBMUmXFPz.4beBtDSuFCvDhTG0h2TQxZV7RbfvFCxG4CNz3TT.RbB_RDRChKxLQBYBMDYbxczS_URbKYZjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIt2aTzCTCFDgjFUk6MnejwCN.tIYCMCfIKTLHDOw936RLAYk5wkfwMugTF7yiJueFskYYCDTj1k2BM0O6psJZKuTAUdr.WvRqwsae.TVnRVAuYsMc3V0dwmZnMIw7Rbr0YvJDLlyfVOYtWotXs9zApuTEpHSfwomM1vYzdb3zRuw9WC8O3cTXQsTVH8NjMbN7JCpB_uWzRuw9WC8O3cTXQsT0RZzHW2pKITpE6uqzRuw9WC8O3cTXQsT8V8SuVvm4AYwYnCgzMvleM6dWi9r1iOJUsBfCimAnwOwZdC7CpVquYu4BAkxqAsyiweyUwbqywuyIjvl0wbwWVC6YhKqS3kx2HIGzFUQy1swxuCyBJKRz1YodhKqS3kx2HIGzFUQy1kgeevVT1sp91968hKqS3kx2HIGzFUQyVvpedVNS3Yzr3sH0imN6wYpIwXTyWOJ9VAQljaEalDNnQ6KfWkLTJkl0JjL_Wug_JOQTvKqCROR9HaFjJsliWu3aWFa_WuqSJqgujOlaWuqnHu8hlnBR4Lv16imMJRB2zCv0npH__MAHKOcbrqFIqAVkry0lEuqsMszIdJdQJignmA8YnkKKlrcSW94HarL1FUGSWIQSkkQuHuCjJkWnquQJJta0iOquWsVSjnf6VbznI6sBRbTHwVmnsdLTRkRYQKRh4sNjVsmlVvUVV9GuwbwDM_zYQoyurGQljaE0f_3SI1v_hCx231NbFi9B3vpNtbR6zCxaF1yvQKn63KxvhbpbRBrCQnfGRCaN5Kx6tDrBF1vyMvWL3oaTtIGB3DYGtbp95DzbtDm9I1vgRblL3KJ2IMwGRvRCtbpOePeGFKJz3PvgMDYPRCW.RBpXhCwzFDlN5DSz3bzftCM.QnevQoE.RXfahCwSQczf5vQB3Dqj3CkyhCwfRDwnF8ZBRCfXtbJLdcevFClj3C.g8neGMUE.3HJuhCmBFPzGeUVB3KTntCkBhCRZRnNfFILBRKfOR1zOeCqB3byatCH0M1ePMKfutIT7wnf23bVNdDz7tDYB31vZFvQLRKeuMHSzMoRvtbrdzCpyMUEjMCv.hCz0QPNBQING3DmSw1zz4CqBMoRCRvMLwDQLFCYLtIxX3bJvtby.5cejFbmjQbo5hCNjRcNXFdEBFbNStbyT5PejwC0jMKsNhC22wDQ.M5zbRcfLwbqNZUqBMvmNF1vaRvLLMbe2tIw73DZXFbfPzCeCR1yjIKO_hCga3nNjRHYjRKmSQPzL5vWBFK3jFbDXhCyG3cNjMHZBMbTBtbNX41eXFC3jFb.zhCy0W1NjwFZBMvpOtbNTdbABFUxftCO.QneNQKZ.FixaQbGXFDyNzCTCFKrOwUF6MDmXhb29IMw7R6AXFKJCzCSvQcyN3Dt6MDebhb2.3Mw7MClXFUJOzCSCQcyNQK16QCxOR6V.wINah6pOwUpndneuRCJCt6UdR1e0RC7.wISXh6p2wURNz6JjRnyCFnv.MCLLQbNXwXZBQCN2tvwjePeuwDZjw6ULh6J0wPN6w8e4h6paFUwG_Uwj3Uljw6Mdh6JS3cN6QBZBQ60Xwvybz6xGF6V0t6snR1eTwvg.wdLBQKYBtvY9_1eSRPy03bt6QKR6hvpjt82XwK3XwowLz6m63Py0QCO.h6rbMPN035WBQDaXwKe9z6r.RsWjwDj6QoxLhvYCFIx6RPfSwCz74C3atom6FCuBRbwbhvYS3.wawDVXwUrOz6r0wcyTIvF6wCxChvxbI4w6Rb2ntvJPg1e6MKAjQCueR1eaM63.QIpSQKm7QPzS_CZBQomat6oBR1ea8vE.Qd9BwUwbtvmC_ceTw6VjQU6dh6p2QcNaRi0BwDmGFnzndbmutoYBFPv7MbELwKzSt8S7RKEXQKfOdslBQ6xTt66yMPeZMvV.IIwa8nf_FC7Ng6JXtoNTFnvO81ee3Cz.t8xXMnfgtvT7_aWoKn3PwaolxCzur29OMtGoUcrwRAVCjAlnWAW6rO1MqaWlruq6JF7ursVuWOgCLGWrWkV";if($_ts.lcd)$_ts.lcd();</script><script type="text/javascript" charset="utf-8" src="/vY5hloedvPtC/S8qimnn1cjp0.c5b4b8c.js" r='m'></script><script>
+      window.routerBase = "/";
+    </script>
+    <script>
+      //! umi version: 3.5.43
+    </script>
+  </head>
+
+  <body>
+    <noscript>
+      <div class="noscript-container">
+        Hi there! Please
+        <div class="noscript-enableJS">
+          <a
+            href="https://www.enablejavascript.io/en"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <b>enable Javascript</b>
+          </a>
+        </div>
+        in your browser to use Ant Design, Out-of-the-box mid-stage front/design
+        solution!
+      </div>
+    </noscript>
+    <div id="root">
+      <style>
+        html,
+        body,
+        #root {
+          height: 100%;
+          margin: 0;
+          padding: 0;
+        }
+
+        #root {
+          background-repeat: no-repeat;
+          background-size: 100% auto;
+        }
+
+        .noscript-container {
+          display: flex;
+          align-content: center;
+          justify-content: center;
+          margin-top: 90px;
+          font-size: 20px;
+          font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+            "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+        }
+
+        .noscript-enableJS {
+          padding-right: 3px;
+          padding-left: 3px;
+        }
+
+        .page-loading-warp {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 98px;
+        }
+
+        .ant-spin {
+          position: absolute;
+          display: none;
+          -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+          color: rgba(0, 0, 0, 0.65);
+          color: #007aeb;
+          font-size: 14px;
+          font-variant: tabular-nums;
+          line-height: 1.5;
+          text-align: center;
+          list-style: none;
+          opacity: 0;
+          -webkit-transition: -webkit-transform 0.3s
+            cubic-bezier(0.78, 0.14, 0.15, 0.86);
+          transition: -webkit-transform 0.3s
+            cubic-bezier(0.78, 0.14, 0.15, 0.86);
+          transition: transform 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86);
+          transition: transform 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86),
+            -webkit-transform 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86);
+          -webkit-font-feature-settings: "tnum";
+          font-feature-settings: "tnum";
+        }
+
+        .ant-spin-spinning {
+          position: static;
+          display: inline-block;
+          opacity: 1;
+        }
+
+        .ant-spin-dot {
+          position: relative;
+          display: inline-block;
+          width: 20px;
+          height: 20px;
+          font-size: 20px;
+        }
+
+        .ant-spin-dot-item {
+          position: absolute;
+          display: block;
+          width: 9px;
+          height: 9px;
+          background-color: #007aeb;
+          border-radius: 100%;
+          -webkit-transform: scale(0.75);
+          -ms-transform: scale(0.75);
+          transform: scale(0.75);
+          -webkit-transform-origin: 50% 50%;
+          -ms-transform-origin: 50% 50%;
+          transform-origin: 50% 50%;
+          opacity: 0.3;
+          -webkit-animation: antspinmove 1s infinite linear alternate;
+          animation: antSpinMove 1s infinite linear alternate;
+        }
+
+        .ant-spin-dot-item:nth-child(1) {
+          top: 0;
+          left: 0;
+        }
+
+        .ant-spin-dot-item:nth-child(2) {
+          top: 0;
+          right: 0;
+          -webkit-animation-delay: 0.4s;
+          animation-delay: 0.4s;
+        }
+
+        .ant-spin-dot-item:nth-child(3) {
+          right: 0;
+          bottom: 0;
+          -webkit-animation-delay: 0.8s;
+          animation-delay: 0.8s;
+        }
+
+        .ant-spin-dot-item:nth-child(4) {
+          bottom: 0;
+          left: 0;
+          -webkit-animation-delay: 1.2s;
+          animation-delay: 1.2s;
+        }
+
+        .ant-spin-dot-spin {
+          -webkit-transform: rotate(45deg);
+          -ms-transform: rotate(45deg);
+          transform: rotate(45deg);
+          -webkit-animation: antrotate 1.2s infinite linear;
+          animation: antRotate 1.2s infinite linear;
+        }
+
+        .ant-spin-lg .ant-spin-dot {
+          width: 32px;
+          height: 32px;
+          font-size: 32px;
+        }
+
+        .ant-spin-lg .ant-spin-dot i {
+          width: 14px;
+          height: 14px;
+        }
+
+        @media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+          .ant-spin-blur {
+            background: #fff;
+            opacity: 0.5;
+          }
+        }
+
+        @-webkit-keyframes antSpinMove {
+          to {
+            opacity: 1;
+          }
+        }
+
+        @keyframes antSpinMove {
+          to {
+            opacity: 1;
+          }
+        }
+
+        @-webkit-keyframes antRotate {
+          to {
+            -webkit-transform: rotate(405deg);
+            transform: rotate(405deg);
+          }
+        }
+
+        @keyframes antRotate {
+          to {
+            -webkit-transform: rotate(405deg);
+            transform: rotate(405deg);
+          }
+        }
+      </style>
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+          min-height: 420px;
+        "
+      >
+        <div class="page-loading-warp">
+          <div class="ant-spin ant-spin-lg ant-spin-spinning">
+            <span class="ant-spin-dot ant-spin-dot-spin"
+              ><i class="ant-spin-dot-item"></i><i class="ant-spin-dot-item"></i
+              ><i class="ant-spin-dot-item"></i><i class="ant-spin-dot-item"></i
+            ></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/umi.013da63c.js"></script>
+  </body>
+</html>

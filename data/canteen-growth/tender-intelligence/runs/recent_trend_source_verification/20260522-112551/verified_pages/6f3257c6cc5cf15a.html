@@ -1,0 +1,2749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../../../images/index.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../../images/index.css">
+    <script type="text/javascript" src="../../../images/jquery.min.js"></script>
+    <script type="text/javascript" src="../../../images/SuperSlide.js"></script>
+    
+    <title>学习建行</title>
+<style>
+body, div, dl, dt, dd, ul, ol, li, h1, h2, h3, h4, h5, h6, hr, form, fieldset, input, p, span, th, td, blockquote, lengend, button, textarea {
+    margin: 0;
+    padding: 0;
+}
+
+ul, li {
+    list-style: none outside;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+a img, input {
+    border: 0
+}
+
+img {
+    vertical-align: middle;
+}
+
+input, select, option {
+    outline: none;
+}
+
+@-webkit-viewport {
+    width: device-width;
+}
+
+@-moz-viewport {
+    width: device-width;
+}
+
+@-ms-viewport {
+    width: device-width;
+}
+
+@-o-viewport {
+    width: device-width;
+}
+
+@viewport {
+    width: device-width;
+}
+/* 样式开始设置 */
+body {
+    background: url(./banner.png) top center no-repeat;
+    font-family: "微软雅黑";
+    font-family: "Microsoft YaHei" !important;
+}
+
+a:link {
+    color: #333;
+    text-decoration: none;
+}
+
+a:visited {
+    color: #333;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #3990d3;
+    text-decoration: none;
+}
+
+a:active {
+    color: #333;
+    text-decoration: none;
+}
+
+.clear {
+    clear: both;
+}
+
+.fl {
+    float: left;
+}
+
+.fr {
+    float: right;
+}
+
+.main {
+    width: 1200px;
+    margin: 0 auto;
+    margin-top: 650px;
+}
+
+.banner {
+    background-color: #ef2527;
+    padding: 25px 0 47px 51px;
+}
+.banner ul li {
+    float:left;
+    margin-left: 76px;
+    font-size: 18px;
+}
+
+.banner ul li a {
+    color: #fff;
+}
+
+.active {
+    width: 100px;
+    height: 72px;
+    background-color: #fff;
+}
+/* 轮播开始 */
+.lunbo {
+    margin-top: 25px;
+}
+.title {
+    width: 900px;
+    margin: 0 auto;
+    margin-bottom: 50px;
+}
+
+.title p {
+    font-size: 30px;
+    color: #d0021b;
+    font-weight: 600;
+}
+
+.title .img {
+    padding-top: 10px;
+}
+
+
+.newspics {
+    display: none;
+    float: left;
+    width: 800px;
+    height: 450px;
+    overflow: hidden;
+    position: relative;
+}
+
+.newspics .hd {
+    height: 15px;
+    overflow: hidden;
+    position: absolute;
+    right: 5px;
+    bottom: 13px;
+    z-index: 1;
+}
+
+.newspics .hd ul {
+    overflow: hidden;
+    zoom: 1;
+    float: left;
+}
+
+.newspics .hd ul li {
+    float: left;
+    margin-right: 5px;
+    width: 10px;
+    height: 10px;
+    line-height: 10px;
+    text-align: center;
+    background: url("./icon.png") no-repeat;
+    cursor: pointer;
+    border-radius: 50%;
+    -moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+}
+
+.newspics .hd ul li.on {
+    background: url("./dotblue.png") no-repeat;
+    color: #fff;
+}
+
+.newspics .bd {
+    height: 450px;
+    width: 100%;
+    position: relative;
+}
+
+.newspics .bd li {
+    zoom: 1;
+    vertical-align: middle;
+    position: relative;
+}
+
+.newspics .bd img {
+    width: 800px;
+    height: 450px;
+    display: block;
+}
+
+.newspics .bd li span {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    font-weight: 600;
+    font-size: 20px;
+    text-align: center;
+    width: 100%;
+    height: 48px;
+    line-height: 48px;
+    background-color: rgba(223, 58, 45, 0.8);
+    color: #fff;
+    text-indent: 1em;
+}
+
+.newspics_pc {
+    display: block;
+}
+
+.news {
+    width: 400px;
+    float: right;
+}
+
+.news ul li {
+    font-size: 18px;
+    padding:10px 73px 20px  44px;
+    height: 81px;
+    border-bottom: 1px dashed #d0d0d0;
+}
+
+.bg {
+    background: url(./back1.png)  no-repeat;
+    background-position: -23px 0 ;
+    z-index: 999;
+}
+
+/* 深入学习 */
+.pic {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+/* 学习新思想 */
+.title_xxxsx {
+    float:left;
+    width: 47%;
+    padding: 50px 20px 50px 0;
+}
+
+.title_xxxsx .underline {
+    width: 580px;
+}
+
+.more {
+    display: none;
+}
+.title_xxxsx p {
+    font-size: 30px;
+    color: rgb(208, 2, 27);
+}
+
+.tit p {
+    float: left;
+}
+
+.tit img {
+    float:right;
+    padding-top: 12px;
+}
+
+.title_xxxsx ul li {
+    padding: 25px 0 25px 25px;
+    background: url(./icon_white.png) left center no-repeat;
+    border-bottom: 1px dotted rgb(217,217,217);
+}
+
+.lljl {
+    float:right;
+}
+
+.zjby p, .xfkj p {
+    font-size: 30px;
+    color: rgb(208, 2, 27);
+}
+
+/* 图片视频 */
+.tpsp {
+    position: relative;
+    padding: 40px 34px;
+    border: 2px solid rgb(222,222,222);
+    border-radius: 24px;
+    overflow: hidden;
+    margin-top: 40px;
+}
+
+.tpsp .als-prev {
+    left: 2px
+}
+
+.tpsp .als-next {
+    right: 2px;
+}
+
+.tpsp .als-prev, .als-next {
+    position: absolute;
+    top: 102px;
+    width: 36px;
+    height: 80px;
+    z-index: 99;
+    cursor: pointer;
+}
+
+.tpsp .als-prev img, .als-next img {
+    padding-top: 22px;
+    padding-left: 10px
+}
+
+.tpsp ul li img {
+    width: 352px;
+    height: 195px;
+}
+
+.zjby, .xfkj {
+    width: 100%;
+    padding-top: 35px
+}
+
+.zjby ul li {
+    position: relative;
+    float: left;
+    width: 352px;
+    margin-right: 36px;
+}
+
+.zjby ul li.last {
+    margin-right: 0px;
+}
+
+.zjby ul li p {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    font-size: 16px;
+}
+
+.zjby ul li p a {
+    color: #fff;
+}
+.als-viewport {
+    position: relative;
+    overflow: hidden;
+    margin: 0px auto;
+}
+
+.als-wrapper {
+    position: relative;
+    list-style: none;
+}
+
+/* 幸福空间 */
+.xfkj .tp {
+    height: 470px;
+    overflow-y: hidden;
+    margin-top: 30px;
+}
+
+.xfkj .sp {
+    float: left;
+    width: 60%;
+    position: relative;
+    border-top: 6px solid #e60012;
+    border-left: 6px solid #e60012;
+    border-bottom: 6px solid #e60012;
+    border-radius: 12px;
+}
+
+.xfkj .sp .pict {
+    width: 700px;
+    height: 470px;
+}
+
+.xfkj .sp i {
+    position: absolute;
+    right: 50%;
+    top: 50%;
+    transform: translateX(50%) translateY(-50%);
+}
+
+/* .tupian_row{
+    display: none;
+} */
+
+.xfkj .tupian {
+    float: right;
+    width: 39%;
+    overflow: hidden;
+    border-top: 6px solid #e60012;
+    border-right: 6px solid #e60012;
+    border-bottom: 6px solid #e60012;
+    border-radius: 12px;
+}
+
+.xfkj .tupian .bd {
+    padding-left: 62px;
+}
+
+.xfkj .tupian ul li {
+    position: relative;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.tupian ul li p {
+    position: absolute;
+    left: 5px;
+    bottom: 5px;
+}
+
+.tupian ul li p a {
+    font-size: 16px;
+    color: #fff;
+}
+
+/* 底部 */
+.footer {
+    margin-top: 40px;
+    background-color: #ef2527;
+    padding: 40px;
+}
+
+.footer p, .footer p a {
+    color: #fff;
+    text-align: center;
+}
+
+/* 列表页 */
+.newslist {
+    margin-top: 50px;
+}
+
+.newslist ul {
+    padding-left: 40px;
+}
+
+.newslist ul li {
+    padding-left: 20px;
+    height: 53px;
+    line-height: 53px;
+    background: url(./icon.png) left center no-repeat;
+    border-bottom: 1px dashed #fa101c;
+}
+
+.newslist ul li span {
+    padding-left: 45px;
+}
+
+/* 分页开始 */
+.page {
+    margin: 40px 0 50px 0;
+    text-align: center;
+}
+
+.page span {
+    color: #fa101c;
+    font-weight: 600;
+    font-size: 23px;
+    line-height: 27px;
+}
+
+/* 详情页开始 */
+.content_wrap {
+    margin-top: 60px;
+}
+.content_wrap .new_title .right {
+    float: right;
+}
+
+.content_wrap .new_title p {
+    float: left;
+}
+
+.new_title h1 {
+    text-align: center;
+    padding-bottom: 40px;
+}
+
+.content_wrap .time {
+    width: 1000px;
+    margin-left: 100px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #d9d9d9;
+}
+
+.right span:nth-child(2) {
+    background: url(./print.png) left center no-repeat;
+    background-size: 20px;
+}
+
+.right span {
+    padding-left: 30px;
+}
+
+.right .weibo {
+    background: url(./weibo.png) left center no-repeat;
+    background-size: 20px;
+}
+
+.right span:nth-child(4) {
+    background: url(./weixin.png) left center no-repeat;
+    background-size: 30px;
+}
+
+.content {
+    width: 1000px;
+    margin-left: 100px;
+    margin-top: 40px;
+}
+
+.content p {
+    text-indent: 32px;
+    line-height: 32px;
+}
+
+.content img {
+    margin: 0 auto;
+}
+
+/* 手机端开始 */
+
+@media screen and (max-width: 992px) {
+    .main{
+        width: 100%;
+        margin-top: 140px;
+    }
+
+    body {
+        background-size: 100%;
+    }
+
+    .banner {
+        padding: 25px 0 47px 0;
+    }
+
+    .banner ul li {
+        float:left;
+        margin-right: 7px;
+        font-size: 11px;
+        margin-left: 0;
+    }
+
+    .title {
+        width:100%;
+        margin: 0 auto;
+        margin-bottom: 50px;
+    }
+
+    .title p {
+        text-indent: 32px;
+    }
+    .title img {
+        display: none;
+    }
+
+    .newspics ul li {
+        width: 100%;
+    }
+
+    .newspics_pc {
+        display: none !important;
+    }
+
+    .news {
+        display: none;
+    }
+
+    .newspics{
+        width: 100%;
+        display: block;
+        height: 206px;
+    }
+
+    .newspics .bd img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .title_xxxsx {
+        width: 100%;
+        padding: 20px 0px 30px 0;
+    }
+
+    .title_xxxsx ul li {
+        padding: 25px 19px 25px 25px;
+        margin-left: 10px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .title_xxxsx .underline, .zjby .underline, .xfkj .underline{
+        width: 100%;
+    }
+
+    .pic {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .lljl {
+        float: left;
+    }
+
+    .tit img {
+        display: none;
+    }
+
+    .tit {
+        text-align: center;
+    }
+
+    .tit p {
+        float: none;
+    }
+
+    .more {
+        display: block;
+        border: 1px solid #999;
+        margin: 0 auto;
+        margin-top: 30px;
+        border-radius: 10px;
+        padding: 13px 36px;
+        width: 64px;
+    }
+
+    .more a {
+        color: #999;
+    }
+
+    .newspics .bd li span {
+        text-align: left;
+        height: 62px;
+        display: block;
+        position: absolute;
+        bottom: 0;
+        font-weight: 600;
+        font-size: 20px;
+        width: 100%;
+        line-height: 48px;
+        background-color: rgba(223, 58, 45, 0.8);
+        color: #fff;
+        text-indent: 1em;
+    }
+
+    .tpsp ul li img {
+        position: relative;
+        float: left;
+        width: 99%;
+        height: auto;
+        margin-right: 10px;
+    }
+
+    /* .tpsp .als-prev, .als-next {
+        top: 54px;
+    }
+     */
+    .bd {
+        width: 99%;
+    }
+
+    .tempWrap {
+        width: 100% !important;
+    }
+
+    .xfkj .sp {
+        float: none;
+        width: 89%;
+        margin-left: 20px;
+        margin-right: 20px;
+        border-right: 6px solid #e60012;
+        border-bottom: none;
+    }
+
+    .xfkj .sp .pict {
+        width: 100%;
+        height: auto;
+    }
+
+    .xfkj .tupian {
+        float: none;
+        width: 89%;
+        padding-top: 20px;
+        margin-left: 20px;
+        overflow: hidden;
+        border-top: none;
+        border-left: 6px solid #e60012;
+        border-right: 6px solid #e60012;
+        border-bottom: 6px solid #e60012;
+        border-radius: 12px;
+    }
+
+   .xfkj .tupian .bd {
+    padding-left: 0;
+   }
+
+   /* 详情页 */
+   .content_wrap {
+       width: 100%;
+       margin-top: 30px;
+    }
+
+    .new_title {
+        width: 100%;
+    }
+
+    .content_wrap .time {
+        width: 100%;
+        padding-left: 5px;
+        margin-left: 0;
+    }
+
+    .time span {
+        float: none;
+        width: 100%;
+    }
+
+    .right span:first-child {
+        padding-left: 0;
+    }
+    .content_wrap .time .right {
+        float: none;
+        width: 100%;
+    }
+
+    .newslist ul li {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .newslist ul {
+        padding-left: 0;
+    }
+
+    /* 列表 */
+    .content {
+        width: 100%;
+        margin-left: 0px;
+        margin-top: 10px;
+        padding: 0 10px;
+    }
+
+    .content img {
+        width: 80%;
+    }
+
+    /* 底部 */
+    .footer {
+        padding: 40px 20px;
+    }
+}
+</style>
+<style>*{
+    margin: 0px;
+    padding: 0px;
+    text-decoration:none;
+    list-style: none;
+}
+html, body {
+    -webkit-text-size-adjust: none;
+    -moz-text-size-adjust: none;
+    -ms-text-size-adjust: none;
+    text-size-adjust: none;
+    font-family: "微软雅黑";
+}
+img{
+    border: none;
+}
+
+.head{
+    position: relative;
+    /*width: 100%;*/
+    height: 600px;
+    /*background: url("head-bg.jpg") top center no-repeat;*/
+    /*background-size: 100% 100%;*/
+}
+.head-bg{
+    /*position: absolute;*/
+    width: 100%;
+    height: 600px;
+}
+.head-main{
+    z-index: 200;
+    /*height: 600px;*/
+    width: 1200px;
+    margin: 0 auto;
+}
+.head-main-w{
+    top: 0px;
+    position: absolute;
+}
+.logo{
+    display: block;
+    margin-left: 23px;
+    margin-top: 5%;
+}
+.logo-w{
+    display: block;
+    margin-top: 78px;
+    margin-left: 46px;
+}
+.nav{
+    width: 100%;
+    height: 60px;
+    background-color: #f6f6f6;
+}
+.j-nav{
+    width: 100%;
+    height: 100%;
+}
+.j-nav ul{
+    text-align: center;
+    font-size: 0;
+    /*letter-spacing: -4px;!*根据不同字体字号或许需要做一定的调整*!*/
+    /*word-spacing: -4px;*/
+    width: 630px;
+    height: 100%;
+    margin: 0 auto;
+}
+.j-nav ul li{
+    /*float: left;*/
+    cursor: pointer;
+    width: 210px;
+    /*display: inline-block;*/
+    height: 100%;
+    float: left;
+}
+.j-nav ul li a{
+    color: black;
+    cursor: pointer;
+    line-height: 60px;
+    font-size: 24px;
+    font-weight: bold;
+}
+.j-nav ul li.j-nav-active{
+    background-color: #008cd6;
+}
+.j-nav ul li.j-nav-active a{
+    color: white;
+}
+.content{
+    width: 1100px;
+    margin: 0 auto;
+}
+/*轮播图*/
+.lbt{
+    width: 100%;
+    height: 500px;
+}
+.j-lbt{
+    position: relative;
+    margin-top: 25px;
+    height: 100%;
+    width: 100%;
+}
+.j-lbt-tp ul{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+}
+.j-lbt-tp ul li {
+    position: absolute;
+    float: left;
+    z-index: 100;
+}
+.j-lbt-tp ul li img{
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.j-lbt-w {
+    bottom: 0px;
+    *bottom: 0px;
+    width: 100%;
+    height: 50px;
+    background: url("opacity50.png");
+    position: absolute;
+    z-index: 150;
+    left: 0px;
+
+}
+.j-lbt-w a{
+    display: block;
+    width: 800px;
+    font-size: 19px;
+    line-height: 50px;
+    margin-left: 10px;
+    font-weight: normal;
+    color: white;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.j-lbt-btn{
+    top: 200px;
+    padding: 0px 2%;
+    position: absolute;
+    width: 96%;
+    z-index: 300;
+}
+.j-lbt-btn-prev{
+    cursor: pointer;
+    display: block;
+    float: left;
+}
+.j-lbt-btn-next{
+    cursor: pointer;
+    display: block;
+    float: right;
+}
+.j-lbt-point{
+    bottom: 22px;
+    height: 6px;
+    /*background: red;*/
+    width: 100%;
+    position: absolute;
+    z-index: 300;
+}
+.j-lbt-point ul{
+    margin-right: 20px;
+    float: right;
+}
+.j-lbt-point ul li{
+    margin-left: 6px;
+    float: left;
+    width: 11px;
+    height: 11px;
+    background: #ffffff;
+    border-radius: 50px;
+}
+.j-lbt-point ul li.on{
+    background-color: #0080cc;
+}
+
+/*启动仪式*/
+.qdys{
+    overflow: hidden;
+    margin-top: 25px;
+    *margin-top: 60px;
+    width: 100%;
+}
+.ty-title{
+    overflow: hidden;
+    width: 1100px;
+    height: 47px;
+}
+.ty-head{
+    margin-right: 10px;
+    float: left;
+}
+.ty-title-w{
+    margin-top: 8px;
+    float: left;
+}
+.ty-head-line{
+    margin-top: 12px;
+    width: 880px;
+    height: 26px;
+    float: right;
+    background: url("title-line.png") no-repeat;
+    background-size: 100% 100%;
+}
+.qdys-top{
+    margin-top: 20px;
+}
+.qdys-top-left{
+    width: 715px;
+    float: left;
+}
+.qdys-top-right{
+    float: right;
+    width: 354px;
+}
+.qdys-top-right img{
+    padding-bottom: 2px;
+}
+.qdys-top-right a{
+    margin-bottom: 12px;
+    display: block;
+    height: 210px;
+    background-color: #f1f1f1;
+    color: black;
+    text-align: center;
+    font-size: 15px;
+}
+.qdys-bottom{
+    margin-top: 30px;
+}
+.qdys-bottom-left{
+    float: left;
+}
+.qdys-bottom-left img{
+    display: block;
+    float: left;
+}
+.ldjh-w{
+    border: 1px solid #e5e5e5;
+    padding-left: 25px;
+    float: left;
+    width: 289px;
+    height: 277px;
+}
+.ldjh-w span{
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 65px;
+}
+.ldjh-w p{
+    line-height: 23px;
+    width: 275px;
+    font-size: 14px;
+}
+.ldjh-w a{
+    display: block;
+    margin-top: 15px;
+    font-size: 15px;
+    color: #008cd6;
+}
+.qdys-bottom-right{
+    float: right;
+}
+.qdys-bottom-right img{
+    display: block;
+    float: left;
+}
+.ydjz-list{
+    margin-top: 30px;
+}
+.ydjz{
+    margin-top: 30px;
+    margin-bottom: 30px;
+    *margin-bottom: 0px;
+    width: 100%;
+}
+.ydjz-title-img{
+    padding-top: 35px;
+    width: 777px;
+    height: 48px;
+    margin: 0 auto;
+    background: url("xmkfr-title.png") bottom center no-repeat;
+}
+.ydjz-title-img2{
+    padding-top: 35px;
+    width: 777px;
+    height: 48px;
+    margin: 0 auto;
+    background: url("fpdh-title.png") bottom center no-repeat;
+}
+.ydjz-title-img3{
+    padding-top: 35px;
+    *padding-top: 0px;
+    width: 777px;
+    height: 48px;
+    margin: 0 auto;
+    background: url("lwdnkzj-title.png") bottom center no-repeat;
+}
+.j-image-list{
+    /*background-color: red;*/
+}
+.j-image-list ul{
+    width: 1200px;
+}
+.j-image-list ul li{
+    margin-bottom: 7px;
+    margin-right: 10px;
+    /*padding: 22px;*/
+    float: left;
+}
+.j-image-list-w{
+    padding-top: 4px;
+    padding-bottom: 4px;
+    /*margin-bottom: 5px;*/
+    width: 100%;
+    left: 0px;
+    bottom: 4px;
+    *bottom: 0px;
+    position: absolute;
+    /*background-color: lime;*/
+    /*background-color: rgba(0,0,0,0.3);*/
+    background: url("../../../zgjz_new/images20200923/images20200923/opacity50.png");
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.j-image-list-w a{
+    text-indent: 15px;
+    display: block;
+    width: 215px;
+    margin-left: 5px;
+    font-size: 15px;
+    color: white;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.j-image-list-bg{
+    width: 100%;
+    position: relative;
+    /*background-color: blue;*/
+
+}
+.j-image-list-bg img{
+    width: 267px;
+    height: 200px;
+}
+.fpdh-left{
+    width: 542px;
+    float: left;
+}
+.fpdh{
+    margin-top: 30px;
+}
+.fpdh-left-top{
+    position: relative;
+}
+.fpdh-left-top img{
+    width: 542px;
+    height: 303px;
+}
+.fpdh-left-top-w{
+    width: 542px;
+    height: 40px;
+    background: url("opacity50.png");
+    left: 0px;
+    bottom: 4px;
+    *bottom: 0px;
+    position: absolute;
+}
+.fpdh-left-top-w a{
+    display: block;
+    width: 542px;
+    line-height: 40px;
+    color: white;
+    text-indent: 13px;
+}
+.fpdh-left-bottom{
+    margin-top: 20px;
+}
+.fpdh-left-bottom a img{
+    width: 261px;
+    height: 174px;
+    display: block;
+    float: right;
+}
+.fpdh-left-bottom a:first-child img{
+    float: left;
+}
+.fpdh-right{
+    width: 533px;
+    float: right;
+}
+.fpdh-right-top{
+    width: 100%;
+    border-bottom: 1px dashed #e2e2e2;
+    height: 160px;
+}
+.fpdh-right-top span{
+    font-size: 18px;
+    font-weight: bold;
+}
+.fpdh-right-top p{
+    color: #666666;
+    font-size: 15px;
+    line-height: 25px;
+    padding: 15px 0px;
+}
+.fpdh-right-list{
+    margin-top: 15px;
+    width: 100%;
+}
+.j-list{
+    width: 100%;
+}
+.j-list ul{
+    width: 100%;
+}
+.j-list ul li{
+    height: 42px;
+    *height: 37px;
+    width: 100%;
+}
+.j-list ul li img{
+    margin-top: 20px;
+    margin-right: 8px;
+    float: left;
+}
+.j-list ul li a{
+    font-size: 16px;
+    color: #333333;
+    line-height: 42px;
+    *line-height: 37px;
+    width: 215px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    float: left;
+}
+.j-list ul li span{
+    float: right;
+}
+.lwdnkzj-left{
+    width: 512px;
+    float: left;
+}
+.lwdnkzj-left ul li{
+    margin-bottom: 20px;
+    width: 100%;
+    height: 90px;
+}
+.lwdnkzj-left ul li img{
+    float: left;
+    width: 145px;
+    height: 90px;
+}
+.lwdnkzj-list-w{
+    width: 342px;
+    float: right;
+}
+.lwdnkzj-list-w span{
+    color: black;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 38px;
+}
+.lwdnkzj-list-w p{
+    color: #666666;
+}
+.lwdnkzj{
+    margin-top: 30px;
+}
+.lwdnkzj-right{
+    float: right;
+    width: 490px;
+    height: 310px;
+}
+.nmbd{
+    float: left;
+    width: 245px;
+    height: 410px;
+}
+.nmbd span{
+    margin-top: 40px;
+    display: block;
+    font-size: 20px;
+    color: #c50303;
+    font-weight: bold;
+    height: 45px;
+    line-height: 45px;
+    border-bottom: 1px solid #c50303;
+    margin-bottom: 20px;
+}
+.wmbd{
+    float: right;
+    width: 541px;
+    height: 410px;
+}
+.wmbd span a{
+    *margin-top: -42px;
+    float: right;
+    font-size: 14px;
+    color: #333333;
+    font-weight: normal;
+}
+.wmbd span{
+    margin-top: 40px;
+    display: block;
+    font-size: 20px;
+    color: #c50303;
+    font-weight: bold;
+    height: 45px;
+    line-height: 45px;
+    border-bottom: 1px solid #c50303;
+    margin-bottom: 20px;
+}
+.wx{
+    float: left;
+    margin-left: 65px;
+    margin-top: 70px;
+    width: 209px;
+    height: 379px;
+    background: url("wx-bg.png");
+}
+.wx-list{
+    width: 120px;
+    margin:  0 auto;
+    padding-bottom: 20px;
+}
+.wx-list:first-child{
+    margin-top: 47px;
+}
+.wx-list span{
+    line-height: 33px;
+    text-align: center;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    display: block;
+    width: 120px;
+    height: 33px;
+    background-color: #008cd6;
+}
+.wx-list img{
+    padding-top: 18px;
+    display: block;
+    margin: 0 auto;
+}
+.j-list .j-list-change li a{
+    width: 520px;
+}
+
+
+
+/*细览*/
+.location{
+    width: 1100px;
+    margin: 0 auto;
+    height: 40px;
+}
+.j-location{
+    height: 100%;
+    width: 100%;
+    border-bottom: 2px solid #0075c2;
+}
+.j-location img{
+    margin-top: 10px;
+    *margin-top: 12px;
+    margin-right: 10px;
+    float: left;
+}
+.j-location span{
+    line-height: 40px;
+    color: #333333;
+}
+.j-location a{
+    line-height: 40px;
+    color: #333333;
+}
+.article{
+    padding-top: 42px;
+    width: 1100px;
+    margin: 0 auto;
+}
+.j-article{
+    width: 100%;
+}
+.j-article-title{
+    text-align: center;
+    border-bottom: 2px solid #c1c1c1;
+}
+.j-article-title h2{
+    margin-bottom: 25px;
+    text-align: center;
+}
+.j-article-resource{
+    margin-top: 25px;
+    display: inline;
+}
+.j-article-resource span{
+    color: #333333;
+    margin-right: 30px;
+    line-height: 35px;
+}
+.j-article-main{
+    width: 100%;
+}
+.j-article-main p{
+    margin: 20px 0px;
+    line-height: 32px;
+    color: #333333;
+    text-indent: 35px;
+}
+.j-article-main img{
+    max-width: 590px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/*分页部分*/
+.page{
+    margin: 0 auto;
+    width: 800px;
+    /*height: 83px;*/
+    /*border-top:1px dashed #e0e0e0;*/
+}
+.page-main{
+    margin: 0 auto;
+    margin: 10px 0px 0px 370px;
+}
+.page-sum,
+.page-home,
+.page-pre,
+.page-list ul li,
+.page-next,
+.page-end,
+.page-jump,
+.page-input,
+.page-go{
+    float: left;
+    margin-right: 5px;
+    color: #333333;
+}
+.page-btn{
+    padding: 7px;
+    border: 1px solid #dddddd;
+}
+.page-btn a,.page-list ul li a{
+    cursor:pointer;
+    color: #333333;
+    /*color: red;*/
+}
+.page-list ul{
+    width: auto;
+}
+.page-list ul li a{
+    display: block;
+    text-align: center;
+    line-height: 20px;
+    color: white;
+}
+.page-list ul li{
+    background-color: #4c4c4c;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+}
+.page-list ul li.j-page-active{
+}
+.page-input input{
+    text-indent: 10px;
+    outline:medium;
+    height: 30px;
+    width: 40px;
+}
+.page-sum span,.page-jump span{
+    line-height: 35px;
+}
+.page-go{
+    background-color: #5b9bd1;
+    border: none;
+}
+.page-go a{
+    color: white;
+}
+.foot{
+    margin-top: 40px;
+    width: 100%;
+    height: 97px;
+    background-color: #218dcf;
+    text-align: center;
+}
+.foot span{
+    margin-right: 10px;
+    line-height: 97px;
+    color: white;
+}
+/*.ldjh-w p{*/
+    /*display: -webkit-box;*/
+    /*-webkit-box-orient: vertical;*/
+    /*-webkit-line-clamp: 6;*/
+    /*overflow: hidden;*/
+/*}*/
+
+
+@media screen and (max-width: 1200px){
+    .head{
+        /*width: 100%;*/
+        height: auto;
+        /*height: 200px;*/
+    }
+    .head-main{
+        width: 100%;
+    }
+    .head-bg{
+        width: 100%;
+        height: auto;
+    }
+    .logo{
+        margin-left: 2%;
+        width: 20%;
+        height: auto;
+    }
+    .logo-w{
+        width: 90%;
+        height: auto;
+        margin-top: 8%;
+        margin-left: 5%;
+    }
+    .nav{
+        margin-top: -5px;
+        height: 40px;
+    }
+    .j-nav ul{
+        width: 360px;
+        margin: 0 auto;
+    }
+    .j-nav ul li{
+        width: 120px;
+}
+    .j-nav ul li a{
+        font-size: 15px;
+        line-height: 40px;
+    }
+    .content{
+        width: 100%;
+    }
+    .lbt{
+        max-width: 360px;
+        width: 100%;
+        margin: 0 auto;
+        height: 180px;
+    }
+    .j-lbt-btn{
+        top: 80px;
+    }
+    .j-lbt-btn-prev{
+        width: 15px;
+    }
+    .j-lbt-btn-next{
+        width: 15px;
+    }
+    .j-lbt-w{
+        height: 30px;
+        bottom: 0px;
+    }
+    .j-lbt-w a{
+        font-size: 10px;
+        line-height: 30px;
+        width: 250px;
+    }
+    .j-lbt-tp ul li img{
+        max-width: 360px;
+        /*width: 100%;*/
+        height: 180px;
+    }
+    .j-lbt-point{
+        bottom: 13px;
+    }
+    .j-lbt-point ul{
+        margin-right: 10px;
+    }
+    .j-lbt-point ul li{
+        width: 8px;
+        height: 8px;
+    }
+    .ty-head img{
+        margin-top: 5px;
+        margin-left: 15px;
+        width: 50px;
+        margin-right: 0px;
+    }
+    .ty-title{
+        overflow: hidden;
+    }
+    .ty-title-w img{
+        width: 100px;
+    }
+    .ty-head-line{
+        margin-left: 5px;
+        margin-top: 9px;
+        float: left;
+        width: 800px;
+        overflow: hidden;
+    }
+    .qdys-top-left{
+        float: none;
+        margin: 0 auto;
+        max-width: 396px;
+        width: 100%;
+    }
+    .qdys-top-left img{
+        width: 396px;
+    }
+    .qdys-top-right{
+        float: none;
+        margin: 0 auto;
+        max-width: 396px;
+        width: 100%;
+    }
+    .qdys-top-right a{
+        height: 230px;
+    }
+    .qdys-top-right img{
+        width: 396px;
+    }
+    .qdys-bottom-left{
+        margin: 0 auto;
+        float: none;
+        width: 360px;
+    }
+    .qdys-bottom-left img{
+        float: left;
+        margin: 0 auto;
+        max-width: 198px;
+        width: 100%;
+    }
+    .qdys-bottom-right{
+        clear: both;
+        padding-top: 10px;
+        float: none;
+        margin: 0 auto;
+        width: 360px;
+    }
+    .qdys-bottom-right img{
+        float: left;
+        margin: 0 auto;
+        max-width: 198px;
+        width: 100%;
+    }
+    .ldjh-w{
+        padding: 0px 0px;
+        float: right;
+        margin: 0 auto;
+        max-width: 160px;
+        width: 100%;
+        height: 250px;
+    }
+    .ldjh-w span{
+        margin-left: 5px;
+    }
+    .ldjh-w p{
+        width: 160px;
+        height: 135px;
+        text-overflow: ellipsis;
+        /*white-space: nowrap;*/
+        overflow: hidden;
+    }
+    .ydjz{
+        overflow: hidden;
+    }
+    .ydjz-list{
+        max-width: 360px;
+        margin: 0 auto;
+    }
+    .ydjz-title-img{
+        max-width: 360px;
+        margin: 0 auto;
+        overflow: hidden;
+    }
+    .j-image-list{
+        margin: 0 auto;
+        max-width: 360px;
+    }
+    .j-image-list ul{
+        max-width: 360px;
+    }
+    .j-image-list ul li{
+        float: none;
+        max-width: 350px;
+        width: 100%;
+        margin: 0 auto;
+    }
+    .j-image-list-bg a img{
+        max-width: 350px;
+        width: 100%;
+        height: auto;
+    }
+    .page{
+        max-width: 360px;
+    }
+    .page-main{
+        margin:  0 auto;
+        width: 360px;
+    }
+    .page-list ul{
+        margin-left: 140px;
+        width: 100px;
+    }
+    .page-list ul li{
+        margin-right: 10px;
+        float: left;
+        width: 20px;
+        height: 20px;
+    }
+    .fpdh{
+        padding-top: 30px;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+    .fpdh-left{
+        margin: 0 auto;
+        max-width: 360px;
+        width: 100%;
+    }
+    .fpdh-left-top a img{
+        max-width: 360px;
+        width: 100%;
+        height: auto;
+    }
+    .fpdh-left-top-w{
+        width: 100%;
+    }
+    .fpdh-left-top-w a{
+        max-width: 360px;
+        width: 100%;
+    }
+    .fpdh-left-bottom a img{
+        margin-bottom: 15px;
+        max-width: 360px;
+        width: 100%;
+        height: auto;
+    }
+    .fpdh-right{
+        max-width: 360px;
+    }
+    .fpdh-right-top p{
+        text-overflow: ellipsis;
+        overflow: hidden;
+        height: 80px;
+    }
+    .j-list ul li a{
+        width: 325px;
+    }
+    .ydjz-title-img2,.ydjz-title-img3{
+        max-width: 360px;
+        margin: 0 auto;
+        overflow: hidden;
+    }
+    .lwdnkzj{
+        margin:  0 auto;
+        max-width: 360px;
+    }
+    .lwdnkzj-left{
+        margin-top: 30px;
+        max-width: 360px;
+    }
+    .lwdnkzj-list-w{
+        max-width: 215px;
+    }
+    .lwdnkzj-list-w span{
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        width: 206px;
+    }
+    .lwdnkzj-list-w p{
+        text-overflow: ellipsis;
+        overflow: hidden;
+        height: 45px;
+    }
+    .lwdnkzj-right{
+        max-width: 360px;
+        width: 100%;
+        margin: 0 auto;
+        height:  auto;
+    }
+    .lwdnkzj-right video{
+        max-width: 360px;
+        width: 100%;
+        height: auto;
+    }
+    .nmbd{
+        height: auto;
+        float: none;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 360px;
+    }
+    .nmbd img{
+        width: 100%;
+        max-width: 360px;
+    }
+    .wx{
+        margin: 0 auto;
+        float: none;
+    }
+    .wmbd{
+        margin: 0 auto;
+        float: none;
+        max-width: 360px;
+        width: 100%;
+        padding-bottom: 100px;
+    }
+    .j-list .j-list-change li a{
+        width: 340px;
+    }
+    .mtjj{
+        overflow: hidden;
+        margin: 0 auto;
+    }
+    .location{
+        width: 100%;
+    }
+    .j-article-title{
+        margin-top: 25px;
+    }
+    .article{
+        padding: 0px 5%;
+        width: 90%;
+    }
+    .j-article-main img{
+        width: 90%;
+        height: auto;
+    }
+    .foot{
+        padding-top: 20px;
+    }
+    .foot span{
+        display: block;
+        line-height: 25px;
+    }
+}</style>
+
+
+
+     <style>
+      .main {
+        margin-top: 650px;
+       }
+      .title {
+       margin-bottom: 30px;
+       }
+      .con {
+            width: 1040px;
+            margin: 0 auto;
+        }
+      .con p {
+        text-indent: 32px;
+        float: left;
+      }
+      .bg {
+         background-color: #ef2527;
+         height: 107px;
+        }
+       .newspics .hd {
+         right：21px;
+       }
+      .news ul li {
+       padding: 10px 27px 20px 27px;
+       height: 76.1px;
+       font-size: 20px;
+       text-align: justify;
+       border-bottom: 1px solid rgb(229, 224, 224);
+       } 
+video{ width:700px; height: 470px; webkit-tap-highlight-color: transparent; outline: none;}
+      .title_xxxsx {
+       padding: 0px 20px 40px 0;
+       }
+      .banner ul li {
+        margin-left: 137px;
+        font-size: 22px;
+       }
+      .title_xxxsx ul li {
+        background: none;
+        padding: 11px 0 11px 11px;
+        font-size: 18px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        border-bottom: 1px solid rgb(229, 224, 224);
+        }
+      .tpsp {
+       border: none;
+       background-color: rgb(245,245,245);
+       padding: 40px 36px;}
+      .title p {
+       text-align:center
+      }
+
+      .title p a{
+       color: #d0021b
+       }
+
+      .newspics {
+        height: 535px;
+      }
+
+      .newspics .bd {
+       height: 100%
+       }
+
+      .pic img {
+       width: 100%
+      }
+      .newspics .bd img {
+        height: 535px
+        }
+      .tpsp ul li img {
+      height: 245px;
+      }
+      .tupian ul li p, .zjby ul li p {
+        width: 99%;
+        height: 45px;
+        line-height: 45px;
+        padding-left: 5px;
+        left: 0px;
+        bottom: 0px;
+        background-color: rgba(223, 58, 45, 0.8);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+       }
+       .tupian ul li p {
+       width: 89.5%;
+       line-height: 37px;
+       }
+      .xfkj .tupian ul li {
+      margin-bottom: 13px
+      }
+      .tpsp .als-next {
+       right: 8px;
+       }
+      .xfkj .tp {
+       border: none;
+       background-color: rgb(245,245,245);
+       padding: 40px 14px 40px 48px;
+       }
+      .xfkj .sp {
+       border: none;
+      }
+      .xfkj .tupian .bd {
+       padding-left: 58px;
+       }
+       .xfkj .tupian {
+       border: none;
+       height: 470px;
+      }
+      .tit {
+       border-bottom: 1px solid #f33e43;
+       padding-bottom: 7px;
+       }
+      .tit a {
+       float: right;
+       padding-top: 12px; 
+       color: rgb(208,2,27);
+      }
+      .tpsp .als-prev img, .als-next img {
+        padding-top: 39px;
+        padding-left: 10px;
+      }
+     @media screen and (max-width: 992px) {
+           body {
+            background-size: 100% !important
+            }
+           .main {
+            margin-top: 140px;
+            }
+           .banner {
+            padding:10px 0 25px 0
+            }
+          
+           .newspics {
+               height: auto;
+           }
+
+           .newspics .bd {
+               height: auto;
+           }
+
+           .newspics .bd img {
+               height: auto;
+           }
+           .tit a {
+           display: none;
+           }
+           .title {
+               margin-bottom: 20px;
+           }
+
+           .banner ul li {
+            margin-left: 6.9%;
+            margin-right:0;
+            font-size: 11px;
+           }
+           video{width:100%; height:auto;}
+           .footer {
+            padding: 40px 11px
+           }
+           .con {
+           width: 100%;
+           }
+           .con p {
+           float: none;
+           line-height: 27px;
+           text-indent: 0;
+           }
+            .zjby ul li p {
+            width: 99%;
+            }
+            .tupian ul li p{
+            width: 99%;
+            }
+           .title p {
+            text-indent: 0px;
+            text-align: center;
+            font-size: 19px}
+            
+            .title_xxxsx {
+              padding: 0px 0 25px 0;
+             }
+             .title_xxxsx ul {
+              padding-left: 10px;
+              padding-right: 36px;
+             }
+            .title_xxxsx p, .zjby p, .xfkj p {
+            font-size: 24px}
+           .newspics .bd li span {
+            height: 43px;
+            line-height: 43px;
+          }
+         .newspics .bd li span {
+          font-size: 19px}
+         .xfkj .tp {
+         background-color: rgb(245,245,245);
+         border: none;
+         padding: 20px 0;
+         }
+         .title_xxxsx ul li {
+          padding: 10px 0 15px 25px;
+          white-space: pre-wrap;
+          font-size: 17px;
+          text-align: justify;
+          }
+          .xfkj .tupian .bd {
+          padding-left: 0;}
+          .xfkj .tupian {
+          width: 90%;
+          border: none;
+         }
+         .xfkj .sp {
+          width: 90%;
+          border-right: none;
+          border-left: none;
+         }
+         .tpsp ul li img {
+         height: auto;
+         width: 80%;
+         }
+         .xfkj .tupian ul li {
+         margin-bottom: 58px;
+         margin-top: 0;
+         }
+         .more {
+          padding: 10px 36px;
+          margin-top: 20px;
+          width: 59%;
+          text-align: center;
+          background-color: rgb(237,238,243);
+         }
+         .tpsp .als-prev img, .als-next img {
+           padding-top: 22px;
+           padding-left: 10px;
+         }
+        }
+        
+
+
+        
+     </style>
+
+
+ <style>
+      .main {
+        margin-top: 650px;
+       }
+      .title {
+       margin-bottom: 30px;
+       }
+      .con {
+            width: 1040px;
+            margin: 0 auto;
+        }
+      .con p {
+        text-indent: 32px;
+        float: left;
+      }
+      .bg {
+         background-color: #ef2527;
+         height: 107px;
+        }
+       .newspics .hd {
+         right：21px;
+       }
+      .news ul li {
+       padding: 10px 27px 20px 27px;
+       height: 76.1px;
+       font-size: 20px;
+       text-align: justify;
+       border-bottom: 1px solid rgb(229, 224, 224);
+       } 
+video{ width:700px; height: 470px; webkit-tap-highlight-color: transparent; outline: none;}
+      .title_xxxsx {
+       padding: 0px 20px 40px 0;
+       }
+      .banner ul li {
+        margin-left: 137px;
+        font-size: 22px;
+       }
+      .title_xxxsx ul li {
+        background: none;
+        padding: 11px 0 11px 11px;
+        font-size: 18px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        border-bottom: 1px solid rgb(229, 224, 224);
+        }
+      .tpsp {
+       border: none;
+       background-color: rgb(245,245,245);
+       padding: 40px 36px;}
+      .title p {
+       text-align:center
+      }
+
+      .title p a{
+       color: #d0021b
+       }
+
+      .newspics {
+        height: 535px;
+      }
+
+      .newspics .bd {
+       height: 100%
+       }
+
+      .pic img {
+       width: 100%
+      }
+      .newspics .bd img {
+        height: 535px
+        }
+      .tpsp ul li img {
+      height: 245px;
+      }
+      .tupian ul li p, .zjby ul li p {
+        width: 99%;
+        height: 45px;
+        line-height: 45px;
+        padding-left: 5px;
+        left: 0px;
+        bottom: 0px;
+        background-color: rgba(223, 58, 45, 0.8);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+       }
+       .tupian ul li p {
+       width: 89.5%;
+       line-height: 37px;
+       }
+      .xfkj .tupian ul li {
+      margin-bottom: 13px
+      }
+      .tpsp .als-next {
+       right: 8px;
+       }
+      .xfkj .tp {
+       border: none;
+       background-color: rgb(245,245,245);
+       padding: 40px 14px 40px 48px;
+       }
+      .xfkj .sp {
+       border: none;
+      }
+      .xfkj .tupian .bd {
+       padding-left: 58px;
+       }
+       .xfkj .tupian {
+       border: none;
+       height: 470px;
+      }
+      .tit {
+       border-bottom: 1px solid #f33e43;
+       padding-bottom: 7px;
+       }
+      .tit a {
+       float: right;
+       padding-top: 12px; 
+       color: rgb(208,2,27);
+      }
+      .tpsp .als-prev img, .als-next img {
+        padding-top: 39px;
+        padding-left: 10px;
+      }
+     @media screen and (max-width: 992px) {
+           body {
+            background-size: 100% !important
+            }
+           .main {
+            margin-top: 140px;
+            }
+           .banner {
+            padding:10px 0 25px 0
+            }
+          
+           .newspics {
+               height: auto;
+           }
+
+           .newspics .bd {
+               height: auto;
+           }
+
+           .newspics .bd img {
+               height: auto;
+           }
+           .tit a {
+           display: none;
+           }
+           .title {
+               margin-bottom: 20px;
+           }
+
+           .banner ul li {
+            margin-left: 6.9%;
+            margin-right:0;
+            font-size: 11px;
+           }
+           video{width:100%; height:auto;}
+           .footer {
+            padding: 40px 11px
+           }
+           .con {
+           width: 100%;
+           }
+           .con p {
+           float: none;
+           line-height: 27px;
+           text-indent: 0;
+           }
+            .zjby ul li p {
+            width: 99%;
+            }
+            .tupian ul li p{
+            width: 99%;
+            }
+           .title p {
+            text-indent: 0px;
+            text-align: center;
+            font-size: 19px}
+            
+            .title_xxxsx {
+              padding: 0px 0 25px 0;
+             }
+             .title_xxxsx ul {
+              padding-left: 10px;
+              padding-right: 36px;
+             }
+            .title_xxxsx p, .zjby p, .xfkj p {
+            font-size: 24px}
+           .newspics .bd li span {
+            height: 43px;
+            line-height: 43px;
+          }
+         .newspics .bd li span {
+          font-size: 19px}
+         .xfkj .tp {
+         background-color: rgb(245,245,245);
+         border: none;
+         padding: 20px 0;
+         }
+         .title_xxxsx ul li {
+          padding: 10px 0 15px 25px;
+          white-space: pre-wrap;
+          font-size: 17px;
+          text-align: justify;
+          }
+          .xfkj .tupian .bd {
+          padding-left: 0;}
+          .xfkj .tupian {
+          width: 90%;
+          border: none;
+         }
+         .xfkj .sp {
+          width: 90%;
+          border-right: none;
+          border-left: none;
+         }
+         .tpsp ul li img {
+         height: auto;
+         width: 80%;
+         }
+         .xfkj .tupian ul li {
+         margin-bottom: 58px;
+         margin-top: 0;
+         }
+         .more {
+          padding: 10px 36px;
+          margin-top: 20px;
+          width: 59%;
+          text-align: center;
+          background-color: rgb(237,238,243);
+         }
+         .tpsp .als-prev img, .als-next img {
+           padding-top: 22px;
+           padding-left: 10px;
+         }
+        }
+        
+</style>
+
+
+
+
+</head>
+<body style="background: url(./images/P020200630544849895573.jpg) top center no-repeat;">
+    <div class="main">
+        <div class="banner">
+            <ul>
+                <li><a href="./" target="_blank">首页</a><li>
+               
+		<li><a href="./xxxsx/" target="_blank">学习</a></li>
+	       
+		<li><a href="./lljl/" target="_blank">思考</a></li>
+	       
+		<li><a href="./zjby/" target="_blank">榜样</a></li>
+	       
+		<li><a href="./xfkj/" target="_blank">影像</a></li>
+	       
+            </ul>
+        </div>
+        <div class="lunbo">
+            <div class="title">
+               
+                <p><a href="./xxxsx/202601/3927073.html" target="_blank">习近平：在中央城市工作会议上的讲话</a></p>
+               
+               
+            </div>
+            <div class="newspics" id="slideBoxsamll">
+                <div class="hd" style="right: 21px">
+                    <ul>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                    </ul>
+                </div>
+                <div class="bd">
+                    <ul>
+                       
+                        <li><a href="./xxxsx/202601/3927073.html" target="_blank"><img src="./xxxsx/202601/W020260119706095767699.jpg" /><span>习近平：在中央城市工作会议...</span></a></li>
+                       
+                        <li><a href="./xxxsx/202601/3924979.html" target="_blank"><img src="./xxxsx/202601/W020260104422937717304.jpg" /><span>国家主席习近平发表二〇二六...</span></a></li>
+                       
+                        <li><a href="./xxxsx/202512/3919721.html" target="_blank"><img src="./xxxsx/202512/W020251212333494912579.jpg" /><span>中央经济工作会议在北京举行 ...</span></a></li>
+                       
+                        <li><a href="./xxxsx/202511/3916119.html" target="_blank"><img src="./xxxsx/202511/W020251123469157551696.jpg" /><span>习近平在广东考察时强调 深入...</span></a></li>
+                       
+                        <li><a href="./xxxsx/202511/3912873.html" target="_blank"><img src="./xxxsx/202511/W020251107559066878349.jpg" /><span>习近平：认真学习贯彻党的二...</span></a></li>
+                       
+                    </ul>
+                </div>
+
+            </div>
+            <div class="newspics_pc newspics">
+               <div class="bd">
+                <ul>
+                   
+                    <li><a href="./xxxsx/202601/3927073.html" target="_blank"><img src="./xxxsx/202601/W020260119706095767699.jpg" /><span>习近平：在中央城市工作会议上的讲话</span></a></li>
+                   
+                    <li><a href="./xxxsx/202601/3924979.html" target="_blank"><img src="./xxxsx/202601/W020260104422937717304.jpg" /><span>国家主席习近平发表二〇二六年新年贺词</span></a></li>
+                   
+                    <li><a href="./xxxsx/202512/3919721.html" target="_blank"><img src="./xxxsx/202512/W020251212333494912579.jpg" /><span>中央经济工作会议在北京举行 习近平发表重要讲话</span></a></li>
+                   
+                    <li><a href="./xxxsx/202511/3916119.html" target="_blank"><img src="./xxxsx/202511/W020251123469157551696.jpg" /><span>习近平在广东考察时强调 深入学习宣传贯彻党的二十届四中全会精神 以全面深化改革...</span></a></li>
+                   
+                    <li><a href="./xxxsx/202511/3912873.html" target="_blank"><img src="./xxxsx/202511/W020251107559066878349.jpg" /><span>习近平：认真学习贯彻党的二十届四中全会精神 高标准建设海南自由贸易港</span></a></li>
+                   
+                </ul>
+               </div>
+            </div>
+            <div class="news">
+                <ul>
+                   
+                    <li class="bg" style="color:#fff">习近平：在中央城市工作会议上的讲话</li>
+                   
+                  
+                    <li>国家主席习近平发表二〇二六年新年贺词</li>
+                   
+                    <li>中央经济工作会议在北京举行 习近平发表重要讲话</li>
+                   
+                    <li>习近平在广东考察时强调 深入学习宣传贯彻党的二十届四中全会精神 以全面深化改革开放推动高质量发展</li>
+                   
+                    <li>习近平：认真学习贯彻党的二十届四中全会精神 高标准建设海南自由贸易港</li>
+                   
+                </ul>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <!-- 深入学习 -->
+       <div class="learn">
+        <div class="pic">
+           <a href="https://www.xuexi.cn/" target="_blank"><img src='./xxqg/images/P020200624797001535442.png'/></a>  
+        </div>
+        <!-- 学习新思想 -->
+        <div class="title_xxxsx">
+            <div class="tit"><p>学习</p><a href="./xxxsx/" target="_blank">【更多】</a> <div class="clear"></div></div>
+            <ul>
+               
+                <li><a href="./xxxsx/202601/3927073.html" target="_blank">习近平：在中央城市工作会议上的讲话</a></li>
+               
+                <li><a href="./xxxsx/202601/3927061.html" target="_blank">中国共产党第二十届中央纪律检查委员会第五次全体会议公报</a></li>
+               
+                <li><a href="./xxxsx/202601/3925393.html" target="_blank">学习好贯彻好党的二十届四中全会精神</a></li>
+               
+                <li><a href="./xxxsx/202601/3924979.html" target="_blank">国家主席习近平发表二〇二六年新年贺词</a></li>
+               
+                <li><a href="./xxxsx/202512/3923381.html" target="_blank">习近平对中央企业工作作出重要指示</a></li>
+               
+            </ul>
+            <div class="more">
+                <a href="./xxxsx/" target="_blank">查看更多</a>
+            </div>
+        </div>
+         <!-- 理论交流 -->
+        <div class="title_xxxsx  lljl">
+            <div class="tit"><p>思考</p><a href="./lljl/" target="_blank">【更多】</a><div class="clear"></div></div>
+            <ul>
+                
+                <li><a href="./lljl/202509/3905904.html" target="_blank">【2024年度优秀研究成果展示】实施“和·合”文化融入战略 提升企业文化属地化融入水平的策略和路径</a></li>
+               
+                <li><a href="./lljl/202509/3905500.html" target="_blank">【2024年度优秀研究成果展示】坚持不懈用习近平新时代 中国特色社会主义思想凝心铸魂研究 ——以中国建筑巩固拓展主题教育成果为例</a></li>
+               
+                <li><a href="./lljl/202509/3904848.html" target="_blank">中海发展商业公司：打造“红领C+”党建品牌 持续激发城市活力</a></li>
+               
+                <li><a href="./lljl/202505/3876133.html" target="_blank">中建二局华中公司：聚力中坚 澎湃动能</a></li>
+               
+                <li><a href="./lljl/202504/3869198.html" target="_blank">中建三局城市投资运营公司：“党建链”引领国企“全链竞逐”</a></li>
+               
+            </ul>
+            <div class="more">
+                <a href="./lljl/" target="_blank">查看更多</a>
+            </div>
+        </div>
+         
+       
+
+       <!-- 中建榜样 -->
+       <div class="zjby">
+        <div class="tit"><p>榜样</p><a href="./zjby/" target="_blank">【更多】</a><div class="clear"></div></div>
+        <div class="tpsp">
+            <div class="hd">
+                <a class="als-prev prev"><img src="../../../zgjz_new/images_xxjh/left.png" alt="prev" title="previous" /></a>
+
+                <a class="als-next next"><img src="../../../zgjz_new/images_xxjh/right.png" alt="next" title="next" /></a>
+
+            </div>
+
+            <div class="bd">
+                <ul>
+                   
+                    <li>
+                        <div class="pics"><a href="./zjby/202006/3125977.html" target="_blank"><img src="./zjby/202006/W020200703378925177054.jpg" /></a></div>
+                        <p><a href="./zjby/202006/3125977.html" target="_blank">“中国楼王”陆建新扎根一线37年 把中国超高层钢结构施工技术推向世界一流</a></p>
+                    </li>
+                  
+                    <li>
+                        <div class="pics"><a href="./zjby/202006/3126022.html" target="_blank"><img src="./zjby/202006/W020200703389521641218.jpg" /></a></div>
+                        <p><a href="./zjby/202006/3126022.html" target="_blank">初心不忘本色不改的追梦人——侯本才</a></p>
+                    </li>
+                  
+                    <li>
+                        <div class="pics"><a href="./zjby/202111/3437301.html" target="_blank"><img src="./zjby/202111/W020250225631228354050.jpg" /></a></div>
+                        <p><a href="./zjby/202111/3437301.html" target="_blank">陈重私：会将爱和温暖传递下去</a></p>
+                    </li>
+                  
+                    <li>
+                        <div class="pics"><a href="./zjby/202110/3419343.html" target="_blank"><img src="./zjby/202110/W020211028537067812067.jpg" /></a></div>
+                        <p><a href="./zjby/202110/3419343.html" target="_blank">丁卫华同志获评“中国好人”</a></p>
+                    </li>
+                  
+                    <li>
+                        <div class="pics"><a href="./zjby/202111/3427121.html" target="_blank"><img src="./zjby/202111/W020211116510315899322.jpg" /></a></div>
+                        <p><a href="./zjby/202111/3427121.html" target="_blank">中建集团邱明辉获评“中国好人”</a></p>
+                    </li>
+                  
+                    <li>
+                        <div class="pics"><a href="./zjby/202112/3459952.html" target="_blank"><img src="./zjby/202112/W020211230636206747387.jpg" /></a></div>
+                        <p><a href="./zjby/202112/3459952.html" target="_blank">贡志超获评“中国好人”</a></p>
+                    </li>
+                  
+                    <li>
+                        <div class="pics"><a href="./zjby/202006/3126028.html" target="_blank"><img src="./zjby/202006/W020200703401780937987.jpg" /></a></div>
+                        <p><a href="./zjby/202006/3126028.html" target="_blank">李政：为每一座核电站贴上精品标签</a></p>
+                    </li>
+                  
+                </ul>
+                <div class="clear"></div>
+            </div>
+
+        </div>
+       </div>
+
+       <!-- 幸福空间 -->
+
+       <div class="xfkj"><div class="tit"><p>影像</p><a href="./xfkj/" target="_blank">【更多】</a><div class="clear"></div></div>
+      
+       <!--
+<div class="tp">
+            <div class="sp">
+                  
+ 
+<video style="display:block;margin: 0 auto;" controlslist="nodownload"   poster="./xfkj/202006/W020200709782151816986.png" src="https://www.cscec.com/masvod/public/2020/06/24/20200624_172e50c2780_r1_1200k.mp4" border="0" marginwidth="0" marginheight="0" controls scrolling="no" frameborder="no" controls="controls"></video>
+
+               <!--  <a href="./xfkj/202006/3125984.html" target="_blank"></a>-->
+           
+              <!--  <i><img src="../../../zgjz_new/images_xxjh/start.png" width="91px" alt="" /></i>    -->   
+            </div>
+            <!--<div class="tupian">
+                <div class="bd">
+                    <ul>
+                       
+                        <li>
+                          <div class="pics"><a href="./xfkj/202007/3131584.html" target="_blank"><img src="./xfkj/202007/W020200703357534518535.jpg" /></a></div>
+                          <p><a href="./xfkj/202007/3131584.html" target="_blank">中建方程、中建新疆建工：星火辉煌九十九载 与党同行争当先锋</a></p>
+                       </li>
+                      
+                        <li>
+                          <div class="pics"><a href="./xfkj/202007/3131574.html" target="_blank"><img src="./xfkj/202007/W020200703353551736544.jpg" /></a></div>
+                          <p><a href="./xfkj/202007/3131574.html" target="_blank">中建六局：书香迎“七一” 奋斗奔小康</a></p>
+                       </li>
+                      
+                        <li>
+                          <div class="pics"><a href="./xfkj/202007/3131590.html" target="_blank"><img src="./xfkj/202007/W020200703359950741614.jpg" /></a></div>
+                          <p><a href="./xfkj/202007/3131590.html" target="_blank">中建七局：微党课大赛展示党员精神风貌</a></p>
+                       </li>
+                      
+                        <li>
+                          <div class="pics"><a href="./xfkj/202007/3131596.html" target="_blank"><img src="./xfkj/202007/W020200703364591888204.jpg" /></a></div>
+                          <p><a href="./xfkj/202007/3131596.html" target="_blank">中建安装：感悟理论之美 坚定思想定力</a></p>
+                       </li>
+                      
+                    </ul>    
+                </div>            
+            </div>
+
+            <div class="clear"></div>
+        </div>
+
+<!--新的轮播图-->
+<style type="text/css">
+.ydjz-list{
+position:relative;
+}
+.lbt-xm-prev{background: url("../jzxf/lbt2020/images/P020201211368491348347.png") center center no-repeat;background-size:100% 100%;left:-40px!important}
+.lbt-xm-next{background: url("../jzxf/lbt2020/images/P020201211368603943664.png") center center no-repeat;background-size:100% 100%;right:-25px!important}
+@media screen and (max-width: 993px){
+.lbt-xm-prev{width:20px!important;height:30px!important;top:115px!important;left:0px!important}
+.lbt-xm-next{width:20px!important;height:30px!important;top:115px!important;right:0px!important}
+}
+.fen3 img{width: 384px !important;height: 215px;}
+.j-image-list ul li{margin-right: 16px;}
+.fen4{bottom:0;}
+.fen4 a{width:300px;}
+.fen1{margin-left:5px;}
+</style> 
+
+   
+        <div class="ydjz-list fen1">      
+ <div class="j-image-list fen2">
+              <ul id="image-list1">
+                     
+                    <li><div class="j-image-list-bg fen3"><a href="./xfkj/202006/3125984.html"><img src="./xfkj/202006/W020200709782151816986.png" /></a><div class="j-image-list-w fen4"><a href="./xfkj/202006/3125984.html">火神山医院建设纪录片</a></div></div></li>
+                     
+                    <li><div class="j-image-list-bg fen3"><a href="./xfkj/202007/3131584.html"><img src="./xfkj/202007/W020200703357534518535.jpg" /></a><div class="j-image-list-w fen4"><a href="./xfkj/202007/3131584.html">中建方程、中建新疆建工：星火辉煌九十九载 与党同行争当先锋</a></div></div></li>
+                     
+                    <li><div class="j-image-list-bg fen3"><a href="./xfkj/202007/3131574.html"><img src="./xfkj/202007/W020200703353551736544.jpg" /></a><div class="j-image-list-w fen4"><a href="./xfkj/202007/3131574.html">中建六局：书香迎“七一” 奋斗奔小康</a></div></div></li>
+                     
+                    <li><div class="j-image-list-bg fen3"><a href="./xfkj/202007/3131590.html"><img src="./xfkj/202007/W020200703359950741614.jpg" /></a><div class="j-image-list-w fen4"><a href="./xfkj/202007/3131590.html">中建七局：微党课大赛展示党员精神风貌</a></div></div></li>
+                     
+                    <li><div class="j-image-list-bg fen3"><a href="./xfkj/202007/3131596.html"><img src="./xfkj/202007/W020200703364591888204.jpg" /></a><div class="j-image-list-w fen4"><a href="./xfkj/202007/3131596.html">中建安装：感悟理论之美 坚定思想定力</a></div></div></li>
+                     
+                    <li><div class="j-image-list-bg fen3"><a href="./xfkj/202006/3126562.html"><img src="./xfkj/202006/W020200627557595566553.jpg" /></a><div class="j-image-list-w fen4"><a href="./xfkj/202006/3126562.html">爱洒留守儿童、情系祖国花朵</a></div></div></li>
+                     
+                    <li><div class="j-image-list-bg fen3"><a href="./xfkj/202006/3126560.html"><img src="./xfkj/202006/W020200627555819081303.jpg" /></a><div class="j-image-list-w fen4"><a href="./xfkj/202006/3126560.html">中建四局三公司志愿服务队为老人免费体检</a></div></div></li>
+                     
+                    <li><div class="j-image-list-bg fen3"><a href="./xfkj/202006/3126558.html"><img src="./xfkj/202006/W020200627552445039641.jpg" /></a><div class="j-image-list-w fen4"><a href="./xfkj/202006/3126558.html">中建五局安徽公司在阜阳沐春苑安置房项目开展“爱在工地”主题活动</a></div></div></li>
+                     
+
+                </ul>
+    </div>
+      <div style="clear: both"></div>
+
+           <div class="lbt-xm-prev" id="lbt-xm-prev1" style="position:absolute;top:195px;left:0px;width:30px;height:50px;"></div>
+           <div class="lbt-xm-next" id="lbt-xm-next1" style="position:absolute;top:195px;right:0px;width:30px;height:50px;"></div>
+                </div>
+
+
+
+            </div>
+
+
+<script type="text/javascript">
+if($(document).width()<1200){
+//PC端
+var currentLbtXmn = 1;
+var pageLbtXmn = ($("#image-list1").find("li").length)/4;
+    $("#image-list1").find("li").css("display","block");
+    $("#image-list1").children("li").eq(3).nextAll().css("display","none");
+
+    $("#lbt-xm-next1").click(function(){
+console.log(currentLbtXmn+"-"+pageLbtXmn);
+if(currentLbtXmn < pageLbtXmn){currentLbtXmn += 1;console.log("点击下一页"+currentLbtXmn );}
+        lbtXmn();
+    })
+    $("#lbt-xm-prev1").click(function(){
+console.log(currentLbtXmn+"-"+pageLbtXmn);
+if(currentLbtXmn-1 > 0){currentLbtXmn -= 1;console.log("点击上一页"+currentLbtXmn );}    
+        lbtXmn();
+    })
+
+function lbtXmn(){
+ $("#image-list1").find("li").css("display","block");
+$("#image-list1").children("li").eq((currentLbtXmn*4)-4).prevAll().css("display","none");
+$("#image-list1").children("li").eq((currentLbtXmn*4)-1).nextAll().css("display","none");
+}
+
+}else{
+//手机端
+var currentLbtXmn = 1;
+var pageLbtXmn = ($("#image-list1").find("li").length)/6;
+    $("#image-list1").find("li").css("display","block");
+    $("#image-list1").children("li").eq(5).nextAll().css("display","none");
+
+    $("#lbt-xm-next1").click(function(){
+console.log(currentLbtXmn+"-"+pageLbtXmn);
+if(currentLbtXmn < pageLbtXmn){currentLbtXmn += 1;console.log("点击下一页"+currentLbtXmn );}
+        lbtXmn();
+    })
+    $("#lbt-xm-prev1").click(function(){
+console.log(currentLbtXmn+"-"+pageLbtXmn);
+if(currentLbtXmn-1 > 0){currentLbtXmn -= 1;console.log("点击上一页"+currentLbtXmn );}    
+        lbtXmn();
+    })
+
+function lbtXmn(){
+ $("#image-list1").find("li").css("display","block");
+$("#image-list1").children("li").eq((currentLbtXmn*6)-6).prevAll().css("display","none");
+$("#image-list1").children("li").eq((currentLbtXmn*6)-1).nextAll().css("display","none");
+}
+}
+
+
+console.log("屏幕宽度:"+parseInt($(document).width()));
+if($(document).width()<1200){
+$(".wx").css("margin-left",parseInt(($(document).width()))/2 - 126);
+//$(".wmbd").css("margin-left",parseInt(($(document).width()))/2 - 192);
+}
+</script>
+
+         <!--   <div class="xxjx-bot-top">
+                   <ul>
+                       
+                        <li>
+                         <div class="picwwwws"><a href="../tk/202101/3264715.html" target="_blank"><img src="../tk/202101/W020190930421463471545.jpg" /></a></div>
+                          
+                       </li>
+                      
+                        <li>
+                         <div class="picwwwws"><a href="../tk/202101/3264716.html" target="_blank"><img src="../tk/202101/W020190704603143181957.jpg" /></a></div>
+                          
+                       </li>
+                      
+                        <li>
+                         <div class="picwwwws"><a href="../tk/202101/3264718.html" target="_blank"><img src="../tk/202101/W020210125350967296215.jpg" /></a></div>
+                          
+                       </li>
+                      
+                    </ul>
+
+             </div>-->
+<style>
+.xxjx-bot-top{display: block;
+    width: 100%;
+    height: 100px;}
+.xxjx-bot-top ul{width: 935px;
+    height: 90px;
+    margin-left: 182px;
+    margin-top: 58px;}
+.xxjx-bot-top ul li{width: 260px;
+    float: left;
+margin-left:50px;}
+.picwwwws{width: 260px;
+    height: 90px;
+    display: inline-block;}
+.picwwwws a{display: block;
+    width: 260px;
+    height: 90px;}
+
+.picwwwws a img{width: 260px;
+    height: 90px;}
+
+
+</style>
+
+
+
+
+  <!--视频上传-->
+  
+
+    <div class="footer">
+       <div class="con">
+        <p><a href="#" alt="">策划制作：中国建筑集团有限公司企业文化部</a>
+        <p><a href="#" alt="">技术支持：中国建筑股份有限公司信息化管理部</a></p>
+        <p>电话：86498118&nbsp;&nbsp;&nbsp;&nbsp;86498583</p>
+       </div>
+    </div>
+</body>
+<script>
+    window.onload=function(){
+    jQuery("#slideBoxsamll").slide({ mainCell: ".bd ul", effect: "fold", autoPlay: true, delayTime: 300 });
+    jQuery(".tpsp").slide({ titCell: ".hd ul", mainCell: ".bd ul", autoPage: true, effect: "leftLoop", autoPlay: true, vis: 4 });
+    jQuery(".tupian").slide({  mainCell: ".bd ul", autoPage: true, effect: "topLoop", autoPlay: true, vis: 2 });
+    
+    var imgs = document.querySelector(".newspics_pc").querySelector("ul").querySelectorAll("li");
+    var lis = document.querySelector(".news").querySelector("ul").querySelectorAll("li");
+    for(var i=0;i<lis.length;i++){
+            lis[i].setAttribute("index",i)
+            lis[i].onclick=function(){
+                for(var i=0;i<lis.length;i++){
+                    lis[i].className=""
+                    lis[i].style.color="black";
+                }
+                this.className+="bg";
+                this.style.color="white";
+                var index = this.getAttribute("index");
+                for(var i=0; i<imgs.length; i++){
+                    imgs[i].style.display="none";
+                }
+
+                imgs[index].style.display="block"
+            }
+
+            
+        }
+    }
+        
+</script>
+</html>

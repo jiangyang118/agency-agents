@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" /><link rel="stylesheet" href="/layui/css/layui.css" /><link rel="stylesheet" href="/css/MasterPage.css" />
+<script src="/js/jquery-2.1.1.js"></script>
+<script src="/layui/layui.js"></script>
+<script src="/js/function.js"></script>
+<script src="/js/store.min.js"></script>
+
+<title>2023年招标采购行业大事记——河南省招标投标协会</title>
+<meta name="description" content="" />
+<meta  name="keywords" content="" />
+
+
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?60defbec838e4f009c24c100b6796c0b";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+</head>
+<body>
+<div class="layui-fluid header0">
+    <div class="layui-container">
+        <iframe width="300" height="30" src="https://i.tianqi.com/?c=code&a=getcode&id=34&icon=1" frameborder="0"></iframe>
+        <span id="spanId"></span>
+    </div>
+</div>
+<div class="layui-fluid header1">
+    <div class="layui-container">
+        <a href="/" class="logo"><img src="/image/logo.png"></a>
+        <div class="rightSearch">
+            <span class="input-group-btn"><button class="btn" onclick="search()" type="button"><span class="imgSrc searchIcon"></span></button></span>
+            <input type="text" class="form-control" placeholder="请输入搜索内容" value="" id="search"/>
+            <select name="" id="selector">
+                <option value="affiches">招采信息</option>
+                <option value="news">新闻资讯</option>
+            </select>
+        </div>
+    </div>       
+</div>
+
+<div class="layui-fluid navBox">
+    <div class="layui-container">
+        <div class="homepage">
+            <a href="">网站首页</a>
+        </div>
+        <i class="layui-icon layui-icon-app mobile-icon"></i>
+        <i class="layui-icon layui-icon-search header_search"></i>
+        <ul class="navBox1">
+            <li>
+                <a href="/"><span class="imgSrc nav01"></span>首页</a>
+            </li>
+            <li>
+                <a href="/zhaobiao/"><span class="imgSrc nav02"></span>招标信息</a>
+            </li>
+            <li>
+                <a href="/shenqing.aspx"><span class="imgSrc nav02"></span>申请入会</a>
+            </li>
+            <li>
+                <a href="/news/list16.html"><span class="imgSrc nav03"></span>行业论坛</a>
+            </li>
+            <li>
+                <a href="/news/list3.html"><span class="imgSrc nav04"></span>政策法规</a>
+            </li>
+            <li>
+                <a href="/news/menber0.html"><span class="imgSrc nav06"></span>会员动态</a>
+                <div class="nav-child nav-childleft4">
+                    <a href="/news/menber18.html">会员风采</a>
+                    <a href="/news/menber17.html">招聘信息</a>
+                </div>
+            </li>
+            <li>
+                <a href="/news/list22.html"><span class="imgSrc nav03"></span>行业信用</a>
+            </li>
+            <li>
+                <a href="/news/special.aspx"><span class="imgSrc nav08"></span>关于协会</a>
+                <div class="nav-child nav-childleft6">
+                    <a href="/news/1933.html">协会简介</a>
+                    <a href="/news/1934.html">协会章程</a>
+                    <a href="/news/1935.html">行业自律</a>
+                    <a href="/news/1937.html">秘书处</a>
+		    <a href="/news/2174.html">会费收取与管理办法</a>
+                    <a href="/message.aspx">意见建议</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    $(".navBox1 li").hover(function () {//鼠标进入和离开事件
+        $(this).find(".nav-child").addClass("nav-childleft1").show();
+        //alert($(this).offset().left);
+    }, function () {//离开就恢复初始样式
+        $(this).find(".nav-child").hide();
+    })
+
+    $(".mobile-icon").click(function () {
+        $(".navBox1").toggleClass('layui-show');
+    });
+</script>
+
+<script>
+    $(function() {
+        var days = getNowFormatDate();
+        $("#spanId").text(days);
+
+        var strPath = window.document.location.pathname;
+        var postPath = strPath.substring(1, 8);
+        if (postPath == "zhaobiao") {
+            $("#selector").val("affiches");
+        }
+        else $("#selector").val("news");
+
+        $("#search").keydown(function(event) {
+            if (event.keyCode == "13") {//keyCode=13是回车键；数字不同代表监听的按键不同
+                search();
+            }
+        });
+    })
+			//搜索
+    function search() {
+        var search = document.getElementById("search").value;
+        if (isblank(search)) {
+            layer.msg("搜索关键字不能为空！");
+            return false;
+        }
+        var checkValue = $("#selector").val();
+        if (checkValue == "news") window.location.href = "/news/search.aspx?search=" + search;
+        else window.location.href = "/zhaobiao/search.aspx?search=" + search;
+    }
+</script>
+
+
+<style>
+.daohang{height:60px;line-height:60px;}
+
+.content{border:1px solid #ccc; padding:40px;}
+.listTitle1{margin-bottom:20px;border-bottom:2px solid #e5e5e5;padding-bottom:20px; text-align:center}
+.listTitle1 h1{font-weight:bold;color:#2b50a7;margin-bottom:10px;}
+.listTitle1 .views{text-align:center; color:#999}
+
+.detail{box-sizing:border-box;width:100%;line-height:32px;font-size:16px;}
+.detail table{border-collapse: collapse;width:100%;word-break:break-all;}
+.detail table td,.detail table th{border: 1px solid #999; padding:0 5px}
+.detail p{text-indent:25px; margin:20px 0 0 0;}
+.detail img{max-width:100%; margin-bottom:5px; border:0; display:block; margin:0 auto; height:auto}
+
+@media screen and (max-width:1024px){
+    .listTitle1 h1{font-weight:bold;font-size:20px}
+    .content{padding:10px;}
+}
+
+</style>
+<div class="layui-container daohang">
+    当前位置：<a href="/">首页</a> > <a href="/news/">新闻资讯</a> > <a href='/news/list13.html'>信息资讯</a>> 正文
+</div>
+<div class="layui-container content">
+    <div class="listTitle1">
+        <h1>2023年招标采购行业大事记</h1>
+        <div class="views">浏览量：5362&nbsp;&nbsp;发布时间：2024/1/18 11:08:00</div>
+
+    </div>
+    <div class="detail"><section><section><section><section><section><section><strong>1月</strong></section></section></section></section></section><section><section><section><section><section><br/></section></section><section><section><section><section><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>13部门：进一步降低招投标交易成本</strong></section><section><section><br/></section></section></section></section><section><section><section><p>1月6日，国家发展和改革委员会、工业和信息化部、住房城乡建设部、交通运输部、水利部等13部门联合印发《关于完善招标投标交易担保制度进一步降低招标投标交易成本的通知》。《通知》要求严格规范招标投标交易担保行为，全面推广保函（保险），规范保证金收取和退还，清理历史沉淀保证金，鼓励减免政府投资项目投标保证金和实行差异化缴纳保证金，加快完善招标投标担保服务体系。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649757891&idx=1&sn=bc19aa78916e2ef98c62162bc5e53fab&chksm=f22fb539c5583c2f24feac6948be2254dd5168309d5822d84d25656a80ac2a9935e08f68c437&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>2</strong></section></section><section><strong>国家发改委：以工代赈项目可以不进行招标</strong></section><section><section><br/></section></section></section></section><section><section><section><p>1月10日，国家发展和改革委员会公布《国家以工代赈管理办法》，明确以工代赈项目可以不进行招标。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758092&idx=1&sn=7ce4dfa2fce7f904666cbaede89808a6&chksm=f22fb476c5583d60f06dc7591192321b9e55820431368768d7affb7b80d26e8e508ff081f068&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section><section><section><section><section><section><strong>0</strong><strong>3</strong></section></section><section><strong>国家发改委：加快推动招标投标领域数字证书（CA）跨区域兼容互认</strong></section><section><section><br/></section></section></section></section><section><section><section><p>1月19日，国家发展改革委办公厅印发《关于在部分地方公共资源交易平台和企业招标采购平台试运行招标投标领域数字证书跨区域兼容互认功能的通知》，加快推动招标投标领域数字证书（CA）跨区域兼容互认。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758126&idx=1&sn=dfec052be0af9e7e0b38ffce3ffbefd0&chksm=f22fb454c5583d4232a209a0449ce48d75eea3350e2a1e7a4625a3320b272ba53dd0101481f3&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section></section><section><p><br/></p></section><section><section><section><section><strong>02</strong></section><section><section><section><strong>2月</strong></section></section></section></section></section><section><section><section><section><section><br/></section><section><br/></section></section><section><section><section><section><section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>中共中央、国务院：推动形成需求引领、优质优价的采购制度</strong></section><section><section><br/></section></section></section></section><section><section><section><h2>2月6日，中共中央、国务院印发了《质量强国建设纲要》，要求完善政府采购政策和招投标制度，健全符合采购需求特点、质量标准、市场交易习惯的交易规则，加强采购需求管理，推动形成需求引领、优质优价的采购制度。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758144&idx=1&sn=4c0c6ea1fb150d9dd9198193e02e95dc&chksm=f22fb43ac5583d2cb50276636c0d0aeffc54b1f05292e32f9b9f327c6b239aa313d3e395d0e3&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></h2></section></section></section></section></section></section><p><br/></p><section><section><section><section><section><section><strong>0</strong><strong>2</strong></section></section><section><strong>首批150个评审标准参考模板公开征求意见</strong></section><section><section><br/></section></section></section></section><section><section><section><p>2月6日，为加强军队采购标准化建设，中央军委后勤保障部采购管理局组织拟制了新版采购评审标准参考模板，并面向广大供应商和评审专家，对首批150个评审标准参考模板公开征求意见。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758167&idx=1&sn=b4b820e9ae477601dec1d720b52e5a5d&chksm=f22fb42dc5583d3b4d0a2eed746c53e8ffce9b08c1be451cc63341102bfa3d82256f362a8583&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section><p><br/></p><section><section><section><section><strong>0</strong><strong>3</strong></section></section><section><strong>财政部：行政单位应严格执行政府采购法律制度</strong></section><section><section><br/></section></section></section></section><section><section><section><p>2月8日，财政部印发《行政单位财务规则》(中华人民共和国财政部令第113号），自2023年3月1日起施行。《规则》第二十三条规定，在支出管理中，行政单位应当严格执行国库集中支付制度和政府采购法律制度等规定。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758159&idx=1&sn=0b2c6e2cc5cee5d0fa9ed7c7033104f1&chksm=f22fb435c5583d238c24f3ba57dec3a0db326c57d17ddaea077694d4073df78fb24a9a03585d&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a><a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758167&idx=1&sn=b4b820e9ae477601dec1d720b52e5a5d&chksm=f22fb42dc5583d3b4d0a2eed746c53e8ffce9b08c1be451cc63341102bfa3d82256f362a8583&token=1930906806&lang=zh_CN&scene=21#wechat_redirect"></a><a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758330&idx=1&sn=4c92a71a799d709d9dcc75dd1e610b7a&chksm=f22fb780c5583e96efb0311ca9bbb7c3a6c96e54b7923fa7a2b1b54693d661cbb8e8c0886303&token=1930906806&lang=zh_CN&scene=21#wechat_redirect"></a></p></section></section></section><p><br/></p><section><section><section><section><strong>0</strong><strong>4</strong></section></section><section><strong>加强对国有资产政府采购制度实施情况的监督</strong></section><section><section><br/></section></section></section></section><section><section><section><p>2月15日，中共中央办公厅、国务院办公厅印发了《关于进一步加强财会监督工作的意见》，要求加强对行政事业性国有资产管理规章制度、政府采购制度实施情况的监督，保障国有资产安全完整，规范政府采购行为。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758330&idx=1&sn=4c92a71a799d709d9dcc75dd1e610b7a&chksm=f22fb780c5583e96efb0311ca9bbb7c3a6c96e54b7923fa7a2b1b54693d661cbb8e8c0886303&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section><p><br/></p><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>5</strong></section></section><section><strong>八部门：改进评标方法，严格限定最低投标价法的适用范围，合理界定成本价格！</strong></section><section><section><br/></section></section></section></section><section><section><section><p>2月17日，国务院安委会办公室、住房和城乡建设部等8部门联合发布《关于进一步加强隧道工程安全管理的指导意见》（安委办〔2023〕2号），《意见》提出要建立合理工期和造价保障机制。指导建设单位依法改进评标方法，严格限定最低投标价法的适用范围，合理界定成本价格，解决低质低价中标带来的安全生产投入不足的问题。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758485&idx=1&sn=4d366a180f190f8dd4dfc91ca62a36b4&chksm=f22fb6efc5583ff96d55db23497e70f21de08daece14283d2ba2d34b048508d22e2c613491fe&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section></section></section></section><section><p><br/></p></section><section><section><section><strong>03</strong></section><section><section><section><strong>3月</strong></section></section></section></section></section><section><section><section><section><section><br/></section><section><br/></section></section><section><section><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>完善政府绿色采购政策，加大高效节能产品政府采购力度</strong></section><section><section><br/></section></section></section></section><section><section><section><p>3月17日，国家发改委、市场监管总局联合发布《关于进一步加强节能标准更新升级和应用实施的通知》（发改环资规〔2023〕269号）。《通知》表示，严格执行节能国家标准。强调基于强制性能效标准，进一步扩大能效标识和节能低碳等绿色产品认证实施范围，充分发挥能效标识和节能低碳产品认证在政府采购、引导绿色消费中的支撑作用。探索将产品设备节能减碳量纳入能效标识。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758733&idx=1&sn=cbea6973373d041d5f604277a40c6124&chksm=f22fb1f7c55838e11cee006848b83cfafe673ba666e27ed6194bea8e2a5a8e6076bac9f3f13a&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情 &gt;</a></p></section></section></section><p><br/></p><section><section><section><section><strong>0</strong><strong>2</strong></section></section><section><strong>财政部等三部门发布绿色数据中心政府采购需求试行标准</strong></section><section><section><br/></section></section></section></section><section><section><section><p>3月20日，财政部等三部门联合发布了《绿色数据中心政府采购需求标准（试行）》。《需求标准》提出，采购人在项目的投标、响应环节，原则上不对数据中心相关设备、服务进行检测、认证，也不要求供应商提供检测报告、认证报告，供应商出具符合相关要求的承诺函可视为符合规定。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758996&idx=1&sn=b11bad248e660b61211f477a0d60af70&chksm=f22fb0eec55839f8ef3238ffd8897d6c292b64ee5f6f8a832ab2ab1fb74bb18c7b1f6451b814&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section><p><br/></p><section><section><section><section><strong>0</strong><strong>3</strong></section></section><section><strong>财政部、住建部、工信部发布政府采购支持绿色建材《指南》</strong></section><section><section><br/></section></section></section></section><section><section><section><p>3月22日，财政部、住房城乡建设部、工业和信息化部结合国家现行绿色建筑与建筑节能、绿色建材的相关法律、法规和技术标准，制定了《政府采购支持绿色建材促进建筑品质提升政策项目实施指南》（以下简称《指南》），以推进政府采购支持绿色建材促进建筑品质提升政策实施工作。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649758795&idx=1&sn=0481d70c3c45b8bdc0a0116a0a51b7c7&chksm=f22fb1b1c55838a7c90ae8d91454b87547b354cd0a30fa674975e19c06b64455e20f8a0e962d&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section><section><p><br/></p></section><section><section><section><strong>04</strong></section><section><section><section><strong>4月</strong></section></section></section></section></section><section><section><section><section><section><br/></section><section><br/></section></section><section><section><section><section><section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>财政部：发布2023年政府购买服务改革重点工作清单</strong></section><section><section><br/></section></section></section></section><section><section><section><p>4月14日，为更好地贯彻落实党中央、国务院重要决策部署，通过政府购买服务改革政策更加有力地服务党和国家重大战略，财政部发布《关于做好2023年政府购买服务改革重点工作的通知》（财综〔2023〕12号，以下简称《通知》）。《通知》从3个方面提出15项政府购买服务改革重点工作。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649759036&idx=1&sn=78ba231fa96ec04b7c4da8e62b27951d&chksm=f22fb0c6c55839d04bfdbfc9cc9a33ac67d47829b295daa92d311e5bd18776665e8694afd6d7&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>2</strong></section></section><section><strong>十一部门：推动农村产权交易纳入公共资源交易平台</strong><strong><br/></strong></section><section><section><br/></section></section></section></section><section><section><section><p>4月20日，国家发展改革委、财政部、农业农村部等十一部门印发《农村产权流转交易规范化试点工作方案》。方案要求，全面提升农村产权流转交易发展质量,为全面推进乡村振兴和加快建设农业强国提供支撑；,争取通过2年的努力,试点地区逐步构建起比较健全的农村产权流转交易体系和符合行业发展特点的监管机制,形成一套覆盖主要交易品种的标准化交易规则,探索一批健康规范可持续发展模式,农村产权流转交易发展水平得到明显提升；积极探索有效实现路径,逐步推动农村产权流转交易纳入统一公共资源交易平台体系。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649759104&idx=2&sn=261bbed6582ba48c4a71c46c7338aaad&chksm=f22fb07ac558396c512bbdeadcce1f18cb6875cb20bf1932b6a4c920b47fbe54fa6969fc968d&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section></section><section><p><br/></p></section><section><section><section><strong>05</strong></section><section><section><section><strong>5月</strong></section></section></section></section></section><section><section><section><section><section><br/></section><section><br/></section></section><section><section><section><section><section><p><br/></p></section></section><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>交通运输部：公路水运建设工程存在围标串标等，信用评级为“D”</strong></section><section><section><br/></section></section></section></section><section><section><section><p>5月5日，交通运输部安全与质量监督管理司发布《公路水运工程质量检测信用评价办法（征求意见稿）》。《办法》共5章33条，对公路水运建设工程质量检测信用评价工作相关事项进行规定，其中涉及检测机构信用评价、检测人员信用评价、信用评价管理等。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649759436&idx=1&sn=505ac84258d2ccfec51ab4794bcaeda3&chksm=f22fb336c5583a20ff6b7556bf293dff50b5b875adb752702a617b1dd1dc33c995020b70afd0&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section><section><section><section><section><section><strong>0</strong><strong>2</strong></section></section><section><strong>四部门：做好2023年降成本重点工作，推动招标投标法和政府采购法修订</strong></section><section><section><br/></section></section></section></section><section><section><section><p>5月31日，国家发展和改革委、工业和信息化部、财政部、中国人民银行四部门联合印发了《关于做好2023年降成本重点工作的通知》，明确积极推动招标投标法和政府采购法修订，健全招标投标和政府采购交易规则，进一步规范政府采购行为，着力破除对不同所有制企业、外地企业设置的不合理限制和壁垒。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649759837&idx=2&sn=6efcafa4c3abdef115692e29343f3440&chksm=f22f8da7c55804b123546870ec7677f3952fac7b1508e6ef86ac266173f3d61126c40d7e1963&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section></section><section><p><br/></p></section><section><section><section><strong>06</strong></section><section><section><section><strong>6月</strong></section></section></section></section></section><section><section><section><section><section><br/></section><section><br/></section></section><section><section><section><section><section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>财政部对罚没收入收缴管理提出新规</strong></section><section><section><br/></section></section></section></section><section><section><section><p>6月15日，财政部发布了《关于财政部罚没收入收缴管理有关事宜的通知》，对财政部政府采购罚没收入、会计和评估监督管理罚没收入的收入项目、缴库方式和票据使用等作出规定，明确政府采购罚没收入、会计和评估监督管理罚没收入实行直接缴库。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649760327&idx=2&sn=9c711d5446cefede7026894d3c838418&chksm=f22f8fbdc55806ab0d81a5225151ef7824071118a9a6a883dec878d437df79c0a7625e360b5d&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section><section><section><section><section><section><section><section><strong>02</strong></section></section><section><strong>四部门：清理妨碍统一市场和公平竞争的政策措施</strong></section><section><section><br/></section></section></section></section><section><section><section><p>6月28日，国家发展和改革委、财政部、商务部、国家市场监督管理总局四部门联合印发了《关于开展妨碍统一市场和公平竞争的政策措施清理工作的通知》。《通知》明确对国务院各部门和县级以上地方各级人民政府及其所属部门在2022年12月31日前制定的现行有效的涉及经营主体经济活动的规章、规范性文件和其他政策措施进行清理。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649760084&idx=1&sn=2673037c6349e7fb05b9936d49a09af8&chksm=f22f8caec55805b8dde97fda640d3af22cefd2d3d60fdd02598108c81975e3b37817eb8ae517&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section></section><section><p><br/></p></section><section><section><section><strong>07</strong></section><section><section><section><strong>7月</strong></section></section></section></section></section><section><section><section><section><section><br/></section><section><br/></section></section><section><section><section><section><section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>中共中央、国务院：促进民营经济发展壮大</strong></section><section><section><br/></section></section></section></section><section><section><section><p>7月14日，中共中央、国务院《关于促进民营经济发展壮大的意见》正式发布。要求持续优化民营经济发展环境，包括持续破除市场准入壁垒、全面落实公平竞争政策制度、完善社会信用激励约束机制、完善市场化重整机制。提出加大政府采购创新产品力度，发挥首台（套）保险补偿机制作用，支持民营企业创新产品迭代应用。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649760261&idx=1&sn=a2f7f1b5395cbc01d4b6de7df64179d5&chksm=f22f8fffc55806e9a13d1fddc9ea5cec87b4f924f572382f3638c0ba035b44a069f89df90b31&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>2</strong></section></section><section><strong>国家发改委：加快解决民间投资招投标不公正待遇等问题</strong></section><section><section><br/></section></section></section></section><section><section><section><p>7月14日，国家发展改革委发布《关于进一步抓好抓实促进民间投资工作努力调动民间投资积极性的通知》。《通知》指出国家发改委将依托全国投资项目在线审批监管平台，建立民间投资问题反映专栏，收集民间投资遇到的以罚代管、市场准入隐性壁垒、招投标不公正待遇、前期手续办理进展缓慢等重点问题线索。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649760316&idx=1&sn=e6df2d3eb1655a878d8c2a06641f7e72&chksm=f22f8fc6c55806d06ef12e2594bae6090dec3093cbcea28397d04c07576f282dee333ceb4dd1&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a><br/></p></section></section></section></section><section><section><section><section><section><strong>0</strong><strong>3</strong></section></section><section><strong><strong>国务院：保障外商投资企业依法参与政府采购活动</strong></strong></section><section><section><br/></section></section></section></section><section><section><section><p>7月25日，国务院印发《关于进一步优化外商投资环境 加大吸引外商投资力度的意见》（以下简称《意见》）。《意见》提出6方面24条政策措施。《意见》明确，保障外商投资企业依法参与政府采购活动。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649760659&idx=1&sn=d47ab587360f206897d99a1e6a4fc16a&chksm=f22f8e69c558077faded12c6a696affbe4fbe6ea230f17925149a706ebad1485c3d2965efa87&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a><a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649760316&idx=1&sn=e6df2d3eb1655a878d8c2a06641f7e72&chksm=f22f8fc6c55806d06ef12e2594bae6090dec3093cbcea28397d04c07576f282dee333ceb4dd1&token=1930906806&lang=zh_CN&scene=21#wechat_redirect"></a></p></section></section></section></section><section><section><section><section><section><strong>0</strong><strong>4</strong></section></section><section><strong><strong>八部门印发促进民营经济发展28条举措</strong></strong></section><section><section><br/></section></section></section></section><section><section><section><p>7月28日，国家发展改革委会同市场监管总局、税务总局等八部门联合印发了《关于实施促进民营经济发展近期若干举措的通知》，围绕促进公平准入、强化要素支持、加强法治保障、优化涉企服务、营造良好氛围5个方面提出28条具体措施。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649760440&idx=1&sn=3f54435882132b77177c170b304db065&chksm=f22f8f42c55806543e0363dac73cdbb5579a73c80aaecb078f3a97caa3102401f4afa32ae261&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section></section><section><p><br/></p></section><section><section><section><strong>08</strong></section><section><section><section><strong>8月</strong></section></section></section></section></section><section><section><section><section><section><br/></section><section><br/></section></section><section><section><section><section><section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>国家发改委：畅通政采、招标等领域政府失信投诉渠道</strong></section></section></section><section><section><section><p>8月5日，国家发展改革委（以下简称国家发改委）发布《关于完善政府诚信履约机制优化民营经济发展环境的通知》，要求各省级社会信用体系建设牵头部门畅通政府采购、招标投标等领域政府违约失信的投诉渠道。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649760592&idx=1&sn=dbc9497674cd4cff7e3e7fadbf7d9247&chksm=f22f8eaac55807bc1afb021ff1fcf38f59bc97dff2f4aa03dfdc3f8adee5a5b2cfccf1a01e49&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>2</strong></section></section><section><strong>财政部：强化中小企业政府采购支持政策</strong></section><section><section><br/></section></section></section></section><section><section><section><p>8月20日，财政部印发了《关于加强财税支持政策落实 促进中小企业高质量发展的通知》，分别从落实落细减税降费政策，减轻小微企业税费负担；强化财政金融政策协同，保障中小企业融资需求；发挥财政资金引导作用，支持中小企业创新发展；落实政府采购、稳岗就业等扶持政策，助力中小企业加快发展；健全工作机制和管理制度，提高财税政策效能五个方面为中小企业高质量发展提供有力保障。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649760890&idx=1&sn=442704d71ac4e37763beff4ed808f743&chksm=f22f8980c5580096226b52f690ee711c3f1be0c1248a40212ec0c20ab1a970af48cf641cc8f9&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section></section><section><p><br/></p></section><section><section><section><strong>09</strong></section><section><section><section><strong>9月</strong></section></section></section></section></section><section><section><section><section><section><br/></section><section><br/></section></section><section><section><section><section><section><p><br/></p><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>住建部拟修改【第16号部令】，工程计价五大变革</strong></section><section><section><br/></section></section></section></section><section><section><section><p>9月5日，住房和城乡建设部发布《住房城乡建设部关于修改〈建筑工程施工发包与承包计价管理办法〉的决定（征求意见稿）》，对《建筑工程施工发包与承包计价管理办法》（住房和城乡建设部令第16号）部分条款作出修改，主要修改或新增内容包括：新增“施工过程结算”相关内容、新增“严禁拖欠工程款”相关内容、强化投标人责任、新增应当约定“人材机”风险幅度、加大工程造价咨询企业处罚力度、推进全过程工程咨询服务。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761056&idx=1&sn=8bd0274694dd74b921011783cb58e43e&chksm=f22f88dac55801cc07ec92df969187ae2893d4faf151e49f7fa35aacad6d02162ae1a7b07129&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>2</strong></section></section><section><strong>人大常委会立法规划：抓紧工作、条件成熟时提请招标投标法、政府采购法修改审议</strong></section><section><section><br/></section></section></section></section><section><section><section><p>9月7日，十四届全国人大常委会公布了立法规划，共分三类项目，共计130件。第一类项目：条件比较成熟、任期内拟提请审议的法律草案（79件），第二类项目：需要抓紧工作、条件成熟时提请审议的法律草案（51件），第三类项目：立法条件尚不完全具备、需要继续研究论证的立法项目。招标投标法，政府采购法修改在第二类项目第29项，人大常委会要求抓紧工作，条件成熟时提请审议。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761031&idx=1&sn=61508a14a1229454354b2aa11d0ef3c6&chksm=f22f88fdc55801eb794e0b694b599e465d4aa1bc8e2c59e4daa3f27571467dbf2e37ff7758bc&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>3</strong></section></section><section><strong>三部门：支持首台（套）重大技术装备平等参与企业招标投标</strong></section><section><section><br/></section></section></section></section><section><section><section><p>9月19日，工业和信息化部、国家发展改革委、国务院国资委发布《关于支持首台（套）重大技术装备平等参与企业招标投标活动的指导意见》，从规范招标要求、明确评标原则、加强监督检查三个方面提出10条意见。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761128&idx=1&sn=8a08d773712a26910f2f852eb226e841&chksm=f22f8892c5580184f81e2a024fa9cb740a47415f1faf426ccf18669b573de9c971f4002be84a&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section><section><section><section><section><section><strong>0</strong><strong>4</strong></section></section><section><strong>国务院</strong><strong>办公厅：不得以星级、所有制等为门槛限制相关企业参与政府采购</strong></section><section><section><br/></section></section></section></section><section><section><section><p>9月27日，国务院办公厅印发《关于释放旅游消费潜力推动旅游业高质量发展的若干措施》，强调坚持同等质量标准，依法支持旅游企业参与政府采购和服务外包，不得以星级、所有制等为门槛限制相关企业参与政府采购的住宿、会议、餐饮等项目。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761235&idx=1&sn=9c400952678062d94c0a748da5dde1e2&chksm=f22f8829c558013f4b199cb05843353d1a697f9c3746d4394e66ec6e4beb5e961ac1ec442612&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section></section><section><p><br/></p></section><section><section><section><strong>10</strong></section><section><section><section><strong>10月</strong></section></section></section></section></section><section><section><section><section><section><br/></section><section><br/></section></section><section><section><section><section><section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>四部门鼓励采购“以竹代塑”产品</strong></section><section><section><br/></section></section></section></section><section><section><section><p>10月12日，国家发展改革委、工业和信息化部、财政部、国家林草局印发《加快“以竹代塑”发展三年行动计划》，强调将“以竹代塑”产品纳入政府采购支持范围，加大政府采购力度，鼓励公共机构等积极采购相关“以竹代塑”产品。<a href="https://mp.weixin.qq.com/s?__biz=MzA3MDE5NjE2Mg==&mid=2650770890&idx=2&sn=b63b92cc58bf74409f019119a93c0468&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>2</strong></section></section><section><strong>国办：征集阻碍民营经济发展壮大、妨碍减少全国统一市场等五方面问题线索</strong></section><section><section><br/></section></section></section></section><section><section><section><p>10月23日，国务院办公厅发布《关于2023年度国务院推动高质量发展综合督查征集问题线索的公告》（以下简称《公告》）。《公告》明确，国务院拟于11月组织开展2023年度国务院推动高质量发展综合督查，对北京、天津、河北、内蒙古、吉林、黑龙江、上海、安徽、江西、湖南、广西、海南、重庆、云南、甘肃、宁夏等16个省（区、市）、国务院相关部门进行实地督查。国务院办公厅从即日起面向社会征集五方面的问题线索。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761489&idx=1&sn=beb7ed1999bdb37320f3bd4cd9836ff8&chksm=f22f8b2bc558023dae22dcca99b4bee4cf2b0f55d7c945a4b0a8b2c83302be21d6e9451b9274&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section><section><section><section><section><section><strong>0</strong><strong>3</strong></section></section><section><strong>国家发改委：规范招标投标领域信用评价应用</strong></section><section></section><section><section><br/></section></section></section></section><section><section><section><p>10月29日，国家发展改革委办公厅发布《关于规范招标投标领域信用评价应用的通知》。《通知》要求各地方不得以信用评价、信用评分等方式变相设立招标投标交易壁垒，不得对各类经营主体区别对待，不得将特定行政区域业绩、设立本地分支机构、本地缴纳税收社保等作为信用评价加分事项。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761673&idx=2&sn=8213b3061a74be8e5e93eb1455e28ac5&chksm=f22f8a73c55803655afdc4b553f303c3d4547b743cfbc7a8548e8d08298e9da3849c8858801d&token=957949826&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section></section><section><p><br/></p></section><section><section><section><strong>11</strong></section><section><section><section><strong>11月</strong></section></section></section></section></section><section><section><section><section><section><br/></section><section><br/></section></section><section><section><section><section><section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>国办：</strong><strong>规范实施政府和社会资本合作新机制</strong></section><section><section><br/></section></section></section></section><section><section><section><p>11月3日，国务院办公厅转发了国家发展改革委、财政部《关于规范实施政府和社会资本合作新机制的指导意见》，从准确把握新机制的总体要求、规范推进建设实施、切实加强运营监管、加大政策保障力度等方面，规范实施政府和社会资本合作（PPP）新机制。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761673&idx=1&sn=cba4c25b4ee8f3bce9aa9583da5a5587&chksm=f22f8a73c5580365f23033c6615808f770d133b6bdcf82f0a57992bd1a0088fc91ec9985b9d9&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section><section><section><section><section><strong>0</strong><strong>2</strong></section></section><section><strong>最高检发布依法惩治串通招投标犯罪典型案例</strong></section><section><section><br/></section></section></section></section><section><section><section><p>11月3日，最高人民检察院发布检察机关依法惩治串通招投标犯罪典型案例。该批案例揭露常见串通招投标犯罪类型，旨在警示教育招投标市场主体，预防招投标领域犯罪发生。该批典型案例共5件，其中四件涉及工程建设领域，4起串标案共涉及59人，涉案金额超82亿元。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761631&idx=1&sn=90acdc42c32e8a694ce7009e909eabd1&chksm=f22f8aa5c55803b35e456f75d8d187619c01ce1e592e6e0a2a12bdbe84b026a2bc40593e37d7&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section><p><br/></p></section><section><section><section><section><section><section><section><strong>03</strong></section></section><section><strong><strong>国家发展改革委修订印发《全国公共资源交易目录指引》</strong></strong></section><section><section><br/></section></section></section></section><section><section><section><p>11月20日，国家发展改革委修订印发了《全国公共资源交易目录指引》，暂且把它称之为2023版目录，把2019年12月27日国家发展改革委印发的《全国公共资源交易目录指引》称之为2019版目录。2023版目录共13大类20个子项，与2019版目录相比（9大类16个子项），增加了4大类4个子项，修改了1个子项，删除了2个子项。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649762157&idx=1&sn=529c2bcd17c7123e6588171fbf305b74&chksm=f22f8497c5580d81b26ef4398df752db5be27faea7f1536f8e6ef61c3766d09e0f878cc98200&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a><a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761631&idx=1&sn=90acdc42c32e8a694ce7009e909eabd1&chksm=f22f8aa5c55803b35e456f75d8d187619c01ce1e592e6e0a2a12bdbe84b026a2bc40593e37d7&token=1930906806&lang=zh_CN&scene=21#wechat_redirect"></a></p></section></section></section></section><section><section><section><section><section><strong>0</strong><strong>4</strong></section></section><section><strong>财政部等三部门联合整治政府采购领域“四类”违法违规行为</strong></section><section><section><br/></section></section></section></section><section><section><section><p>11月22日，财政部、公安部、市场监管总局三部门联合发布《关于开展2023年 政府采购领域“四类”违法违规行为专项整治工作的通知》。《通知》指出，聚焦当前政府采购领域反映突出的采购人设置差别歧视条款、代理机构乱收费、供应商提供虚假材料、供应商围标串标等“四类”违法违规行为开展专项整治。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761899&idx=1&sn=699d9283a1ed71bdbe181517a33cde63&chksm=f22f8591c5580c874475402e33ef8534e8af2b159053cd67e102deeb2c828c120529183c4236&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section><section><section><section><section><section><strong>0</strong><strong>5</strong></section></section><section><strong>国家发改委特许经营25号令修订征求意见</strong></section><section><section><br/></section></section></section></section><section><section><section><p>11月28日，为规范实施政府和社会资本合作新机制，国家发改委发布了《基础设施和公用事业特许经营管理办法（修订征求意见稿）》，在12月28日前向社会公开征求意见。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761952&idx=1&sn=58af931913aba06c1af5473848f33406&chksm=f22f855ac5580c4cc06e70b0d3cf39ae07ae11b59158f4347aa5f7fec3c0c926c2b57d911cd3&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section><section><section><section><section><section><section><section><strong>0</strong><strong>6</strong></section></section><section><strong>工信部、财政部：优化调整国务院部门涉企保证金目录清单</strong></section><section><section><br/></section></section></section></section><section><section><section><p>11月30日，工信部、财政部两部门联合发布《国务院部门涉企保证金目录清单（2023版）》。《清单》涉及投标保证金、履约保证金、政府采购投标（竞争性谈判、询价、竞争性磋商、框架协议）保证金、政府采购履约保证金、工资保证金、工程质量保证金等22项，明确了各类保证金的设立单位、设立依据、征收标准、征收方式、征收程序，以及返还时间。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649761972&idx=1&sn=eb17bb6ff5e2e2b73d35dc071bf91bec&chksm=f22f854ec5580c58dbc83390f30f238a6dbb4b1bfa9715ee82547a44c4fed6127e6101c5b039&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section></section><section><p><br/></p></section><section><section><section><strong>12</strong></section><section><section><section><strong>12月</strong></section></section></section></section></section><section><section><section><section><section><br/></section><section><br/></section></section><section><section><section><section><section><p><br/></p></section><section><section><section><section><section><section><section><strong>0</strong><strong>1</strong></section></section><section><strong>合同自中标通知书到达中标人时成立</strong></section><section><section><br/></section></section></section></section><section><section><section><p>12月5日，最高人民法院发布《最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释》（以下简称《解释》），关于合同的订立，《解释》第四条规定，采取招标方式订立合同，当事人请求确认合同自中标通知书到达中标人时成立的，人民法院应予支持。合同成立后，当事人拒绝签订书面合同的，人民法院应当依据招标文件、投标文件和中标通知书等确定合同内容。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649762005&idx=1&sn=e9c6f7f769e0641c77d79c86ca134fdd&chksm=f22f852fc5580c391d0b852c4755fd76fc2c992df371032a96d8ad9289c1b7db5c110cad7433&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section><section><section><section><section><section><section><section><strong>0</strong><strong>2</strong></section></section><section><strong>财政部：进一步提高政府采购透明度和采购效率</strong></section><section><section><br/></section></section></section></section><section><section><section><h2>12月14日，财政部办公厅发布《关于进一步提高政府采购透明度和采购效率相关事项的通知》（财办库〔2023〕243号）。《通知》从推进政府采购合同变更信息公开，完善中标、成交结果信息公开，推进采购项目电子化实施，提高采购合同签订效率，加快支付采购资金，支持开展政府采购融资六方面提出要求，进一步提高政府采购透明度和采购效率，方便各类经营主体参与政府采购活动。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649762140&idx=1&sn=4193e12a6903e6c8e9ce28e7b01031e3&chksm=f22f84a6c5580db01b17bd19744a4c37ae955942696fc6969efcebdd9dd8704cbe898ac224d9&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></h2></section></section></section></section><section><section><section><section><section><strong>0</strong><strong>3</strong></section></section><section><strong>国家发改委就招投标公平竞争审查规则征求意见</strong></section><section><section><br/></section></section></section></section><section><section><section><p>12月12日，国家发展改革委商国务院有关部门和地方研究起草了《招标投标领域公平竞争审查规则（公开征求意见稿）》，明确政策制定机关履行公平竞争审查职责，应当确定专门机构负责招标投标政策措施公平竞争审查工作。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649762110&idx=1&sn=362e34c9414c6135e1aa4e00bf86c796&chksm=f22f84c4c5580dd2ef7bf7cbb3df545c161c208148b58f781387901930bf6fbc175f6b29e976&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section><section><section><section><section><section><section><section><strong>0</strong><strong>5</strong></section></section><section><strong>财政部、工信部印发7大类最新版政府采购需求标准</strong><strong><br/></strong></section><section><section><br/></section></section></section></section><section><section><section><p>12月26日，财政部、工信部共同发布台式计算机、便携式计算机、一体式计算机、工作站、通用服务器、操作系统、数据库七种IT软硬件的政府采购需求标准。采购人采购这些产品应当按照《需求标准》实施相关采购活动。采购人应当加强采购需求管理，按照《政府采购需求管理办法》（财库〔2021〕22号）要求，结合具体应用场景，根据《需求标准》确定采购需求，明确所需产品的功能、质量等指标要求，并据此编制采购文件。<a href="https://mp.weixin.qq.com/s?__biz=MzI1NjE1NDc3Mw==&mid=2649762542&idx=1&sn=c8fcc97435bcb60ef379e23c1bbb10da&chksm=f22f8714c5580e02193d4b9eb912eba2144ec98c79ca268e91273a76fe10b5840f2fa49a3574&token=1930906806&lang=zh_CN&scene=21#wechat_redirect">&lt;查看详情&gt;</a></p></section></section></section></section></section></section></section></section></section></section></section></section></section><section><section><section><section><section><br/></section></section></section></section></section></section><p><section>中国采购与招标网编辑整理</section></p><p><br/></p></div>
+</div>
+
+<div class="modal-body1">
+    <div id="schform">
+        <i class="layui-icon layui-icon-search" id="search_btn"></i>
+        <div class="search_tx">
+            <input name="keyword" type="text" id="keyboard" placeholder="输入关键字进行全文搜索">
+        </div>
+    </div>
+    <div class="hotsearch" id="hotsearch">热门搜索：</div>
+</div>
+<div class="layui-fluid footer">
+    <div class="layui-container">
+        <p>业务指导单位：河南省发展和改革委员会&nbsp;&nbsp;&nbsp;&nbsp;主办单位：河南省招标投标协会</p>
+        <p>邮箱：hnszbtb@163.com&nbsp;&nbsp;&nbsp;&nbsp;地址：河南省郑州市花园路85号新闻大厦16楼D座</p>
+        <p>未经许可,任何单位和个人不得在任何媒体上转载和引用本网站标讯内容</p>
+
+    </div>
+    <div class="foot">Copyright 2018-2022 河南省招标投标协会 版权所有  <a href="http://beian.miit.gov.cn/" target="_blank">豫ICP备14029668号</a></div>
+</div>
+
+<script>
+    var bodywidth = $(window).width();
+    var width = "500px";
+    var height = "380px";
+    var carouselH = '360px';
+    if (bodywidth < 760) {
+        width = "90%";
+        height = "60%";
+        carouselH = '240px';
+    }
+
+    //JavaScript代码区域
+    layui.use(['element', 'layer', 'carousel'], function () {
+        var element = layui.element;
+        var layer = layui.layer;
+
+        var carousel = layui.carousel;
+        //建造实例
+        carousel.render({
+            elem: '#test1'
+          , width: '100%' //设置容器宽度
+          , height: carouselH
+          , arrow: '' //始终显示箭头
+            //,anim: 'updown' //切换动画方式
+        });
+    });
+
+    $(window).scroll(function () {
+        if ($(this).scrollTop() > $('.header').height()) $(".header").addClass("sticky");
+        else $(".header").removeClass("sticky");
+
+    });
+    var searchId;
+    $(".header_search").click(function () {
+        var mysearch = store.get("mysearch");
+        if (isblank(mysearch)) $("#mysearch").hide();
+        else $("#mysearch").html("我的搜索：" + mysearch);
+
+        searchId = layer.open({
+            type: 1,
+            title: "搜索",
+            area: [width, height],
+            content: $('.modal-body1') //这里content是一个DOM，注意：最好该元素要存放在body最外层，否则可能被其它的相对元素所影响
+        });
+    });
+
+    var searchid = 1;//设置搜索默认项
+    if (isblank(searchid) == false) $("#SearchType").children("option").eq(searchid).prop('selected', true);
+    $("#search_btn").on('click', function () {
+        var searchtitle = $("#keyboard").val();
+        if (isblank(searchtitle)) {
+            layer.msg("关键字不能为空");
+            return false;
+        }
+        layer.close(searchId);
+        var url = "/news/search.aspx?kwords=" + searchtitle;
+        var mysearch = store.get("mysearch");
+        if (isblank(mysearch)) {
+            store.set("mysearch", "<a href='" + url + "' target='_blank'>" + searchtitle + "</a>");  //存储 key 的值为 val；
+        }
+        else {
+            if (mysearch.indexOf("<a href='" + url + "' target='_blank'>" + searchtitle + "</a>") < 0) {
+                mysearch+="<a href='" + url + "' target='_blank'>" + searchtitle + "</a>";
+                store.set("mysearch", mysearch);
+            }
+        }
+        $("#mysearch").html(mysearch);
+        $(location).prop('href',url)
+    });
+
+
+</script>
+
+</body>
+</html>

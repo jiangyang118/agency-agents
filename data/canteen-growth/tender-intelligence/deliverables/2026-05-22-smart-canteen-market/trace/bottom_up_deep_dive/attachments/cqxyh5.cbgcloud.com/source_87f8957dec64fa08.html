@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <link rel="stylesheet" type="text/css" href="../../common/css/mescroll.min.css?v=1778511216988">
+    <link rel="stylesheet" type="text/css" href="../../common/css/swiper.min.css?v=1778511216988">
+    <link rel="stylesheet" type="text/css" href="../../common/css/style.css?v=1778511216988">
+    <link rel="stylesheet" type="text/css" href="css/details.css?v=1778511216988">
+    <link rel="stylesheet" type="text/css" href="../../common/css/iconfont.css?v=1778511216988">
+    <link rel="stylesheet" type="text/css" href="../../common/css/articleCommon.css?v=1778511216988">
+    <!-- 引入样式文件 -->
+    <link rel="stylesheet" href="../../common/plugins/vant@2.12/index.css?v=1778511216988">
+    <script>
+      !(function(doc, win) {
+        var docEl = doc.documentElement,
+            resizeEvt = 'orientationchange' in window ? 'orientationchange' : 'resize',
+            recalc = function() {
+                var clientWidth = docEl.clientWidth;
+                if (!clientWidth) return;
+                if (clientWidth < 750) {
+                    docEl.style.fontSize = 100 * (clientWidth / 750) + 'px';
+                } else {
+                    docEl.style.fontSize = '100px';
+                }
+            };
+        if (!doc.addEventListener) return;
+        recalc();
+        win.addEventListener(resizeEvt, recalc, false);
+        doc.addEventListener('DOMContentLoaded', recalc, false);
+    })(document, window);
+    </script>
+</head>
+
+<body>
+    <div id="details" v-cloak>
+        <div class="invalidWeb" v-if="showNodataType">
+            <div class="invalidCon">
+                <img src="./img/timg.jpg" class="invalidImg" alt="notice_img">
+                <p>对不起，此内容已失效</p>
+            </div>
+        </div>
+        <div v-else>
+            <div class="detailsLogo" :style="{backgroundColor:sysColor}" v-if="!comentList">
+                <img v-if="logoData.imgUrl" :src="logoData.imgUrl" alt="logo">
+            </div>
+            <div class="topMain"></div>
+            <div class="detailsCon" v-show="!comentList" v-cloak ref="detail_content">
+                <h2 class="detailsTit" id="cTit"></h2>
+                <div class="article_attribute_box">
+                    <div class="article_attribute">
+                        {{detailsSource}}
+                    </div>
+                    <div class="article_attribute">
+                        <span class="time">{{cDate | getTimeYMDHI}}</span>
+                        <span class="workmark" v-if="cSource.cbname && workMarkShow == 'yes'" @click="jumpUrlToWorkMarkListApp(cSource)">{{cSource.cbname}}</span>
+                        <span class="pvnum" v-show="showReadNumDom && pvShow == 'yes'">{{cSee | adjustShowPv}}阅读</span>
+                    </div>
+                </div>
+                <div class="articleInfo">
+                </div>
+                <div class="videoDiv custom-video" v-if="videoData.show" v-for="(item, index) in videoData.data">
+                    <video webkit-playsinline="true" x5-video-player-fullscreen="true" x-webkit-airplay="allow"  x5-video-player-type="h5"  playsinline="true" x5nativepanel="freewififorvideo_fromvideoelment" controlslist="nodownload" controls :src="item.src" :poster="item.poster">
+
+                    </video>
+                </div>
+                <div class="articleCon rich_media_content" id="cText"></div>
+                <!-- <div class="seeInfo">
+                    <font style="float: right;" class="date">{{cDate}}</font>
+                </div> -->
+                <div v-if="!cZanState&&showReadNumDom" class="zan" v-cloak>
+                    <div class="iconfont icon-kongxin" @click="clickZan()">
+                        <!-- <span v-if="config.showPVFlag==true">{{cZan}}人喜欢</span>
+                        <span v-else>喜欢</span> -->
+                        <span>{{cZan}}人喜欢</span>
+                    </div>
+                </div>
+                <div v-else-if="cZanState&&showReadNumDom" class="zan active" v-cloak>
+                    <div class="icon-thumb_up" :style="{borderColor:sysColor,color:sysColor}" @click="cancelZan()">
+                        <!-- <span v-if="config.showPVFlag==true">{{cZan}}人喜欢</span>
+                        <span v-else>喜欢</span> -->
+                        <span>{{cZan}}人喜欢</span>
+                    </div>
+                </div>
+            </div>
+            <div class="page_blank"></div>
+            <!-- 相关推荐 -->
+            <div class="related_content" v-if="docDetailPage.relatedShow == 'yes' && relatedData.length > 0">
+                <div class="related_title_box">
+                    <div class="related_title_icon"></div>
+                    <div class="related_title_text">相关推荐</div>
+                </div>
+            	<div class="news">
+            		<!-- 左文右图 -->
+            		<daz-custom-picture-v2 :syscolor="sysColor" v-bind:newspicturedata="relatedData" :pvshow="pvShow"></daz-custom-picture-v2>
+            		<div class="no_related_data hide">
+            			暂无数据
+            		</div>
+            	</div>
+            </div>
+            <div class="footerMain"></div>
+            <div v-if="isVote && voteNum != 2" class="detailsFooter vote-btn-wrapper">
+                <div class="btn" @click="vote" :style="{background:'rgba('+activityInfo.extend.themeColor+',1)'}">投票</div>
+            </div>
+            <div v-if="!isVote" class="detailsFooter">
+                <a href="javascript:;" @click="goBack" class="back_btn icon-left" :style="{color:sysColor}"></a>
+<!--                <a href="javascript:;" class="coment_btn">写评论...</a>-->
+                <a href="javascript:;" class="coment_btn" @click="toggleComent()">写评论...</a>
+                <span class="see_coment" @click="toggleList(true)" v-if="!comentList">
+                    <i class="icon-comments" :style="{color:sysColor}"></i>
+                    <em class="coment_count" v-if="false">{{comentNum}}</em>
+                </span>
+            </div>
+            <!-- 返回顶部 -->
+            <div class="returnTop" :style="{backgroundColor:sysColor}" v-if="scrollTop > 200" @click="returnTop()">
+                <i class="iconfont icon-goTop"></i>
+            </div>
+            <!-- 返回上一页 -->
+            <div class="returnHistory" v-if="voteNum == 2" @click="goBack()">
+                <img src="../../template/vote/vote1/img/3x/back01.png" alt="">
+            </div>
+            <!-- 提示弹窗 -->
+            <div class="infoAlt" v-if="infoAlt">
+                <p>{{altText}}</p>
+            </div>
+            <!-- 评论编辑 -->
+            <div class="comentAlt" v-show="comentEdit" @click="toggleComent()">
+                <div :class="comentEdit?'comentInfo active':'comentInfo'" @click.stop>
+                    <div class="comentTit">
+                        <a href="javascript:;" class="clearBtn" @click="clearPopup()">取消</a>
+                        <p class="titText">评论</p>
+                        <a href="javascript:;" :class="send?'SendOut active':'SendOut'" @click="promptPopup('评论成功,正在审核中...')">发送</a>
+                    </div>
+                    <textarea class="comentText" :placeholder="replyName" v-model="comentText" @input="changeData()"></textarea>
+                </div>
+            </div>
+            <!-- 评论列表 -->
+            <div :class="comentList?'comentList active':'comentList'">
+                <h2 class="listTit">评论</h2>
+                <div class="listInfo mescroll" id="mescroll">
+                    <dl v-if="currentList.length" class="data-list" id="dataList" v-cloak>
+                        <dd v-for="item in currentList" @click="toggleComent(item.doCommentId,item.doCommentName,item.doCommentPortrait,item.beCommentedId,item.beCommentedName, item)">
+
+                            <div class="comentCon">
+                                <em class="arrow"></em>
+                                <div class="userInfo">
+                                    <span class="pic">
+                                        <img :src="item.doCommentPortrait" alt="userImg">
+                                    </span>
+                                    <span class="userName" v-if="item.beCommentedId != '' && this.beCommentedName != ''">
+                                        <em>{{item.doCommentName}}</em>
+                                        <a href="javascript:;" class="reply">回复</a>
+                                        <em>{{item.beCommentedName}}</em>
+                                    </span>
+                                    <span v-else class="userName">
+                                        <em>{{item.doCommentName}}</em>
+                                    </span>
+                                </div>
+                                <p>{{item.content}}</p>
+                                <div class="comment_img" v-if="item.images && item.images.length" v-for="(imageItem, index) in item.images">
+                                    <img v-lazy="getThumbnail(imageItem, 540)" alt="comment_image_item">
+                                </div>
+                                <span class="date">{{item.ctime | getYMDHMS}}</span>
+                            </div>
+                        </dd>
+                    </dl>
+                    <p class="noMessage" v-if="pageState == false">没有更多数据</p>
+                </div>
+                <div class="footerMain"></div>
+                <div class="listFooter">
+                    <a href="javascript:;" class="back_btn icon-left" @click="toggleList(false)" :style="{color:sysColor}"></a>
+                    <a href="javascript:;" class="coment_btn" @click="toggleComent()">写评论...</a>
+                </div>
+            </div>
+            <div id="app_download" class="floating_bar clearfloat" v-if="globalConfigData.appDownloadMap && globalConfigData.appDownloadMap.link && downloadTips">
+                <div class="logo_icon">
+                    <img :src="globalConfigData.appDownloadMap.imgUrl">
+                </div>
+                <div class="bar_about">
+                    <h4 v-if="globalConfigData.appDownloadMap.title">{{globalConfigData.appDownloadMap.title}}</h4>
+                    <p v-if="!globalConfigData.appDownloadMap.title" style="line-height: 40px; margin-top: 0; font-size: 0.26rem;">{{globalConfigData.appDownloadMap.desc}}</p>
+                    <p v-else>{{globalConfigData.appDownloadMap.desc}}</p>
+                </div>
+                <a :href="globalConfigData.appDownloadMap.link" class="open_btn">点击打开</a>
+                <i class="close_bar" @click="closeDowload()">
+                    <b></b>
+                </i>
+            </div>
+            <div class="splash" id="splash" v-if="isShowLoadImg">
+                <div class="inner">
+                    <img :src="loadingGifUrl">
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- 图片放大的功能 -->
+    <!-- 预览图片 -->
+    <div class="img_preview_cont hide"></div>
+</body>
+<!--  <script src="../../common/js/vconsole.min.js"></script>-->
+<!--    <script>-->
+<!--        new VConsole();-->
+<!--    </script>-->
+<script src="//cdn.yunshicloud.com/jquery/3.2.1/jquery.min.js?v=1778511216988"></script>
+<script src="//res.wx.qq.com/open/js/jweixin-1.0.0.js?v=1778511216988"></script>
+<script src="../../config/config.js?v=1778511216988"></script>
+<script src="./js/xyAuth.js?v=1778511216988"></script>
+<!--<script src="../../common/js/xyAuth.js?v=1778511216988"></script>-->
+<script src="../../common/js/moment.js?v=1778511216988"></script>
+<script>
+  var url = config.apiHost + 'api/xy/toc/v1/queryContentByDocId?companyId=COMPANYID&userId=USERID&appCode=APPCODE&productId=PRODUCTID';
+  url = xyAuth.replaceUrlCommonParam(url);
+  url += '&docid=' + (getRequestValue("docid") || "") + '&isNew=' + (getRequestValue("isNew") || "")
+  $.ajax({
+    type: 'GET',
+    url: url,
+    cache: false,
+    context: this,
+    success: function(data) {
+      if(data && data.code === 0 && data.data) {
+        $('#cText').html(data.data.srcontent)
+        $('#cTit').html(data.data.title)
+      }
+    },
+    error: function(error) {
+      console.log(error)
+    }
+  });
+</script>
+<script src="//cdn.yunshicloud.com/layer/3.0.1/layer.js?v=1778511216988"></script>
+<script src="//cdn.yunshicloud.com/vue/2.5.16/vue.min.js?v=1778511216988"></script>
+<script src="../../common/plugins/vant@2.12/vant.min.js?v=1778511216988"></script>
+<script src="//cdn.yunshicloud.com/lazyload/1.2.3/vue-lazyload.js?v=1778511216988"></script>
+<script src="//cdn.yunshicloud.com/axios/0.18.0/axios.min.js?v=1778511216988"></script>
+<script src="//cdn.yunshicloud.com/mescroll/1.3.2/mescroll.min.js?v=1778511216988"></script>
+<script src="//cdn.yunshicloud.com/fingerprint/2.0.0/fingerprint2.js?v=1778511216988"></script>
+<script src="../../common/js/polyfill.min.js?v=1778511216988"></script>
+<script src="../../common/js/common.js?v=1778511216988"></script>
+<script src="../../common/js/const.js?v=1778511216988"></script>
+<script src="../../common/js/vuePrototype.js?v=1778511216988"></script>
+<script src="../../common/js/vueCommonApi.js?v=1778511216988"></script>
+<script src="../../common/js/swiper.min.js?v=1778511216988"></script>
+<script src="js/details.js?v=1778511216988"></script>
+<script src="../../common/js/filter.js?v=1778511216988"></script>
+<script src="../../index/js/public.js?v=1778511216988"></script>
+<script src="/pages/details/js/addlog.js"></script>
+
+</html>

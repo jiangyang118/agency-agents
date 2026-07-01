@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>全球法规网-中国商务法规</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="renderer" content="webkit">
+    <meta name="keywords" content="your keywords">
+    <meta name="description" content="your description">
+    <meta name="author" content="hl,haolei@ec.com.cn">
+    <meta name="robots" content="index,follow">
+    <link rel="stylesheet" href="css/style.css" />
+	<script type="text/javascript" src="js/jquery-1.7.2.min.js"></script>
+	<script type="text/javascript" src="js/script.js"></script>
+    <!--[if IE]>
+    	<script src="js/html5.js"></script>
+    <![endif]-->
+</head>
+<body class="laws">
+	<header class="header">
+		<nav class="nav blank clearfix">
+	<!--div class="u-logo1"><img src="img/logo1.png" alt=""></div-->
+	
+	<ul class="nav01_ul">
+		<li>
+			<a href="/claw/index.shtml">中国法规</a>|
+			<ul class="nav02_ul">
+				<li><a href="/claw/index.shtml">商务法规</a></li>
+				<li><a href="/pact/index.shtml">中外条约</a></li>
+			</ul>
+		</li>
+		<li><a href="/page/list/nations.html">各国法规</a>|
+			<ul class="nav02_ul">
+				<li><a href="/page/list/nations.html">境外法规</a></li>
+				<li><a href="/page/list/organizations.html">国际条约</a></li>
+			</ul>
+		</li>
+		<li><a href="/jwfg/index.shtml">境外法规检索</a>|
+		</li>
+		<li><a href="http://www.mofcom.gov.cn/article/ckzn/index.shtml">出口指南</a><!-- | -->
+		</li>
+<!-- 		<li><a href="/tsfy/index.shtml">图说方圆</a></li> -->
+		<li class="last"><a href="/">首页</a></li>
+	</ul>
+</nav>
+
+<!-- Matomo -->
+<script type="text/javascript">
+//If used is logged-in then call 'setUserId'
+//$userId variable must be set by the server when the user has successfully authenticated to your app.
+var _paq = window._paq || [];
+	
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  _paq.push(['enableHeartBeatTimer']);
+  (function() { 
+    var u="https://analysis.mofcom.gov.cn/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '137']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+	</header>
+	
+
+
+
+
+
+<script type="text/javascript">
+$(function(){
+	setReviseToolBar();
+	setAssociateToolbar();
+});
+function setReviseToolBar(){
+	$.ajax({
+		url:"/nflaw/front/www/claw/reviseCount?id=105546",
+		type:"get",
+		success:function(result){
+			if(!!result&&result>0){
+				$("#reviseToolbar").show();
+			}
+		}
+	});
+}
+
+function setAssociateToolbar(){
+	$.ajax({
+		url:"/nflaw/front/www/claw/associateCount?id=105546",
+		type:"get",
+		success:function(result){
+			if(!!result&&result>0){
+				$("#associateToolbar").show();
+			}
+		}
+	});
+}
+/* function doSubmitReviseForm(){
+	$("#clawForm").attr("action","/claw/clawRevise.shtml");
+	$("#clawForm").submit();
+}
+function doSubmitAssociateForm(){
+	$("#clawForm").attr("action","/claw/clawAssociate.shtml");
+	$("#clawForm").submit();
+} */
+function doSubmitKeySearch(){
+	if($("#keyword").val()==''){
+		alert("请输入关键字！");
+		$("#keyword").focus();
+		return false;
+	}else if($("#keyword").val().length>100){
+		alert("关键字 不能超过100位字符！");
+		$("#keyword").focus();
+		return false;
+	}else{
+		$("#keySearchForm").submit();
+	}
+}
+</script>
+<section class="search blank">
+	<div class="mt20 mb30 clearfix">
+		<div class="logo fl">
+			<img src="img/logo.png" alt="" />
+		</div>
+		<div class="search_box fr">
+			<div class="clearfix">
+				<form id="keySearchForm" name="keySearchForm" method="get" action="/claw/keySearchList.shtml">
+					<span class="btn_search_show fl">中国商务法规</span>
+					<input class="txt_search fl" type="text" name="keyword" id="keyword">
+					<input class="btn_search fl" type="button" value="搜索" onclick="doSubmitKeySearch()">
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+<nav class="navMain blank">
+	<a class="a1" href="http://policy.mofcom.gov.cn/">首页</a>&gt;<a href="/claw/index.shtml"><i>中国商务法规</i></a>&gt;<span class="s1">法规详情</span>
+</nav>
+<section class="main blank">
+	<div class="content mt18 posr">
+		<div class="conBox_01">
+			<h2 class="tit_08">网络食品销售经营者落实食品安全主体责任监督管理规定</h2>
+			<section class="con">
+				<h3 class="tit_09">
+					【信息来源：<em>
+					
+					     
+					     国家市场监督管理总局网站
+					   
+					   
+					
+					</em>】
+				</h3>
+				<div class="tableBox">
+					<table class="table_01" width="100%">
+						<tr>
+							<td width="50%"><span>【发布部门】</span>国家市场监督管理总局</td>
+							<td width="50%"><span>【发布文号】</span>国家市场监督管理总局令第124号</td>
+						</tr>
+						<tr>
+							<td><span>【效力级别】</span>部门规章</td>
+							<td><span>【时效状态】</span>
+								现行有效
+								
+								
+								
+								
+							</td>
+						</tr>
+						<tr>
+							<td><span>【发布日期】</span>
+								
+									2026-01-27
+								
+							</td>
+							<td><span>【实施日期】</span>
+								
+									2026-05-20
+								
+							</td>
+						</tr>
+						<tr>
+							<td><span>【法律话题】</span>
+								
+									
+									电子商务
+								
+									;
+									质量消保
+								
+							</td>
+							<td><span>【产业领域】</span>
+								
+								
+									公共管理
+								
+								;
+									食品药品
+								
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="1"><span>【法规热词】</span>
+							
+								
+								
+								    
+									<a href="/claw/keySearchMore.shtml?sortName=市场准入&sortId=21120&fg=14"  >市场准入</a>
+								  
+								
+								    ；
+									<a href="/claw/keySearchMore.shtml?sortName=网络交易&sortId=21124&fg=14"  >网络交易</a>
+								  
+								
+							</td>
+						</tr>
+							
+					</table>
+				</div>
+				<div class="article">
+					<p style="text-align:center;">网络食品销售经营者落实食品安全主体责任监督管理规定</p><p><br /></p><p style="text-align:center;">（2026年1月27日国家市场监督管理总局令第124号公布&nbsp;自2026年5月20日起施行）</p><p><br /></p><p>　　第一章&nbsp;总&nbsp;则</p><p><br /></p><p>　　第一条&nbsp;为了加强网络销售食品安全监督管理，督促网络食品销售经营者落实食品安全主体责任，保证食品安全，根据《中华人民共和国食品安全法》《中华人民共和国电子商务法》等法律、行政法规，制定本规定。</p><p><br /></p><p>　　第二条&nbsp;在中华人民共和国境内，网络食品销售经营者依法落实食品安全主体责任的行为及其监督管理，适用本规定。</p><p><br /></p><p>　　本规定所称网络食品销售经营者包括网络食品交易第三方平台提供者（以下简称平台提供者）和通过网络食品交易第三方平台、自建网站或者其他网络服务销售食品的食品生产经营者（以下统称入网食品销售者）。</p><p><br /></p><p>　　第三条&nbsp;从事网络食品销售活动，应当遵守国家食品安全和电子商务相关法律法规规定，诚信自律，接受政府监管和社会监督。</p><p><br /></p><p>　　第四条&nbsp;网络销售食品安全监督管理应当坚持风险预防、严守底线、贯通监管、协同治理的原则，加强全链条监督管理，保障全过程食品安全。</p><p><br /></p><p>　　第五条&nbsp;国家市场监督管理总局负责组织、指导全国网络销售食品安全监督管理工作。</p><p><br /></p><p>　　县级以上地方市场监督管理部门负责本行政区域内网络销售食品安全监督管理工作。</p><p><br /></p><p>　　除本规定对网络销售食品安全监督管理权限另有规定外，省级市场监督管理部门可以根据网络食品销售经营者的经营规模和食品安全风险状况，并结合食品安全风险管理实际，确定本行政区域内各级市场监督管理部门的网络销售食品安全监督管理权限。</p><p><br /></p><p>　　第二章&nbsp;平台提供者</p><p><br /></p><p>　　第六条&nbsp;平台提供者应当明确负责食品安全管理的机构，配备与网络销售食品安全管理实际相适应的食品安全总监、食品安全员等管理人员，并明确其具体岗位职责；未配备食品安全总监的，食品安全总监职责由平台提供者指定的食品安全员履行。</p><p><br /></p><p>　　平台提供者主要负责人对本平台食品安全工作全面负责，支持、保障和督促食品安全总监、食品安全员等管理人员开展网络销售食品安全管理工作；在作出涉及食品安全的重大决策前，应当充分听取食品安全总监、食品安全员等管理人员的意见和建议。</p><p><br /></p><p>　　食品安全总监、食品安全员等管理人员应当按照岗位职责协助主要负责人做好食品安全管理工作。</p><p><br /></p><p>　　第七条&nbsp;平台提供者应当建立健全食品安全培训考核机制，定期对食品安全总监、食品安全员等管理人员开展法律法规和食品安全知识培训、考核，提升网络销售食品安全风险防控能力。</p><p><br /></p><p>　　第八条&nbsp;平台提供者设立或者委托实际运营机构（包括分支机构、办事处、第三方机构等，下同）从事网络销售食品安全管理的，应当自设立或者委托之日起三十个工作日内，向实际运营机构所在地省级市场监督管理部门报告。报告内容包括实际运营机构的名称、地址、法定代表人或者负责人姓名、联系方式等。</p><p><br /></p><p>　　平台提供者应当制定实际运营机构开展食品安全管理工作的规范，明确实际运营机构的工作职责，对实际运营机构及其有关人员进行培训、管理，督促其落实食品安全管理责任。</p><p><br /></p><p>　　平台提供者设立或者委托实际运营机构从事网络销售食品安全管理的，不免除平台提供者依法应当承担的食品安全责任。</p><p><br /></p><p>　　第九条&nbsp;平台提供者应当通过平台服务协议和交易规则（以下简称平台规则），建立并实施入网食品销售者审查登记、食品安全风险管控、食品安全违法行为处置等食品安全管理方面的制度，以及实际运营机构管理、食品选品推介、消费者权益保护等管理规范。</p><p><br /></p><p>　　第十条&nbsp;平台提供者应当对入网食品销售者进行实名登记。登记信息包括入网食品销售者的名称（姓名）、统一社会信用代码（身份证件号码）、实际经营地址、法定代表人或者负责人、联系方式、食品生产经营许可、仅销售预包装食品备案等。平台提供者应当至少每六个月核验更新一次，保证上述信息与实际情况相符。</p><p><br /></p><p>　　平台提供者应当通过技术识别、实地核查等方式，对入网食品销售者的食品生产经营许可证、仅销售预包装食品备案信息采集表等进行实质性审查，防止任何单位和个人使用虚假或者他人的经营资质、备案信息入网销售食品。</p><p><br /></p><p>　　有关登记和审查情况应当存档备查，保存期限不得少于二年。</p><p><br /></p><p>　　第十一条&nbsp;平台提供者向入网食品销售者进行食品选品推介的，应当建立并实施严格的选品制度，明确选品标准和规范，查验食品供货者的经营资质、食品合格证明文件等，如实记录并保存相关凭证；不得推介法律法规禁止生产经营的食品。</p><p><br /></p><p>　　平台提供者知道或者应当知道推介的食品存在食品安全风险隐患的，应当立即停止推介，通知相关入网食品销售者停止销售，有发生食品安全事故潜在风险的，还应当报告平台提供者住所地县级市场监督管理部门。</p><p><br /></p><p>　　第十二条&nbsp;平台提供者和通过自建网站销售食品的食品生产经营者应当如实记录并保存网络食品销售的订单信息，保存时间自交易完成之日起不少于三年；法律、行政法规另有规定的，依照其规定。</p><p><br /></p><p>　　第十三条&nbsp;平台提供者应当结合入网食品销售者数量、食品类别、销售模式和规模、食品安全风险状况等实际情况，制定《食品安全风险管控清单》，明确食品安全风险管控内容与频次，建立健全智能监测、排查调度、快速处置等工作机制。</p><p><br /></p><p>　　平台提供者应当将下列事项列入《食品安全风险管控清单》进行重点管控：</p><p><br /></p><p>　　（一）入网食品销售者的食品生产经营许可证、仅销售预包装食品备案信息采集表等是否真实、有效；</p><p><br /></p><p>　　（二）入网食品销售者是否公示真实、准确的食品生产经营许可、仅销售预包装食品备案等信息；</p><p><br /></p><p>　　（三）平台提供者推介的食品以及入网食品销售者销售的食品是否存在违反法律法规规定的情形；</p><p><br /></p><p>　　（四）入网食品销售者是否按照本规定第二十一条规定开展网络食品销售活动；</p><p><br /></p><p>　　（五）其他需要重点管控的食品安全风险事项。</p><p><br /></p><p>　　第十四条&nbsp;平台提供者应当根据《食品安全风险管控清单》，通过技术监测、实时巡查等方式加强对网络食品销售活动的风险识别，对发现的食品安全风险隐患，即时向入网食品销售者推送风险提示、警示信息，要求入网食品销售者即时采取措施消除食品安全风险隐患。</p><p><br /></p><p>　　平台提供者应当根据省级以上市场监督管理部门发布的食品安全抽样检验、食品召回等食品安全信息，及时开展针对性的食品安全风险自查，并采取措施消除食品安全风险隐患。</p><p><br /></p><p>　　第十五条&nbsp;平台提供者的食品安全员应当及时对监测发现的食品安全风险隐患进行排查，发现存在食品安全重大问题的，应当及时报告食品安全总监、主要负责人。</p><p><br /></p><p>　　平台提供者的食品安全总监应当定期汇总分析食品安全员排查发现的食品安全重大问题和共性问题，研究评估网络销售食品安全管理情况，并及时将有关情况向主要负责人报告。</p><p><br /></p><p>　　平台提供者的主要负责人应当自行或者委托相关负责人每月组织召开食品安全调度会议，听取当月网络销售食品安全管理情况的汇报，部署下个月食品安全管理重点工作，形成《每月食品安全调度会议纪要》。</p><p><br /></p><p>　　第十六条&nbsp;平台提供者发现入网食品销售者存在食品安全违法行为的，应当及时制止并立即报告所在地县级市场监督管理部门，并根据有关违法行为的事实、性质、情节、社会危害程度等，按照平台规则及时采取警示、搜索降权、屏蔽食品信息、删除销售链接、关闭店铺账号、禁止重新注册账号、列入黑名单等处置措施。</p><p><br /></p><p>　　平台提供者接到市场监督管理部门关于入网食品销售者食品安全违法情况通报，知悉发生食品安全舆情或者事故的，应当及时按照法律、法规、规章以及平台规则采取相应的处置措施。</p><p><br /></p><p>　　平台提供者发现入网食品销售者的食品生产经营许可等经营资质被撤销、注销、吊销或者期限届满，仅销售预包装食品备案被取消、注销的，应当立即停止提供网络交易平台服务。</p><p><br /></p><p>　　鼓励平台提供者之间共享入网食品销售者食品安全违法行为及处置情况等信息，对相关主体采取信用管理措施。</p><p><br /></p><p>　　第十七条&nbsp;平台提供者应当在入网食品销售者主页面或者其销售食品主页面显著位置设置投诉举报链接，方便消费者投诉举报食品安全问题。平台提供者接到投诉举报的，应当及时处理。</p><p><br /></p><p>　　第三章&nbsp;入网食品销售者</p><p><br /></p><p>　　第十八条&nbsp;入网食品销售者应当依法取得食品生产经营许可等经营资质或者进行仅销售预包装食品备案，并按照经营项目范围从事网络食品销售活动。</p><p><br /></p><p>　　入网食品销售者应当向平台提供者提交真实、有效的食品生产经营许可证、仅销售预包装食品备案信息采集表等，不得使用虚假或者他人的经营资质、备案信息入网销售食品。</p><p><br /></p><p>　　第十九条&nbsp;入网食品销售者应当对其销售食品的安全负责，不得销售法律法规禁止生产经营的食品。</p><p><br /></p><p>　　第二十条&nbsp;入网食品销售者应当在其主页面显著位置，依法持续公示真实、有效的食品生产经营许可、仅销售预包装食品备案等信息，或者上述信息的链接标识，并在其销售食品主页面展示下列信息：</p><p><br /></p><p>　　（一）预包装食品的食品标签信息；</p><p><br /></p><p>　　（二）散装食品的食品名称，及其食品生产经营者名称、地址、联系方式等信息；</p><p><br /></p><p>　　（三）食品安全法律、法规、规章、标准等规定的其他信息。</p><p><br /></p><p>　　入网食品销售者公示、展示的信息应当真实、准确、清楚、明显，易于消费者辨认和识读，并及时更新。除生产日期、保质期到期日等动态变化的内容外，销售食品主页面展示的食品标签信息应当与实际销售的食品标签信息保持一致。</p><p><br /></p><p>　　第二十一条&nbsp;入网食品销售者展示的食品产地、成分、功能、适用人群、检验、认证、质量、执行标准等信息应当真实、合法，不得涉及疾病预防、治疗功能，不得作虚假或者引人误解的商业宣传。</p><p><br /></p><p>　　第二十二条&nbsp;入网食品销售者销售有温度、湿度等特殊要求的食品，应当采取相应措施，保证贮存、运输、配送等条件符合食品安全要求。</p><p><br /></p><p>　　入网食品销售者委托开展贮存、运输、配送业务的，应当对受托方的食品安全保障能力进行审核，并监督受托方按照保证食品安全的要求贮存、运输、配送食品。</p><p><br /></p><p>　　第二十三条&nbsp;入网食品销售企业应当按照《食品生产经营企业落实食品安全主体责任监督管理规定》，建立健全食品安全管理制度，依法配备食品安全总监、食品安全员等食品安全管理人员，严格落实食品安全主体责任。</p><p><br /></p><p>　　入网食品销售企业应当将网络食品销售相关的法律法规、标准和食品安全知识纳入对食品安全总监、食品安全员的培训、考核内容。</p><p><br /></p><p>　　第二十四条&nbsp;入网食品销售企业应当建立基于食品安全风险防控的动态管理机制，结合网络食品销售实际落实自查要求，制定《食品安全风险管控清单》，建立并实施日管控、周排查、月调度工作制度和机制。</p><p><br /></p><p>　　入网食品销售企业应当将下列事项列入《食品安全风险管控清单》进行重点管控：</p><p><br /></p><p>　　（一）供货者资质、食品合格证明文件等进货查验情况；</p><p><br /></p><p>　　（二）本规定第二十条、第二十一条规定的相关信息公示、展示情况；</p><p><br /></p><p>　　（三）贮存、运输、配送等过程控制情况；</p><p><br /></p><p>　　（四）网络食品消费投诉处置情况；</p><p><br /></p><p>　　（五）其他需要重点管控的食品安全风险事项。</p><p><br /></p><p>　　第二十五条&nbsp;入网食品销售者发现网络销售食品安全风险隐患的，应当立即分析研判，对不再符合食品安全要求的食品，立即采取暂停销售、断开链接等处置措施，及时消除食品安全风险隐患；有发生食品安全事故潜在风险的，应当立即停止网络食品销售活动，并向所在地县级市场监督管理部门报告。</p><p><br /></p><p>　　入网食品销售者发现平台提供者推介的食品存在食品安全风险隐患的，应当及时告知平台提供者。平台提供者应当进行分析研判，对存在食品安全风险隐患的食品，按照本规定第十一条第二款的规定采取相应措施。</p><p><br /></p><p>　　第四章&nbsp;监督管理</p><p><br /></p><p>　　第二十六条&nbsp;县级以上地方市场监督管理部门应当加强对平台提供者和入网食品销售者的监督管理，将网络销售食品安全责任落实、食品安全风险防控、食品安全问题整改等情况作为监督检查的重点内容。</p><p><br /></p><p>　　第二十七条&nbsp;市场监督管理部门依法对平台提供者和入网食品销售者进行网络交易违法行为监测，并将监测情况作为确定监督检查频次的重要参考。</p><p><br /></p><p>　　第二十八条&nbsp;市场监督管理部门应当将网络销售食品纳入食品安全抽样检验年度计划，实施监督抽检和风险监测，对抽检不合格的食品及其生产者、销售者等依法予以处理。</p><p><br /></p><p>　　第二十九条&nbsp;平台提供者的违法行为由其住所地县级以上市场监督管理部门管辖；违法行为发生在平台提供者住所地以外的其他省、自治区、直辖市的，违法行为发生地的省级市场监督管理部门也可以进行管辖。</p><p><br /></p><p>　　平台提供者住所地以外的省级市场监督管理部门管辖的，不得再指定本行政区域内下级市场监督管理部门管辖。</p><p><br /></p><p>　　第三十条&nbsp;市场监督管理部门在依法开展监督检查、抽样检验、案件调查、事故处置等监管执法活动时，可以要求平台提供者和入网食品销售者提供与监管执法相关的网络食品销售活动电子数据、技术监测记录等信息，平台提供者和入网食品销售者应当予以配合。</p><p><br /></p><p>　　第三十一条&nbsp;县级以上地方市场监督管理部门应当加强跨区域监管执法协作，对涉及多地的网络销售食品安全事件核查、案件调查等事项，依照有关规定做好线索通报、调查取证、问题处置等工作。</p><p><br /></p><p>　　第五章&nbsp;法律责任</p><p><br /></p><p>　　第三十二条&nbsp;平台提供者违反本规定第六条、第七条、第八条第二款、第九条、第十三条至第十五条规定的，由县级以上地方市场监督管理部门责令限期改正；拒不改正或者情节严重的，处一万元以上十万元以下罚款。</p><p><br /></p><p>　　平台提供者违反本规定第十一条、第二十五条第二款规定的，由县级以上地方市场监督管理部门依照前款规定进行处罚；造成危害后果的，处十万元以上二十万元以下罚款。法律、行政法规另有规定的，依照其规定。</p><p><br /></p><p>　　第三十三条&nbsp;平台提供者违反本规定第八条第一款规定，未履行相应报告义务的，由县级以上地方市场监督管理部门责令限期改正；拒不改正或者情节严重的，处一万元以上五万元以下罚款。</p><p><br /></p><p>　　第三十四条&nbsp;平台提供者违反本规定第十条、第十六条第一款至第三款规定，未对入网食品销售者进行实名登记、审查许可证，或者未履行报告、停止提供网络交易平台服务等义务的，由县级以上地方市场监督管理部门依照《中华人民共和国食品安全法》第一百三十一条第一款的规定进行处罚。</p><p><br /></p><p>　　平台提供者违反本规定第十二条规定的，由县级以上地方市场监督管理部门依照《中华人民共和国电子商务法》第八十条的规定进行处罚。</p><p><br /></p><p>　　通过自建网站销售食品的食品生产经营者违反本规定第十二条规定的，由县级以上地方市场监督管理部门责令限期改正；拒不改正或者情节严重的，处一万元以上十万元以下罚款。</p><p><br /></p><p>　　第三十五条&nbsp;入网食品销售者违反本规定第十八条第一款规定的，由县级以上地方市场监督管理部门依照《食品生产许可管理办法》、《食品经营许可和备案管理办法》进行处罚。</p><p><br /></p><p>　　入网食品销售者违反本规定第十八条第二款规定，使用虚假或者他人的经营资质、备案信息入网销售食品，法律、行政法规有规定的，依照其规定；法律、行政法规没有规定的，由县级以上地方市场监督管理部门责令限期改正，给予警告，并处一万元以上三万元以下罚款；情节严重的，处三万元以上十万元以下罚款；造成危害后果的，处十万元以上二十万元以下罚款。</p><p><br /></p><p>　　第三十六条&nbsp;入网食品销售者违反本规定第二十条规定，法律、行政法规有规定的，依照其规定；法律、行政法规没有规定的，由县级以上地方市场监督管理部门责令限期改正，给予警告；拒不改正的，处五千元以上三万元以下罚款。</p><p><br /></p><p>　　第三十七条&nbsp;入网食品销售者违反本规定第二十一条规定的，由县级以上地方市场监督管理部门依照《中华人民共和国食品安全法》、《中华人民共和国反不正当竞争法》的有关规定进行处罚。</p><p><br /></p><p>　　第三十八条&nbsp;入网食品销售者违反本规定第二十二条第一款规定，未按要求进行贮存、运输、配送，属于市场监督管理部门职责的，由县级以上地方市场监督管理部门依照《中华人民共和国食品安全法》第一百三十二条第一款的规定进行处罚。</p><p><br /></p><p>　　第三十九条&nbsp;入网食品销售企业违反本规定第二十三条、第二十四条规定，未按规定建立食品安全管理制度，或者未按规定配备、培训、考核食品安全总监、食品安全员等食品安全管理人员的，由县级以上地方市场监督管理部门依照《中华人民共和国食品安全法》第一百二十六条第一款的规定进行处罚。</p><p><br /></p><p>　　第四十条&nbsp;网络食品销售经营者有《中华人民共和国食品安全法》规定的违法情形，除依照《中华人民共和国食品安全法》的规定给予处罚外，有下列情形之一的，对单位的法定代表人、主要负责人、直接负责的主管人员和其他直接责任人员处以其上一年度从本单位取得收入的一倍以上十倍以下罚款：</p><p><br /></p><p>　　（一）故意实施违法行为；</p><p><br /></p><p>　　（二）违法行为性质恶劣；</p><p><br /></p><p>　　（三）违法行为造成严重后果。</p><p><br /></p><p>　　属于《中华人民共和国食品安全法》第一百二十五条第二款规定情形的，不适用前款规定。</p><p><br /></p><p>　　第六章&nbsp;附&nbsp;则</p><p><br /></p><p>　　第四十一条&nbsp;平台提供者在其平台上开展网络食品销售自营业务的，应当按照本规定第三章的规定执行。</p><p><br /></p><p>　　第四十二条&nbsp;本规定未作规定的，适用《食品生产经营企业落实食品安全主体责任监督管理规定》、《网络食品安全违法行为查处办法》。</p><p><br /></p><p>　　第四十三条&nbsp;本规定自2026年5月20日起施行。</p><p style="text-align:justify;"><br /></p>
+						
+						<br/>
+						<font color="#B22222">免责声明：本网站提供的法规来源于数据提供单位或网络，网站不对法规内容的准确性负责，请务必与正式文本核对后使用。网站访问者因使用或无法使用本网站提供的法规所造成的直接或间接损失，本网站不承担任何责任。</font>
+						</div>
+				</div>
+			</section>
+		
+		</div>
+	</div>
+</section>
+<form action="" method="get" id="clawForm">
+	<input type="hidden" name="id" value="105546"/>
+	<input type="hidden" name="title" value="网络食品销售经营者落实食品安全主体责任监督管理规定"/>
+	<input type="hidden" name="clawUrl" value=""/>
+</form>
+<div id="global-toolbar">
+  <div class="toolbar-wrap wrap">
+	<div class="toolbar">
+	  <div class="toolbar-tabs tab">
+		<!-- div class="toolbar-tab tbar-tab-word" onclick=""><i class="tab-ico"></i><em class="tab-text">修订对照<br />下载</em></div 
+		-->
+	  </div>
+	  <div class="toolbar-footer">
+		<div class="toolbar-tab tbar-tab-top">
+			<a href="#"><i class="tab-ico"></i><em class="footer-tab-text">顶部</em></a>
+		</div>
+	  </div>
+	</div>
+  </div>
+</div>
+	<footer class="footer mt30">
+				<section class="blank clearfix">
+			<dl class="nav_03 clearfix">
+				<dd>主办单位：中华人民共和国商务部</dd>
+				<dd>技术支持：中国国际电子商务中心</dd>
+				<dd>邮箱：global-law@ec.com.cn</dd>
+				<dd>客户服务：010-67801039</dd>
+				
+			</dl>
+			<dl class="nav_03 clearfix">
+				<dd>网站管理：商务部电子商务和信息化司</dd>
+			
+					<dd>网站标识码bm22000001</dd>
+					<dd><a href="https://beian.miit.gov.cn/" target="_blank"  onclick="if(confirm('您访问的链接即将离开“中华人民共和国商务部”政府网站，是否继续？')==false)return false;">京ICP备05004093号-1</a><br><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11040102700091" target="_blank"  onclick="if(confirm('您访问的链接即将离开“中华人民共和国商务部”政府网站，是否继续？')==false)return false;"><img src="/law/img/footer-img03.png">京公网安备11040102700091号</a></dd>
+					
+			</dl>
+			<dl class="nav_03 cur clearfix">
+			
+				<dd style="width:200px">
+					<span id="_span_jiucuo" style="display: inline-block; margin-top: 13px;">
+						<!-- <script id="_jiucuo_" sitecode='bm22000001' src='http://pucha.kaipuyun.cn/exposure/jiucuo.js'></script> -->
+					<a class="ft-jiucuo-link ediAssetsTextCon" href="https://zfwzgl.www.gov.cn/exposure/jiucuo.html?site_code=bm22000001&amp;url=http%3A%2F%2Fwww.mofcom.gov.cn/" target="_blank"><img style="margin: 0px; border: 0px currentColor; border-image: none; cursor: pointer;" src="https://zfwzgl.www.gov.cn/exposure/images/jiucuo.png?v=bm22000001"></a>
+					</span>
+					<a href="//bszs.conac.cn/sitename?method=show&id=0726B28348831856E053012819AC9312" target="_blank" onclick="if(confirm('您访问的链接即将离开“中华人民共和国商务部”政府网站，是否继续？')==false)return false;">
+						<img src="http://dcs.conac.cn/image/red.png">
+					</a>
+				</dd>
+			</dl>
+			
+		</section>
+	</footer>
+	<script type="text/javascript">
+	
+	$(function(){
+		var article = $(".article").html();
+		if(null==article||''==article||article.length<20){
+			window.location.href="/index.shtml"
+		}
+	})
+	
+		/** scroll 浮层
+		$(window).scroll(function(){
+			var ht = $(this).scrollTop();
+			if(ht>210){
+				boxLeft();
+				$(".conBox_01,#toolbar_box").addClass("cur");
+			}else{
+				$(".conBox_01,#toolbar_box").removeClass("cur").removeAttr("style");
+			}
+		});***/
+	</script>
+</body>
+</html>

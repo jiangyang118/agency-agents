@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- backup-> v_basepath/basepath.html -->
+	
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="content-language" content="zh-CN" />
+    <meta name="author" content="POWEREC" />
+	<meta name="Description" content="北京电控招采平台门户" />
+	<meta name="Copyright" content="北京电控招采平台门户版权所有，请勿转载" />
+    <meta name="keywords" content="" />
+	<meta name="revisit-after" content="7 days" />
+	<meta name="robots" content="all" />
+	<link rel="icon" href="/cms/default/templates/staticRes/default/images/favicon.ico">
+	<title>北京电控招采平台门户</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+	<script type="text/javascript">
+		var css0,css1,css2,css3,css4;
+		css1='<link rel="stylesheet" type="text/css" href="/cms/default/templates/staticRes/default/css/dl-base.css?v='+Math.random()+'" />';
+		css2='<link rel="stylesheet" type="text/css" href="/cms/default/templates/staticRes/default/css/base2.css?v='+Math.random()+'" />';
+		css3='<link rel="stylesheet" type="text/css" href="/cms/default/templates/staticRes/default/css/pagination.css?v='+Math.random()+'" />';
+		css4='<link rel="stylesheet" type="text/css" href="/cms/default/templates/staticRes/default/css/page.css?v='+Math.random()+'" />';
+		css0='<link rel="stylesheet" type="text/css" href="/cms/default/templates/staticRes/default/css/remixicon.css?v='+Math.random()+'" />';
+		document.write(css1,css2,css3,css4,css0);
+		var js0,js1,js2,js3,js4,js5,js6,js7,js8,js9;
+		
+		js1='<script src="/cms/default/templates/staticRes/default/js/jquery.js?v='+Math.random()+'"></s'+'cript>';
+		js2='<script src="/cms/default/templates/staticRes/default/js/jQuery.blockUI.js?v='+Math.random()+'"></s'+'cript>';
+		js3='<script src="/cms/default/templates/staticRes/default/js/jquery.SuperSlide.js?v='+Math.random()+'"></s'+'cript>';
+		js4='<script src="/cms/default/templates/staticRes/default/js/search.js?v='+Math.random()+'"></s'+'cript>';
+	    js5='<script src="/cms/default/templates/staticRes/default/js/jquery.page.js?v='+Math.random()+'"></s'+'cript>';
+		js6='<script src="/cms/default/templates/staticRes/default/js/index.js?v='+Math.random()+'"></s'+'cript>';
+		//js7='<script src="/cms/default/templates/staticRes/default/js/bidding.js?v='+Math.random()+'"></s'+'cript>';
+		js0='<script src="/cms/default/templates/staticRes/default/js/easy.ajax.js?v='+Math.random()+'"></s'+'cript>';
+		js8='<script src="/cms/default/templates/staticRes/default/js/getclick.js?v='+Math.random()+'"></s'+'cript>';
+		
+		js9='<script src="/cms/default/templates/staticRes/default/js/bidding_info.js?v='+Math.random()+'"></s'+'cript>';
+
+		document.write(js1,js2,js3,js4,js5,js6,js0,js8,js9);
+	</script><head>
+
+<style>
+	#float_AD{position: fixed;}
+	#float_AD a{box-shadow: 5px 5px 15px rgba(228,55,27,0.15);height: 180px;display: inline-block;}
+	#float_AD i{width: 32px;height: 24px;position: absolute;background: transparent;top: 15px;right: 0;cursor: pointer;}
+	#loading{
+		display: none;
+	}
+.infolist-paging {
+    width: 1086px;
+}
+body .index #tool .download .download-ul li a span {
+    color: #2893F0;
+}
+</style>
+
+</head>
+
+<body>
+	<!-- 首页标签配置 -->
+<!-- 这里用来放置顶部配置全局值 -->
+
+<input type="hidden" class="sitePthTempLocal" name="sitePthTempLocal" value="/cms/default/webfile"/>
+<input type="hidden" class="res" name="res" value="/cms/default/templates/staticRes/default"/>
+<input type="hidden" class="chunkSiteId" name="chunkSiteId" value="725"/>
+<input type="hidden" class="server" name="server" value="http://localhost:6850"/>
+<input type="hidden" class="contentId" name="contentId" value="1241404876571803648"/>
+
+<!-- 新增配置购标链接_首页信息的描述字段 域名200 拼接 后缀232 -->
+
+<input type="hidden" class="tenderBuyhref" name="tenderBuyhref" value="#"/>
+
+
+<!-- 新增配置全局前缀 -->
+<input type="hidden" class="cms" name="cms" value="/cms"/>
+<!-- 新增配置全局 百度统计id -->
+<input type="hidden" class="cms" name="cms" value="/cms"/>
+
+
+<div class="index" id="index">
+
+	<!-- 导航 -->
+    <!-- 头部菜单 -->
+    <div class="top">
+      <div class="userInfo">
+        <div class="info">
+          <span>欢迎来到，北京电控招采平台</span>
+          <div>
+            <span>客服电话：000-11111111</span>
+            <span class="mrL-10">商务联系：010-52200461</span>
+          </div>
+        </div>
+      </div>
+    <div class="top-main clearfix">
+			<div class="header">
+				<div class="top-left">
+					<a href="/cms/default/webfile/index.html">
+						<img src="/cms/default/templates/staticRes/default/images/logo.png"/>
+						<!-- <span class="logo title">电子采购平台</span> -->
+					</a>
+				</div>
+
+				<div class="top-right">
+					<div class="search-box">
+						<input id="search-input" class="inp-txt" type="text" placeholder="输入关键词查询">
+						<div class="submit-btn">
+							<em></em>搜索
+						</div>
+					</div>
+					
+				</div>
+				<!--
+				<div class="top-right">
+					<div class="search-box fade">
+						<input id="search-input" class="inp-txt" type="text" placeholder="输入关键词查询" />
+						<div class="submit-btn">
+							<img src="/cms/default/templates/staticRes/default/images/search-icon.jpg" />
+						</div>
+					</div>
+					<div class="search">
+						<img  id="" src="/cms/default/templates/staticRes/default/images/search.png" />
+						<span class="ss">搜索</span>
+					</div>
+				</div>
+				-->
+			</div>
+			<!-- 一、导航菜单模板-->
+            <div class="navigate">
+                <ul class="menu">
+					<!-- chunkSiteId去变量里面找 -->
+							
+								<li onMouseOver="if(document.getElementById('bidMenu200') != null){document.getElementById('bidMenu200').style.display='block';}" onMouseOut="if(document.getElementById('bidMenu200') != null){document.getElementById('bidMenu200').style.display='none';}"
+									class=" "
+								>
+										<a  href="/cms/default/webfile/index.html" ref="index.html" title="网站首页">
+										网站首页
+											
+										</a>
+										<!-- 二级菜单 -->
+										
+											<ul class="subMenu" id="bidMenu200">
+											</ul>
+										
+								</li>
+							
+								<li onMouseOver="if(document.getElementById('bidMenu204') != null){document.getElementById('bidMenu204').style.display='block';}" onMouseOut="if(document.getElementById('bidMenu204') != null){document.getElementById('bidMenu204').style.display='none';}"
+									class=" "
+								>
+										<a  href="/cms/default/webfile/2ywgg2/index.html"  ref="/cms/default/webfile/2ywgg2/index.html" title="招标公告"
+										>
+										招标公告
+											
+												<!-- <i class="fa fa-angle-down" aria-hidden="true"></i> -->
+										</a>
+										<!-- 二级菜单 -->
+										
+											<ul class="subMenu" id="bidMenu204">
+													
+														<li>
+																<a  href="/cms/default/webfile/2ywgg0/index.html" ref="2ywgg0/index.html" title="全部">
+																全部</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/2ywgg2/index.html" ref="2ywgg2/index.html" title="招标公告">
+																招标公告</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/2ywgg3/index.html" ref="2ywgg3/index.html" title="变更公告">
+																变更公告</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/2ywgg4/index.html" ref="2ywgg4/index.html" title="中标候选人公示">
+																中标候选人公示</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/3ywgg5/index.html" ref="3ywgg5/index.html" title="异常公告">
+																异常公告</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/2ywgg5/index.html" ref="2ywgg5/index.html" title="中标公告">
+																中标公告</a>
+														</li>
+											</ul>
+										
+								</li>
+							
+								<li onMouseOver="if(document.getElementById('bidMenu214') != null){document.getElementById('bidMenu214').style.display='block';}" onMouseOut="if(document.getElementById('bidMenu214') != null){document.getElementById('bidMenu214').style.display='none';}"
+									class="  m1cur"
+								>
+										<a  href="/cms/default/webfile/3ywgg2/index.html"  ref="/cms/default/webfile/3ywgg2/index.html" title="非招标公告"
+										>
+										非招标公告
+											
+												<!-- <i class="fa fa-angle-down" aria-hidden="true"></i> -->
+										</a>
+										<!-- 二级菜单 -->
+										
+											<ul class="subMenu" id="bidMenu214">
+													
+														<li>
+																<a  href="/cms/default/webfile/3ywgg0/index.html" ref="3ywgg0/index.html" title="全部">
+																全部</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/3ywgg2/index.html" ref="3ywgg2/index.html" title="采购公告">
+																采购公告</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/3ywgg3/index.html" ref="3ywgg3/index.html" title="变更公告">
+																变更公告</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/3ywgg4/index.html" ref="3ywgg4/index.html" title="候选人公示">
+																候选人公示</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/3ywgg5/index.html" ref="3ywgg5/index.html" title="异常公告">
+																异常公告</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/3ywgg5/index.html" ref="3ywgg5/index.html" title="结果公告">
+																结果公告</a>
+														</li>
+											</ul>
+										
+								</li>
+							
+								<li onMouseOver="if(document.getElementById('bidMenu205') != null){document.getElementById('bidMenu205').style.display='block';}" onMouseOut="if(document.getElementById('bidMenu205') != null){document.getElementById('bidMenu205').style.display='none';}"
+									class=" "
+								>
+										<a  href="/cms/default/webfile/tzgg/index.html" ref="tzgg/index.html" title="通知公告">
+										通知公告
+											
+												<!-- <i class="fa fa-angle-down" aria-hidden="true"></i> -->
+										</a>
+										<!-- 二级菜单 -->
+										
+											<ul class="subMenu" id="bidMenu205">
+											</ul>
+										
+								</li>
+							
+								<li onMouseOver="if(document.getElementById('bidMenu208') != null){document.getElementById('bidMenu208').style.display='block';}" onMouseOut="if(document.getElementById('bidMenu208') != null){document.getElementById('bidMenu208').style.display='none';}"
+									class=" "
+								>
+										<a  href="/cms/default/webfile/help1/index.html"  ref="/cms/default/webfile/help1/index.html" title="帮助中心"
+										>
+										帮助中心
+											
+												<!-- <i class="fa fa-angle-down" aria-hidden="true"></i> -->
+										</a>
+										<!-- 二级菜单 -->
+										
+											<ul class="subMenu" id="bidMenu208">
+													
+														<li>
+																<a  href="/cms/default/webfile/help1/index.html" ref="help1/index.html" title="工具下载">
+																工具下载</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/help2/index.html" ref="help2/index.html" title="操作指南">
+																操作指南</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/help3/index.html" ref="help3/index.html" title="常见问题">
+																常见问题</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/laws/index.html" ref="laws/index.html" title="政策法规">
+																政策法规</a>
+														</li>
+											</ul>
+										
+								</li>
+							
+								<li onMouseOver="if(document.getElementById('bidMenu210') != null){document.getElementById('bidMenu210').style.display='block';}" onMouseOut="if(document.getElementById('bidMenu210') != null){document.getElementById('bidMenu210').style.display='none';}"
+									class="dynamic "
+								>
+										<a  href="/cms/default/webfile/other/index.html" ref="other/index.html" title="其他信息">
+										其他信息
+											
+												<!-- <i class="fa fa-angle-down" aria-hidden="true"></i> -->
+										</a>
+										<!-- 二级菜单 -->
+										
+											<ul class="subMenu" id="bidMenu210">
+													
+														<li>
+																<a  href="/cms/default/webfile/banner/index.html" ref="banner/index.html" title="首页轮播图">
+																首页轮播图</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/1thoer/index.html" ref="1thoer/index.html" title="登录链接信息">
+																登录链接信息</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/2thoer/index.html" ref="2thoer/index.html" title="友情链接">
+																友情链接</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/3thoer/index.html" ref="3thoer/index.html" title="首页联系信息">
+																首页联系信息</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/4hoer/index.html" ref="4hoer/index.html" title="首页底部信息">
+																首页底部信息</a>
+														</li>
+											</ul>
+										
+								</li>
+							
+								<li onMouseOver="if(document.getElementById('bidMenu201') != null){document.getElementById('bidMenu201').style.display='block';}" onMouseOut="if(document.getElementById('bidMenu201') != null){document.getElementById('bidMenu201').style.display='none';}"
+									class="dynamic "
+								>
+										<a  href="/cms/default/webfile/gsjj/index.html" ref="gsjj/index.html" title="平台简介">
+										平台简介
+											
+										</a>
+										<!-- 二级菜单 -->
+										
+											<ul class="subMenu" id="bidMenu201">
+													
+														<li>
+																<a  href="/cms/default/webfile/gsjj3/index.html" ref="gsjj3/index.html" title="企业文化">
+																企业文化</a>
+														</li>
+													
+														<li>
+																<a  href="/cms/default/webfile/lxwm/index.html" ref="lxwm/index.html" title="联系我们">
+																联系我们</a>
+														</li>
+											</ul>
+										
+								</li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+	<!-- 背景图 -->
+	<div class="inner-banner" style="display: none;">
+		<!-- <img src="/cms/default/templates/staticRes/default/images/in-banner.jpeg"> -->
+	</div>
+    <!-- 主体 -->
+    <div class="inner-main m-detail">
+		<!-- 所在位置 -->
+		<div class="location">
+		<div class="title">
+		当前位置：
+		<!-- 20181123更新当前位置/所在位置模板标签 -->
+		
+			<!-- 判断标签下的父级id不是0则往下走 -->
+
+
+			<!-- 判断标签下的父级id不是0则往下走 -->
+			<!-- 二级判断：父级菜单为1级菜单0时候显示 -->
+					<a  href="/cms/default/webfile/3ywgg2/index.html"  ref="/cms/default/webfile/3ywgg2/index.html" >
+					非招标公告</a>
+					>
+			<!-- 一级无需判断：父级菜单为1级菜单0时候显示 -->
+					<a  href="/cms/default/webfile/3ywgg2/index.html" ref="3ywgg2" >
+					采购公告</a>
+		
+		<!-- 判断是内容页面的时候才会有正文 -->
+			<em>></em><a>正文</a>
+		</div>		</div>
+        <div class="box title clearfix">
+            <div class="f-left">
+                <span class="split"></span>
+                <span class="title-text">详情 </span>
+            </div>
+            <div class="f-right">
+                <a href="/cms/default/webfile/index.html" class="back">返回列表</a>
+            </div>
+        </div>
+		<div class="box content">
+			<!-- 1241404876571803648 》237 》214 -->
+			
+			
+			<div class="c-title">
+				<!--
+				<h1>电子城·国际电子总部（二期、三期）、ICPIC创新中心、新媒体创新产业园、科技大厦消防物联感知监控设备安装接入服务采购公告</h1>
+				-->
+				<h1>电子城·国际电子总部（二期、三期）、ICPIC创新中心、新媒体创新产业园、科技大厦消防物联感知监控设备安装接入服务采购公告</h1>
+				<!-- <span>供应商征集公告</span> -->
+				<div class="titleContent">
+					<div class="titleContentItem">
+						<img class="timeIcon" src="/cms/default/templates/staticRes/default/images/timeIcon.png">发布时间：2026-05-19
+					</div>
+					<!--
+					<div class="titleContentItem">
+						<img class="textIcon" src="/cms/default/templates/staticRes/default/images/textIcon.png">
+						<span class="contentText">字体大小：</span>
+						<span class="contentText spanCur1">较大</span>
+						<span class="contentText spanCur2 hoverSpn">正常</span>
+						<span class="contentText spanCur3">较小</span>
+					</div>
+					-->
+				</div>
+				<!-- <span>发布时间：2026-05-19</span> -->
+				<!-- <span>2026-05-19 00:00:00</span> -->
+				<!-- 获取当前时间2026-05-19 19:30:27 -->
+				<div class="text-part-time">
+
+					<!-- <img src="/cms/default/templates/staticRes/default/images/time.jpg" alt=""> -->
+					<!-- <span>&nbsp;&nbsp;&nbsp;&nbsp;浏览次数：</span><span id="clicks"></span> -->
+					 <!-- 点击次数：0
+				点赞次数：0! -->
+				</div>
+			</div>
+			<div class="text-part-text c-main">
+				<p class="MsoNormal" style="text-align: center;" align="center"><strong><u><span style="font-family: 宋体; font-size: 14pt;"><span style="font-family: 宋体;">电子城</span><span style="font-family: 宋体;">&middot;国际电子总部（二期、三期）、ICPIC创新中心、新媒体创新产业园、科技大厦消防物联感知监控设备安装接入服务（项目名称）</span></span></u></strong><strong><span style="font-family: 宋体; font-size: 14pt;">询比公告</span></strong></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><strong><span style="font-family: 宋体; font-size: 14pt;">&nbsp;</span></strong></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; line-height: 150%;"><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">电子城</span><span style="font-family: 宋体;">&middot;国际电子总部（二期、三期）、ICPIC创新中心、新媒体创新产业园、科技大厦消防物联感知监控设备安装接入服务</span></span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">（</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">采购</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">项目名称）</span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">已具备采购条件，现公开邀请</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">潜在</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">供应商参加</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">询比</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">采购活动</span><span style="font-family: 宋体; line-height: 150%; font-size: 14pt;">。</span></p>
+<h2 style="text-indent: 28.1pt;"><strong><span style="font-family: 宋体; font-size: 14pt;">1 采购项目简介</span></strong></h2>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 29.6500pt left blank 450.5000pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">1.1</span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">采购项目名称：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">电子城</span><span style="font-family: 宋体;">&middot;国际电子总部（二期、三期）、ICPIC创新中心、新媒体创新产业园、科技大厦消防物联感知监控设备安装接入服务</span></span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u></p>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 29.6500pt left blank 86.1500pt left lined 450.8000pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">1.2 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">采购人：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">北京电子城物业管理有限公司</span> </span></u><u></u></p>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 450.2500pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">1.3 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">采购</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">代理机构：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">北京兴电国际工程管理有限公司</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u></p>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 368.6500pt left lined 450.8000pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">1.4</span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">采购</span></span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">项目资金落实情况：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">已落实</span> </span></u></p>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 450.5000pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">1.5 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">采购项目概况：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">本项目最高限价：</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">3.860125万元</span></u><u></u></p>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 450.5000pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">1.6</span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">成交供应商数量及成交份额：</span></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; text-align: justify; text-justify: inter-ideograph; line-height: 150%;" align="justify"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">■</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">一家</span></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 65.5500pt left blank 227.3000pt left blank 316.6000pt left blank 406.8500pt; text-align: justify; text-justify: inter-ideograph; line-height: 150%;" align="justify"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">□</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">家，成交份额：第一名：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-family: 宋体;">；</span></span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">第二名：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-family: 宋体;">；</span></span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">第三名：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;</span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">;&hellip;&hellip;</span></p>
+<h2 style="text-indent: 28.1pt;"><strong><span style="font-family: 宋体; font-size: 14pt;">2 采购范围及相关要求</span></strong></h2>
+<p class="MsoNormal" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 180.0000pt; line-height: 150%;"><strong><span style="font-family: 宋体; font-size: 12pt;">2.1 </span></strong><span style="font-family: 'Times New Roman'; font-size: 12pt;"><span style="font-family: Times New Roman;">采购范围：电子城</span><span style="font-family: Times New Roman;">&middot;国际电子总部（二期、三期）、ICPIC创新中心、新媒体创新产业园、科技大厦消防物联感知监控设备安装接入服务，具体内容详见第五章采购需求。 </span></span></p>
+<p class="MsoNormal" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 180.0000pt; line-height: 150%;"><strong><span style="font-family: 宋体; font-size: 12pt;">2.2 </span></strong><span style="font-family: 宋体; font-size: 12pt;">服务期：</span><u><span style="font-family: 宋体; font-size: 12pt;">安装服务期一个月，维保期一年。</span></u></p>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 185.0500pt left blank 329.7500pt left blank 450.9500pt left blank 451.2000pt; text-align: justify; text-justify: inter-ideograph; line-height: 150%;" align="justify"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">2.3 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">服务地点：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">北京市朝阳区酒仙桥路</span><span style="font-family: 宋体;">6号院电子城&middot;国际电子总部二期、三期、ICPIC创新中心、</span></span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">新媒体创新产业园、</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">科技大厦</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">。</span></u><u></u></p>
+<h2 style="text-indent: 28.1pt;"><strong><span style="font-family: 宋体; font-size: 14pt;">3 供应商资格要求</span></strong></h2>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">3.1 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">供应商应依法设立且满足如下要求：</span></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.7500pt left blank 453.3500pt; line-height: 150%;"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">（</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">1</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">）</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">资质要求：</span></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.7500pt left blank 453.3500pt; line-height: 150%;"><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">1.具有电子与智能化工程专业承包二级及以上资质证书；</span></u><u></u></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.7500pt left blank 453.3500pt; line-height: 150%;"><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">2.具有安全生产许可证。</span></u><u></u></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; line-height: 150%;"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">（</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">2</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">）</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">财务要求：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">财务状况良好，没有处于被责令停业，投标资格被取消，财产被接管、冻结，破产状态。</span></span></u><strong><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">（</span></u></strong><strong><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">需提供承诺书，格式自拟</span></u></strong><strong><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">）</span></u></strong></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.7500pt left blank 453.3500pt; line-height: 150%;"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">（</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">3</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">）</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">业绩</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">要求：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">近三年拥有消防物联感知监控设备安装接入服务类似业绩</span></u><strong><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">（提供合同首页、关键页复印件并加盖公章）</span></u></strong><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">。</span></u></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 46.2000pt left blank 446.9000pt; line-height: 150%;"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">（</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">4</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">）</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">信誉要求：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">供应商未被列入</span><span style="font-family: 宋体;">&ldquo;信用中国&rdquo;网站（</span></span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">https:</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">//www.creditchina.gov.cn/）失信被执行人名单</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">。</span></span></u></p>
+<p class="MsoCommentText" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; line-height: 150%;"><span style="font-family: 'Times New Roman'; font-size: 12pt;"><span style="font-family: Times New Roman;">（</span><span style="font-family: Times New Roman;">5） 承担本项目的主要人员要求：</span></span></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.7500pt left blank 453.3500pt; line-height: 150%;"><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">1.项目经理：机电工程二级及以上注册建造师 + 安全生产考核合格证书（B 本）；</span></u><u></u></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.7500pt left blank 453.3500pt; line-height: 150%;"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">（</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">6</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">）</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">其他要求：</span></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.7500pt left blank 453.3500pt; line-height: 150%;"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">1）</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">具备</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">承担本项目</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">服务</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">内容</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">的履约能力，在履约环节不得转包和违法分包</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">（</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">提供书面承诺书，加盖公章</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">）。</span></u><u></u></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.7500pt left blank 453.3500pt; line-height: 150%;"><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">2）满足北京市消防救援总队物联感知监控综合管理平台网络安全等级保护二级要求(提供书面承诺书，加盖公章）。</span></u><u></u></p>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.7500pt left blank 453.3500pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">3.2 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">供应商不得存在下列情形之一：</span></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.3000pt; line-height: 150%;"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">（</span><span style="font-family: 宋体;">1） </span></span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">处于被责令停产停业、暂扣或者吊销执照、暂扣或者吊销许可证、吊销资质证书状态；</span></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 46.2000pt; line-height: 150%;"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">（</span><span style="font-family: 宋体;">2） </span></span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">进入清算程序，或被宣告破产，或其他丧失履约能力的情形；</span></p>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.5000pt left blank 133.7000pt left blank 453.1000pt; line-height: 150%;"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">（</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">3</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">）</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">其他：</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-family: 宋体;">/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span></u></p>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 51.5000pt left blank 133.7000pt left blank 453.1000pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">3.3 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">本次采购</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">不接受</span> </span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">(接受或不接受)</span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">联合体。</span></p>
+<h2 style="text-indent: 28.1pt;"><strong><span style="font-family: 宋体; font-size: 14pt;">4 采购文件的获取</span></strong></h2>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 47.7500pt left blank 112.8000pt left blank 120.2500pt left blank 179.7500pt left blank 183.1000pt left blank 296.9000pt left blank 316.1000pt left blank 361.2000pt left blank 367.4500pt left blank 389.5000pt left blank 397.7000pt left blank 425.7500pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">4.1 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">获取时间：</span><span style="font-family: 宋体;">2026年</span></span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">05 </span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">月</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">20 </span></span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">日</span><span style="font-family: 宋体;">9时00分至2026年</span></span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">05 </span></span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">月</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">22 </span></span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">日</span><span style="font-family: 宋体;">17时00分（周末可正常领取）。</span></span></p>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 174.7000pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">4.2 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">询比</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">文件每套售价</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">0 &nbsp;</span></span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">元，售后不退。</span></p>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 174.7000pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">4.3 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">获取方式：线上获取，请登录北京电控电子招标采购平台</span><span style="font-family: 宋体;">(https://ec.beiec.com)供应商需先进行网上注册(免费)，下载询比文件。</span></span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">如遇技术问题，请拨打平台技术支持联系电话</span><span style="font-family: 宋体;">010-68335866-6115。</span></span></p>
+<h2 style="text-indent: 28.1pt;"><strong><span style="font-family: 宋体; font-size: 14pt;">5 响应文件的递交</span></strong></h2>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 246.2500pt left blank 310.3000pt left blank 374.6500pt left blank 439.4500pt; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">5.1 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">响应文件递交的截止时间为</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">2026 </span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">年</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">05 </span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">月</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">28 </span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">日</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">09 </span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">时</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">30 </span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">分，地</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">点</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">为</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">北京市</span></span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">海淀区首体南路</span><span style="font-family: 宋体;">9号中国电工大厦</span></span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">7</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">层</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">707</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">会议室</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;</span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">。</span></p>
+<p class="16" style="text-indent: 24.1000pt; mso-char-indent-count: 2.0000; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">5.2 </span></strong><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">逾期送达的、未送达指定地点的</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">或未密封的</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">响应文件，</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">采购代理机构</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">将拒绝接收。</span></p>
+<h2 style="text-indent: 28.1pt;"><strong><span style="font-family: 宋体; font-size: 14pt;">6 响应文件开启时间和地点</span></strong></h2>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 48.2500pt left blank 107.5000pt left blank 167.5000pt left blank 228.2500pt left blank 275.5000pt left blank 289.2000pt; line-height: 150%;"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">响应文件</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">开启在响应文件递交截止时间的同一时间进行，地点为响应文件递交地点。邀请所有供应商的法定代表人（单位负责人）或其授权的代理人参加开启会议，供应商未派代表参加开启会议的，视为默认开启结果。</span></p>
+<h2 style="text-indent: 28.1pt;"><strong><span style="font-family: 宋体; font-size: 14pt;">7 发布公告的媒介</span></strong></h2>
+<p class="16" style="text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 205.2500pt; line-height: 150%;"><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">本次询比采购公告在</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;"><span style="font-family: 宋体;">北京电控电子招采平台官网（</span><span style="font-family: 宋体;">https://ec.beiec.com）</span></span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">及</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">中国招标投标公共服务平台</span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">上发布</span><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">。</span></p>
+<p class="MsoNormal" style="text-indent: 28.1000pt; mso-char-indent-count: 2.0000; line-height: 150%;"><strong><span style="font-family: 宋体; line-height: 150%; font-size: 14pt;"><span style="font-family: 宋体;">8 </span><span style="font-family: 宋体;">注册及报名</span></span></strong></p>
+<p class="15" style="margin-bottom: 0.0000pt; margin-left: 0.0000pt; text-indent: 24.0000pt; mso-char-indent-count: 2.0000; tab-stops: left blank 368.0000pt; line-height: 150%;"><span style="font-family: 'Times New Roman'; line-height: 150%; font-size: 12pt;"><span style="font-family: Times New Roman;">供应商需在北京电控电子招采平台官网（</span><span style="font-family: 宋体;">https://ec.beiec.com</span><span style="font-family: Times New Roman;">）完成注册后，方可登录报名。</span></span></p>
+<h2 style="text-indent: 28.1pt;"><strong><span style="font-family: 宋体; font-size: 14pt;">9 联系方式</span></strong></h2>
+<p class="16" style="margin-right: -21.3500pt; mso-para-margin-right: -1.7800gd; text-indent: 0.0000pt;"><span style="font-family: 宋体; font-size: 12pt;">采购人：</span><u><span style="font-family: 宋体; font-size: 12pt;"><span style="font-family: 宋体;">北京电子城物业管理有限公司</span> </span></u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;</span><span style="font-family: 宋体; font-size: 12pt;">采购代理机构：</span><u><span style="font-family: 宋体; font-size: 12pt;">北京兴电国际工程管理有限公司</span></u><u></u></p>
+<p class="16" style="margin-left: 48.0000pt; text-indent: -48.0000pt; mso-char-indent-count: -4.0000;"><span style="font-family: 宋体; font-size: 12pt;"><span style="font-family: 宋体;">地</span> </span><span style="font-family: 宋体; font-size: 12pt;">&nbsp;</span><span style="font-family: 宋体; font-size: 12pt;">址：</span><u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-family: 宋体;">/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span></u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="font-family: 宋体; font-size: 12pt;"><span style="font-family: 宋体;">地</span> </span><span style="font-family: 宋体; font-size: 12pt;">&nbsp;</span><span style="font-family: 宋体; font-size: 12pt;">址：</span><u><span style="font-family: 宋体; font-size: 12pt;">北京市</span></u><u><span style="font-family: 宋体; font-size: 12pt;"><span style="font-family: 宋体;">海淀区首体南路</span><span style="font-family: 宋体;">9号中国</span></span></u><u></u></p>
+<p class="16" style="text-indent: 187.6500pt; mso-char-indent-count: 15.6400;"><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><u><span style="font-family: 宋体; font-size: 12pt;">电工</span></u><u><span style="font-family: 宋体; font-size: 12pt;">大厦</span></u><u><span style="font-family: 宋体; font-size: 12pt;">7</span></u><u><span style="font-family: 宋体; font-size: 12pt;">层</span></u><u><span style="font-family: 宋体; font-size: 12pt;">01</span></u><u></u></p>
+<p class="16" style="text-indent: 0.0000pt;"><span style="font-family: 宋体; font-size: 12pt;">联系人：</span><u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;</span></u><u><span style="font-family: 宋体; font-size: 12pt;">马</span></u><u><span style="font-family: 宋体; font-size: 12pt;"><span style="font-family: 宋体;">工</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;</span><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="font-family: 宋体; font-size: 12pt;">联系人：</span><u><span style="font-family: 宋体; font-size: 12pt;">刘云华</span></u><u><span style="font-family: 宋体; font-size: 12pt;">、</span></u><u><span style="font-family: 宋体; font-size: 12pt;">李湜芃、崔宁</span></u></p>
+<p class="16" style="text-indent: 0.0000pt;"><span style="font-family: 宋体; font-size: 12pt;"><span style="font-family: 宋体;">电</span> &nbsp;<span style="font-family: 宋体;">话</span></span><u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-family: 宋体;">/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span></u><u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;</span><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="font-family: 宋体; font-size: 12pt;"><span style="font-family: 宋体;">电</span> &nbsp;<span style="font-family: 宋体;">话：</span></span><u><span style="font-family: 宋体; font-size: 12pt;">010-68798305</span></u><u></u></p>
+<p class="16" style="text-indent: 0.0000pt;"><span style="font-family: 宋体; font-size: 12pt;">电子邮箱：</span><u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;<span style="font-family: 宋体;">/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span></u><u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;</span></u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="font-family: 宋体; font-size: 12pt;">电子</span><span style="font-family: 宋体; font-size: 12pt;">邮</span><span style="font-family: 宋体; font-size: 12pt;">箱：</span><u><span style="font-family: 宋体; font-size: 12pt;">350033020@qq</span></u><u><span style="font-family: 宋体; font-size: 12pt;">.com</span></u></p>
+<p class="16" style="text-indent: 0.0000pt;"><u><span style="font-family: 宋体; font-size: 12pt;">&nbsp;</span></u><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">2026 </span></span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">年</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">05 </span></span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">月</span><u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">&nbsp;<span style="font-family: 宋体;">20 </span></span></u><span style="font-family: 宋体; line-height: 150%; font-size: 12pt;">日</span></p>
+			</div>
+			<!-- 附件调整样式后样式一 -->
+				
+							<!-- 1.门户后台上传附件 -->
+								<p style="display: none;">
+									<div class="text" style="font-size: 15px;line-height: 40px;padding-left: 2%;display: none;">
+										<span class="title" style="color: #888;width: 100px;text-align: right;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;position: relative;vertical-align: top;display: inline-block;margin-top: 0px;">
+											附件:
+										</span>
+										<div class="text2" style="text-indent: 1.5em;display: inline-block;width: 88%;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+											<span class="u-checkbox-label" style="vertical-align: top;width: calc(100% - 155px);display: block;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+												<span class="m-form-links s-view-file-new">
+													<!--
+													<a class="m-view-file-link s-file-bubble" position="top" popover="询比公告.pdf" href="https://ec.beiec.com/ebidding/api/base/file/withoutPermission/download?fileId=2056561541406601217&fileName=询比公告.pdf" rel="noopener noreferrer">
+													-->
+													<!-- 判断是否是平台推送 -->
+													<!-- 2.平台推送附件 -->
+													<a class="m-view-file-link s-file-bubble" position="top" popover="询比公告.pdf" href="https://ec.beiec.com/ebidding/api/base/file/withoutPermission/download?fileId=2056561541406601217" rel="noopener noreferrer">
+														<span class="m-view-file-name" title="询比公告.pdf">询比公告.pdf</span>
+														
+													</a>
+												</span>
+											</span>
+										</div>
+									</div>
+								</p>
+							<!-- 2.招标系统推送附件 -->
+			<!-- 附件调整样式后样式二 -->
+				
+					<div class="bottom-info-text">
+						<div class="fileList bottomListItem">
+							<div class="blueBgText"><span>附件</span></div>
+							<div>
+								<ul class="content-ul" style="">
+
+
+												<!-- 1.门户后台上传附件 -->
+													<li>
+														<div class="classify">
+															<div class="f-left-home">
+																<!-- <i><img class="content-top-cart"
+																		src="../../../templates/staticRes/default/images/excel.png"></i> -->
+																<!-- 判断是否是平台推送 -->
+																<!-- 2.平台推送附件 -->
+																<a class="m-view-file-link s-file-bubble" position="top" popover="询比公告.pdf" href="https://ec.beiec.com/ebidding/api/base/file/withoutPermission/download?fileId=2056561541406601217" rel="noopener noreferrer">
+																	<span class="m-view-file-name" title="询比公告.pdf">询比公告.pdf</span>
+																</a>
+															</div>
+															<div class="f-right" style="display: none;">
+																<span class="time"></span>
+															</div>
+														</div>
+													</li>
+
+
+								</ul>
+							</div>
+						</div>
+						<!--
+						<div class="notice bottomListItem">
+							<div class="blueBgText"><span>相关公告</span></div>
+							<div>
+								<ul class="content-ul" style="">
+									<li>
+										<div class="classify">
+											<div class="f-left-home">
+												<i><img class="content-top-cart"
+														src="../../../templates/staticRes/default/images/arrow-right-up-line.png"></i>
+												<a href="" rel="noopener noreferrer" target="_blank"
+												   title="浙江交工集团股份有限公司福清分公司商品混凝土采购招标项目中标候选人公示">
+													<span class="t-long">浙江交工集团股份有限公司福清分公司商品混凝土采购招标项目中标候选人公示</span>
+												</a>
+											</div>
+											<div class="f-right">
+												<span class="time">2022-03-30</span>
+											</div>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div class="processListItem">
+							<div class="blueBgText"><span>项目进度</span></div>
+							<div>
+								<ul>
+									<li>
+										<div class="iconItemBox"><img src="../../../templates/staticRes/default/images/progress.png"><span class="hLine"></span></div>
+										<div class="font14 processTitle">招标公告</div>
+										<div class="font13 time">2023-01-06</div>
+									</li>
+									<li>
+										<div class="iconItemBox"><img src="../../../templates/staticRes/default/images/progress.png"><span class="hLine"></span></div>
+										<div class="font14 processTitle">中标候选人公示</div>
+										<div class="font13 time">2023-01-06</div>
+									</li>
+									<li>
+										<div class="iconItemBox"><img src="../../../templates/staticRes/default/images/progress.png"><span class="hLine"></span></div>
+										<div class="font14 processTitle">中标结果公告</div>
+										<div class="font13 time">2023-01-06</div>
+									</li>
+								</ul>
+							</div>
+						</div>
+						-->
+						<div class="notice bottomListItem">
+							<div class="blueBgText"><span>相关公告</span></div>
+							<div>
+								<ul class="content-ul" style="">
+
+								</ul>
+							</div>
+						</div>
+						<div class="processListItem">
+							<div class="blueBgText"><span>项目进度</span></div>
+							<div>
+								<ul class="content-ul" style="">
+
+								</ul>
+							</div>
+						</div>
+					</div>
+			
+		</div>
+    </div>
+<!--  内页右侧-END  -->
+
+
+
+   
+
+<!--foot底部-->
+<!--  底部  -->
+<div class="footer">
+  <div class="f-main clearfix">
+    <div class="f-left">
+      <div class="coptright">
+        <div class="font14 bold">
+          <a
+            href="/cms/default/webfile/lxwm/index.html"
+            ref="help9"
+            class="more"
+          >
+            <!-- <i>.</i> -->
+            <span class="title t-long">联系我们</span>
+          </a>
+          <a
+            href="/cms/default/webfile/help3/index.html"
+            ref="help9"
+            class="more"
+          >
+            <!-- <i>.</i> -->
+            <span class="title t-long">常见问题</span>
+          </a>
+          <a
+            href="/cms/default/webfile/help2/index.html"
+            ref="help9"
+            class="more"
+          >
+            <!-- <i>.</i> -->
+            <span class="title t-long">操作指南</span>
+          </a>
+          <a
+            href="/cms/default/webfile/help1/index.html"
+            ref="help9"
+            class="more"
+          >
+            <!-- <i>.</i> -->
+            <span class="title t-long">工具下载</span>
+          </a>
+          <!-- <a href="https://www.cemall.com.cn/" ref="help9" class="more">
+            <i>.</i>
+              <span class="title t-long">中电商城</span>
+            </a> -->
+        </div>
+        <!-- <span class="font13" style="color: #a9bebe">京ICP备09059479号</span> -->
+         <span class="font13" style="color: #888888">©版权所有 北京电子控股有限责任公司</span>
+        <span class="font13">
+          <a href="" target="_blank" rel="noopener noreferrer">
+            <img
+              src="/cms/default/templates/staticRes/default/images/beian.png"
+              style="margin: 6px 5px -6px 0"
+            />京公网安备11010502057720号
+          </a>
+        </span>
+        <span class="font13" style="color: #a9bebe">京ICP备09059479号</span>
+      </div>
+    </div>
+    <div class="f-right clearfix">
+      <a><img class="logo" src="/cms/default/templates/staticRes/default/images/logo-footer.png" /></a>
+    </div>
+  </div>
+</div>
+<script type="text/javascript"> var contentId = "1241404876571803648";</script> 
+</div>
+
+</body>
+
+</html>

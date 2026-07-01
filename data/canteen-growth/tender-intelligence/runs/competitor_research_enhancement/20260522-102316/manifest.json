@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-05-22T10:23:16+08:00",
+  "reference_file": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/trace/user_reference_files/智慧营养健康餐厅竞品公司调研汇总表.xlsx",
+  "reference_sha256": "3add1e1fb9b8b39f73964cf336f625e1dcd5f323284230a93a91c4da198b24dd",
+  "reference_sheet_count": 27,
+  "company_count": 8,
+  "reference_module_rows": 215,
+  "market_rows": 5017,
+  "local_detail_rows": 9,
+  "local_item_rows": 56,
+  "outputs": {
+    "workbook": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/competitor_research_enhancement/20260522-102316/智慧营养健康餐厅竞品行业调研_增强版.xlsx",
+    "reference_sheet_index_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/competitor_research_enhancement/20260522-102316/reference_sheet_index.csv",
+    "reference_company_overview_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/competitor_research_enhancement/20260522-102316/reference_company_overview.csv",
+    "reference_modules_long_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/competitor_research_enhancement/20260522-102316/reference_modules_long.csv",
+    "tender_item_matrix_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/competitor_research_enhancement/20260522-102316/tender_item_matrix.csv",
+    "strategy_synthesis_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/competitor_research_enhancement/20260522-102316/strategy_synthesis.csv"
+  },
+  "caveat": "增强版以用户参考表、本项目授权/归档数据和本地公开详情为依据；未把被 WAF 拦截的聚合详情页当作已下载证据。"
+}

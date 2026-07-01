@@ -1,0 +1,288 @@
+<!DOCTYPE HTML>
+
+
+<html id="ng-app" ng-app="myapp">
+<head>
+    <title>合同公告首页</title>
+    
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+
+<meta name="renderer" content="webkit"/>
+<!--[if lte IE 7]>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/json/json2.js?t=1775187653"></script>
+<![endif]-->
+<!--[if lt IE 9]>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/es5-shim/last/es5-shim.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/html5/html5shiv.js?t=1775187653"></script>
+<![endif]-->
+<link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/gmsoft/css-lib/animate/last/animate.css?t=1775187653"/>
+<link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/gmsoft/lib/bootstrap/last/css/bootstrap.css?t=1775187653">
+<link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/gmsoft/css-lib/font-awesome/last/css/font-awesome.css?t=1775187653">
+<link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/gmsoft/css-lib/common/last/common.css?t=1775187653">
+<link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/gmsoft/css-lib/button/last/dist/button.css?t=1775187653">
+<link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/gmsoft/lib/jquery-plugin/jquery.tipsy/last/jquery.tipsy.css?t=1775187653">
+<link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/gmsoft/lib/zTree/last/zTreeStyle.css?t=1775187653">
+
+<link rel="stylesheet"
+      href="//www.ccgp-chongqing.gov.cn/gmsoft/lib/jquery-plugin/jquery.msgbox/last/themes/bootstrap/css/jquery.msgbox.css?t=1775187653"/>
+
+<link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/gmsoft/lib/goTop/gotop.css?t=1775187653"/>
+<link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/gmsoft/lib/alertUtil/last/alert.css?t=1775187653"/>
+<link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/contractpost/css/common.css?t=1775187653">
+
+    <link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/contractpost/css/home/home.css?t=1775187653">
+    <!--[if lt IE 10]>
+    <script src="//www.ccgp-chongqing.gov.cn/contractpost/ie-lower/ie-lower.js?t=1775187653"></script>
+    <![endif]-->
+</head>
+<body ng-controller="listController" ng-init="contractInitType=''">
+<a href=/raylink_0></a>
+<!-- 公用页头区域 -->
+
+
+<div class="header" id="header">
+    <link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/contractpost/css/inlcude/head.css?t=1775187653">
+    <div id="header_top">
+        
+
+
+<div id="h_top_wrap">
+    <div id="site-nav">
+		<span id="welcome">欢迎来到政府采购合同公告系统!&nbsp;
+            请 <a id="login"
+                 href="//www.ccgp-chongqing.gov.cn/login-app/login?for=zcj&subFor=contractpost">登录</a>
+         
+		</span>
+
+        <ul class="quick-menu">
+            <li><a id="home_page" href="//www.ccgp-chongqing.gov.cn/contractpost/home.action">首页</a>
+            </li>
+            <li><a id="my_center" onclick="toCenter()">我的中心</a>
+            </li>
+            <li><a id="service_center" href="/helpcenter-app"
+                   target="_blank" rel=nofollow>帮助中心</a></li>
+            <li class="contact last">
+                <span rel="nofollow"><s></s>88158029<span style="color:gray;padding-left:1px">(工作日)</span></span>
+                <span rel="nofollow" style="padding-left:5px"><s></s>18183107831<span
+                        style="color:gray;padding-left:1px">(节假日)</span></span>
+            </li>
+        </ul>
+    </div>
+</div>
+<script>
+    /**
+     * 防跨域 nginx转发配置;
+     * @param url
+     * @returns {string}
+     */
+    function proxyDomain(url) {
+        var sign = url.indexOf('?') >= 0 ? '&' : '?';
+        var host = '//www.ccgp-chongqing.gov.cn'.substr(2)
+        return url + sign + '__proxy_domain__=' + host;
+    }
+
+    function reqByFrame(url) {
+        var elemIF = document.createElement('iframe');
+        elemIF.src = url;
+        elemIF.style.display = 'none';
+        document.body.appendChild(elemIF);
+    }
+
+    function loginOut() {
+        var gpwLogin = encodeURIComponent('//www.ccgp-chongqing.gov.cn/login-app/login');
+        var logoutUrl =
+            '//account.ccgp-chongqing.gov.cn/oauth-logout?redirect_uri=' + gpwLogin;
+        reqByFrame(logoutUrl);
+
+    }
+
+    /**
+     * 去统一的中心
+     */
+    function toCenter() {
+        var toCenterUrl = proxyDomain('/login-app/login-to-center/index.html?for=zcj&subFor=contractpost');
+        reqByFrame(toCenterUrl);
+    }
+</script>
+
+    </div>
+    <div class="header_img">
+        <div class="header_center">
+            <div class="img"><a href="//www.ccgp-chongqing.gov.cn/contractpost/home.action"><img
+                    src="//www.ccgp-chongqing.gov.cn/contractpost/img/logo.svg"/></a></div>
+            <div class="dashbar">|</div>
+            <div class="sysname">
+                合同公告系统
+            </div>
+            <div style="clear:both;"></div>
+        </div>
+    </div>
+</div>
+
+<div id="content" class="home">
+    <div>
+        <div class="type-change-tab">
+            <a class="type-change-item" ng-class="{'type-change-select':contractType==1}" ng-click="contractTypeChange(1)">合同公告</a>
+            <a class="type-change-item" ng-class="{'type-change-select':contractType==2}" ng-click="contractTypeChange(2)">合同变更公告</a>
+        </div>
+        <div ng-if="contractType==2">
+            <iframe style="width: 100%; height: 1110px" src="//www.ccgp-chongqing.gov.cn/stock-resources/front/contractModificationList?createOrgId&currentCity"
+                     scrolling="no"
+                    frameborder="no"></iframe>
+        </div>
+        <div ng-if="contractType==1">
+            <div id="searchZone">
+                <!-- 搜索条件及搜索按钮区域 -->
+                <div style="font-size:15px;font-weight:bold;margin-left:5px;margin-top:5px;">搜索条件</div>
+                <table class="condition">
+                    <tr>
+                        <td class="tlt">区域：</td>
+                        <td>
+                            <input class="input" id="areaName" ng-model="query.marketName" readonly="readonly"/>
+                            <div class="link_value" id="value1" onmouseover="isOut=false" onmouseout="isOut=true">
+                                <div class="area_research">
+                                    <input type="text" id="searchS" class="treesearch" maxlength="50"/>
+                                    <input type="button" value="关闭" style="float:right;"
+                                           onclick="closesel('value1','commodityTree');"/>
+                                    <input type="button" value="清空" style="float:right;" onclick="resetS('commodityTree');"/>
+                                    <input type="button" value="搜索" style="float:right;"
+                                           onclick="searchZTree('searchS','commodityTree','name');"/>
+                                </div>
+                                <div class="dir_tree">
+                                    <table class="nodeList">
+                                        <tr>
+                                            <td style="width: 200px">
+                                                <ul id="commodityTree" class="ztree" style=""></ul>
+                                                <ul id="searchTree" class="ztree"></ul>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="tlt">项目编号：</td>
+                        <td><input class="input" ng-model="query.itemNo"/></td>
+                    </tr>
+                    <tr>
+                        <td class="tlt">项目名称：</td>
+                        <td><input class="input" ng-model="query.itemName"/></td>
+                        <td class="tlt">采购人：</td>
+                        <td><input class="input" ng-model="query.stockName"/></td>
+                    </tr>
+                    <tr>
+                        <td class="tlt">供应商：</td>
+                        <td><input class="input" ng-model="query.providerName"/></td>
+                        <td class="tlt">代理机构：</td>
+                        <td><input class="input" ng-model="query.agentName"/></td>
+                    </tr>
+                    <tr>
+                        <td class="tlt">发布时间：</td>
+                        <td id="publishTime"><input id="publishStartTime" class="input"
+                                                    onClick="WdatePicker({maxDate:'#F{$dp.$D(\'publishEndTime\')}'})"
+                                                    ng-model="query.staretTime"/>至<input id="publishEndTime"
+                                                                                          onClick="WdatePicker({minDate:'#F{$dp.$D(\'publishStartTime\')}'})"
+                                                                                          ng-model="query.endTime"/></td>
+                        <td class="tlt">签订日期：</td>
+                        <td id="publishTime"><input id="signedStartTime" class="input"
+                                                    onClick="WdatePicker({maxDate:'#F{$dp.$D(\'signedEndTime\')}'})"
+                                                    ng-model="query.signStart"/>至<input id="signedEndTime" class="input"
+                                                                                         onClick="WdatePicker({minDate:'#F{$dp.$D(\'signedStartTime\')}'})"
+                                                                                         ng-model="query.signEnd"/></td>
+                    </tr>
+                    <tr>
+                        <td class="tlt">验证码：</td>
+                        <td id="veriCode"><input class="input" ng-model="query.code"/>&nbsp;&nbsp;&nbsp;<img id="img-code"
+                                                                                                             alt="验证码"/><a
+                                ng-click="refreshCode()">看不清？</a></td>
+                        <td class="tlt"></td>
+                        <td></td>
+                    </tr>
+                </table>
+            </div>
+            <div id="searchBtn"><a class="button yellow tiny" ng-click="submit()">搜索</a></div>
+            <div id="clearfloat"></div>
+            <!-- 查询结果区域 -->
+            <div class="list">
+                <div class="noResult" ng-if="lists.length==0;">
+                    没有满足条件的合同公告信息！
+                </div>
+                <div ng-repeat="list in lists" ng-class="{'li even':$even,'li odd':$odd}">
+                    <div class="contractName">
+                        <a tipsy class="ellipsis" title="{{list.itemName}}"
+                           href="//www.ccgp-chongqing.gov.cn/contractpost/manage_toContractViewPage.action?updateId={{list.id}}"
+                           target="_blank">{{list.itemName}}</a>
+                    </div>
+                    <div tipsy class="ellipsis signedTime" title="{{list.signedDate}}">签订时间：{{list.signedDate |
+                        gmDate:"yyyy-MM-dd"}}
+                    </div>
+                    <div tipsy class="ellipsis publishTime" title="{{list.announcementTime}}">发布时间：{{list.announcementTime |
+                        gmDate:"yyyy-MM-dd"}}
+                    </div>
+                    <div tipsy class="ellipsis purchaseMan" title="{{list.stockOrgName}}">采购人：{{list.stockOrgName}}</div>
+                    <div tipsy class="ellipsis supplier" title="{{list.providerOrgName}}">供应商：{{list.providerOrgName}}</div>
+                </div>
+            </div>
+            <!-- 分页显示控制区域 -->
+            <div id="pageCheck" gmsoft-pagination items-per-page="query.pageSize" total-items="totalItems"
+                 current-page="query.current"></div>
+        </div>
+    </div>
+</div>
+<!--[if lte IE 7]>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/json/json2.js?t=1775187653"></script>
+<![endif]-->
+<!--[if lt IE 9]>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/es5-shim/last/es5-shim.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/html5/html5shiv.js?t=1775187653"></script>
+<![endif]-->
+<script>
+    if (typeof jQuery == 'undefined') {
+        document.write(
+            '<script src="//www.ccgp-chongqing.gov.cn/gmsoft\/lib\/jquery\/last\/jquery.js?t=1775187653"><\/script>' +
+            '<script src="//www.ccgp-chongqing.gov.cn/gmsoft\/lib\/jquery-patch\/jquery-migrate-plugin\/last\/jquery-migrate.js?t=1775187653"><\/script>'
+        );
+    }
+</script>
+<script src="//www.ccgp-chongqing.gov.cn/contractpost/js/lodash.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/goTop/gotop.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/jquery-plugin/jquery.msgbox/last/jquery.msgbox.i18n.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/jquery-plugin/jquery.msgbox/last/jquery.msgbox.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/jquery-plugin/jquery.upload/jquery.upload.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/alertUtil/last/alert.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/jquery-plugin/jquery.blockUI/last/jquery.blockUI.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/jquery-plugin/jquery.searchHighlight/last/jquery.searchHighlight.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/mydate97/last/WdatePicker.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/placeholder/last/placeholders.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/jquery-plugin/jquery.tipsy/last/jquery.tipsy.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/jquery-patch/jquery-param-patch/jquery-param-patch.js?t=1775187653"></script>
+<script type="text/javascript" src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/angular/last/angular.js?t=1775187653"></script>
+<script type="text/javascript"
+        src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/angular-third-party/ui-bootstrap/last/ui-bootstrap-tpls.js?t=1775187653"></script>
+<script type="text/javascript"
+        src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/angular-third-party/ui-gmsoft/last/ui-gmsoft.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/angular-third-party/verify.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/angular/last/angular-messages.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/zTree/last/jquery.ztree.core.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/zTree/last/jquery.ztree.exhide.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/gmsoft/lib/pinyin/pinyin.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/contractpost/js/include/header.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/contractpost/js/base64/base64.min.js?t=1775187653"></script>
+
+<script src="//www.ccgp-chongqing.gov.cn/gec/lib/tongji.baidu.js?t=1775187653"></script>
+<script src="//cdn.ccgp-chongqing.gov.cn/auth-sdk/1.5.0/token-interceptor.iife.js?t=1775187653"></script>
+<script src="//www.ccgp-chongqing.gov.cn/contractpost/js/interceptor/errorHandler.interceptor.js?t=1775187653"></script>
+
+<script src="//www.ccgp-chongqing.gov.cn/contractpost/js/home/home.js?t=1775187653"></script>
+</body>
+</html>
+<!-- 公用页尾区域 -->
+<div class="footer">
+    <link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/gmsoft/css-lib/common/last/common.css?t=1775187653">
+    <link rel="stylesheet" href="//www.ccgp-chongqing.gov.cn/contractpost/css/inlcude/footer.css?t=1775187653">
+    <div class="footer-body">
+        <iframe src="//www.ccgp-chongqing.gov.cn/parts/footer/footer.html"
+                style="width:100%; height: 127px;display:block;" scrolling="no"
+                frameborder="no"></iframe>
+    </div>
+</div>
+

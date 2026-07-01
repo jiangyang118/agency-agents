@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE10" />
+<title>中国招标投标公共服务平台</title>
+<meta name="keywords"content="中国招标投标公共服务平台,招标投标公共服务平台,招投标公共服务平台,电子招标,电子招投标,中国招标,中国投标,公共服务平台,公共平台,招标公告,评标公示,中标公告,招投标法规,行政监督,平台互联。">
+<meta name="description"content="中国招标投标公共服务平台为招标投标交易平台和当事人提供市场公共信息服务，实现市场信息汇集、共享、动态、公开，为调控和监督市场秩序和配合社会进行社会监督提供数据支持。"> 	
+<link rel="SHORTCUT ICON" href="https://bulletin.cebpubservice.com//resource/ceb/images/bidder.ico" />
+<link type="text/css" rel="stylesheet" href="https://bulletin.cebpubservice.com//resource/ceb/css/style.css?ver=1"/>
+<link type="text/css" rel="stylesheet" href="https://bulletin.cebpubservice.com//resource/ad/css/pic_tab2.css">
+<link type="text/css" rel="stylesheet" href="https://bulletin.cebpubservice.com//QRcode.css">
+<script src="//g.alicdn.com/frontend-lib/frontend-lib/2.3.74/antidom.js"></script><script src="//o.alicdn.com/frontend-lib/common-lib/jquery.min.js"></script><script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/jquery-2.0.0.min.js" charset="utf-8"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/DatePicker/WdatePicker.js" charset="utf-8"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/DatePicker/calendar.js" charset="utf-8"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/jq_scroll.js" charset="utf-8"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/flexpaper_flash.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/layer/layer.js"></script>
+<script type="text/javascript" src="https://dup.baidustatic.com/js/ds.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ad/js/pic_tab.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/tripledes.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/mode-ecb.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/pdfjs-dist/build/pdf.js"></script>
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/qrcode.js" charset="utf-8"></script>
+<script type="text/javascript">
+	$(document).ready(function(){
+		$("#scrollDiv").Scroll({line:1,speed:500,timer:2000,up:"but_up",down:"but_down"});
+	});
+</script>
+<script>
+	var _hmt = _hmt || [];
+	(function() {
+		var hm = document.createElement("script");
+		hm.src = "https://hm.baidu.com/hm.js?da6ebc493961b944c4bf10a22517a198";
+		var s = document.getElementsByTagName("script")[0]; 
+		s.parentNode.insertBefore(hm, s);
+	})();
+</script>
+<script>	
+	Date.prototype.Format = function(fmt)
+	{
+		//author: meizz
+		var o =
+			{
+				"M+" : this.getMonth() + 1, //月份
+				"d+" : this.getDate(), //日
+				"H+" : this.getHours(), //小时
+				"m+" : this.getMinutes(), //分
+				"s+" : this.getSeconds(), //秒
+				"q+" : Math.floor((this.getMonth() + 3) / 3), //季度
+				"S" : this.getMilliseconds() //毫秒
+			};
+		if (/(y+)/.test(fmt))
+			fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+		for (var k in o)
+			if (new RegExp("(" + k + ")").test(fmt))
+				fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+		return fmt;
+	}
+
+	Date.prototype.addDays = function(d)
+	{
+		this.setDate(this.getDate() + d);
+	};
+
+	Date.prototype.minusDays = function(d)
+	{
+		if(d==3||d==7){
+			this.setDate(this.getDate() - d+1);
+		}else{
+			this.setDate(this.getDate() - d);
+		}
+	};	
+
+	Date.prototype.addWeeks = function(w)
+	{
+		this.addDays(w * 7);
+	};
+
+	Date.prototype.addMonths= function(m)
+	{
+		var d = this.getDate();
+		this.setMonth(this.getMonth() + m);
+		if (this.getDate() < d)
+			this.setDate(0);
+	};
+
+	Date.prototype.minusMonths= function(m)
+	{
+		var d = this.getDate();
+		this.setMonth(this.getMonth() - m);
+		if (this.getDate() < d)
+			this.setDate(0);
+	};
+
+	Date.prototype.addYears = function(y)
+	{
+		var m = this.getMonth();
+		this.setFullYear(this.getFullYear() + y);
+		if (m < this.getMonth())
+		{
+			this.setDate(0);
+		}
+	};
+</script> 
+<script type="text/javascript" src="https://bulletin.cebpubservice.com//resource/ceb/js/detail_Encryption.js" charset="utf-8"></script></head>
+
+<body>
+  <!--top begin-->
+  <div class="top">
+	<div class="contents clear">
+		<div class="topl fl">
+		</div>
+		<div class="topr fr">
+			<p><a href="http://www.cebpubservice.com/" target="_blank" rel="noopener noreferrer">首页</a><span>&nbsp;|&nbsp;</span>
+				   <a href="http://www.cebpubservice.com/low/us/index.shtml">联系我们</a>
+			</p>
+		</div>
+	</div>
+</div>
+ 
+    <!--top end-->
+    <!--banner begin-->
+    <div class="banner">
+	 <img src="https://bulletin.cebpubservice.com//resource/ceb/images/banner.png" border="0" usemap="#Map"/>
+	 <map name="Map">
+		<area shape="rect" coords="598,172,988,199" href="http://www.cebpubservice.com/ctpsp_policylaw/jsp/zz/policies_info.jsp?documentId=d781730fb00947299d1202204d7bdc60" target="_blank" rel="noopener noreferrer">
+		<area shape="rect" coords="1031,169,1243,195" href="http://bulletin.cebpubservice.com/tools/bulletin-info.rar" target="_blank" rel="noopener noreferrer">
+	 </map>
+</div>
+<div class="banner_btn_pos" style="display:none">
+	<div class="banner_btn">
+		<a href="https://bulletin.cebpubservice.com/service/ " target="_blank" rel="noopener noreferrer"><img src="https://bulletin.cebpubservice.com//resource/ceb/images/login_btn.jpg"/></a>
+		<a href="https://bulletin.cebpubservice.com/service/userRegister.do?goAdd" target="_blank" rel="noopener noreferrer"><img src="https://bulletin.cebpubservice.com//resource/ceb/images/registered_btn.jpg"/></a>
+	</div>
+</div>
+
+ 
+      <!--banner end-->
+      <!--nav begin-->
+      <div class="nav">
+	<div class="contents">
+		<ul class="clear">
+			<li><a href="https://bulletin.cebpubservice.com/" class="on">专栏首页</a></li>
+			<!--<li><a href="https://bulletin.cebpubservice.com/guide.html">发布指南</a></li>-->				
+			<li><a href="https://bulletin.cebpubservice.com/tools.html">发布工具</a></li>
+			<li><a href="https://bulletin.cebpubservice.com/media.html">发布媒介</a></li>
+			<!--<li><a href="https://bulletin.cebpubservice.com/standard.html">数据规范</a></li>-->
+			<li><a href="https://bulletin.cebpubservice.com/consult.html">问题清单</a></li>
+			<li><a href="http://ctbpsp.com/">搜索引擎</a></li>
+		</ul>
+	</div>
+</div>
+ 
+        <!--nav end-->
+
+        <!--content begin-->
+        <div class="con contents">
+          <div class="local_tit">
+            <p>
+              <span>专栏首页</span>
+              >
+                中标结果公示
+            </p>
+          </div>
+          <div class="mian_list">
+            <div class="mian_list_02">
+              <h3>四川新华物业攀枝花分公司2023-2024年（炳草岗）智慧食堂外包服务项目中选结果公示</h3>
+              <p>
+                <span class="Anti_counterfeiting" style="color: rgba(0,0,0,0.5);">发布日期：
+                    2023年07月19日</span>
+                <span>发布媒介：中国招标投标公共服务平台</span>
+                <span>来源渠道：发布工具</span>
+                <span><a                       href="#"
+                       class="link_01" target="_blank">原文链接地址
+                  </a></span>
+              </p>
+            </div>
+
+
+            <div class="mian_list_03" index="8a94948388d1782c01896d07ae405c63" style="position: relative;">
+              <!--小程序 二维码-->
+              <div class="PublicAddress"
+                style="border:1px solid #ccc;width: 400px;height: 315px;position: absolute;left:83%;top: 31%;margin:-150px 0 0 -250px;display:block;background:rgba(0,0,0,0.7);color:#fff;">
+                <div class="is-loading">
+                  <div class="curtain">
+                    <div class="loader">
+                    </div>
+                  </div>
+                </div>
+                <div id="loadingContent" style="position:absolute;width:100%;">
+                  <p style="width:100%;text-align: center;float: left;line-height: 30px;height: 30px;margin-bottom: 0;">
+                    <span class="time" style="position: absolute;right: 40px;">本广告将在（5s）后关闭</span>
+                    <span style="position: absolute;right:0;top:0;display:none;" class="close">
+                      <a href="javascript:;" style="color: #fff;font-weight: bold;font-size: 28px;">×</a>
+                    </span>
+                  </p>
+                  <p style="text-align: center;font-size: 21px;margin-top:15px;margin-bottom: 20px;padding:0 10px 0 10px;"
+                    id="Tips">微信扫码开通国家平台公告订阅推送服务</p>
+                  <div class="CodeImg"
+                    style="width:40%;height:160px;margin:0 auto;position: relative;padding: 10px;background: #fff;border: 2px solid #fff;border-radius: 5px;margin-bottom: 8px;">
+                    <!-- <span class="refresh" style="display:none"></span> -->
+                   	<img id="qrcodeImg" width="100%">
+                  </div>
+                  <div class="bg"
+                    style="background-image:url('https://bulletin.cebpubservice.com//resource/ceb/images/CodeLogo.png');height:40px;background-size: 60% 100%;background-repeat: no-repeat;background-position: center;">
+                  </div>
+                </div>
+              </div>
+              <!--end -->
+              <div class="tit_bt1">
+                <div class="contact" id="contact">联系招标人\招标代理机构</div>
+                <p><i>01</i>&nbsp;&nbsp;公示内容<img src="https://bulletin.cebpubservice.com//resource/ceb/images/line_01.png"></p>
+                <!--
+						-->
+              </div>
+              <div class="pdf_wraper" style="width: 100%;height: 660px;">
+                <iframe src="https://bulletin.cebpubservice.com//resource/ceb/js/pdfjs-dist/web/viewer.html?file=" frameborder="0"
+                  width="100%" height="100%" id="iframe"></iframe>
+              </div>
+               <script type="text/javascript">
+                function getCookie(name) {
+                  var arr = document.cookie.match(new RegExp("(^| )" + name + "=([^;]*)(;|$)"));
+                  if (arr != null) return (arr[2]); return null;
+                }
+                //删cookie
+                function delCookie(name) {
+                  var exp = new Date();
+                  exp.setTime(exp.getTime() - 1);
+                  var cval = getCookie(name);
+                  if (cval != null) document.cookie = name + "=" + cval + ";expires=" + exp.toGMTString();
+                }
+                //开关 小程序二维码
+                var IsShow = true;
+                //var IsShow=false;
+                if (IsShow) {
+                 	var ids=(Math.random()*10000000).toString(16).substr(0,4)+'-'+(new Date()).getTime()+'-'+Math.random().toString().substr(2,5);
+					a=getCookie("PublicAddress");
+					var Id=$('.mian_list_03').attr("index")
+					var title=$(".mian_list_02 h3").html();
+					var string = title.replace(/[\~|\`|\!|\@|\#|\$|\%|\^|\&|\*|\(|\)|\_|\+|\=|\||\\|\[|\]|\{|\}|\;|\:|\"|\'|\,|\<|\.|\>|\/|\?]/g,"");
+					var str=string.substring(0,12)
+					c_start=document.cookie.indexOf("PublicAddress");
+                  $.ajax({
+								type:"get",
+								url:'https://bulletin.cebpubservice.com/oauthCenter/qrCode/'+ids,
+								 data:{
+									"bulletinId":Id,
+									"bulletinTitle":str
+								},
+								success:function(data){
+									$("#qrcodeImg").attr("src",data.qrUrl)
+									setTimeout(function(){
+										$('.close').show()
+										$(".time").hide()
+									},5000)
+									var d=5
+									time=window.setInterval(function(){
+										d--
+										if(d==0){
+											window.clearInterval(time);
+											 var dom=document.getElementById("contact")
+											dom.onclick = function(){
+												contact()
+											}
+										}else{
+											$(".time").html('本广告将在（'+d+'s）后关闭   ')	
+										}
+									},1000)
+										t = setInterval(pollingImg, 1500);
+								},
+								 error:function(e){
+									var d=5
+									time=window.setInterval(function(){
+										d--
+										if(d==0){
+											window.clearInterval(time);   
+										}else{
+											$(".time").html('本广告将在（'+d+'s）后关闭   ')	
+										}
+									},1000)
+									setTimeout(function(){
+											$('.close').show()
+											$(".time").hide()
+									},5000)
+									 return
+								 }
+							})
+							$(".PublicAddress").show()
+						}else{
+								$(".PublicAddress").hide()
+						}
+                //关闭
+                $('.close a').click(function () {
+                  $('.PublicAddress').hide()
+                  window.clearInterval(t);
+                })
+                function contact() {
+                  var t = setInterval(pollingImg, 1500);
+                  $(".PublicAddress").show();
+                  $("#loadingContent").hide();
+                  $(".is-loading").show();
+                  $('.refresh').hide();
+                  $('.CodeImg img').css({
+                    'filter': 'blur(0px)'
+                  })
+                  setTimeout(function () {
+                    $("#loadingContent").show();
+                    $(".is-loading").hide();
+                    $("#Tips").html("微信扫描下方二维码，手机即刻获取联系方式")
+                  }, 1000);
+                  setTimeout(function () {
+                    window.clearInterval(t);
+                    closepolling();
+                  }, 60000)
+                }
+                //1分钟后关闭轮询
+                function closepolling() {
+                  window.clearInterval(t);
+                  // $("#Tips").html("二维码已失效，请刷新二维码");
+                  // $('.refresh').show();
+                  // $('.CodeImg img').css({
+                  // 	'filter': 'blur(2px)'
+                  // })
+                }
+                setTimeout(function () {
+                  window.clearInterval(t);
+                  closepolling()
+                }, 60000)
+                $('.refresh').click(function () {
+                  t = setInterval(pollingImg, 1500);
+                  $(".PublicAddress").show();
+                  $("#loadingContent").hide();
+                  $(".is-loading").show();
+                  $('.refresh').hide();
+                  $('.CodeImg img').css({
+                    'filter': 'blur(0px)'
+                  })
+                  setTimeout(function () {
+                    $("#loadingContent").show();
+                    $(".is-loading").hide();
+                    $("#Tips").html("微信扫码，手机也能看公告")
+                  }, 1000);
+                  setTimeout(function () {
+                    window.clearInterval(t);
+                    closepolling()
+                  }, 60000)
+                })
+                function pollingImg() {
+						$.ajax({
+							type: "get",
+							cache: false,
+							url: 'https://bulletin.cebpubservice.com/oauthCenter/qrScanStatus/' + ids,
+							success: function (data) {
+								console.log(data)
+								if (data.scanStatus == "1") {
+									$(".PublicAddress").hide()
+									var name = 'PublicAddress';
+									var value = '已登录'
+									var exp = new Date();
+									exp.setTime(exp.getTime() + 1 * 24 * 3600 * 1000);//过期时间1天
+									document.cookie = name + "=" + escape(value) + ";expires=" + exp.toGMTString() + ";path=/";
+									window.clearInterval(t);
+								}
+							},
+							error: function (e) {
+								return
+							}
+						})
+					}
+              </script>
+            </div>
+            <div class="mian_list_04">
+              <div class="tit_bt1">
+                <p><i>02</i>&nbsp;&nbsp;监督部门<img src="https://bulletin.cebpubservice.com//resource/ceb/images/line_01.png" /></p>
+                <p class="mian_list_04_text"><span>
+                    四川省通信产业服务有限公司攀枝花市分公司纪委办公室
+                  </span></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!--content end-->
+
+        <!--footer begin-->
+        <!--<div class="footer contents">
+	<div class="fastNav clear">
+		<h3 class="fl">快速导航</h3>
+		<div class="nav_1 fl">
+			<select onchange="if(this.options[this.selectedIndex].value!=1){window.open(this.options[this.selectedIndex].value)}"> 
+				<option value="1">--指导单位--</option>
+				<option value="http://fgs.ndrc.gov.cn/">国家发展和改革委员会法规司</option>
+				<option value="http://www.ctba.org.cn/">中国招标投标协会</option>
+			</select>
+		</div>
+		<div class="nav_1 fl">
+			<select onchange="if(this.options[this.selectedIndex].value!=1){window.open(this.options[this.selectedIndex].value)}">
+				<option value="1">--国家部委--</option>
+				<option value="http://www.miit.gov.cn/">中华人民共和国工业和信息化部</option>
+				<option value="http://www.ccdi.gov.cn/">中华人民共和国监察部</option>
+				<option value="http://www.mohurd.gov.cn/">中华人民共和国住房和城乡建设部</option>
+				<option value="http://www.moc.gov.cn/">中华人民共和国交通运输部</option>
+				<option value="http://www.mwr.gov.cn/">中华人民共和国水利部</option>
+				<option value="http://www.mofcom.gov.cn/">中华人民共和国商务部</option>
+			</select>
+		</div>
+		<div class="nav_1 fl">
+			<select onchange="if(this.options[this.selectedIndex].value!=1){window.open(this.options[this.selectedIndex].value)}">
+				<option value="1">--交易平台--</option>
+				<option value="http://www.ah-inter.com/">安徽省招标集团股份有限公司</option>
+				<option value="http://www.bitbid.cn/">比比网电子招标投标交易平台</option>
+				<option value="http://jyzx.dfmbidding.com/">东风招投标交易中心</option>
+				<option value="http://www.gsebidding.com/">甘肃省政府投资项目电子招投标交易平台</option>
+				<option value="http://www.e-bidding.org/">国信阳光电子招投标平台</option>
+				<option value="http://www.ebidding.com/">国义招标采购平台</option>
+				<option value="http://www.sunbidding.com/">河南阳光电子招标采购交易平台</option>
+				<option value="http://www.hbggzy.cn/">湖北省公共资源电子交易平台</option>
+				<option value="http://www.szyc99.cn/index/transaction/">江苏省机电设备招标投标交易平台</option>
+				<option value="http://www.lyos.com.cn/">洛阳市服务外包公共信息平台</option>
+				<option value="http://www.njhwzbb.com">南京市货物招标投标监督平台</option>
+				<option value="http://www.sxdzzb.com/">山西伟拓电子招标投标交易平台</option>
+				<option value="http://www.tzztb.com/">台州公共资源交易中心网</option>
+				<option value="http://www.wiscobidding.com.cn/">武钢电子招标投标平台</option>
+				<option value="http://www.jy.whzbtb.com/">武汉市建设工程招标投标交易平台</option>
+				<option value="http://sspmc.ebidding.net.cn/">西南项管电子招标投标系统</option>
+				<option value="http://www.ebidding.cn/">阳光高采</option>
+				<option value="http://www.etrading.cn/">阳光云采</option>
+				<option value="http://www.youzhicai.com/">优质采电子交易平台</option>
+				<option value="http://www.zcjb.com.cn/">招采进宝平台</option>
+				<option value="http://www.zhaotx.cn/">招天下全流程电子招标采购平台</option>
+				<option value="http://www.cpeinet.com.cn/">中国电力设备信息网电子商务平台</option>
+				<option value="https://ebidding.sinopec.com/">中国石化电子招标投标交易网</option>
+				<option value="http://www.coc-ebidding.com/ZHJ_Web/">中海建公共资源电子招投标交易网</option>
+				<option value="http://bid.aited.cn/">中航招标网</option>
+				<option value="http://www.zmzb.com/">中煤招标网</option>
+				<option value="http://www.jtsww.com/">建投商务网</option>
+				<option value="http://www.zybtp.com">中原招采网</option>				
+			</select>
+		</div>
+		<div class="nav_1 fl">
+			<select onchange="if(this.options[this.selectedIndex].value!=1){window.open(this.options[this.selectedIndex].value)}">
+				<option value="1">--友情链接--</option>
+				<option value="http://www.ggzy.gov.cn/">全国公共资源交易平台</option>
+				<option value="http://www.zbsonline.com/">招标师在线</option>
+				<option value="http://www.chinabidding.com.cn/">中国采购与招标网</option>
+				<option value="http://www.caigou2003.com/">政府采购信息网</option>
+				<option value="http://www.crd.net.cn/">中国改革报</option>
+				<option value="http://www.ctw.net.cn/">中国招标周刊</option>
+				<option value="http://www.cfen.com.cn/web/meyw/node_7710.htm">中国政府采购报</option>
+				<option value="http://zbcggl.ctba.org.cn/">招标采购管理</option>
+				<option value="http://www.100njz.com">百年建筑</option>
+			</select>
+		</div>
+	</div>
+
+	<ul class="bomLink clear">
+		<li><a href="#">平台简介</a>|</li>
+		<li><a href="#">联系我们</a>|</li>
+		<li><a href="#">广告服务</a>|</li>
+		<li><a href="#">招聘信息</a>|</li>
+		<li><a href="#">网站地图</a>|</li>
+		<li><a href="#">版权声明</a>|</li>
+		<li><a target="_blank" href="https://weibo.com/u/5883637562" rel="noopener noreferrer">公司微博</a>|</li>
+		<li><a target="_blank" href="http://blog.sina.com.cn/u/5883637562" rel="noopener noreferrer">公司博客</a></li>
+	</ul>
+	
+	<div class="ft">
+		<p>
+			<span>公司总机：010-88484118</span>
+			<span>传真：010-88484119</span>
+		</p>
+		<p>
+			<a href=""><img src="https://bulletin.cebpubservice.com//resource/ceb/images/ghs.png"/><span class="ghs_icon">京公网安备 11010802020185号</span></a>
+			<span><a href="https://beian.miit.gov.cn/" target="_blank">京ICP备15011138号</a></span>
+			<span>版权所有：中国招标公共服务平台有限公司</span>
+			<span><img src="https://bulletin.cebpubservice.com//resource/ceb/images/pic.gif"/></span>
+		</p>
+	</div>
+</div>
+--> 
+          <iframe src="https://bulletin.cebpubservice.com/footer.html" style="width:100%;overflow:hidden;height:330px;"
+            frameborder="no" scrolling="no"></iframe>
+          <!--footer end-->
+
+          <!--<div style="width:110px;position: fixed; font-size: 12px;top: 100px;right:0px;right: 40px;display: block;z-index: 1000;" class="ad_R_one">
+	<img class="close_R_one" src="https://bulletin.cebpubservice.com//resource/ad/img/close.png" style="position: absolute;right: 0;cursor: pointer;opacity: 0.5;width: 10px;height: 10px;">
+	<script>
+		(function() {
+			var s = "_" + Math.random().toString(36).slice(2);
+			document.write('<div id="' + s + '"></div>');
+			(window.slotbydup=window.slotbydup || []).push({
+				id: '5874929',
+				container: s,
+				size: '110,110',
+				display: 'inlay-fix'
+			});
+		})();
+	</script>
+</div>-->
+<!-- 右侧悬浮广告一END -->
+<div style="width:110px;position: fixed; font-size: 12px;top: 220px;right:0px;right: 40px;display: block;z-index: 1000;" class="ad_R_two">
+	<img class="close_R_two" src="https://bulletin.cebpubservice.com//resource/ad/img/close.png" style="position: absolute;right: 0;cursor: pointer;opacity: 0.5;width: 10px;height: 10px;">
+	<!-- 广告位：T2-公告公示详情-右侧广告位2 -->
+	<script>
+		(function() {
+			var s = "_" + Math.random().toString(36).slice(2);
+			document.write('<div id="' + s + '"></div>');
+			(window.slotbydup=window.slotbydup || []).push({
+				id: '5874930',
+				container: s,
+				size: '110,110',
+				display: 'inlay-fix'
+			});
+		})();
+	</script>
+</div>
+<!-- 右侧悬浮广告二END -->
+<div style="width:110px;position: fixed; font-size: 12px;top: 340px;right:0px;right: 40px;display: block;z-index: 1000;" class="ad_R_three">
+	<img class="close_R_three" src="https://bulletin.cebpubservice.com//resource/ad/img/close.png" style="position: absolute;right: 0;cursor: pointer;opacity: 0.5;width: 10px;height: 10px;">
+	<!-- 广告位：T3-公告公示详情-右侧广告位3 -->
+	<script>
+		(function() {
+			var s = "_" + Math.random().toString(36).slice(2);
+			document.write('<div id="' + s + '"></div>');
+			(window.slotbydup=window.slotbydup || []).push({
+				id: '5874932',
+				container: s,
+				size: '110,110',
+				display: 'inlay-fix'
+			});
+		})();
+	</script>
+</div>
+<!-- 右侧悬浮广告三END -->
+<div style="width:110px;position: fixed; font-size: 12px;top: 460px;right:0px;right: 40px;display: block;z-index: 1000;" class="ad_R_four">
+	<img class="close_R_four" src="https://bulletin.cebpubservice.com//resource/ad/img/close.png" style="position: absolute;right: 0;cursor: pointer;opacity: 0.5;width: 10px;height: 10px;">
+	<script>
+		(function() {
+			var s = "_" + Math.random().toString(36).slice(2);
+			document.write('<div id="' + s + '"></div>');
+			(window.slotbydup=window.slotbydup || []).push({
+				id: '5874933',
+				container: s,
+				size: '110,110',
+				display: 'inlay-fix'
+			});
+		})();
+	</script>
+</div>
+<!-- T4 -->
+<!-- 右侧悬浮广告四END -->
+
+<!--<div style="width:110px; position: fixed; font-size: 12px;top:100px!important;left: 40px;display: block;z-index: 1000; " class="ad_L_one">
+	<img class="close_L_one" src="https://bulletin.cebpubservice.com//resource/ad/img/close.png" style="position: absolute;right: 0;cursor: pointer;opacity: 0.5;width: 10px;height: 10px;">
+	<script>
+		(function() {
+			var s = "_" + Math.random().toString(36).slice(2);
+			document.write('<div id="' + s + '"></div>');
+			(window.slotbydup=window.slotbydup || []).push({
+				id: '5874933',
+				container: s,
+				size: '110,110',
+				display: 'inlay-fix'
+			});
+		})();
+	</script>
+</div>-->
+<!-- 左侧悬浮广告一END -->
+
+<div style="width:110px; position: fixed; font-size: 12px;top:220px!important;left: 40px;display: block;z-index: 1000; " class="ad_L_two">
+	<img class="close_L_two" src="https://bulletin.cebpubservice.com//resource/ad/img/close.png" style="position: absolute;right: 0;cursor: pointer;opacity: 0.5;width: 10px;height: 10px;">
+	<!-- 广告位：S2-公告公示详情-左侧广告位2 -->
+	<script>
+		(function() {
+			var s = "_" + Math.random().toString(36).slice(2);
+			document.write('<div id="' + s + '"></div>');
+			(window.slotbydup=window.slotbydup || []).push({
+				id: '5874926',
+				container: s,
+				size: '110,110',
+				display: 'inlay-fix'
+			});
+		})();
+	</script>
+</div>
+<!-- 左侧悬浮广告二END -->
+<div style="width:110px; position: fixed; font-size: 12px;top:340px!important;left: 40px;display: block;z-index: 1000; " class="ad_L_three">
+	<img class="close_L_three" src="https://bulletin.cebpubservice.com//resource/ad/img/close.png" style="position: absolute;right: 0;cursor: pointer;opacity: 0.5;width: 10px;height: 10px;">
+	<!-- 广告位：S3-公告公示详情-左侧广告位3 -->
+	<script>
+		(function() {
+			var s = "_" + Math.random().toString(36).slice(2);
+			document.write('<div id="' + s + '"></div>');
+			(window.slotbydup=window.slotbydup || []).push({
+				id: '5874927',
+				container: s,
+				size: '110,110',
+				display: 'inlay-fix'
+			});
+		})();
+	</script>
+</div>
+<!-- 左侧悬浮广告三END -->
+<div style="width:110px; position: fixed; font-size: 12px;top:460px!important;left: 40px;display: block;z-index: 1000; " class="ad_L_four">
+	<img class="close_L_four" src="https://bulletin.cebpubservice.com//resource/ad/img/close.png" style="position: absolute;right: 0;cursor: pointer;opacity: 0.5;width: 10px;height: 10px;">
+	<script>
+		(function() {
+			var s = "_" + Math.random().toString(36).slice(2);
+			document.write('<div id="' + s + '"></div>');
+			(window.slotbydup=window.slotbydup || []).push({
+				id: '5874928',
+				container: s,
+				size: '110,110',
+				display: 'inlay-fix'
+			});
+		})();
+	</script>
+</div>
+<!-- s4 -->
+<!-- 左侧悬浮广告四END -->
+
+<script type="text/javascript ">
+	//广告位位置调整
+	window.onload=function(){
+			ChengPostion()
+	}
+	window.onresize=function(){
+			ChengPostion()
+	}
+	function ChengPostion(){
+			var adLTwo=$(window).width()-1000
+				$(".ad_L_two").css({
+					left:adLTwo/2-110+"px"
+				})
+			var adLThree=$(window).width()-1000
+				$(".ad_L_three").css({
+					left:adLThree/2-110+"px"
+			})
+			var adRTwo=$(window).width()-1000
+				$(".ad_R_two").css({
+					right:adRTwo/2-110+"px"
+				})
+			var adRThree=$(window).width()-1000
+				$(".ad_R_three").css({
+					right:adRThree/2-110+"px"
+				})
+			var adLFour=$(window).width()-1000
+				$(".ad_L_four").css({
+					left:adLFour/2-110+"px"
+				})
+			var adRFour=$(window).width()-1000
+				$(".ad_R_four").css({
+					right:adRFour/2-110+"px"
+				})
+	}
+	/*首页右侧悬浮窗*/
+	$(function() {
+		$(".close_R_one").click(function() {
+			$(".ad_R_one").hide();
+		});
+		$(".close_R_two").click(function() {
+			$(".ad_R_two").hide();
+		});
+		$(".close_R_three").click(function() {
+			$(".ad_R_three").hide();
+		});
+		$(".close_R_four").click(function() {
+			$(".ad_R_four").hide();
+		});
+
+		$(".close_L_one").click(function() {
+			$(".ad_L_one").hide();
+		});
+		$(".close_L_two").click(function() {
+			$(".ad_L_two").hide();
+		});
+		$(".close_L_three").click(function() {
+			$(".ad_L_three").hide();
+		});
+		$(".close_L_four").click(function() {
+			$(".ad_L_four").hide();
+		});
+	});
+</script> 
+
+</body>
+
+</html>

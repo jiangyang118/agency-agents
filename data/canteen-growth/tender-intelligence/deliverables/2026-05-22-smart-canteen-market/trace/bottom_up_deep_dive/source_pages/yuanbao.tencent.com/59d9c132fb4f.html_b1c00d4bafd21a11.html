@@ -1,0 +1,92 @@
+<!doctype html><html translate="no"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,width=device-width,viewport-fit=cover"><title>元宝电脑版-随时随地唤起-支持一键划词搜索</title><link rel="icon" type="image/png" href="https://static.yuanbao.tencent.com/m/yuanbao-web/favicon_new@32.png"/><script>if (window.location?.pathname?.includes('image-share')) {
+      // 截图页不要加载 favico.ico
+      const relEl = document.createElement('link');
+      relEl.rel = 'icon';
+      relEl.href = 'data:,';
+      document.head.insertBefore(relEl, document.head.firstElementChild);
+    }</script><script>(function() {
+      function checkBrowserVersion() {
+        var userAgent = navigator.userAgent;
+        var temp;
+
+        // 放开百度搜索
+        if (userAgent.indexOf("Baiduspider/") > -1) {
+          return true;
+        }
+
+        // 搜狗使用的chrome内核版本为80
+        if (userAgent.indexOf("SGWebviewClient/") > -1) {
+          return true; // 放开搜狗
+        }
+
+        if (userAgent.indexOf("wxwork/") > -1) {
+          return true; // 放开企微 webview
+        }
+
+        if (userAgent.indexOf("YuanBao/") > -1) {
+          return true; // 放开元宝app
+        }
+
+        // 检测Edge
+        var isEdge = userAgent.indexOf("Edg/") > -1;
+        if (isEdge) {
+            temp = userAgent.match(/Edg\/(\d+)/);
+            if (temp && temp.length > 1) {
+                return parseInt(temp[1], 10) >= 84;
+            }
+        }
+
+        // 检测Firefox
+        var isFirefox = userAgent.indexOf("Firefox/") > -1;
+        if (isFirefox) {
+            temp = userAgent.match(/Firefox\/(\d+)/);
+            if (temp && temp.length > 1) {
+                return parseInt(temp[1], 10) >= 83;
+            }
+        }
+
+        // 检测Chrome
+        var isChrome = userAgent.indexOf("Chrome/") > -1 && userAgent.indexOf("Edg/") === -1; // 排除Edge
+        if (isChrome) {
+            temp = userAgent.match(/Chrome\/(\d+)/);
+            if (temp && temp.length > 1) {
+                return parseInt(temp[1], 10) >= 84;
+            }
+        }
+
+        // 检测Safari
+        var isSafari = userAgent.indexOf("Safari/") > -1 && userAgent.indexOf("Chrome/") === -1; // 排除Chrome
+        if (isSafari) {
+            temp = userAgent.match(/Version\/(\d+\.\d+)/);
+            if (temp && temp.length > 1) {
+                return parseFloat(temp[1]) >= 14.1;
+            }
+        }
+
+        if (!!navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|IEMobile)/i)) {
+          // 没匹配到的移动端检测 replaceAll
+          return typeof String.prototype.replaceAll === "function";
+        } else {
+          // 没匹配到的PC端
+          return -1;
+        }
+      }
+
+      if (window.location.pathname.indexOf('/evt/newyear') !== 0) {
+        return; // 暂时不处理春节活动外的页面
+      }
+
+      var checkBrowser = checkBrowserVersion();
+
+      if (checkBrowser === -1) {
+        window.location.replace('/browser-support.html');
+      } else if (!checkBrowser) {
+        window.location.replace('/browser-upgrade.html');
+      }
+    })();</script><link rel="stylesheet" href="https://cdn-bot.hunyuan.tencent.com/97383.58b18d45647ff5c210d9.css"><link rel="stylesheet" href="https://cdn-bot.hunyuan.tencent.com/53752.58b18d45647ff5c210d9.css"><link rel="stylesheet" href="https://cdn-bot.hunyuan.tencent.com/evt/dl/index.58b18d45647ff5c210d9.css"></head><body><div id="app"></div><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/runtime.ac32b935d9b1c046cc03.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/vendor_react.407a532e9e202970ef77.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/vendor_crypto_js.e91e4392bc53abc6fefc.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/vendor_tencent_autotracker_beacon_oa.cc20eb661baf26e73999.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/vendor_tencent_qimeisdk_web.5920b6f306645033c24d.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/5425.2ec7533fdf25ef7ae1fd.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/61165.f416d0cb918cac486184.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/55898.c1564e2c0333a4e961ca.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/41900.7660219e1a46f44e4bc5.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/63620.3f25e3de1a2041aab704.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/62652.de1ac9aff59adc7e82c4.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/97383.397e863a18bd73bcd95c.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/87305.f62559d9504dcd737913.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/53752.28337320669e0d0c7c39.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/31952.622e248d868f42aa291c.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/92180.2bff251e10d251b5da24.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/63690.968c90bfd5971af8f233.js"></script><script crossorigin="anonymous" src="https://cdn-bot.hunyuan.tencent.com/evt/dl/index.56e729194cdfd27f130f.js"></script><script>if (!window.location?.href?.includes('newyear') && !window.location?.pathname?.includes('image-share')) {
+      const script = document.createElement('script');
+      script.src = 'https://captcha.gtimg.com/TCaptcha.js';
+      script.crossOrigin = 'anonymous';
+      script.async = true;
+      document.body.appendChild(script);
+    }</script></body></html>

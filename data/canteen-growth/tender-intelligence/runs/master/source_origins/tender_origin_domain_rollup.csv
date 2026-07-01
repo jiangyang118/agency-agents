@@ -1,0 +1,274 @@
+﻿origin_domain,origin_source_id,origin_source_name,origin_category,origin_access_level,candidate_count,unique_project_count,sample_project,sample_origin_url,next_action
+www.ccgp.gov.cn,ccgp_national,中国政府采购网,official_national,public_web_may_block_bot,407,6,,http://www.ccgp.gov.cn/news/202605/t20260512_26549039.htm,Prefer direct collection from this source and use aggregator only as discovery evidence.
+caigou.chinatelecom.com.cn,chinatelecom_procurement,中国电信阳光采购网,central_enterprise_procurement,public_web,235,137,,,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,224,5,,https://www.youzhicai.com/homeweb/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+ccgp.gov.cn,ccgp_national,中国政府采购网,official_national,public_web_may_block_bot,189,78,,,Prefer direct collection from this source and use aggregator only as discovery evidence.
+shangji.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,128,0,,https://shangji.youzhicai.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+cebpubservice.com,cebpubservice,中国招标投标公共服务平台,official_national,public_web,113,98,,,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.shitangzhaobiao.com.cn,shitangzhaobiao,食堂招标网,industry_tender_aggregator,public_web,110,0,,https://www.shitangzhaobiao.com.cn,Prefer direct collection from this source and use aggregator only as discovery evidence.
+cz.tj.gov.cn,tianjin_ccgp,天津市政府采购网,province_government_procurement,public_web,102,0,,http://cz.tj.gov.cn/zwgk_53713/jggk/ldxx/,Prefer direct collection from this source and use aggregator only as discovery evidence.
+ms.enorth.com.cn,,,,,100,0,,http://ms.enorth.com.cn/zmljl/bumen/caizhengju/,"Add source registry entry after manual verification, then run direct public collection."
+ggzy.gov.cn,ggzy_national,全国公共资源交易平台,official_national,public_web,86,48,,,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.zgdlzb.org.cn,zgdlzb,电力招标采购网,third_party_tender_aggregator,public_web,67,0,,http://www.zgdlzb.org.cn/mobile/news/202604/14/456671.html,Prefer direct collection from this source and use aggregator only as discovery evidence.
+plap.cn,plap,军队采购网,official_military_procurement,public_web_may_block_bot,58,36,,,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.creditchina.gov.cn,,,,,54,2,,http://www.creditchina.gov.cn/,"Add source registry entry after manual verification, then run direct public collection."
+tjgp.cz.tj.gov.cn,tianjin_ccgp,天津市政府采购网,province_government_procurement,public_web,51,0,,http://tjgp.cz.tj.gov.cn/,Prefer direct collection from this source and use aggregator only as discovery evidence.
+gcycloud.cn,,,,,50,0,,https://gcycloud.cn/gpmall-main-web/index?regionguid=20,"Add source registry entry after manual verification, then run direct public collection."
+js.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,50,0,,https://js.qianlima.com/zbcontent-602187450.html,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+tjgpc.zwfwb.tj.gov.cn,,,,,50,0,,http://tjgpc.zwfwb.tj.gov.cn,"Add source registry entry after manual verification, then run direct public collection."
+www.12371.cn,,,,,50,0,,https://www.12371.cn/special/20jsizqh/?mcpParams={},"Add source registry entry after manual verification, then run direct public collection."
+www.caigou2003.com,,,,,50,0,,http://www.caigou2003.com/,"Add source registry entry after manual verification, then run direct public collection."
+www.cfen.com.cn,,,,,50,0,,http://www.cfen.com.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.cgpnews.cn,,,,,50,0,,http://www.cgpnews.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.crcrfsp.org.cn,,,,,50,0,,https://www.crcrfsp.org.cn,"Add source registry entry after manual verification, then run direct public collection."
+xxtj.ccgp.gov.cn,ccgp_national,中国政府采购网,official_national,public_web_may_block_bot,50,0,,http://xxtj.ccgp.gov.cn/rone/SignOnServlet,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.ccgp-tianjin.gov.cn,,,,,45,0,,https://www.ccgp-tianjin.gov.cn,"Add source registry entry after manual verification, then run direct public collection."
+www.zhiliaobiaoxun.com,zhiliaobiaoxun,知了标讯,third_party_tender_aggregator,public_web,39,0,,https://www.zhiliaobiaoxun.com/_notice/service.html,Prefer direct collection from this source and use aggregator only as discovery evidence.
+chinaunicombidding.cn,chinaunicom_bidding,中国联通采购与招标网,central_enterprise_procurement,public_web,29,26,2023年中国联通河南郑州省委智慧餐厅购置项目单一来源采购需求公示,,Prefer direct collection from this source and use aggregator only as discovery evidence.
+vip.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,22,0,,https://vip.qianlima.com/rest/logout,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+zfwzgl.www.gov.cn,,,,,20,0,,https://zfwzgl.www.gov.cn/exposure/jiucuo.html?site_code=bm14000002&amp,"Add source registry entry after manual verification, then run direct public collection."
+www.cebpubservice.com,cebpubservice,中国招标投标公共服务平台,official_national,public_web,19,17,,http://www.cebpubservice.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+mp.weixin.qq.com,,,,,17,0,,https://mp.weixin.qq.com/cgi-bin/showqrcode?ticket=gQFd8TwAAAAAAAAAAS5odHRwOi8vd2VpeGluLnFxLmNvbS9xLzAyRWRwQk5Fa244V1AxMDAwMDAwN1MAAgSDElxaAwQAAAAA,"Add source registry entry after manual verification, then run direct public collection."
+gz.6pian.cn,,,,,16,0,,https://gz.6pian.cn,"Add source registry entry after manual verification, then run direct public collection."
+gz.zgjsks.com,,,,,16,0,,http://gz.zgjsks.com/,"Add source registry entry after manual verification, then run direct public collection."
+s4.cnzz.com,,,,,16,0,,https://s4.cnzz.com/z_stat.php?id=1278576797&async=1,"Add source registry entry after manual verification, then run direct public collection."
+tj.zhuangyi.com,,,,,16,0,,https://tj.zhuangyi.com/,"Add source registry entry after manual verification, then run direct public collection."
+www.021xbwl.com,,,,,16,0,,http://www.021xbwl.com,"Add source registry entry after manual verification, then run direct public collection."
+www.22v.cn,,,,,16,0,,http://www.22v.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.bekcoo.com,,,,,16,0,,http://www.bekcoo.com,"Add source registry entry after manual verification, then run direct public collection."
+www.imswork.com,,,,,16,0,,http://www.imswork.com/,"Add source registry entry after manual verification, then run direct public collection."
+www.piper-china.com,,,,,16,0,,http://www.piper-china.com,"Add source registry entry after manual verification, then run direct public collection."
+www.rzyuanfeng.cn,,,,,16,0,,http://www.rzyuanfeng.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.szrdcj.com,,,,,16,0,,http://www.szrdcj.com/,"Add source registry entry after manual verification, then run direct public collection."
+www.yfbzbw.com,,,,,16,0,,http://www.yfbzbw.com,"Add source registry entry after manual verification, then run direct public collection."
+www.yijiayizs.com,,,,,16,0,,http://www.yijiayizs.com,"Add source registry entry after manual verification, then run direct public collection."
+yfb_site.com,,,,,16,0,,http://yfb_site.com/,"Add source registry entry after manual verification, then run direct public collection."
+ctbpsp.com,ctbpsp,中国招标投标公共服务平台镜像域,official_national,public_web,15,13,上海市肺科医院智慧食堂项目中标公告,http://ctbpsp.com/,Prefer direct collection from this source and use aggregator only as discovery evidence.
+dxzhgl.miit.gov.cn,,,,,14,0,,https://dxzhgl.miit.gov.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.cqggzy.com,chongqing_ggzy,重庆市公共资源交易网,province_public_resource_exchange,public_web,14,0,,https://www.cqggzy.com/bszn/007009/007009005/20191009/8fc81c47-6ef5-4a6f-966c-1360506afdde.html,Prefer direct collection from this source and use aggregator only as discovery evidence.
+jx.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,12,0,,https://jx.qianlima.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+wp.qiye.qq.com,,,,,12,0,,https://wp.qiye.qq.com/qidian/3009111287/2f4d71486632e810cd50015dd0abfb76,"Add source registry entry after manual verification, then run direct public collection."
+www.yuncaitong.cn,yuncaitong,云采通高校采购联盟,education_procurement_platform,public_web,12,12,[招工2024C00184]六餐智慧食堂土建工程成交结果公告,https://www.yuncaitong.cn/api/publish/20M4TNKQSVDQH61T,Prefer direct collection from this source and use aggregator only as discovery evidence.
+ah.zhiliaobiaoxun.com,zhiliaobiaoxun,知了标讯,third_party_tender_aggregator,public_web,8,0,,https://ah.zhiliaobiaoxun.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+bj.zhiliaobiaoxun.com,zhiliaobiaoxun,知了标讯,third_party_tender_aggregator,public_web,8,0,,https://bj.zhiliaobiaoxun.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+gd.zhiliaobiaoxun.com,zhiliaobiaoxun,知了标讯,third_party_tender_aggregator,public_web,8,0,,https://gd.zhiliaobiaoxun.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+hb.zhiliaobiaoxun.com,zhiliaobiaoxun,知了标讯,third_party_tender_aggregator,public_web,8,0,,https://hb.zhiliaobiaoxun.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+hosp.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,8,0,,https://hosp.youzhicai.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+jl.zhiliaobiaoxun.com,zhiliaobiaoxun,知了标讯,third_party_tender_aggregator,public_web,8,0,,https://jl.zhiliaobiaoxun.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+js.zhiliaobiaoxun.com,zhiliaobiaoxun,知了标讯,third_party_tender_aggregator,public_web,8,0,,https://js.zhiliaobiaoxun.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+ln.zhiliaobiaoxun.com,zhiliaobiaoxun,知了标讯,third_party_tender_aggregator,public_web,8,0,,https://ln.zhiliaobiaoxun.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+passport.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,8,0,,https://passport.youzhicai.com,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+portal.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,8,0,,https://portal.youzhicai.com/pay-center/pay-page?chargesType=PTJCFW&sid=,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+sh.zhiliaobiaoxun.com,zhiliaobiaoxun,知了标讯,third_party_tender_aggregator,public_web,8,0,,https://sh.zhiliaobiaoxun.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+tj.zhiliaobiaoxun.com,zhiliaobiaoxun,知了标讯,third_party_tender_aggregator,public_web,8,0,,https://tj.zhiliaobiaoxun.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.bailian-ai.com,,,,,8,0,,https://www.bailian-ai.com,"Add source registry entry after manual verification, then run direct public collection."
+toolcdn.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,7,2,,https://toolcdn.youzhicai.com/ca.zip,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+www.chinabidding.com.cn,chinabidding_com_cn,中国采购与招标网,third_party_tender_aggregator,public_web_may_require_account,7,7,中国工商银行宁夏分行智慧食堂场景建设项目入围结果公告,http://www.chinabidding.com.cn/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+bx.zhiliaobiaoxun.com,zhiliaobiaoxun,知了标讯,third_party_tender_aggregator,public_web,6,0,,https://bx.zhiliaobiaoxun.com/?from_wecom=1,Prefer direct collection from this source and use aggregator only as discovery evidence.
+cyradar.yilukuaijian.com,,,,,6,0,,https://cyradar.yilukuaijian.com,"Add source registry entry after manual verification, then run direct public collection."
+www,,,,,6,2,,https://www,"Add source registry entry after manual verification, then run direct public collection."
+www.chinazhyc.com,,,,,6,0,,https://www.chinazhyc.com/detailsDemand?id=****,"Add source registry entry after manual verification, then run direct public collection."
+zcygov.cn,zcygov,政采云平台,government_procurement_platform,public_web_js,6,4,,,Prefer direct collection from this source and use aggregator only as discovery evidence.
+ebid.chinatowercom.cn,china_tower_ebid,中国铁塔电子采购平台,central_enterprise_procurement,public_web_may_require_account,5,5,[单一来源]中国铁塔股份有限公司辽宁省分公司锦州市2023年高等专科学校智慧校园服务项目单一来源事前公示,https://ebid.chinatowercom.cn/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+file.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,5,3,,http://file.youzhicai.com/files/BidderHelp.rar,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+ibuy.ccb.com,ccb_ibuy,中国建设银行龙集采平台,financial_institution_procurement,public_web_may_require_account,5,5,中国建设银行厦门市分行2025年数字人民币智慧食堂项目候选供应商征集公告,http://ibuy.ccb.com,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+news.qq.com,,,,,5,0,,https://news.qq.com/rain/a/20260514A07UV800,"Add source registry entry after manual verification, then run direct public collection."
+szyc.chinaccs.cn,chinaccs_szyc,中通服供应链管理招标平台,central_enterprise_procurement,public_web,5,5,2023年创立公司关于承揽2023年西藏综合楼智慧楼宇前端感知服务项目的材料集中采购-单一来源采购公示,https://szyc.chinaccs.cn/portal/index,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.bidding.csg.cn,csg_bidding,南方电网供应链统一服务平台,central_enterprise_procurement,public_web,5,4,2023年广州供电局智慧食堂管理应用项目中标公告,http://www.bidding.csg.cn,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.cfcpn.com,cfcpn,中国财经报网采购平台,third_party_tender_aggregator,public_web,5,5,中国农业银行泗阳县支行泗阳县市民中心智慧食堂升级改造采购项目中标结果公示,http://www.cfcpn.com/,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.chinaunicombidding.cn,chinaunicom_bidding,中国联通采购与招标网,central_enterprise_procurement,public_web,5,5,2024年东北育才悲鸿美术学校智慧食堂项目（硬件）直接采购需求公示,http://www.chinaunicombidding.cn/,Prefer direct collection from this source and use aggregator only as discovery evidence.
+ahtg-file.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,4,0,,https://ahtg-file.youzhicai.com/SingleDown/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+bulletin.cebpubservice.com,cebpubservice,中国招标投标公共服务平台,official_national,public_web,4,4,四川新华物业攀枝花分公司年炳草岗智慧食堂外包服务项目中选结果公示,https://bulletin.cebpubservice.com/resultBulletin/2023-07-19/10381600.html,Prefer direct collection from this source and use aggregator only as discovery evidence.
+cdn.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,4,0,,https://cdn.youzhicai.com/Bscene/file/隐私协议.pdf,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+chem.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,4,0,,http://chem.youzhicai.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+contract.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,4,0,,https://contract.youzhicai.com/web/supplycontractmanager/index,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+i.tianqi.com,,,,,4,0,,https://i.tianqi.com/?c=code&a=getcode&id=34&icon=1,"Add source registry entry after manual verification, then run direct public collection."
+ketang.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,4,0,,https://ketang.youzhicai.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+member.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,4,0,,https://member.youzhicai.com,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+net.china.cn,,,,,4,0,,http://net.china.cn/,"Add source registry entry after manual verification, then run direct public collection."
+nmeng.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,4,0,,https://nmeng.youzhicai.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+portal,,,,,4,0,,https://portal,"Add source registry entry after manual verification, then run direct public collection."
+sd.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,4,0,,https://sd.youzhicai.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+shangji,,,,,4,0,,https://shangji,"Add source registry entry after manual verification, then run direct public collection."
+v.yunaq.com,,,,,4,0,,https://v.yunaq.com/certificate?domain=www.youzhicai.com&from=label&code=90030,"Add source registry entry after manual verification, then run direct public collection."
+www.ahcycx.com,,,,,4,0,,http://www.ahcycx.com/,"Add source registry entry after manual verification, then run direct public collection."
+www.bj.cyberpolice.cn,,,,,4,0,,http://www.bj.cyberpolice.cn/index.do,"Add source registry entry after manual verification, then run direct public collection."
+www.cdt-ec.com,cdt_ec,中国大唐电子商务平台,central_enterprise_procurement,public_web_may_require_account,4,4,四川新华物业有限公司达州分公司关于承揽项目2025-2026年智慧食堂服务（厨师团队）项目外包服务采购项目中选人公示,https://www.cdt-ec.com,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+www.ycaimall.com,,,,,4,0,,https://www.ycaimall.com/mall/ycsc/index,"Add source registry entry after manual verification, then run direct public collection."
+www.zhiliaobi.com,,,,,4,0,,https://www.zhiliaobi.com,"Add source registry entry after manual verification, then run direct public collection."
+yingshang.youzhicai.com,youzhicai,优质采云采购平台,third_party_tender_aggregator,public_web_may_require_account,4,0,,https://yingshang.youzhicai.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+zj.ukzhicai.com,,,,,4,0,,https://zj.ukzhicai.com,"Add source registry entry after manual verification, then run direct public collection."
+117.79.92.66:9030,,,,,3,0,,http://117.79.92.66:9030/,"Add source registry entry after manual verification, then run direct public collection."
+bj.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://bj.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+chengdu.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://chengdu.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+dl.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://dl.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+guangzhou.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://guangzhou.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+gxygcg.ejy365.com,,,,,3,3,广西弘中工程咨询有限公司关于智慧食堂系统建设项目（项目编号GGZB2024-C3-037F-GXHZ）成交结果公告-中标结果公告,https://gxygcg.ejy365.com/ygcg/index,"Add source registry entry after manual verification, then run direct public collection."
+h5.ssp.qq.com,,,,,3,0,,https://h5.ssp.qq.com/lps/production/material/202603/6dd252bca51bce32c00af4e0b56aecba.html?sourceType=2&channelIndex=2&hidecode=1&isPCPage=1,"Add source registry entry after manual verification, then run direct public collection."
+hz.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://hz.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+jd.cqggzy.com,chongqing_ggzy,重庆市公共资源交易网,province_public_resource_exchange,public_web,3,0,,https://jd.cqggzy.com/035/CAenter.html,Prefer direct collection from this source and use aggregator only as discovery evidence.
+jrfw.cqggzy.com,chongqing_ggzy,重庆市公共资源交易网,province_public_resource_exchange,public_web,3,0,,https://jrfw.cqggzy.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+m.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://m.chinamae.com/purchases/29d7c8b56460d15e41cab112a332261b.html,Prefer direct collection from this source and use aggregator only as discovery evidence.
+nj.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://nj.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+puui.qpic.cn,,,,,3,0,,https://puui.qpic.cn/iwan_cloud/1/3e29508a562f630d7dca3a3f26a296a3/q45,"Add source registry entry after manual verification, then run direct public collection."
+qd.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://qd.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+qqgame.qq.com,,,,,3,0,,https://qqgame.qq.com/channel_tg/?ifid=1002020001\,"Add source registry entry after manual verification, then run direct public collection."
+sh.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://sh.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+shenzhen.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://shenzhen.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+suzhou.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://suzhou.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+td.ispacechina.com,,,,,3,2,北京中科航天人才服务有限公司生活智慧食堂中标通知(原标题: 建行生活智慧食堂),https://td.ispacechina.com/xjjgList.do?fphm=XJ025022001308,"Add source registry entry after manual verification, then run direct public collection."
+tj.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://tj.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+v.qq.com,,,,,3,0,,https://v.qq.com/channel/tv/?ptag=qqnews,"Add source registry entry after manual verification, then run direct public collection."
+wuhan.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://wuhan.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,3,0,,https://www.chinamae.com/alipay,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.czztb.com,,,,,3,3,[江苏中冠（原常州招标代理中心）]“智慧食堂”新增硬件设备成交公告,http://www.czztb.com/,"Add source registry entry after manual verification, then run direct public collection."
+www.ejy365.com,,,,,3,3,[江苏中冠（原常州招标代理中心）]“智慧食堂”新增硬件设备成交公告,http://www.ejy365.com,"Add source registry entry after manual verification, then run direct public collection."
+www.jszbtb.com,,,,,3,3,中国农业银行泗阳县支行泗阳县市民中心智慧食堂升级改造采购项目中标结果公示,https://www.jszbtb.com/,"Add source registry entry after manual verification, then run direct public collection."
+www.szggzy.com,,,,,3,2,深圳市中医肛肠医院（福田）深圳市中医肛肠医院（福田）智慧食堂运营服务项目中标（成交）结果公告,https://www.szggzy.com/globalSearch/details.html?contentId=1211037,"Add source registry entry after manual verification, then run direct public collection."
+www.urumqimtr.com,,,,,3,3,乌鲁木齐地铁餐饮管理服务有限公司雄伟智盘R智慧食堂系统、设备维保项目单一来源采购价格公示,http://www.urumqimtr.com,"Add source registry entry after manual verification, then run direct public collection."
+ztb.cqggzy.com,chongqing_ggzy,重庆市公共资源交易网,province_public_resource_exchange,public_web,3,0,,http://ztb.cqggzy.com/CQTPFrame/jsgcztbmis2/pages/onlinetiwen/OnLineTiWen_Detail?GongGaoGuid=e8f4e1ce-85db-4b3f-b2d6-c8babf894fdb,Prefer direct collection from this source and use aggregator only as discovery evidence.
+117.79.92.66:8090,,,,,2,0,,http://117.79.92.66:8090/oldOfficialWebsiteUsers/checkUserOpeningSituation,"Add source registry entry after manual verification, then run direct public collection."
+117.79.92.66:8910,,,,,2,0,,http://117.79.92.66:8910/sale_before?orgid=,"Add source registry entry after manual verification, then run direct public collection."
+220.182.49.168,,,,,2,0,,http://220.182.49.168/upload/front/homes/xizhangfiles/topTool.htm,"Add source registry entry after manual verification, then run direct public collection."
+abzzqzzzz.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://abzzqzzzz.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+api.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,https://api.qianlima.com/user/api/member/single/findUserContent,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+bazhong.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://bazhong.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+bidding.sdic.com.cn:8080,,,,,2,0,,http://bidding.sdic.com.cn:8080/projectname/reglogins/entity/iczsupplyreginfo/download.do?id=,"Add source registry entry after manual verification, then run direct public collection."
+cdn-hybrid-prod.hunyuan.tencent.com,,,,,2,0,,https://cdn-hybrid-prod.hunyuan.tencent.com/Desktop/business/channels/yuanbao_10144_x64.exe\,"Add source registry entry after manual verification, then run direct public collection."
+customer.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,http://customer.qianlima.com/sale_before?orgid=,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+dazhou.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://dazhou.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+detail.vip.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,https://detail.vip.qianlima.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+deyang.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://deyang.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+dx.xiquebiaoshu.com,,,,,2,0,,https://dx.xiquebiaoshu.com?source=dxqlm18,"Add source registry entry after manual verification, then run direct public collection."
+ecg.portjs.cn:20909,,,,,2,2,江苏省扬州港务集团有限公司智慧食堂运维项目(异常公告),http://ecg.portjs.cn:20909/,"Add source registry entry after manual verification, then run direct public collection."
+file-smallv.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,https://file-smallv.qianlima.com/0qlm/web_qlmFindDealer/index.html?type=1,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+ga.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://ga.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+ggzy.jgswj.gxzf.gov.cn,,,,,2,2,广西中医药大学附属瑞康医院凤岭南医院建设项目工程总承包（EPC）（E4501002816021502001001）中标公告,http://ggzy.jgswj.gxzf.gov.cn/nnggzy/,"Add source registry entry after manual verification, then run direct public collection."
+ggzyjyjgj.cq.gov.cn,,,,,2,0,,http://ggzyjyjgj.cq.gov.cn/xyxx/moreinfo_blackList.html,"Add source registry entry after manual verification, then run direct public collection."
+ggzyjyzx.shandong.gov.cn:8282,,,,,2,2,智慧食堂云服务定点议价成交公告,http://ggzyjyzx.shandong.gov.cn:8282/gpmall-bpoc/api/notice/other/v1/ignore/getNoticeDetailExceptGD?noticeGuid=7369796568213553152,"Add source registry entry after manual verification, then run direct public collection."
+gpcgd.gd.gov.cn,,,,,2,1,广东实验中学永平校区信息化建设项目（一期）基础环境建设项目结果公告,http://gpcgd.gd.gov.cn/公告,"Add source registry entry after manual verification, then run direct public collection."
+gy.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://gy.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+gzzzzzz.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://gzzzzzz.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+hbs.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,https://hbs.qianlima.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+hlj.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,https://hlj.qianlima.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+leshan.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://leshan.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+ln.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,https://ln.qianlima.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+lsyzzzz.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://lsyzzzz.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+luzhou.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://luzhou.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+mianyang.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://mianyang.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+ms.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://ms.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+nanchong.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://nanchong.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+neijiang.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://neijiang.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+oss.easyjcx.com,,,,,2,1,中山大学中山眼科中心 - 竞价结果公告（CFGZZOC2024000052）,http://oss.easyjcx.com/co-order/2024/03/05/687fb1c86a154911a84469bc93b2453f6767342156796287390.docx?Expires=317038069317,"Add source registry entry after manual verification, then run direct public collection."
+pzh.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://pzh.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+qh.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,https://qh.qianlima.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+qyzx.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,http://qyzx.qianlima.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+sd.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,https://sd.qianlima.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+sh.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,https://sh.qianlima.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+sn.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://sn.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+sxs.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,https://sxs.qianlima.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+tj.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,2,0,,https://tj.qianlima.com/,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+ww,,,,,2,2,[南浔区]浙江水利水电学院南浔校区-东泽苑三楼智慧食堂设备采购及安装,http://ww.,"Add source registry entry after manual verification, then run direct public collection."
+www.ccgp-beijing.gov.cn,beijing_ccgp,北京市政府采购网,province_government_procurement,public_web,2,0,,http://www.ccgp-beijing.gov.cn/webapp/index/search.html?siteCode=A003&searchWord=请输入关键词,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.ccgp-sichuan.gov.cn,sichuan_ccgp,四川政府采购网,province_government_procurement,public_web,2,2,泸州市龙马潭区教育和体育局江湾城幼儿园智慧校园设备中标（成交）结果公告,http://www.ccgp-sichuan.gov.cn/,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.cegc.com.cn,,,,,2,2,重庆高速公路集团有限公司总部智慧食堂扩建设施设备采购项目,http://www.cegc.com.cn/gw/,"Add source registry entry after manual verification, then run direct public collection."
+www.chengezhao.com,,,,,2,2,中国农业银行股份有限公司揭阳分行揭东区第二中学智慧食堂项目中标结果公示,https://www.chengezhao.com/,"Add source registry entry after manual verification, then run direct public collection."
+www.mof.gov.cn,,,,,2,0,,http://www.mof.gov.cn/index.htm,"Add source registry entry after manual verification, then run direct public collection."
+www.plap.cn,plap,军队采购网,official_military_procurement,public_web_may_block_bot,2,1,综合整治、公寓区保暖改造及智慧食堂建设工程中标公示（2023-JHBNQA-G1001）,https://www.plap.cn/index/selectArticleNewsById.doid=35E9DA90F11A495BB50CB69D39F06CC3,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.qq.com,,,,,2,0,,https://www.qq.com,"Add source registry entry after manual verification, then run direct public collection."
+ya.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://ya.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+yb.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://yb.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+yghc.sd-port.com,,,,,2,2,山东港口智慧食堂配套设施建设第二阶段采购项目标段1中标候选人公示,https://yghc.sd-port.com/tpbidder,"Add source registry entry after manual verification, then run direct public collection."
+yuanbao.tencent.com,,,,,2,0,,https://yuanbao.tencent.com/evt/dl?tridChannel=txxw.sypf.pc&pkgChId=10145,"Add source registry entry after manual verification, then run direct public collection."
+zbtb.gxi.gov.cn:9000,,,,,2,2,广西中医药大学附属瑞康医院凤岭南医院建设项目工程总承包（EPC）（E4501002816021502001001）中标公告,http://zbtb.gxi.gov.cn:9000/,"Add source registry entry after manual verification, then run direct public collection."
+zg.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://zg.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+ziyang.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,2,0,,https://ziyang.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+zxgk.court.gov.cn,,,,,2,1,,https://zxgk.court.gov.cn,"Add source registry entry after manual verification, then run direct public collection."
+124.118.16.133,,,,,1,0,,http://124.118.16.133/TPBidder/memberLogin,"Add source registry entry after manual verification, then run direct public collection."
+175.6.9.81,,,,,1,1,长沙市第十一中学智慧教室、智慧食堂、门禁系统建设项目合同公告,http://175.6.9.81/gpx-bid-file/430101/gpms-procurement/2024/9/18/8a1d0c29906e,"Add source registry entry after manual verification, then run direct public collection."
+183.230.6.97:8009,,,,,1,0,,https://183.230.6.97:8009/cqyzhy/,"Add source registry entry after manual verification, then run direct public collection."
+183.230.6.97:83,,,,,1,0,,https://183.230.6.97:83/TPBidder/memberLogin,"Add source registry entry after manual verification, then run direct public collection."
+219.142.42.17:8010,,,,,1,1,2023年中国电信湖南分公司新建智慧食堂集约管理平台研发项目采购公示,http://219.142.42.17:8010/ESCM/account/login.do,"Add source registry entry after manual verification, then run direct public collection."
+22.224.53.66:8083,,,,,1,1,平潭城关中学智慧食堂项目(结果公示),http://22.224.53.66:8083/plus/list.php?tid=9,"Add source registry entry after manual verification, then run direct public collection."
+60.172.12.85:8001,,,,,1,0,,http://60.172.12.85:8001/component-file-web/downloadFile?guid=a7ebfaea-ec75-43a5-a1a5-b26209fa1397&token=2eda5d11-a841-4276-8c22-f5b0b58246ab,"Add source registry entry after manual verification, then run direct public collection."
+aq.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://aq.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+bb.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://bb.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+bgpc.beijing.gov.cn,,,,,1,0,,https://bgpc.beijing.gov.cn/,"Add source registry entry after manual verification, then run direct public collection."
+bz.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://bz.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+caigou,,,,,1,1,枣庄数智2024年枣庄应用技术职业学院(Ⅰ期)智慧校园系统集成DICT项目采购项目-单一来源采购公示,https://caigou,"Add source registry entry after manual verification, then run direct public collection."
+chizhou.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://chizhou.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+chuzhou.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://chuzhou.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+czj.beijing.gov.cn,,,,,1,0,,http://czj.beijing.gov.cn/,"Add source registry entry after manual verification, then run direct public collection."
+czzx.csu.edu.cn,,,,,1,1,中南大学后勤保障部饮食服务中心数字化智慧食堂综合管理系统采购项目中标公告,http://czzx.csu.edu.cn/,"Add source registry entry after manual verification, then run direct public collection."
+data.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,1,0,,https://data.qianlima.com/wap/index.html?orgid=0&phone=&name=&srcType=24,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.
+docs.qq.com,,,,,1,1,浙江大学医学院附属邵逸夫医院院内集中市场调研公告（编号SRRSHCGZXDY202437）,https://docs.qq.com/form/page/DZW1BaE1rY3JHUGRi链接方式报名或者扫描以下二维码方式报名,"Add source registry entry after manual verification, then run direct public collection."
+epp.yazhou-bay.com,,,,,1,1,南开中学及上海世外学校智慧食堂系统项目,http://epp.yazhou-bay.com/itemDetails?id=16966459434634256,"Add source registry entry after manual verification, then run direct public collection."
+eps.jszx.cqggzy.com,chongqing_ggzy,重庆市公共资源交易网,province_public_resource_exchange,public_web,1,0,,https://eps.jszx.cqggzy.com/index,Prefer direct collection from this source and use aggregator only as discovery evidence.
+etp.faw.cn,,,,,1,1,智慧食堂升级改造项目-青汽（2023）,https://etp.faw.cn/,"Add source registry entry after manual verification, then run direct public collection."
+fy.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://fy.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+gamer.qq.com,,,,,1,0,,https://gamer.qq.com/?ichannel=txxwpc0Ftxxwpc1,"Add source registry entry after manual verification, then run direct public collection."
+ggzyjy.ahsz.gov.cn,,,,,1,0,,http://ggzyjy.ahsz.gov.cn/szfront/,"Add source registry entry after manual verification, then run direct public collection."
+h5.news.qq.com,,,,,1,0,,https://h5.news.qq.com/qqnews-desk/channel/100000/qqnews_latest_signed_100000.exe\,"Add source registry entry after manual verification, then run direct public collection."
+hf.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://hf.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+hnsggzyjy.henan.gov.cn,henan_ggzy,河南省公共资源交易中心,province_public_resource_exchange,public_web,1,0,,http://hnsggzyjy.henan.gov.cn/,Prefer direct collection from this source and use aggregator only as discovery evidence.
+huaibei.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://huaibei.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+huainan.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://huainan.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+huangshan.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://huangshan.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+i.news.qq.com,,,,,1,0,,https://i.news.qq.com/web_backend/getWebPacUid,"Add source registry entry after manual verification, then run direct public collection."
+jc.abchina.com.cn（中国农业银行农银e采平台电子招采中心,,,,,1,0,,https://jc.abchina.com.cn（中国农业银行农银e采平台电子招采中心,"Add source registry entry after manual verification, then run direct public collection."
+jc.abchina.com.xn--cn(,,,,,1,0,,https://jc.abchina.com.xn--cn(,"Add source registry entry after manual verification, then run direct public collection."
+la.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://la.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+mas.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://mas.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+page.1688.com,,,,,1,1,山推事业园智慧食堂人脸消费设备安装项目STZBT(G)2024-021的中标结果公告,https://page.1688.com/html/notice_detail.html?noticeId=138070630286,"Add source registry entry after manual verification, then run direct public collection."
+plap.mil.cn,,,,,1,1,某单位智慧食堂室内改造项目二次采购成交候选人公示,http://plap.mil.cn/freecms/site/juncai/ggxx/info/2024/8a1d008293aa5e200193bf192d643701.html,"Add source registry entry after manual verification, then run direct public collection."
+qinghai.etrading.cn,,,,,1,1,青海省农商银行（农信社）系统条码支付前置平台维保项目直接采购采前公示,https://qinghai.etrading.cn/noticeDetails_jyxx.html?infoid=721070dc-5ede-4514-bee4-9c6911252f24,"Add source registry entry after manual verification, then run direct public collection."
+srm.sd-port.com,,,,,1,1,山东港口科技集团威海港智慧食堂配套设施建设项目采购项目标段1中标候选人公示,https://srm.sd-port.com,"Add source registry entry after manual verification, then run direct public collection."
+supplier.chinaums.com,,,,,1,1,银联商务厦门分公司智慧食堂软件采购采购项目结果公告,https://supplier.chinaums.com/,"Add source registry entry after manual verification, then run direct public collection."
+suzhouah.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://suzhouah.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+tianqi.qq.com,,,,,1,0,,https://tianqi.qq.com/index.htm,"Add source registry entry after manual verification, then run direct public collection."
+tongling.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://tongling.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+tz.its.csu.edu.cn,,,,,1,1,中南大学后勤保障部饮食服务中心数字化智慧食堂综合管理系统采购项目中标公告,http://tz.its.csu.edu.cn/,"Add source registry entry after manual verification, then run direct public collection."
+video.qq.com,,,,,1,0,,https://video.qq.com/cookie/sync_qqnews.html,"Add source registry entry after manual verification, then run direct public collection."
+view.inews.qq.com,,,,,1,0,,https://view.inews.qq.com/a/20260514A07UV800,"Add source registry entry after manual verification, then run direct public collection."
+webcdn.m.qq.com,,,,,1,0,,https://webcdn.m.qq.com/spcmgr/download/DeskGo_4_2_1632_127_full_S80003.exe\,"Add source registry entry after manual verification, then run direct public collection."
+wenshu.****,,,,,1,0,,https://wenshu.****,"Add source registry entry after manual verification, then run direct public collection."
+wenshu.court.gov.cn,,,,,1,1,智慧场景建设供应商入围项目,https://wenshu.court.gov.cn,"Add source registry entry after manual verification, then run direct public collection."
+wuhu.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://wuhu.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.ahtba.org.cn,ahtba,安徽省招标投标信息网,local_tender_portal,public_web,1,0,,http://www.ahtba.org.cn/,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.beijing.gov.cn,beijing_ggzy,北京市公共资源交易服务平台,province_public_resource_exchange,public_web,1,0,,http://www.beijing.gov.cn,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.ccgp-guangxi.gov.cn,,,,,1,1,广西中医药大学附属瑞康医院凤岭南医院建设项目工程总承包（EPC）（E4501002816021502001001）中标公告,http://www.ccgp-guangxi.gov.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.chinapost.com.cn,,,,,1,1,智慧场景建设供应商入围项目,http://www.chinapost.com.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.cqgj.net,,,,,1,0,,https://www.cqgj.net/,"Add source registry entry after manual verification, then run direct public collection."
+www.dlztb.com,,,,,1,0,,http://www.dlztb.com/zbxx/,"Add source registry entry after manual verification, then run direct public collection."
+www.epec.com,,,,,1,1,中国石化集团百川经济贸易有限公司中国石化上海浦东科研信息办公综合基地智慧食堂服务采购招标项目智慧结账、点餐系统、设备的搭建及后期运行维护评标结果公示,https://www.epec.com,"Add source registry entry after manual verification, then run direct public collection."
+www.etrading.cn,,,,,1,1,青海省农商银行（农信社）系统条码支付前置平台维保项目直接采购采前公示,https://www.etrading.cn/BREpointSSO采购文件领取菜单领取采购文件,"Add source registry entry after manual verification, then run direct public collection."
+www.fybj.net,,,,,1,1,智慧食堂建设项目市场调研,http://www.fybj.net,"Add source registry entry after manual verification, then run direct public collection."
+www.fycbid.cn:8000,,,,,1,1,平潭城关中学智慧食堂项目(结果公示),http://www.fycbid.cn:8000/,"Add source registry entry after manual verification, then run direct public collection."
+www.gemas.com.cn,,,,,1,1,出租广州市从化区江埔街环市东路820号（从化区中医医院新院）厨房餐厅,http://www.gemas.com.cn,"Add source registry entry after manual verification, then run direct public collection."
+www.gsxt.gov.cn,,,,,1,1,出租广州市从化区江埔街环市东路820号（从化区中医医院新院）厨房餐厅,https://www.gsxt.gov.cn/index.html,"Add source registry entry after manual verification, then run direct public collection."
+www.guangxibid.com.cn,,,,,1,1,中国工商银行广西桂林分行2025年智慧食堂餐饮服务项目中标公告,http://www.guangxibid.com.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.gxhjzx.com,,,,,1,1,广西恒基建设工程咨询有限公司关于现代服务业专业群实训基地建设项目设计服务（项目编号HJZB202401J3-011）的成交结果公告,http://www.gxhjzx.com/,"Add source registry entry after manual verification, then run direct public collection."
+www.gyszxyy.cn,,,,,1,1,广元市中心医院智慧食堂管理系统维保服务单一来源采购项目结果公告,https://www.gyszxyy.cn/newsshow.html?cls1=10,"Add source registry entry after manual verification, then run direct public collection."
+www.gzggzy.cn,,,,,1,1,华南师范大学附属中学（知识城校区）信息化设备采购（第二批次）（CZ2024-0378）结果公告,http://www.gzggzy.cn/jtgg/874864.jhtml,"Add source registry entry after manual verification, then run direct public collection."
+www.hbghzb.com,,,,,1,1,国家税务总局湖北省税务局机关服务中心智慧餐卡系统改造项目(二次)成交公告,http://www.hbghzb.com,"Add source registry entry after manual verification, then run direct public collection."
+www.hnzbcg.cn,hnzbcg,河南省招标投标协会,local_tender_portal,public_web,1,0,,http://www.hnzbcg.cn/,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.hnzfcgxh.com,,,,,1,1,海南中学信息系统运维项目-中标结果公告,https://www.hnzfcgxh.com/,"Add source registry entry after manual verification, then run direct public collection."
+www.hubeibidding.com,,,,,1,1,华中科技大学同济医学院附属协和医院智慧食堂系统中标通知(原标题: 医院智慧食堂系统),https://www.hubeibidding.com/view/42285.html,"Add source registry entry after manual verification, then run direct public collection."
+www.lsu.edu.cn,,,,,1,1,丽水学院智慧食堂管理平台软件V1.0采购项目中标（成交）公告,http://www.lsu.edu.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.mofcom.gov.cn,,,,,1,0,,http://www.mofcom.gov.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.mohurd.gov.cn,,,,,1,0,,http://www.mohurd.gov.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.ndrc.gov.cn,,,,,1,0,,https://www.ndrc.gov.cn/,"Add source registry entry after manual verification, then run direct public collection."
+www.tower.com.cn,china_tower_procurement,中国铁塔采购平台,central_enterprise_procurement,public_web,1,1,汉中铁塔分公司员工食堂升级智慧食堂设备采购项目（二次）--成交候选人公示,http://www.tower.com.cn,Prefer direct collection from this source and use aggregator only as discovery evidence.
+www.yangguangzhaocai.com,,,,,1,1,国家税务总局湖北省税务局机关服务中心智慧餐卡系统改造项目(二次)成交公告,https://www.yangguangzhaocai.com/,"Add source registry entry after manual verification, then run direct public collection."
+xc.chinamae.com,chinamae,中国机电设备招标中心,third_party_tender_aggregator,public_web,1,0,,https://xc.chinamae.com,Prefer direct collection from this source and use aggregator only as discovery evidence.
+xhsrmyy.com,,,,,1,1,兴化市人民医院 智慧食堂项目(职工就餐系统升级) 中标结果公示,https://xhsrmyy.com/,"Add source registry entry after manual verification, then run direct public collection."
+ygcg.bbwcq.com,,,,,1,1,超然派度假酒店智能化工程中标结果公告,https://ygcg.bbwcq.com/,"Add source registry entry after manual verification, then run direct public collection."
+ygcg.gdccs.com.cn,,,,,1,1,贵阳智慧食堂建设工程辅助配合服务项目 - 采购公告,http://ygcg.gdccs.com.cn/,"Add source registry entry after manual verification, then run direct public collection."
+zbcg.301hospital.com.cn“下载中心”栏目,,,,,1,1,智慧食堂建设项目采购结果公示(2024-JQ06-W1105)(第1包),http://zbcg.301hospital.com.cn“下载中心”栏目,"Add source registry entry after manual verification, then run direct public collection."
+zc.bbwport.com,,,,,1,1,广西北港物业服务有限公司钦州分公司钦州片区三个食堂智能化结算设备及相关物资采购项目结果公告,https://zc.bbwport.com/default/foreground/index.do,"Add source registry entry after manual verification, then run direct public collection."
+zjcs.cqggzy.com,chongqing_ggzy,重庆市公共资源交易网,province_public_resource_exchange,public_web,1,0,,https://zjcs.cqggzy.com/cq-zjcs-pub/home,Prefer direct collection from this source and use aggregator only as discovery evidence.
+zjzb.chinaccsscm.cn,,,,,1,1,中国银行股份有限公司广东省分行广州医科大学附属脑科医院智慧食堂项目磋商结果公告,https://zjzb.chinaccsscm.cn,"Add source registry entry after manual verification, then run direct public collection."
+ztb.gxi.gov.cn或http,,,,,1,1,柳州分行智慧食堂定点供应项目（项目编号GXKLG20253079） 中标结果公告,http://ztb.gxi.gov.cn或http://ztb.gxi.gov.cn:9000/,"Add source registry entry after manual verification, then run direct public collection."
+ztbxx.caep.ac.cn,,,,,1,0,,http://ztbxx.caep.ac.cn/TPWeb/WebbuilderMIS/attach/downloadZtbAttach.jspx?attachGuid=155a4de1-9bc9-46c1-b19a-397c21a66872&appUrlFlag=ztbAttach&siteGuid=7eb5f7f1-9041-43ad-8e13-8fcb82ea831a,"Add source registry entry after manual verification, then run direct public collection."
+zxcg.szggzy.com,,,,,1,1,深圳市龙岗中心医院智慧食堂称重餐线系统中标（成交）结果公示,https://zxcg.szggzy.com/home/index.html,"Add source registry entry after manual verification, then run direct public collection."
+zxhy.qianlima.com,qianlima,千里马招标网,third_party_tender_aggregator,public_web_may_require_account,1,0,,https://zxhy.qianlima.com/qlmWechat/wechatPage/login.html,Use authorized export or manual review; do not bypass login/CAPTCHA/paywall.

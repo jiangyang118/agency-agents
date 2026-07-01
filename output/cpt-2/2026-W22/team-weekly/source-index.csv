@@ -1,0 +1,7 @@
+﻿source_id,source_name,path,use
+SRC-01,HEARTBEAT.md,/Users/jack/code/010-cpt/008-zhct/zhctprompt/HEARTBEAT.md,最近切片与边界
+SRC-02,tasks/QUEUE.md,/Users/jack/code/010-cpt/008-zhct/zhctprompt/tasks/QUEUE.md,队列状态
+SRC-03,control/task-index/tasks.tsv,/Users/jack/code/010-cpt/008-zhct/zhctprompt/control/task-index/tasks.tsv,W22 任务证据
+SRC-04,五模块 CSV 入口,/Users/jack/code/010-cpt/008-zhct/zhctprompt/modules/ + work_android/ + standards-stack/ + work/,产品/项目/硬件/AI/交付资产化入口
+SRC-05,智慧食堂产品体系 CSV,/Users/jack/code/010-cpt/008-zhct/zhctprompt/modules/product/strategy/smart-canteen-nutrition-system/*.csv,智慧食堂产品战略资料
+SRC-06,企业微盘摘要,/Users/jack/code/010-cpt/008-zhct/zhctprompt/work_company_knowledge/reports/summary.md,微盘索引刷新状态

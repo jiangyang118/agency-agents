@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-05-22T10:50:25",
+  "output": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/final/智慧营养健康餐厅_招投标竞品产品统一分析总表.xlsx",
+  "input_files": {
+    "market": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/market_project_dashboard.csv",
+    "detail": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/bottom_up_deep_dive/bottom_up_tender_detail_full.csv",
+    "source_log": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/bottom_up_deep_dive/source_fetch_log.csv",
+    "attachment_log": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/bottom_up_deep_dive/attachment_index.csv",
+    "coverage": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/bottom_up_deep_dive/coverage_summary.csv",
+    "product_signal": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/bottom_up_deep_dive/product_item_signal_full.csv",
+    "buyer_summary": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/buyer_demand_summary.csv",
+    "product_summary": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/product_signal_summary.csv",
+    "competitor_summary": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/competitor_signal_summary.csv",
+    "reference_company": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/competitor_research/reference_company_overview.csv",
+    "reference_modules": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/competitor_research/reference_modules_long.csv",
+    "strategy": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/competitor_research/strategy_synthesis.csv",
+    "tender_item_matrix": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/competitor_research/tender_item_matrix.csv",
+    "haidian_findings": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/school_food_safety_cases/key_findings.csv",
+    "haidian_items": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/school_food_safety_cases/haidian_items.csv",
+    "haidian_software": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/school_food_safety_cases/haidian_software_requirements.csv",
+    "haidian_key_points": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/school_food_safety_cases/haidian_bid_key_points.csv",
+    "haidian_competitors": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/school_food_safety_cases/haidian_competitors.csv",
+    "haidian_gap_actions": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/school_food_safety_cases/haidian_gap_actions.csv",
+    "yangguang_projects": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/school_food_safety_cases/yangguang_projects.csv",
+    "yangguang_functions": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/school_food_safety_cases/yangguang_function_pool.csv",
+    "product_clusters": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/school_food_safety_cases/product_clusters.csv",
+    "reference_workbook": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/trace/user_reference_files/智慧营养健康餐厅竞品公司调研汇总表.xlsx"
+  },
+  "row_counts": {
+    "unified_tenders": 5017,
+    "product_signals": 429,
+    "competitor_rows": 17,
+    "front_rows": 314,
+    "back_rows": 1217,
+    "hardware_rows": 21,
+    "case_rows": 13,
+    "source_trace_rows": 371
+  },
+  "evidence_grade_counts": {
+    "B-授权导出正文": 1821,
+    "D-无可验证详情": 2762,
+    "A-源站/本地公开正文": 59,
+    "C-聚合页/候选线索": 375
+  },
+  "deep_dive_status_counts": {
+    "evidence_found_needs_manual_review": 1773,
+    "detail_extracted": 482,
+    "no_detail_evidence": 2762
+  }
+}

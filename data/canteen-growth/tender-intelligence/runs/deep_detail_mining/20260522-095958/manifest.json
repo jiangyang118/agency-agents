@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-05-22T10:01:41+08:00",
+  "dashboard": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/market_project_dashboard.csv",
+  "taxonomy": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/config/deep_dive/smart_canteen_product_taxonomy.json",
+  "row_count": 30,
+  "source_candidate_count": 57,
+  "detail_found_count": 19,
+  "medium_or_high_confidence_count": 19,
+  "outputs": {
+    "detail_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/deep_detail_mining/20260522-095958/tender_detail_deep_mining.csv",
+    "source_candidates_csv": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/deep_detail_mining/20260522-095958/tender_detail_source_candidates.csv",
+    "workbook": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/runs/deep_detail_mining/20260522-095958/smart_canteen_tender_detail_deep_mining.xlsx"
+  },
+  "caveat": "Public detail mining only. Low-confidence rows need manual source-page or attachment review; no login/CAPTCHA/paywall bypass is attempted."
+}

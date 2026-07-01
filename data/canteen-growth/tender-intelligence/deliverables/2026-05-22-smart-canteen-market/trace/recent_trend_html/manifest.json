@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-05-22T11:01:48",
+  "input": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/process/unified_analysis/unified_tender_raw.csv",
+  "output": "/Users/jack/code/099-github/agency-agents/data/canteen-growth/tender-intelligence/deliverables/latest/final/智慧营养健康餐厅_近半年趋势同比环比分析.html",
+  "latest_data_date": "2026-05-21",
+  "windows": {
+    "current": {
+      "start": "2025-11-22",
+      "end": "2026-05-21"
+    },
+    "previous": {
+      "start": "2025-05-22",
+      "end": "2025-11-21"
+    },
+    "yoy": {
+      "start": "2024-11-22",
+      "end": "2025-05-21"
+    }
+  },
+  "scope": "主分析口径为 smart_relevance strong + medium；重点公司另用全量文本匹配。",
+  "amount_note": "金额默认同时保留原始金额和剔除 >5000 万元后的金额，结论优先看项目数。",
+  "row_counts": {
+    "raw_rows": 5017,
+    "smart_rows": 1908,
+    "current_smart_rows": 358
+  }
+}

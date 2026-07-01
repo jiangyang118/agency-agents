@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="GB2312">
+    <title>请输入验证码</title>
+    
+    <style>
+        body {
+            background: #DCDCDC;
+        }
+
+        .body, div, ul, li, samp {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-family: Microsoft YaHei UI, Microsoft YaHei;
+        }
+
+
+        input[type="text"] {
+            padding: 0 10px;
+            width: 130px;
+            margin: 0;
+        }
+
+        input, input[type="submit"] {
+            box-sizing: border-box;
+            -webkit-appearance: none;
+            width: 50px;
+            height: 30px;
+            background-color: #fff;
+            color: #666;
+            border: solid #666 1px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 3px;
+            display: inline-block;
+            float: left;
+        }
+
+        input[type="submit"], input[type="button"] {
+            cursor: pointer;
+            color: #00a1fc;
+            border: 0;
+            background: #fff;
+        }
+
+        input[type="button"] {
+            color: #999;
+        }
+
+        input[type="submit"]:hover, input[type="button"]:hover {
+            color: orange;
+        }
+
+        .yzm_body {
+            width: 600px;
+            height: 370px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin-top: -185px;
+            margin-left: -300px;
+            background: #FFFFFF;
+        }
+
+        .yzm_body .yzmb_biaoti {
+            width: 638px;
+            height: 86px;
+            margin-left: -19px;
+            background: url(/images2010/verify.png) 0 30px no-repeat;
+            text-align: center;
+            font-size: 16px;
+            color: #ffffff;
+            letter-spacing: 0.06px;
+            line-height: 100px;
+        }
+
+        .yzm_body .yzmb_biaoti samp {
+            color: #FFE458;
+        }
+
+        .yzm_body .yzmb {
+            width: calc(100% - 190px);
+            padding-left: 190px;
+            height: 66px;
+            margin: 0 auto
+        }
+
+        .yzm_body .yzmb_img {
+            padding-top: 15px;
+            font-size: 14px;
+            color: #999999;
+        }
+
+        .yzm_body .yzmb_img img {
+            width: 200px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .yzm_body .yzmb_img a {
+            color: #0374E3
+        }
+
+        .yzm_body .yzmb_input {
+        }
+
+        .yzm_body .yzmb_input input {
+            width: 200px;
+            height: 40px;
+            border: 0;
+            border: 1px solid #999999;
+            font-size: 14px;
+            text-align: center;
+            color: rgba(153, 153, 153, 0.50);
+            line-height: 40px;
+        }
+
+        .yzm_body .yzmb_sub {
+        }
+
+        .yzm_body .yzmb_sub input {
+            width: 200px;
+            height: 40px;
+            background: #0374e3;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .yzm_body .yzmb_miaoshu {
+            font-size: 14px;
+            color: #999999;
+            text-align: center;
+            width: 100%;
+            padding-left: 0;
+            line-height: 25px;
+        }
+
+    </style>
+    <script>
+        if (window.name.indexOf('iframe') === 0) {
+            try {
+                var index = window.name.split('_')[1];
+                parent.layer.close(parseInt(index));
+            } catch (e) {
+                
+            }
+        }
+    </script>
+    
+</head>
+<body><script>(function () { document.cookie = "HOY_TR=UENWXIKFJGCYMRDL,856BC79A2D4EF013,vsgblpyxrzfmhueq; max-age=31536000; path=/";document.cookie = "HBB_HC=c0e7a02c8070a7fbef041a0d7e09a84f3d3d4eb02c4a0d31565618529343210c1cfa37e780889225092102e1124d9bb5fb; max-age=600; path=/"; })()</script><script src="/_ws_sbu/sbu_hc.js"></script>
+<form action="/php/checkUser/doVerify.php" method="post">
+    <div class="yzm_body">
+        <ul class="yzmb_biaoti">请将图片中显示的<samp>算数结果</samp>填写在输入框中</ul>
+        <ul class="yzmb yzmb_img">
+            <img src="/php/checkUser/yanzhengcode.php">看不清？<a href="javascript:void(0);" onClick="window.location.reload(true)">换一张</a>
+        </ul>
+        <ul class="yzmb yzmb_input">
+            <input type="text" name="code" value="" placeholder="请输入结果">
+        </ul>
+        <input type="hidden" name="result-keyword-and-form" value="">
+        <ul class="yzmb yzmb_sub">
+            <input type="submit" value="验证">
+        </ul>
+        <ul class="yzmb yzmb_miaoshu">如无法验证，请联系客服专员：400-601-4000</ul>
+    </div>
+</form>
+</body>
+</html>
